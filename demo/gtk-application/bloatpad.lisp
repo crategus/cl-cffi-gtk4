@@ -321,7 +321,7 @@
                            (asdf:component-version
                                (asdf:find-system :gtk4-application))
                            :copyright "(c) Dieter Kaiser"
-                           :website "github.com/crategus/cl-cffi-gtk4"
+                           :website "codeberg.org/crategus/cl-cffi-gtk4"
                            :website-label "Project web site"
                            :license-type :mit-x11
                            :authors '("Dieter Kaiser")

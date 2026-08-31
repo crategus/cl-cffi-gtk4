@@ -350,8 +350,7 @@
                          :program-name "GTK4 Print Editor"
                          :version "0.9"
                          :copyright "(c) Dieter Kaiser"
-                         :website
-                         "github.com/crategus/cl-cffi-gtk"
+                         :website "codeberg.org/crategus/cl-cffi-gtk4"
                          :website-label "Project web site"
                          :license-type :mit-x11
                          :authors '("Dieter Kaiser")

@@ -28,7 +28,7 @@
                            "Program that demonstrates the Lisp API for GTK"
                            :version version
                            :copyright "(C) 2011 - 2026 Dieter Kaiser"
-                           :website "http://github.com/crategus/cl-cffi-gtk4"
+                           :website "https://codeberg.org/crategus/cl-cffi-gtk4"
                            :website-label "Project web site"
                            :license-type :mit-x11
                            :authors '("Dieter Kaiser")
@@ -50,7 +50,7 @@
                                 "Program that demonstrates the Lisp API for GTK"
                                 :version version
                                 :copyright "(C) 2011 - 2026 Dieter Kaiser"
-                                :website "http://github.com/crategus/cl-cffi-gtk4"
+                                :website "https://codeberg.org/crategus/cl-cffi-gtk4"
                                 :website-label "Project web site"
                                 :license-type :mit-x11
                                 :authors '("Dieter Kaiser")

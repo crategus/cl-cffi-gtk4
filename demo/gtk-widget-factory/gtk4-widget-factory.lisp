@@ -386,7 +386,7 @@
                            :version "0.0.0"
                            :copyright "© 2024 Dieter Kaiser"
                            :licence-type :mit-x11
-                           :website "http://github.com/crategus/cl-cffi-gtk4"
+                           :website "https://codeberg.org/crategus/cl-cffi-gtk4"
                            :comments
                            "Program to demonstrate GTK themes and widgets"
                            :authors '("Dieter Kaiser")

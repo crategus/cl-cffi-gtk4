@@ -46,14 +46,14 @@ The `cl-cffi-gtk4` library depends on the following Lisp libraries:
 *  `cl-cffi-cairo`
 *  `cl-cffi-graphene`
 
-These libraries are available from [github](https://github.com/crategus).
+These libraries are available from [Codeberg](https://codeberg.org/crategus).
 The `cl-cffi-gtk4` API documentation is available at
 [crategus.com](https://crategus.com/books/cl-cffi-gtk4/).
 
 ### Documentation on Wiki
 
-Visit the [github Wiki](https://github.com/crategus/cl-cffi-gtk4/wiki) to learn
-more about using the library.
+Visit the [Codeberg Wiki](https://codeberg.org/crategus/cl-cffi-gtk4/wiki) to
+learn more about using the library.
 
 ## GTK demo and examples
 
