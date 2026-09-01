@@ -278,9 +278,13 @@ V:[button1(==button2)]
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_constraint_layout_add_constraint"
-               constraint-layout-add-constraint) :void
+               %constraint-layout-add-constraint) :void
+  (layout (g:object constraint-layout))
+  (constraint (g:object constraint)))
+
+(defun constraint-layout-add-constraint (layout constraint)
  #+liber-documentation
- "@version{2024-04-29}
+ "@version{2026-08-31}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[constraint]{a @class{gtk:constraint} object}
   @begin{short}
@@ -296,16 +300,14 @@ V:[button1(==button2)]
     @item{set to a @class{gtk:constraint-guide} object that is part of
       @arg{layout}}
   @end{itemize}
-  The layout acquires the ownership of @arg{constraint} after calling this
-  function.
   @see-class{gtk:constraint-layout}
   @see-class{gtk:constraint}
   @see-class{gtk:constraint-guide}
   @see-class{gtk:widget}
   @see-function{gtk:constraint-source}
   @see-function{gtk:constraint-target}"
-  (layout (g:object constraint-layout))
-  (constraint (g:object constraint)))
+  ;; Note: The instance takes ownership of CONSTRAINT. Add a reference.
+  (%constraint-layout-add-constraint layout (g:object-ref constraint)))
 
 (export 'constraint-layout-add-constraint)
 
