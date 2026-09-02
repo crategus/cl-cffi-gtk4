@@ -48,15 +48,15 @@ Layout Widgets
 
 Layout Managers
 
-  gtk4.layout-manager.lisp              GtkLayoutManager             GTK 4.22
-  gtk4.layout-child.lisp                GtkLayoutChild               GTK 4.22
-  gtk4.bin-layout.lisp                  GtkBinLayout                 GTK 4.22
-  gtk4.box-layout.lisp                  GtkBoxLayout                 GTK 4.22
-  gtk4.center-layout.lisp               GtkCenterLayout              GTK 4.22
-  gtk4.fixed-layout.lisp                GtkFixedLayout               GTK 4.22
-  gtk4.grid-layout.lisp                 GtkGridLayout                GTK 4.22
-  gtk4.overlay-layout.lisp              GtkOverlayLayout             GTK 4.22
-  gtk4.custom-layout.lisp               GtkCustomLayout              GTK 4.22 &
+  gtk4.layout-manager.lisp              GtkLayoutManager             GTK 4.22 .
+  gtk4.layout-child.lisp                GtkLayoutChild               GTK 4.22 .
+  gtk4.bin-layout.lisp                  GtkBinLayout                 GTK 4.22 .
+  gtk4.box-layout.lisp                  GtkBoxLayout                 GTK 4.22 .
+  gtk4.center-layout.lisp               GtkCenterLayout              GTK 4.22 .
+  gtk4.fixed-layout.lisp                GtkFixedLayout               GTK 4.22 .
+  gtk4.grid-layout.lisp                 GtkGridLayout                GTK 4.22 .
+  gtk4.overlay-layout.lisp              GtkOverlayLayout             GTK 4.22 .
+  gtk4.custom-layout.lisp               GtkCustomLayout              GTK 4.22 +
 
   gtk4.constraint.lisp                  GtkConstraint                GTK 4.22 .
   gtk4.constraint-guide.lisp            GtkConstraintGuide           GTK 4.22 .
@@ -85,7 +85,7 @@ Buttons and Toggles
 
 Numeric and Text Data Entry
 
-  gtk4.editable.lisp                    GtkEditable                  GTK 4.22 &.
+  gtk4.editable.lisp                    GtkEditable                  GTK 4.22 &
   gtk4.entry-buffer.lisp                GtkEntryBuffer               GTK 4.22 .
   gtk4.text.lisp                        GtkText                      GTK 4.22 .
   gtk4.entry.lisp                       GtkEntry                     GTK 4.22 .
@@ -215,7 +215,7 @@ Scrolling
 
   gtk4.scrollable.lisp                  GtkScrollable                GTK 4.20 .
   gtk4.scrollbar.lisp                   GtkScrollbar                 GTK 4.20 .
-  gtk4.scrolled-window.lisp             GtkScrolledWindow            GTK 4.20 .
+  gtk4.scrolled-window.lisp             GtkScrolledWindow            GTK 4.22 .
   gtk4.viewport.lisp                    GtkViewport                  GTK 4.20 .
 
 Printing
