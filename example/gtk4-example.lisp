@@ -43,7 +43,7 @@
            ;; Layout Managers
            #:do-layout-manager-transition
            #:do-fixed-layout
-           #:do-fixed-layout-transformations
+           #:do-fixed-layout-transformation
            #:do-constraint-simple
            #:do-constraint-interactive
            #:do-constraint-builder
@@ -318,4 +318,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
       ;; Run the application
       (g:application-run app nil))))
 
-;;; 2026-02-15
+;;; 2026-09-01

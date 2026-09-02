@@ -1,23 +1,25 @@
-;;;; Transformations
+;;;; Fixed Layout - Transformation
 ;;;;
 ;;;; GtkFixed is a container that allows placing and transforming widgets
 ;;;; manually. This demo shows how to rotate and scale a child widget using a
 ;;;; transform.
 ;;;;
-;;;; 2025-08-05
+;;;; 2026-09-01
 
 (in-package :gtk4-example)
 
-(defun do-fixed-layout-transformations (&optional application)
+(defun do-fixed-layout-transformation (&optional application)
   (let* ((start (get-internal-run-time))
          (child (make-instance 'gtk:label
-                               :label "Crategus"))
+                               :label
+                               "<span color='orange'><b>Crategus</b></span>"
+                               :use-markup t))
          (fixed (make-instance 'gtk:fixed
                                :overflow :visible))
          (scrolled (make-instance 'gtk:scrolled-window
                                   :child fixed))
          (window (make-instance 'gtk:window
-                                :title "Fixed Layout - Transformations"
+                                :title "Fixed Layout - Transformation"
                                 :application application
                                 :child scrolled
                                 :default-width 400
