@@ -488,7 +488,7 @@
          (listmodel (create-and-fill-list-store *gtk-demos*))
          (treemodel (gtk:tree-list-model-new listmodel
                                              nil
-                                             nil
+                                             t
                                              #'get-child-model))
          (filter (gtk:custom-filter-new #'demo-filter-by-name))
          (filtermodel (gtk:filter-list-model-new treemodel filter))
