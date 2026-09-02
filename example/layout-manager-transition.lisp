@@ -4,11 +4,14 @@
 ;;;; using it. The layout manager places the children of the widget in a grid
 ;;;; or a circle.
 ;;;;
-;;;; The widget is animating the transition between the two layouts.
+;;;; The widget is animating the transition between the two layouts. Click to
+;;;; start the transition.
 ;;;;
-;;;; Click to start the transition.
+;;;; This example also demonstrates how virtual function tables are defined
+;;;; when subclassing is used. These tables install Lisp methods, that are then
+;;;; called from the C library.
 ;;;;
-;;;; 2025-09-22
+;;;; 2026-08-31
 
 (in-package :gtk4-example)
 
@@ -24,6 +27,7 @@
     :accessor demo-layout-pos
     :initform (make-array 16 :initial-element 0))))
 
+;; Install the virtual function table
 (gobject:define-vtable ("DemoLayout" demo-layout)
   (:skip parent-instance (:struct gobject::object-class))
   ;; Install a virtual get-request-mode function
@@ -48,9 +52,6 @@
   (:skip create-layout-child :pointer)
   (:skip root :pointer)
   (:skip unroot :pointer))
-
-;(eval-when (:compile-toplevel :load-toplevel :execute)
-;  (gobject::install-vtable "DemoLayout"))
 
 (defmethod demo-layout-measure-impl
            ((layout demo-layout)
@@ -188,9 +189,6 @@
   (snapshot (:void (widget (g:object demo-child))
                    (snapshot (g:object gtk:snapshot))))
   (:skip contains :pointer))
-
-;(eval-when (:compile-toplevel :load-toplevel :execute)
-;  (gobject::install-vtable "DemoChild"))
 
 (defmethod demo-child-snapshot-impl ((widget demo-child) snapshot)
   (let ((width (gtk:widget-width widget))

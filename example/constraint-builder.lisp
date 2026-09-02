@@ -1,13 +1,13 @@
 ;;;; Constraints Builder
 ;;;;
-;;;; The <tt>gtk:constraint-layout</tt> objects can be created in <tt>.ui</tt>
+;;;; The <tt>GtkConstraintLayout</tt> objects can be created in <tt>.ui</tt>
 ;;;; files, and constraints can be set up at that time as well, as this example
 ;;;; demonstrates. It shows various ways to do spacing and sizing with
 ;;;; constraints.
 ;;;;
 ;;;; Make the window wider to see the rows react differently
 ;;;;
-;;;; Latest version: 2024-5-15
+;;;; Latest version: 2026-08-31
 
 (in-package :gtk4-example)
 

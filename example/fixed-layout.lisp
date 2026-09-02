@@ -3,55 +3,39 @@
 ;;;; The <tt>GtkFixed</tt> widget is a container that allows placing and
 ;;;; transforming widgets manually.
 ;;;;
-;;;; 2024-4-19
+;;;; 2026-08-31
 
 (in-package :gtk4-example)
 
 (defparameter *css-fixed-layout*
 "frame.front {
   border: 2px solid white;
-  background-color: rgba(228, 0, 0, 0.9);
-}
-
+  background-color: rgba(228, 0, 0, 0.9); }
 frame.back {
   border: 2px solid white;
-  background-color: rgba(228, 0, 0, 0.9);
-}
-
+  background-color: rgba(228, 0, 0, 0.9); }
 frame.right {
   border: 2px solid white;
-  background-color: rgba(127, 231, 25, 0.9);
-}
-
+  background-color: rgba(127, 231, 25, 0.9); }
 frame.left {
   border: 2px solid white;
-  background-color: rgba(127, 231, 25, 0.9);
-}
-
+  background-color: rgba(127, 231, 25, 0.9); }
 frame.top {
   border: 2px solid white;
-  background-color: rgba(114, 159, 207, 0.9);
-}
-
+  background-color: rgba(114, 159, 207, 0.9); }
 frame.bottom {
   border: 2px solid white;
-  background-color: rgba(114, 159, 207, 0.9);
-}")
+  background-color: rgba(114, 159, 207, 0.9); }")
 
-(defun create-cube ()
+(defun create-cube (xangle yangle)
   (let* ((fixed (make-instance 'gtk:fixed
                                :overflow :visible))
-         (faces '(
-
-                  (RIGHT "right")
+         (faces '((RIGHT "right")
                   (TOP "top")
                   (FRONT "front")
-
                   (BACK "back")
                   (LEFT "left")
-                  (BOTTOM "bottom")
-
-                  ))
+                  (BOTTOM "bottom")))
          (size 200)
          (w (/ size 2.0)) (h (/ size 2.0)) (d (/ size 2.0)) (p (* size 3.0)))
     (dolist (face faces)
@@ -67,18 +51,16 @@ frame.bottom {
           (setf transform (gsk:transform-perspective transform p))
           (setf transform
                 (gsk:transform-rotate-3d transform
-                                         -30.0
+                                         xangle
                                          (graphene:vec3-x-axis)))
           (setf transform
                 (gsk:transform-rotate-3d transform
-                                         135.0
+                                         yangle
                                          (graphene:vec3-y-axis)))
           (setf transform
-                (gsk:transform-translate-3d transform
-                                            (graphene:point3d-init point3d
-                                                                   0 0
-                                                                   (/ size
-                                                                      -6.0))))
+                (gsk:transform-translate-3d
+                    transform
+                    (graphene:point3d-init point3d 0 0 (/ size -6.0))))
           (cond ((eq 'front (first face))
                  (setf transform
                        (gsk:transform-rotate-3d transform
@@ -110,20 +92,18 @@ frame.bottom {
                                                 -90.0
                                                 (graphene:vec3-x-axis)))))
           (setf transform
-                (gsk:transform-translate-3d transform
-                                            (graphene:point3d-init point3d
-                                                                   0 0 d)))
+                (gsk:transform-translate-3d
+                    transform
+                    (graphene:point3d-init point3d 0 0 d)))
           (setf transform
-                (gsk:transform-translate-3d transform
-                                            (graphene:point3d-init point3d
-                                                                   (- w)
-                                                                   (- h)
-                                                                   0)))
+                (gsk:transform-translate-3d
+                    transform
+                    (graphene:point3d-init point3d (- w) (- h) 0)))
           (setf (gtk:fixed-child-transform fixed frame) transform))))
     fixed))
 
 (defun do-fixed-layout (&optional application)
-  (let* ((cube (create-cube))
+  (let* ((cube (create-cube -20.0 115.0))
          (fixed (make-instance 'gtk:fixed
                                :halign :center
                                :valign :center

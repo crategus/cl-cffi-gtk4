@@ -1,33 +1,17 @@
 ;;;; Simple Constraints
 ;;;;
 ;;;; The <tt>GtkConstraintLayout</tt> object provides a layout manager that uses
-;;;; relations between widgets (also known as "constraints") to compute the
+;;;; relations between widgets, also known as "constraints", to compute the
 ;;;; position and size of each child.
 ;;;;
-;;;; In addition to child widgets, the constraints can involve spacer objects
-;;;; (also known as "guides"). This example has a guide between the two buttons
+;;;; In addition to child widgets, the constraints can involve spacer objects,
+;;;; also known as "guides". This example has a guide between the two buttons
 ;;;; in the top row.
 ;;;;
 ;;;; Try resizing the window to see how the constraints react to update the
 ;;;; layout.
 ;;;;
-;;;; 2024-4-28
-
-(in-package :gtk4-example)
-
-(gobject:define-gobject-subclass "SimpleGrid" simple-grid
-  (:superclass gtk:widget
-   :export t
-   :interfaces ())
-  ((button1
-    simple-grid-button1
-    "button1" "GtkWidget" t t)
-   (button2
-    simple-grid-button2
-    "button2" "GtkWidget" t t)
-   (button3
-    simple-grid-button3
-    "button3" "GtkWidget" t t)))
+;;;; 2026-08-31
 
 ;; Layout:
 ;;
@@ -64,6 +48,22 @@
 ;;   space.width = 100
 ;;   space.width <= 200
 
+(in-package :gtk4-example)
+
+(gobject:define-gobject-subclass "SimpleGrid" simple-grid
+  (:superclass gtk:widget
+   :export t
+   :interfaces ())
+  ((button1
+    simple-grid-button1
+    "button1" "GtkWidget" t t)
+   (button2
+    simple-grid-button2
+    "button2" "GtkWidget" t t)
+   (button3
+    simple-grid-button3
+    "button3" "GtkWidget" t t)))
+
 (defun build-constraints (object manager)
   (let ((guide (make-instance 'gtk:constraint-guide
                               :name "space"
@@ -82,7 +82,7 @@
                                      200
                                      :required))
     (gtk:constraint-layout-add-constraint manager
-        (gtk:constraint-new (cffi:null-pointer)
+        (gtk:constraint-new nil
                             :start
                             :eq
                             (simple-grid-button1 object)
@@ -208,6 +208,14 @@
                             -8.0
                             :required))))
 
+;; Class initializer
+(defmethod gobject:object-class-init :after
+           ((subclass (eql (find-class 'simple-grid))) cclass data)
+  (declare (ignorable cclass data))
+  (setf (gtk:widget-class-layout-manager-type "SimpleGrid")
+        "GtkConstraintLayout"))
+
+;; Lisp instance initializere
 (defmethod initialize-instance :after ((obj simple-grid) &key)
   ;; Make button1
   (setf (simple-grid-button1 obj)
@@ -225,17 +233,12 @@
         (make-instance 'gtk:button
                        :label "Child 3"))
   (gtk:widget-set-parent (simple-grid-button3 obj) obj)
-  ;; TODO: This call has to be placed in a class initializer, not the
-  ;; instance initializer.
-  (setf (gtk:widget-class-layout-manager-type "SimpleGrid")
-        "GtkConstraintLayout")
   ;; Set a new layout manager
   (setf (gtk:widget-layout-manager obj) (gtk:constraint-layout-new))
   ;; Create constraints
   (build-constraints obj (gtk:widget-layout-manager obj)))
 
-
-  (defun do-constraint-simple (&optional application)
+(defun do-constraint-simple (&optional application)
   (let* ((box (make-instance 'gtk:box
                              :orientation :vertical
                              :spacing 12))

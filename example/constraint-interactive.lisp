@@ -3,7 +3,12 @@
 ;;;; This example shows how constraints can be updated during user interaction.
 ;;;; The vertical edge between the buttons can be dragged with the mouse.
 ;;;;
-;;;; 2024-4-28
+;;;; This example also demonstrates how to create an <tt>InteractiveGrid</tt>
+;;;; subclass from the <tt>GtkWidget</tt> class with three buttons. This
+;;;; subclass holds a <tt>GtkConstraintGuide</tt> and a <tt>GtkConstraint</tt>
+;;;; object that are used to layout the buttons.
+;;;;
+;;;; 2026-08-31
 
 (in-package :gtk4-example)
 
@@ -128,6 +133,14 @@
                             -8.0
                             :required))))
 
+;; Class initializer
+(defmethod gobject:object-class-init :after
+           ((subclass (eql (find-class 'interactive-grid))) cclass data)
+  (declare (ignorable cclass data))
+  (setf (gtk:widget-class-layout-manager-type "InteractiveGrid")
+        "GtkConstraintLayout"))
+
+;; Lisp instance initializer
 (defmethod initialize-instance :after ((obj interactive-grid) &key)
   ;; Make button1
   (setf (interactive-grid-button1 obj)
@@ -145,10 +158,6 @@
         (make-instance 'gtk:button
                        :label "Child 3"))
   (gtk:widget-set-parent (interactive-grid-button3 obj) obj)
-  ;; TODO: This call has to be placed in a class initializer, not the
-  ;; instance initializer
-  (setf (gtk:widget-class-layout-manager-type "InteractiveGrid")
-        "GtkConstraintLayout")
   ;; Set a new layout manager
   (setf (gtk:widget-layout-manager obj) (gtk:constraint-layout-new))
   ;; Create constraints
