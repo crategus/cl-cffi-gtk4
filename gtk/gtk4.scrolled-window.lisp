@@ -2,7 +2,7 @@
 ;;; gtk4.scrolled-window.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -265,7 +265,7 @@
 
 #+liber-documentation
 (setf (documentation 'scrolled-window 'type)
- "@version{2025-07-26}
+ "@version{2026-09-02}
   @begin{short}
     The @class{gtk:scrolled-window} widget is a container that accepts a single
     child widget, makes that child scrollable using either internally added
@@ -291,11 +291,9 @@
   @begin{pre}
 (let ((window (make-instance 'gtk:scrolled-window))
       (child (make-instance 'gtk:button)))
-
   ;; GtkButton is not a GtkScrollable, so GtkScrolledWindow will
   ;; automatically add a GtkViewport.
   (setf (gtk:scrolled-window window) child)
-
   ;; Either of these will result in child being unparented:
   (setf (gtk:scrolled-window-child window) nil)
   ;; or
@@ -455,15 +453,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-child)
       "Accessor"
       (documentation 'scrolled-window-child 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-child object) => child}
   @syntax{(setf (gtk:scrolled-window-child object) child)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[child]{a @class{gtk:widget} child widget}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{child} slot of the
-    @class{gtk:scrolled-window} class gets or sets the child widget of the
-    scrolled window.
+    The accessor for the @slot[gtk:scrolled-window]{child} slot gets or sets
+    the child widget of the scrolled window.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-class{gtk:widget}")
@@ -481,17 +478,17 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-hadjustment)
       "Accessor"
       (documentation 'scrolled-window-hadjustment 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-hadjustment object) => adjustment}
   @syntax{(setf (gtk:scrolled-window-hadjustment object) adjustment)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[adjustment]{a @class{gtk:adjustment} object for the horizontal
     scroll adjustment}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{hadjustment} slot of the
-    @class{gtk:scrolled-window} class gets or sets the horizontal adjustment of
-    the scrollbar, used to connect the horizontal scrollbar to the horizontal
-    scroll functionality of the child widget.
+    The accessor for the @slot[gtk:scrolled-window]{hadjustment} slot gets or
+    sets the horizontal adjustment of the scrollbar, used to connect the
+    horizontal scrollbar to the horizontal scroll functionality of the child
+    widget.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-class{gtk:adjustment}
@@ -509,15 +506,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-has-frame)
       "Accessor"
       (documentation 'scrolled-window-has-frame 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-has-frame object) => setting}
   @syntax{(setf (gtk:scrolled-window-child object) setting)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[setting]{a boolean whether to draw a frame around the contents}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{has-frame} slot of the
-    @class{gtk:scrolled-window} class gets or sets whether the scrolled window
-    draws a frame.
+    The accessor for the @slot[gtk:scrolled-window]{has-frame} slot gets or
+    sets whether the scrolled window draws a frame.
   @end{short}
   @see-class{gtk:scrolled-window}")
 
@@ -535,15 +531,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-hscrollbar-policy)
       "Accessor"
       (documentation 'scrolled-window-hscrollbar-policy 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-hscrollbar-policy object) => policy}
   @syntax{(setf (gtk:scrolled-window-hscrollbar-policy object) policy)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[policy]{a @sym{gtk:policy-type} value}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{hscrollbar-policy} slot of
-    the @class{gtk:scrolled-window} class gets or sets when the horizontal
-    scrollbar is displayed.
+    The accessor for the @slot[gtk:scrolled-window]{hscrollbar-policy} slot
+    gets or sets when the horizontal scrollbar is displayed.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-symbol{gtk:policy-type}
@@ -557,24 +552,24 @@ lambda (window scroll horizontal)    :action
  "The @code{kinetic-scrolling} property of type @code{:boolean} (Read / Write)
   @br{}
   Whether kinetic scrolling is enabled or not. Kinetic scrolling only applies
-  to input devices of @code{:touchscreen} type. @br{}
+  to input devices of @val[gdk:input-source]{:touchscreen} type. @br{}
   Default value: @em{true}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'scrolled-window-kinetic-scrolling)
       "Accessor"
       (documentation 'scrolled-window-kinetic-scrolling 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-kinetic-scrolling object) => scrolling}
   @syntax{(setf (gtk:scrolled-window-kinetic-scrolling object) scrolling)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[scrolling]{@em{true} to enable kinetic scrolling}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{kinetic-scrolling} slot of
-    the @class{gtk:scrolled-window} class gets or sets the kinetic scrolling
-    behavior.
+    The accessor for the @slot[gtk:scrolled-window]{kinetic-scrolling} slot
+    gets or sets the kinetic scrolling behavior.
   @end{short}
-  Kinetic scrolling only applies to input devices of @code{:touchscreen} type.
+  Kinetic scrolling only applies to input devices of
+  @val[gdk:input-source]{:touchscreen} type.
   @see-class{gtk:scrolled-window}")
 
 ;;; --- gtk:scrolled-window-max-content-height ---------------------------------
@@ -591,15 +586,15 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-max-content-height)
       "Accessor"
       (documentation 'scrolled-window-max-content-height 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-max-content-height object) => height}
   @syntax{(setf (gtk:scrolled-window-max-content-height object) height)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[height]{an integer for the maximum content height}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{max-content-height} slot of
-    the @class{gtk:scrolled-window} class gets or sets the maximum content
-    height that the scrolled window should keep visible.
+    The accessor for the @slot[gtk:scrolled-window]{max-content-height} slot
+    gets or sets the maximum content height that the scrolled window should
+    keep visible.
   @end{short}
   The scrolled window will grow up to this height before it starts scrolling the
   content.
@@ -623,15 +618,15 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-max-content-width)
       "Accessor"
       (documentation 'scrolled-window-max-content-width 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-max-content-width object) => width}
   @syntax{(setf (gtk:scrolled-window-max-content-width object) width)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[width]{an integer for the maximum content width}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{max-content-width} slot of
-    the @class{gtk:scrolled-window} class gets or sets the maximum content width
-    that the scrolled window should keep visible.
+    The accessor for the @slot[gtk:scrolled-window]{max-content-width} slot
+    gets or sets the maximum content width that the scrolled window should keep
+    visible.
   @end{short}
   The scrolled window will grow up to this width before it starts scrolling the
   content.
@@ -656,15 +651,15 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-min-content-height)
       "Accessor"
       (documentation 'scrolled-window-min-content-height 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-min-content-height object) => height}
   @syntax{(setf (gtk:scrolled-window-min-content-height object) height)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[height]{an integer for the minimal content height}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{min-content-height} slot of
-    the @class{gtk:scrolled-window} class gets or sets the minimal content
-    height of the scrolled window that the scrolled window should keep visible.
+    The accessor for the @slot[gtk:scrolled-window]{min-content-height} slot
+    gets or sets the minimal content height of the scrolled window that the
+    scrolled window should keep visible.
   @end{short}
   Note that this can and, usually will, be smaller than the minimum size of the
   content.
@@ -685,15 +680,15 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-min-content-width)
       "Accessor"
       (documentation 'scrolled-window-min-content-width 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-min-content-width object) => width}
   @syntax{(setf (gtk:scrolled-window-min-content-width object) width)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[width]{an integer for the minimal content width}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{min-content-width} slot of
-    the @class{gtk:scrolled-window} class gets or sets the minimum content width
-    of the scrolled window that the scrolled window should keep visible.
+    The accessor for the @slot[gtk:scrolled-window]{min-content-width} slot
+    gets or sets the minimum content width of the scrolled window that the
+    scrolled window should keep visible.
   @end{short}
   Note that this can and, usually will, be smaller than the minimum size of the
   content.
@@ -716,15 +711,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-overlay-scrolling)
       "Accessor"
       (documentation 'scrolled-window-overlay-scrolling 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-overlay-scrolling object) => scrolling}
   @syntax{(setf (gtk:scrolled-window-overlay-scrolling object) scrolling)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[scrolling]{a boolean whether to enable overly scrolling}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{overlay-scrolling} slot of
-    the @class{gtk:scrolled-window} class gets or sets whether overlay scrolling
-    is enabled for this scrolled window.
+    The accessor for the @slot[gtk:scrolled-window]{overlay-scrolling} slot
+    gets or sets whether overlay scrolling is enabled for this scrolled window.
   @end{short}
   @see-class{gtk:scrolled-window}")
 
@@ -745,16 +739,16 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-propagate-natural-height)
       "Accessor"
       (documentation 'scrolled-window-propagate-natural-height 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-propagate-natural-height object) => propagate}
   @syntax{(setf (gtk:scrolled-window-propagate-natural-height object) propagate)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[propagate]{a boolean whether to propagate natural height}
   @begin{short}
     The accessor for the @slot[gtk:scrolled-window]{propagate-natural-height}
-    slot of the @class{gtk:scrolled-window} class gets or sets whether the
-    natural height of the child should be calculated and propagated through the
-    requested natural height of the scrolled window.
+    slot gets or sets whether the natural height of the child should be
+    calculated and propagated through the requested natural height of the
+    scrolled window.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-function{gtk:scrolled-window-propagate-natural-width}")
@@ -776,16 +770,15 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-propagate-natural-width)
       "Accessor"
       (documentation 'scrolled-window-propagate-natural-width 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-propagate-natural-width object) => propagate}
   @syntax{(setf (gtk:scrolled-window-propagate-natural-width object) propagate)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[propagate]{a boolean whether to propagate natural width}
   @begin{short}
     The accessor for the @slot[gtk:scrolled-window]{propagate-natural-width}
-    slot of the @class{gtk:scrolled-window} class gets or sets whether the
-    natural width of the child will be calculated and propagated through the
-    requested natural width of the scrolled window.
+    slot gets or sets whether the natural width of the child will be calculated
+    and propagated through the requested natural width of the scrolled window.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-function{gtk:scrolled-window-propagate-natural-height}")
@@ -803,17 +796,16 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-vadjustment)
       "Accessor"
       (documentation 'scrolled-window-vadjustment 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-vadjustment object) => adjustment}
   @syntax{(setf (gtk:scrolled-window-vadjustment object) adjustment)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[adjustment]{a @class{gtk:adjustment} object for the vertical
     scroll adjustment}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{vadjustment} slot of the
-    @class{gtk:scrolled-window} class gets or sets the vertical adjustment of
-    the scrollbar, used to connect the vertical scrollbar to the vertical scroll
-    functionality of the child widget.
+    The accessor for the @slot[gtk:scrolled-window]{vadjustment} slot gets or
+    sets the vertical adjustment of the scrollbar, used to connect the vertical
+    scrollbar to the vertical scroll functionality of the child widget.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-class{gtk:adjustment}
@@ -833,15 +825,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-vscrollbar-policy)
       "Accessor"
       (documentation 'scrolled-window-vscrollbar-policy 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-vscrollbar-policy object) => policy}
   @syntax{(setf (gtk:scrolled-window-vscrollbar-policy object) policy)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[policy]{a value of the @sym{gtk:policy-type} enumeration}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{vscrollbar-policy} slot of
-    the @class{gtk:scrolled-window} class get or sets when the vertical
-    scrollbar is displayed.
+    The accessor for the @slot[gtk:scrolled-window]{vscrollbar-policy} slot
+    gets or sets when the vertical scrollbar is displayed.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-symbol{gtk:policy-type}
@@ -861,15 +852,14 @@ lambda (window scroll horizontal)    :action
 (setf (liber:alias-for-function 'scrolled-window-window-placement)
       "Accessor"
       (documentation 'scrolled-window-window-placement 'function)
- "@version{2025-09-27}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-window-placement object) => placement}
   @syntax{(setf (gtk:scrolled-window-window-placement object) placement)}
   @argument[object]{a @class{gtk:scrolled-window} widget}
   @argument[placement]{a value of the @sym{gtk:corner-type} enumeration}
   @begin{short}
-    The accessor for the @slot[gtk:scrolled-window]{window-placement} slot of
-    the @class{gtk:scrolled-window} class gets or sets where the contents are
-    located with respect to the scrollbars.
+    The accessor for the @slot[gtk:scrolled-window]{window-placement} slot
+    gets or sets where the contents are located with respect to the scrollbars.
   @end{short}
   @see-class{gtk:scrolled-window}
   @see-symbol{gtk:corner-type}
@@ -966,7 +956,7 @@ lambda (window scroll horizontal)    :action
 
 (defun scrolled-window-policy (window)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-policy window) => hpolicy, vpolicy}
   @syntax{(setf (gtk:scrolled-window-policy window) (list hpolicy vpolicy))}
   @argument[window]{a @class{gtk:scrolled-window} widget}
@@ -975,11 +965,8 @@ lambda (window scroll horizontal)    :action
   @argument[vpolicy]{a value of the @sym{gtk:policy-type} enumeration for the
     policy of the vertical scrollbar}
   @begin{short}
-    The @fun{gtk:scrolled-window-policy} function retrieves the current policy
-    values for the horizontal and vertical scrollbars.
+    Gets or sets the policy values for the horizontal and vertical scrollbars.
   @end{short}
-  The @setf{gtk:scrolled-window-policy} function sets the scrollbar policy.
-
   The policy determines when the scrollbar should appear. It is a value from
   the @sym{gtk:policy-type} enumeration. If @val[gtk:poliy-type]{:always}, the
   scrollbar is always present. If @val[gtk:policy-type]{:never}, the scrollbar
@@ -1010,19 +997,16 @@ lambda (window scroll horizontal)    :action
 
 (defun scrolled-window-placement (window)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-02}
   @syntax{(gtk:scrolled-window-placement window) => placement}
   @syntax{(setf (gtk:scrolled-window-placement window) placement)}
   @argument[window]{a @class{gtk:scrolled-window} widget}
   @argument[placement]{a value of the @sym{gtk:corner-type} enumeration for the
     position of the child window}
   @begin{short}
-    The @fun{gtk:scrolled-window-placement} function gets the placement of the
-    contents with respect to the scrollbars for the scrolled window.
+    Gets or sets the placement of the contents with respect to the scrollbars
+    for the scrolled window.
   @end{short}
-  The @setf{gtk:scrolled-window-placement} function sets the placement of the
-  contents.
-
   The default is @val[gtk:corner-type]{:top-left}, meaning the child is in the
   top left, with the scrollbars underneath and to the right. Other values in the
   @sym{gtk:corner-type} enumeration are @val[gtk:corner-type]{:top-right},
