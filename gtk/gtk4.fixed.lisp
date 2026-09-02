@@ -269,9 +269,9 @@
 (cffi:defcfun ("gtk_fixed_get_child_transform" fixed-child-transform)
     (g:boxed gsk:transform)
  #+liber-documentation
- "@version{2025-07-31}
-  @syntax{(gtk:fixed-child-transform object) => transform}
-  @syntax{(setf (gtk:fixed-child-transform object) transform)}
+ "@version{2026-09-01}
+  @syntax{(gtk:fixed-child-transform fixed) => transform}
+  @syntax{(setf (gtk:fixed-child-transform fixed) transform)}
   @argument[fixed]{a @class{gtk:fixed} widget}
   @argument[child]{a @class{gtk:widget} child widget of @arg{fixed}}
   @argument[transform]{a @class{gsk:transform} instance for the transformation
