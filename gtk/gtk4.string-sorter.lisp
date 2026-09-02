@@ -128,7 +128,7 @@
 
 #+liber-documentation
 (setf (documentation 'string-sorter 'type)
- "@version{2025-07-27}
+ "@version{2026-09-02}
   @begin{short}
     The @class{gtk:string-sorter} object is a @class{gtk:sorter} implementation
     that compares strings.
@@ -140,9 +140,6 @@
   To obtain the strings to compare, this sorter evaluates a
   @class{gtk:expression} instance.
   @see-constructor{gtk:string-sorter-new}
-  @see-function{gtk:string-sorter-collation}
-  @see-function{gtk:string-sorter-expression}
-  @see-function{gtk:string-sorter-ignore-case}
   @see-class{gtk:sorter}
   @see-class{gtk:expression}")
 

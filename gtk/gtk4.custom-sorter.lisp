@@ -82,7 +82,7 @@
 
 (defun custom-sorter-new (&optional func)
  #+liber-documentation
- "@version{2025-07-25}
+ "@version{2026-09-02}
   @argument[func]{a @sym{g:compare-data-func} callback function to use for
     sorting}
   @return{The new @class{gtk:custom-sorter} object.}
@@ -91,7 +91,8 @@
     function to compare objects.
   @end{short}
   If @arg{func} is @code{nil}, all objects are considered equal.
-  @see-class{gtk:custom-sorter}"
+  @see-class{gtk:custom-sorter}
+  @see-symbol{g:compare-data-func}"
   (if func
       (%custom-sorter-new (cffi:callback g:compare-data-func)
                           (glib:allocate-stable-pointer func)

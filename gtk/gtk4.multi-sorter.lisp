@@ -150,6 +150,9 @@
   @end{short}
 
   Since 4.8
+  @begin[Notes]{dictionary}
+    This function is equivalent to the @fun{g:list-model-n-items} function.
+  @end{dictionary}
   @see-class{gtk:multi-sorter}
   @see-function{g:list-model-n-items}")
 

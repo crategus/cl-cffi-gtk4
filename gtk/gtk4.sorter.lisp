@@ -214,7 +214,7 @@ lambda (sorter change)    :run-last
 
 (cffi:defcfun ("gtk_sorter_compare" sorter-compare) ordering
  #+liber-documentation
- "@version{2025-07-27}
+ "@version{2026-09-02}
   @argument[sorter]{a @class{gtk:sorter} object}
   @argument[obj1]{a @class{g:object} instance for the first item to compare}
   @argument[obj2]{a @class{g:object} instance for the second item to compare}
@@ -228,7 +228,6 @@ lambda (sorter change)    :run-last
     Compares two given objects according to the sort order implemented by the
     sorter.
   @end{short}
-
   Sorters implement a partial order:
   @begin{itemize}
     @item{It is reflexive, that is @code{a = a}.}
