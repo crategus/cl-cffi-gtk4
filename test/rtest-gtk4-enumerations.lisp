@@ -1082,47 +1082,6 @@
                                     (:BASELINE 11))
              (gobject:get-gtype-definition "GtkConstraintAttribute"))))
 
-;;;     GtkConstraintVflParserError
-
-(test gtk-constraint-vfl-parser-error
-  ;; Check type
-  (is (g:type-is-enum "GtkConstraintVflParserError"))
-  ;; Check type initializer
-  (is (eq (g:gtype "GtkConstraintVflParserError")
-          (g:gtype (cffi:foreign-funcall "gtk_constraint_vfl_parser_error_get_type"
-                                         :size))))
-  ;; Check registered name
-  (is (eq 'gtk:constraint-vfl-parser-error
-          (glib:symbol-for-gtype "GtkConstraintVflParserError")))
-  ;; Check names
-  (is (equal '("GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_SYMBOL"
-               "GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_ATTRIBUTE"
-               "GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_VIEW"
-               "GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_METRIC"
-               "GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_PRIORITY"
-               "GTK_CONSTRAINT_VFL_PARSER_ERROR_INVALID_RELATION")
-             (glib-test:list-enum-item-names "GtkConstraintVflParserError")))
-  ;; Check values
-  (is (equal '(0 1 2 3 4 5)
-             (glib-test:list-enum-item-values "GtkConstraintVflParserError")))
-  ;; Check nick names
-  (is (equal '("invalid-symbol" "invalid-attribute" "invalid-view"
-               "invalid-metric" "invalid-priority" "invalid-relation")
-             (glib-test:list-enum-item-nicks "GtkConstraintVflParserError")))
-  ;; Check enum definition
-  (is (equal '(GOBJECT:DEFINE-GENUM "GtkConstraintVflParserError"
-                                    GTK:CONSTRAINT-VFL-PARSER-ERROR
-                                    (:EXPORT T
-                                     :TYPE-INITIALIZER
-                                     "gtk_constraint_vfl_parser_error_get_type")
-                                    (:INVALID-SYMBOL 0)
-                                    (:INVALID-ATTRIBUTE 1)
-                                    (:INVALID-VIEW 2)
-                                    (:INVALID-METRIC 3)
-                                    (:INVALID-PRIORITY 4)
-                                    (:INVALID-RELATION 5))
-             (gobject:get-gtype-definition "GtkConstraintVflParserError"))))
-
 ;;;     GtkSymbolicColor
 
 (test gtk-symbolic-color

@@ -67,7 +67,6 @@
 ;;;     GtkConstraintRelation
 ;;;     GtkConstraintStrength
 ;;;     GtkConstraintAttribute
-;;;     GtkConstraintVflParserError
 ;;;     GtkSymbolicColor
 ;;;
 ;;;     GtkAccessibleRole
@@ -1639,50 +1638,6 @@
     @class{gtk:constraint} widget.
   @end{short}
   @see-class{gtk:constraint}")
-
-;;; ----------------------------------------------------------------------------
-;;; GtkConstraintVflParserError
-;;; ----------------------------------------------------------------------------
-
-(gobject:define-genum "GtkConstraintVflParserError" constraint-vfl-parser-error
-  (:export t
-   :type-initializer "gtk_constraint_vfl_parser_error_get_type")
-  :invalid-symbol
-  :invalid-attribute
-  :invalid-view
-  :invalid-metric
-  :invalid-priority
-  :invalid-relation)
-
-#+liber-documentation
-(setf (liber:alias-for-symbol 'constraint-vfl-parser-error)
-      "GEnum"
-      (liber:symbol-documentation 'constraint-vfl-parser-error)
- "@version{2025-07-12}
-  @begin{declaration}
-(gobject:define-genum \"GtkConstraintVflParserError\" constraint-vfl-parser-error
-  (:export t
-   :type-initializer \"gtk_constraint_vfl_parser_error\")
-  :invalid-symbol
-  :invalid-attribute
-  :invalid-view
-  :invalid-metric
-  :invalid-priority
-  :invalid-relation)
-  @end{declaration}
-  @begin{values}
-    @begin[code]{simple-table}
-      @entry[:invalid-symbol]{Invalid or unknown symbol.}
-      @entry[:invalid-attribute]{Invalid or unknown attribute.}
-      @entry[:invalid-view]{Invalid or unknown view.}
-      @entry[:invalid-metric]{Invalid or unknown metric.}
-      @entry[:invalid-priority]{Invalid or unknown priority.}
-      @entry[:invalid-relation]{Invalid or unknown relation.}
-    @end{simple-table}
-  @end{values}
-  @begin{short}
-    Domain for VFL parsing errors.
-  @end{short}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkSymbolicColor
