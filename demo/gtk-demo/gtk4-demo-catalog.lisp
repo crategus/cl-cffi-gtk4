@@ -1,6 +1,6 @@
 ;;;; GTK 4 Demo
 ;;;;
-;;;; 2026-03-01
+;;;; 2026-09-01
 
 (in-package :gtk4-demo)
 
@@ -381,7 +381,6 @@
        "gtk4-example"
        "css-style-classes.lisp"
        "resource/css-style-classes.ui"
-       :keywords
        ))
 
      "Interface Builder"
@@ -920,6 +919,8 @@
        "fixed-layout.lisp"
        :keywords
        "GtkFixed"
+       "GtkFixedLayout"
+       "GtkFixedLayoutChild"
        "gtk:fixed"
        "gtk:fixed-put"
        "gtk:fixed-child-transform"
@@ -934,6 +935,18 @@
        "graphene:point3d-init"
        "graphene:vec3-x-axis"
        "graphene:vec3-y-axis")
+      ("Fixed Layout Transformation"
+       ":window"
+       "DO-FIXED-LAYOUT-TRANSFORMATION"
+       "gtk4-example"
+       "fixed-layout-transformation.lisp"
+       :keywords
+       "GtkFixed"
+       "GtkFixedLayout"
+       "GtkFixedLayoutChild"
+       "gtk:fixed"
+       "gtk:fixed-layout"
+       "gtk:fixed-layout-child")
       ("Simple Constraints"
        ":window"
        "DO-CONSTRAINT-SIMPLE"
