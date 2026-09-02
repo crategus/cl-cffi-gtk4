@@ -2,7 +2,7 @@
 ;;; gtk4.string-sorter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -166,15 +166,14 @@
 (setf (liber:alias-for-function 'string-sorter-collation)
       "Accessor"
       (documentation 'string-sorter-collation 'function)
- "@version{2025-09-28}
+ "@version{2026-09-02}
   @syntax{(gtk:string-sorter-collation object) => collation}
   @syntax{(setf (gtk:string-sorter-collation object) collation)}
   @argument[object]{a @class{gtk:string-sorter} object}
   @argument[collation]{a @sym{gtk:collation} value}
   @begin{short}
-    The accessor for the @slot[gtk:string-sorter]{collation} slot of the
-    @class{gtk:string-sorter} class gets or sets the collation method to use for
-    sorting.
+    The accessor for the @slot[gtk:string-sorter]{collation} slot gets or sets
+    the collation method to use for sorting.
   @end{short}
 
   Since 4.10
@@ -197,16 +196,15 @@
 (setf (liber:alias-for-function 'string-sorter-expression)
       "Accessor"
       (documentation 'string-sorter-expression 'function)
- "@version{2025-09-28}
+ "@version{2026-09-02}
   @syntax{(gtk:string-sorter-expression object) => expression}
   @syntax{(setf (gtk:string-sorter-expression object) expression)}
   @argument[object]{a @class{gtk:string-sorter} object}
   @argument[expression]{a @class{gtk:expression} instance, or
     @code{(cffi:null-pointer)}}
   @begin{short}
-    The accessor for the @slot[gtk:string-sorter]{expression} slot of the
-    @class{gtk:string-sorter} class gets or sets the expression that is
-    evaluated to obtain strings from items.
+    The accessor for the @slot[gtk:string-sorter]{expression} slot gets or sets
+    the expression that is evaluated to obtain strings from items.
   @end{short}
   The expression must have the @code{\"gchararray\"} type.
   @see-class{gtk:string-sorter}
@@ -224,15 +222,14 @@
 (setf (liber:alias-for-function 'string-sorter-ignore-case)
       "Accessor"
       (documentation 'string-sorter-ignore-case 'function)
- "@version{2025-09-28}
+ "@version{2026-09-02}
   @syntax{(gtk:string-sorter-ignore-case object) => setting}
   @syntax{(setf (gtk:string-sorter-ignore-case object) setting)}
   @argument[object]{a @class{gtk:string-sorter} object}
   @argument[setting]{@em{true} to ignore case differences}
   @begin{short}
-    The accessor for the @slot[gtk:string-sorter]{ignore-case} slot of the
-    @class{gtk:string-sorter} class gets or sets whether the sorter ignores case
-    differences.
+    The accessor for the @slot[gtk:string-sorter]{ignore-case} slot gets or
+    sets whether the sorter ignores case differences.
   @end{short}
   @see-class{gtk:string-sorter}")
 

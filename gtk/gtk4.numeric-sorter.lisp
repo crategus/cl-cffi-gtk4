@@ -2,7 +2,7 @@
 ;;; gtk4.numeric-sorter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -107,15 +107,14 @@
 (setf (liber:alias-for-function 'numeric-sorter-expression)
       "Accessor"
       (documentation 'numeric-sorter-expression 'function)
- "@version{2025-09-29}
+ "@version{2026-09-02}
   @syntax{(gtk:numeric-sorter-expression object) => expression}
   @syntax{(setf (gtk:numeric-sorter-expression object) expression)}
   @argument[object]{a @class{gtk:numeric-sorter} object}
   @argument[expression]{a @class{gtk:expression} instance, or @code{nil}}
   @begin{short}
-    The accessor for the @slot[gtk:numeric-sorter]{expression} slot of the
-    @class{gtk:numeric-sorter} class gets or sets the expression that is
-    evaluated to obtain numbers from items.
+    The accessor for the @slot[gtk:numeric-sorter]{expression} slot gets or
+    sets the expression that is evaluated to obtain numbers from items.
   @end{short}
 
   Unless an expression is set on @arg{object}, the sorter will always compare
@@ -137,15 +136,14 @@
 (setf (liber:alias-for-function 'numeric-sorter-sort-order)
       "Accessor"
       (documentation 'numeric-sorter-sort-order 'function)
- "@version{2025-09-29}
+ "@version{2026-09-02}
   @syntax{(gtk:numeric-sorter-sort-order object) => order}
   @syntax{(setf (gtk:numeric-sorter-sort-order object) order)}
   @argument[object]{a @class{gtk:numeric-sorter} object}
   @argument[order]{a @sym{gtk:sort-type} value}
   @begin{short}
-    The accessor for the @slot[gtk:numeric-sorter]{sort-order} slot of the
-    @class{gtk:numeric-sorter} class gets or sets whether this sorter will sort
-    smaller numbers first.
+    The accessor for the @slot[gtk:numeric-sorter]{sort-order} slot gets or
+    sets whether this sorter will sort smaller numbers first.
   @end{short}
   @see-class{gtk:numeric-sorter}
   @see-symbol{gtk:sort-type}")
@@ -156,7 +154,7 @@
 
 (defun numeric-sorter-new (expression)
  #+liber-documentation
- "@version{2024-10-24}
+ "@version{2026-09-02}
   @argument[expression]{a @class{gtk:expression} instance to evalute}
   @return{The new @class{gtk:numeric-sorter} object.}
   @begin{short}
@@ -165,7 +163,8 @@
   Smaller numbers will be sorted first. You can call the
   @fun{gtk:numeric-sorter-sort-order} function to change this.
   @see-class{gtk:numeric-sorter}
-  @see-class{gtk:expression}"
+  @see-class{gtk:expression}
+  @see-function{gtk:numeric-sorter-sort-order}"
   (make-instance 'numeric-sorter
                  :expression (or expression (cffi:null-pointer))))
 

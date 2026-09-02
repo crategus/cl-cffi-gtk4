@@ -2,7 +2,7 @@
 ;;; gtk4.multi-sorter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -108,14 +108,13 @@
 (setf (liber:alias-for-function 'multi-sorter-item-type)
       "Accessor"
       (documentation 'multi-sorter-item-type 'function)
- "@version{2025-08-17}
+ "@version{2026-09-02}
   @syntax{(gtk:multi-sorter-item-type object) => gtype}
   @argument[object]{a @class{gtk:multi-sorter} object}
   @argument[gtype]{a @class{g:type-t} type ID}
   @begin{short}
-    The accessor for the @slot[gtk:multi-sorter]{item-type} slot of the
-    @class{gtk:multi-sorter} class returns the type of items contained in the
-    list model.
+    The accessor for the @slot[gtk:multi-sorter]{item-type} slot returns the
+    type of items contained in the list model.
   @end{short}
   Items must be subclasses of the @class{g:object} class.
 
@@ -140,15 +139,14 @@
 (setf (liber:alias-for-function 'multi-sorter-n-items)
       "Accessor"
       (documentation 'multi-sorter-n-items 'function)
- "@version{2025-08-17}
+ "@version{2026-09-02}
   @syntax{(gtk:multi-sorter-n-items object) => n-items}
   @argument[object]{a @class{gtk:multi-sorter} object}
   @argument[n-items]{an unsigned integer for the number of items contained in
     the model}
   @begin{short}
-    The accessor for the @slot[gtk:multi-sorter]{n-items} slot of the
-    @class{gtk:multi-sorter} class returns the number of items contained in
-    the model.
+    The accessor for the @slot[gtk:multi-sorter]{n-items} slot returns the
+    number of items contained in the model.
   @end{short}
 
   Since 4.8
@@ -179,10 +177,6 @@
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_multi_sorter_append
 ;;; ----------------------------------------------------------------------------
-
-;; TODO: We have to pass in a reference of OTHER to get the correct memory
-;; management. The C documentation says: The instance takes ownership of the
-;; data, and is responsible for freeing it. Check this again!?
 
 (cffi:defcfun ("gtk_multi_sorter_append" %multi-sorter-append) :void
   (sorter (g:object multi-sorter))
