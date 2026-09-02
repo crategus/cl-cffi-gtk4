@@ -76,7 +76,8 @@
   @class{gtk:widget} virtual functions for size negotiation, as a convenience
   API to ease the porting towards the corresponding @class{gtk:layout-manager}
   virtual functions.
-  @see-constructor{gtk:custom-layout-new}")
+  @see-constructor{gtk:custom-layout-new}
+  @see-class{gtk:layout-manager}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkCustomRequestModeFunc ()

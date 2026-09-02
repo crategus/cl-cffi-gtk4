@@ -75,7 +75,7 @@
 
 #+liber-documentation
 (setf (documentation 'layout-child 'type)
- "@version{2024-04-19}
+ "@version{2026-09-01}
   @begin{short}
     The @class{gtk:layout-child} class is the base class for objects that are
     meant to hold layout properties.
@@ -87,7 +87,6 @@
 
   A @class{gtk:layout-child} instance is only ever valid while a widget is part
   of a layout.
-  @see-class{gtk:layout-child}
   @see-class{gtk:layout-manager}")
 
 ;;; ----------------------------------------------------------------------------
@@ -106,13 +105,13 @@
 (setf (liber:alias-for-function 'layout-child-child-widget)
       "Accessor"
       (documentation 'layout-child-child-widget 'function)
- "@version{2024-04-19}
+ "@version{2026-09-01}
   @syntax{(gtk:layout-child-child-widget object) => child}
   @argument[object]{a @class{gtk:layout-child} object}
   @argument[child]{a @class{gtk:widget} object}
   @begin{short}
-    Retrieves the @class{gtk:widget} child widget associated to the given
-    @arg{object}.
+    The accessor of the @slot[gtk:layout-child]{child-widget} slot retrieves
+    the @class{gtk:widget} child widget associated to the given @arg{object}.
   @end{short}
   @see-class{gtk:layout-child}
   @see-class{gtk:widget}")
@@ -130,13 +129,13 @@
 (setf (liber:alias-for-function 'layout-child-layout-manager)
       "Accessor"
       (documentation 'layout-child-layout-manager 'function)
- "@version{2024-04-19}
+ "@version{2026-09-01}
   @syntax{(gtk:layout-child-layout-manager object) => manager}
   @argument[object]{a @class{gtk:layout-child} object}
   @argument[manager]{a @class{gtk:layout-manager} object}
   @begin{short}
-    Retrieves the @class{gtk:layout-manager} object that created the given
-    @arg{object}.
+    The accessor for the @slot[gtk:layout-child]{layout-manager} slot retrieves
+    the @class{gtk:layout-manager} object that created the given @arg{object}.
   @end{short}
   @see-class{gtk:layout-child}
   @see-class{gtk:layout-manager}")

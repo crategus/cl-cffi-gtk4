@@ -88,6 +88,7 @@
   @end{short}
   @see-slot{gtk:overlay-layout-child-clip-overlay}
   @see-slot{gtk:overlay-layout-child-measure}
+  @see-class{gtk:layout-child}
   @see-class{gtk:overlay-layout}")
 
 ;;; ----------------------------------------------------------------------------
@@ -168,6 +169,7 @@
   @class{gtk:overlay} widget. It only listed here so that its layout properties
   get documented.
   @see-constructor{gtk:overlay-layout-new}
+  @see-class{gtk:layout-manager}
   @see-class{gtk:overlay}")
 
 ;;; ----------------------------------------------------------------------------

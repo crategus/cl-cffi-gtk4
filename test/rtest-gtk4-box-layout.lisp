@@ -65,4 +65,10 @@
   (glib-test:with-check-memory (layout)
     (is (typep (setf layout (gtk:box-layout-new :horizontal)) 'gtk:box-layout))))
 
-;;; 2026-07-20
+(test gtk-box-layout-for-box
+  (glib-test:with-check-memory (manager box)
+    (is (typep (setf box (make-instance 'gtk:box)) 'gtk:box))
+    (is (typep (setf manager (gtk:widget-layout-manager box)) 'gtk:box-layout))
+    (is-false (setf (gtk:widget-layout-manager box) nil))))
+
+;;; 2026-09-01

@@ -69,14 +69,13 @@
 
 #+liber-documentation
 (setf (documentation 'fixed-layout-child 'type)
- "@version{2025-07-12}
+ "@version{2026-09-01}
   @begin{short}
     The @class{gtk:layout-child} subclass for children in a
     @class{gtk:fixed-layout} object.
   @end{short}
   @see-class{gtk:fixed-layout}
-  @see-class{gtk:layout-child}
-  @see-class{gsk:transform}")
+  @see-class{gtk:layout-child}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -93,18 +92,24 @@
 (setf (liber:alias-for-function 'fixed-layout-child-transform)
       "Accessor"
       (documentation 'fixed-layout-child-transform 'function)
- "@version{2026-07-20}
+ "@version{2026-09-02}
   @syntax{(gtk:fixed-layout-child-transform object) => transform}
   @syntax{(setf (gtk:fixed-layout-child-transform object) transform)}
-  @argument[object]{a @class{gtk:fixed-layout-child} widget}
+  @argument[object]{a @class{gtk:fixed-layout-child} object}
   @argument[transform]{a @class{gsk:transform} instance}
   @begin{short}
     The accessor for the @slot[gtk:fixed-layout-child]{transform} slot gets or
     sets the transformation of the child widget of a @class{gtk:fixed-layout}
     object.
   @end{short}
+  @begin[Notes]{dictionary}
+    The convenience @fun{gtk:fixed-child-transform} function retrieves the
+    @class{gtk:fixed-layout-child} instance associated with a child widget and
+    calls this function to get the transformation.
+  @end{dictionary}
   @see-class{gtk:fixed-layout-child}
-  @see-class{gsk:transform}")
+  @see-class{gsk:transform}
+  @see-function{gtk:fixed-child-transform}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkFixedLayout
@@ -119,7 +124,7 @@
 
 #+liber-documentation
 (setf (documentation 'fixed-layout 'type)
- "@version{2025-08-12}
+ "@version{2026-09-02}
   @begin{short}
     The @class{gtk:fixed-layout} object is a layout manager which can place
     child widgets at fixed positions, and with fixed sizes.
@@ -152,7 +157,7 @@
   to put labels to the right of the thing they label when using an RTL language.
   The @class{gtk:fixed-layout} object will not be able to do that for you.
 
-  Finally, fixed positioning makes it kind of annoying to add/remove GUI
+  Finally, fixed positioning makes it kind of annoying to add or remove GUI
   elements, since you have to reposition all the other elements. This is a
   long-term maintenance problem for your application.
   @see-class{gtk:layout-manager}

@@ -91,8 +91,6 @@
 
 ;;;     gtk_layout_manager_allocate
 
-;; TODO: Implement a working test
-
 (test gtk-layout-manager-allocate
  (glib-test:with-check-memory (layout box button)
     (is (typep (setf button (gtk:button-new-with-label "Button")) 'gtk:button))
@@ -158,4 +156,11 @@
 
 ;;;     gtk_layout_manager_layout_changed
 
-;;; 2026-07-17
+(test gtk-layout-manager-layout-changed
+  (glib-test:with-check-memory (layout grid)
+    (is (typep (setf grid (gtk:grid-new)) 'gtk:grid))
+    (is (typep (setf layout (gtk:widget-layout-manager grid)) 'gtk:grid-layout))
+    (is-false (gtk:layout-manager-layout-changed layout))
+    (is-false (setf (gtk:widget-layout-manager grid) nil))))
+
+;;; 2026-09-01

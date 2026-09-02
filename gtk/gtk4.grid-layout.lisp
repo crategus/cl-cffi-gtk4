@@ -112,7 +112,7 @@
 
 #+liber-documentation
 (setf (documentation 'grid-layout-child 'type)
- "@version{2024-04-23}
+ "@version{2026-09-02}
   @begin{short}
     The @class{gtk:layout-child} subclass for children in a
     @class{gtk:grid-layout} object.
@@ -121,6 +121,7 @@
   @see-slot{gtk:grid-layout-child-column-span}
   @see-slot{gtk:grid-layout-child-row}
   @see-slot{gtk:grid-layout-child-row-span}
+  @see-class{gtk:layout-child}
   @see-class{gtk:grid-layout}")
 
 ;;; ----------------------------------------------------------------------------
@@ -249,13 +250,13 @@
 
 #+liber-documentation
 (setf (documentation 'grid-layout 'type)
- "@version{2024-08-12}
+ "@version{2026-09-02}
   @begin{short}
     Layout manager for grid like widgets.
   @end{short}
   The @class{gtk:grid-layout} object is a layout manager which arranges child
-  widgets in rows and columns, with arbitrary positions and horizontal/vertical
-  spans.
+  widgets in rows and columns, with arbitrary positions and horizontal or
+  vertical spans.
 
   Children have an \"attach point\" defined by the horizontal and vertical index
   of the cell they occupy. Children can span multiple rows or columns. The
@@ -275,6 +276,7 @@
   @see-slot{gtk:grid-layout-column-spacing}
   @see-slot{gtk:grid-layout-row-homogeneous}
   @see-slot{gtk:grid-layout-row-spacing}
+  @see-class{gtk:layout-manager}
   @see-class{gtk:box-layout}
   @see-class{gtk:grid-layout-child}")
 

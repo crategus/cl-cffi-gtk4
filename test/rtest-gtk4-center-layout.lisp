@@ -85,10 +85,10 @@
     (is (eq start (gtk:center-layout-start-widget layout)))
     (is (eq center (gtk:center-layout-center-widget layout)))
     (is (eq end (gtk:center-layout-end-widget layout)))
-
+    ;; Remove references
     (is-false (setf (gtk:center-box-start-widget box) nil))
     (is-false (setf (gtk:center-box-center-widget box) nil))
     (is-false (setf (gtk:center-box-end-widget box) nil))
     (is-false (setf (gtk:widget-layout-manager box) nil))))
 
-;;; 2026-07-20
+;;; 2026-09-01

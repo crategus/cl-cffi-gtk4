@@ -138,6 +138,8 @@
 ;;; gtk_center_layout_new
 ;;;-----------------------------------------------------------------------------
 
+(declaim (inline center-layout-new))
+
 (defun center-layout-new ()
  #+liber-documentation
  "@version{2024-04-19}

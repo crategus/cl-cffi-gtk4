@@ -101,8 +101,7 @@
   Besides @class{gtk:widget} objects, it is also implemented by
   the @class{gtk:constraint-guide} object.
   @see-class{gtk:constraint}
-  @see-class{gtk:constraint-guide}
-  @see-class{gtk:widget}")
+  @see-class{gtk:constraint-guide}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkConstraint
@@ -400,27 +399,27 @@ target.target_attr = source.source_attr × multiplier + constant
 ;;; ----------------------------------------------------------------------------
 
 (defun constraint-new (target
-                       target-attribute
+                       target-attr
                        relation
                        source
-                       source-attribute
+                       source-attr
                        multiplier
                        constant
                        strength)
  #+liber-documentation
- "@version{2025-07-01}
+ "@version{2026-09-02}
   @argument[target]{a @class{gtk:constraint-target} object}
-  @argument[target-attribute]{a @sym{gtk:constraint-attribute} value for the
+  @argument[target-attr]{a @sym{gtk:constraint-attribute} value for the
     attribute of @arg{target} to be set}
   @argument[relation]{a @sym{gtk:constraint-relation} value for the relation
-    equivalence between @arg{target-attribute} and @arg{source-attribute}}
+    equivalence between @arg{target-attr} and @arg{source-attr}}
   @argument[source]{a @class{gtk:constraint-target} object}
-  @argument[source-attribute]{a @sym{gtk:constraint-attribute} value for the
+  @argument[source-attr]{a @sym{gtk:constraint-attribute} value for the
     attribute of @arg{source} to be set}
   @argument[multiplier]{a number coerced to a double float for a multiplication
-    factor to be applied to @arg{source-attribute}}
+    factor to be applied to @arg{source-attr}}
   @argument[constant]{a number coerced to a double float for a constant factor
-    to be added to @arg{source-attribute}}
+    to be added to @arg{source-attr}}
   @argument[strength]{a @sym{gtk:constraint-strength} value for the strength
     of the constraint}
   @return{The newly created @class{gtk:constraint} object.}
@@ -435,10 +434,10 @@ target.target_attr = source.source_attr × multiplier + constant
   @see-symbol{gtk:constraint-strength}"
   (cffi:foreign-funcall "gtk_constraint_new"
                         g:object target
-                        constraint-attribute target-attribute
+                        constraint-attribute target-attr
                         constraint-relation relation
                         g:object source
-                        constraint-attribute source-attribute
+                        constraint-attribute source-attr
                         :double (coerce multiplier 'double-float)
                         :double (coerce constant 'double-float)
                         constraint-strength strength
@@ -450,20 +449,16 @@ target.target_attr = source.source_attr × multiplier + constant
 ;;; gtk_constraint_new_constant
 ;;; ----------------------------------------------------------------------------
 
-(defun constraint-new-constant (target
-                                target-attribute
-                                relation
-                                constant
-                                strength)
+(defun constraint-new-constant (target attribute relation constant strength)
  #+liber-documentation
- "@version{2025-07-01}
+ "@version{2026-09-02}
   @argument[target]{a @class{gtk:constraint-target} object}
-  @argument[target-attribute]{a @sym{gtk:constraint-attribute} value for the
-    attribute of @arg{target} to be set}
+  @argument[attribute]{a @sym{gtk:constraint-attribute} value for the attribute
+    of @arg{target} to be set}
   @argument[relation]{a @sym{gtk:constraint-relation} value for the relation
-    equivalence between @arg{target-attribute} and @arg{source-attribute}}
+    equivalence between @arg{attribute} and @arg{constant}}
   @argument[constant]{a number coerced to a double float for a constant factor
-    to be added to @arg{source-attribute}}
+    to be set on @arg{target}}
   @argument[strength]{a @sym{gtk:constraint-strength} value for the strength of
     the constraint}
   @return{The newly created @class{gtk:constraint} object.}
@@ -478,7 +473,7 @@ target.target_attr = source.source_attr × multiplier + constant
   @see-symbol{gtk:constraint-strength}"
   (cffi:foreign-funcall "gtk_constraint_new_constant"
                         g:object target
-                        constraint-attribute target-attribute
+                        constraint-attribute attribute
                         constraint-relation relation
                         :double (coerce constant 'double-float)
                         constraint-strength strength
@@ -510,14 +505,15 @@ target.target_attr = source.source_attr × multiplier + constant
 
 (cffi:defcfun ("gtk_constraint_is_attached" constraint-is-attached) :boolean
  #+liber-documentation
- "@version{2025-03-25}
+ "@version{2026-09-02}
   @argument[constraint]{a @class{gtk:constraint} object}
   @return{@em{True} if the constraint is attached.}
   @begin{short}
     Checks whether the constraint is attached to a @class{gtk:constraint-layout}
     object, and it is contributing to the layout.
   @end{short}
-  @see-class{gtk:constraint}"
+  @see-class{gtk:constraint}
+  @see-class{gtk:constraint-layout}"
   (constraint (g:object constraint)))
 
 (export 'constraint-is-attached)

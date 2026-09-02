@@ -36,7 +36,7 @@
 ;;;     GtkConstraintLayout
 ;;;     GtkConstraintLayoutChild
 ;;;
-;;;     GtkConstraintVflParserError              -> gtk4.enumerations.lisp
+;;;     GtkConstraintVflParserError                         not implemented
 ;;;
 ;;; Functions
 ;;;
@@ -46,6 +46,9 @@
 ;;;     gtk_constraint_layout_remove_all_constraints
 ;;;     gtk_constraint_layout_add_guide
 ;;;     gtk_constraint_layout_remove_guide
+;;;
+;;; Functions for VFL support                               not implemented
+;;;
 ;;;     gtk_constraint_layout_add_constraints_from_description
 ;;;     gtk_constraint_layout_add_constraints_from_descriptionv
 ;;;     gtk_constraint_layout_observe_constraints
@@ -79,11 +82,12 @@
 
 #+liber-documentation
 (setf (documentation 'constraint-layout-child 'type)
- "@version{2024-04-23}
+ "@version{2026-09-02}
   @begin{short}
     The @class{gtk:constraint-layout-child} subclass for children in a
     @class{gtk:constraint-layout} object.
   @end{short}
+  @see-class{gtk:layout-child}
   @see-class{gtk:constraint-layout}")
 
 ;;; ----------------------------------------------------------------------------
@@ -128,10 +132,8 @@
 
     A constraint-based layout with too few constraints can become \"unstable\",
     that is: have more than one solution. The behavior of an unstable layout is
-    undefined.
-
-    A constraint-based layout with conflicting constraints may be unsolvable,
-    and lead to an unstable layout. You can use the
+    undefined. A constraint-based layout with conflicting constraints may be
+    unsolvable, and lead to an unstable layout. You can use the
     @slot[gtk:constraint]{strength} property to \"nudge\" the layout towards
     a solution.
   @end{dictionary}
@@ -166,23 +168,16 @@
         greater than, or equal to 250 pixels.}
     @end{itemize}
     The @code{\"target\"} and @code{\"target-attribute\"} attributes are
-    required.
-
-    The @code{\"source\"} and @code{\"source-attribute\"} attributes of the
-    @code{\"constraint\"} element are optional. If they are not specified, the
-    constraint is assumed to be a constant.
-
-    The @code{\"relation\"} attribute is optional. If not specified, the
-    constraint is assumed to be an equality.
-
-    The @code{\"strength\"} attribute is optional. If not specified, the
-    constraint is assumed to be required.
-
-    The @code{\"source\"} and @code{\"target\"} attributes can be set to
+    required. The @code{\"source\"} and @code{\"source-attribute\"} attributes
+    of the @code{\"constraint\"} element are optional. If they are not
+    specified, the constraint is assumed to be a constant. The
+    @code{\"relation\"} attribute is optional. If not specified, the constraint
+    is assumed to be an equality. The @code{\"strength\"} attribute is optional.
+    If not specified, the constraint is assumed to be required. The
+    @code{\"source\"} and @code{\"target\"} attributes can be set to
     @code{\"super\"} to indicate that the constraint target is the widget using
-    the @class{gtk:constraint-layout} object.
-
-    There can be @code{\"constant\"} and @code{\"multiplier\"} attributes.
+    the @class{gtk:constraint-layout} object. There can be @code{\"constant\"}
+    and @code{\"multiplier\"} attributes.
 
     Additionally, the @code{\"constraints\"} element can also contain a
     description of the @class{gtk:constraint-guide} object used by the layout:
@@ -206,55 +201,6 @@
       @item{@code{\"name\"} describes a name for the guide, useful when
         debugging}
     @end{itemize}
-  @end{dictionary}
-  @begin[Using the Visual Format Language]{dictionary}
-    Complex constraints can be described using a compact syntax called VFL, or
-    Visual Format Language.
-
-    The Visual Format Language describes all the constraints on a row or column,
-    typically starting from the leading edge towards the trailing one. Each
-    element of the layout is composed by \"views\", which identify a
-    @class{gtk:constraint-target} object.
-
-    For instance:
-    @begin{pre}
-[button]-[textField]
-    @end{pre}
-    Describes a constraint that binds the trailing edge of @code{\"button\"\} to
-    the leading edge of @code{\"textField\"}, leaving a default space between
-    the two.
-
-    Using VFL is also possible to specify predicates that describe constraints
-    on attributes like width and height:
-    @begin{pre}
-// Width must be greater than, or equal to 50
-[button(>=50)]
-
-// Width of button1 must be equal to width of button2
-[button1(==button2)]
-    @end{pre}
-    The default orientation for a VFL description is horizontal, unless
-    otherwise specified:
-    @begin{pre}
-// horizontal orientation, default attribute: width
-H:[button(>=150)]
-
-// vertical orientation, default attribute: height
-V:[button1(==button2)]
-    @end{pre}
-    It is also possible to specify multiple predicates, as well as their
-    strength:
-    @begin{pre}
-// minimum width of button must be 150
-// natural width of button can be 250
-[button(>=150@@required, ==250@@medium)]
-    @end{pre}
-    Finally, it is also possible to use simple arithmetic operators:
-    @begin{pre}
-// width of button1 must be equal to width of button2
-// divided by 2 plus 12
-[button1(button2 / 2 + 12)]
-    @end{pre}
   @end{dictionary}
   @see-constructor{gtk:constraint-layout-new}
   @see-class{gtk:constraint-layout-child}")
@@ -351,10 +297,17 @@ V:[button1(==button2)]
 ;;; gtk_constraint_layout_add_guide
 ;;; ----------------------------------------------------------------------------
 
-(cffi:defcfun ("gtk_constraint_layout_add_guide" constraint-layout-add-guide)
+;; Note: The layout acquires the ownership of GUIDE after calling this function.
+;; We add a reference to GUIDE.
+
+(cffi:defcfun ("gtk_constraint_layout_add_guide" %constraint-layout-add-guide)
     :void
+  (layout (g:object constraint-layout))
+  (guide (g:object constraint-guide)))
+
+(defun constraint-layout-add-guide (layout guide)
  #+liber-documentation
- "@version{2024-04-29}
+ "@version{2026-09-02}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[guide]{a @class{gtk:constraint-guide} object}
   @begin{short}
@@ -362,12 +315,9 @@ V:[button1(==button2)]
   @end{short}
   A guide can be used as the source or target of constraints, like a widget,
   but it is not visible.
-
-  The layout acquires the ownership of @arg{guide} after calling this function.
   @see-class{gtk:constraint-layout}
   @see-class{gtk:constraint-guide}"
-  (layout (g:object constraint-layout))
-  (guide (g:object constraint-guide)))
+  (%constraint-layout-add-guide layout (g:object-ref guide)))
 
 (export 'constraint-layout-add-guide)
 

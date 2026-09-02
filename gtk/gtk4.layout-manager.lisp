@@ -288,7 +288,7 @@ create_layout_child (GtkLayoutManager *manager,
 (cffi:defcfun ("gtk_layout_manager_layout_changed"
                layout-manager-layout-changed) :void
  #+liber-documentation
- "@version{#2024-10-14}
+ "@version{2026-09-01}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @begin{short}
     Queues a resize on the @class{gtk:widget} object using @arg{layout}, if

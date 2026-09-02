@@ -61,7 +61,7 @@
 
 #+liber-documentation
 (setf (documentation 'bin-layout 'type)
- "@version{2024-04-19}
+ "@version{2026-09-01}
   @begin{short}
     The @class{gtk:bin-layout} class is a @class{gtk:layout-manager} subclass
     useful for create \"bins\" of widgets.
@@ -70,8 +70,7 @@
   each other, using the @slot[gtk:widget]{hexpand}, @slot[gtk:widget]{vexpand},
   @slot[gtk:widget]{halign}, and @slot[gtk:widget]{valign} properties of each
   child widget to determine where they should be positioned.
-  @see-class{gtk:layout-manager}
-  @see-class{gtk:widget}")
+  @see-class{gtk:layout-manager}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_bin_layout_new

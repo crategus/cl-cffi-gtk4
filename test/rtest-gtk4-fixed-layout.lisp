@@ -59,13 +59,13 @@
                'gtk:fixed-layout-child))
     (is (eq button (gtk:layout-child-child-widget childlayout)))
     (is (eq layout (gtk:layout-child-layout-manager childlayout)))
-
+    ;; FIXME: Should return the transform, but gives an critical error!?
+;   (is-false (gtk:fixed-layout-child-transform childlayout))
+    ;; It works for the gtk:fixed-child-transform function
     (is (string= "translate(10, 20)"
                  (gsk:transform-to-string
                      (gtk:fixed-child-transform fixed button))))
-    ;; TODO: Should return the transform, but gives an critical error!?
-;    (is-false (gtk:fixed-layout-child-transform childlayout))
-
+    ;; Remove references
     (is-false (gtk:fixed-remove fixed button))
     (is-false (setf (gtk:widget-layout-manager button) nil))
     (is-false (setf (gtk:widget-layout-manager fixed) nil))))
@@ -113,4 +113,4 @@
   (glib-test:with-check-memory (layout)
     (is (typep (setf layout (gtk:fixed-layout-new)) 'gtk:fixed-layout))))
 
-;;; 2026-07-20
+;;; 2026-09-01

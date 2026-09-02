@@ -104,7 +104,7 @@
 
 ;;;     gtk_constraint_new
 
-(test gtk-constraint-new
+(test gtk-constraint-new.1
   (glib-test:with-check-memory (constraint button1 button2)
     (is (typep (setf button1 (make-instance 'gtk:button)) 'gtk:button))
     (is (typep (setf button2 (make-instance 'gtk:button)) 'gtk:button))
@@ -126,9 +126,29 @@
     (is (eq button1 (gtk:constraint-target constraint)))
     (is (eq :width (gtk:constraint-target-attribute constraint)))))
 
+(test gtk-constraint-new.2
+  (glib-test:with-check-memory (constraint)
+    (is (typep (setf constraint
+                     (gtk:constraint-new nil
+                                         :width
+                                         :eq
+                                         nil
+                                         :width
+                                         1.0
+                                         0.0
+                                         :required)) 'gtk:constraint))
+    (is (= 0.0d0 (gtk:constraint-constant constraint)))
+    (is (= 1.0d0 (gtk:constraint-multiplier constraint)))
+    (is (eq :eq (gtk:constraint-relation constraint)))
+    (is-false (gtk:constraint-source constraint))
+    (is (eq :width (gtk:constraint-source-attribute constraint)))
+    (is (= 1001001000 (gtk:constraint-strength constraint)))
+    (is-false (gtk:constraint-target constraint))
+    (is (eq :width (gtk:constraint-target-attribute constraint)))))
+
 ;;;     gtk_constraint_new_constant
 
-(test gtk-constraint-new-constant
+(test gtk-constraint-new-constant.1
   (glib-test:with-check-memory (constraint button)
     (is (typep (setf button (make-instance 'gtk:button)) 'gtk:button))
     (is (typep (setf constraint
@@ -144,6 +164,23 @@
     (is (eq :none (gtk:constraint-source-attribute constraint)))
     (is (= 1001001000 (gtk:constraint-strength constraint)))
     (is (eq button (gtk:constraint-target constraint)))
+    (is (eq :width (gtk:constraint-target-attribute constraint)))))
+
+(test gtk-constraint-new-constant.2
+  (glib-test:with-check-memory (constraint)
+    (is (typep (setf constraint
+                     (gtk:constraint-new-constant nil
+                                                  :width
+                                                  :le
+                                                  200
+                                                  :required)) 'gtk:constraint))
+    (is (= 200.0d0 (gtk:constraint-constant constraint)))
+    (is (= 1.0d0 (gtk:constraint-multiplier constraint)))
+    (is (eq :le (gtk:constraint-relation constraint)))
+    (is-false (gtk:constraint-source constraint))
+    (is (eq :none (gtk:constraint-source-attribute constraint)))
+    (is (= 1001001000 (gtk:constraint-strength constraint)))
+    (is-false (gtk:constraint-target constraint))
     (is (eq :width (gtk:constraint-target-attribute constraint)))))
 
 ;;;     gtk_constraint_is_required

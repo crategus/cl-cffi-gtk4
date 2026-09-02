@@ -5,7 +5,7 @@
 
 ;;; --- Types and Values -------------------------------------------------------
 
-;;;     GtkConstraintVflParserError              -> gtk4.enumerations.lisp
+;;;     GtkConstraintVflParserError                         not implemented
 
 ;;;     GtkConstraintLayoutChild
 
