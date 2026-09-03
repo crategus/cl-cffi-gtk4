@@ -196,7 +196,7 @@
 (setf (liber:alias-for-function 'column-view-row-activatable)
       "Accessor"
       (documentation 'column-view-row-activatable 'function)
- "@version{2026-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-row-activatable object) => activatable}
   @syntax{(setf (gtk:column-view-row-activatable object) activatable)}
   @argument[object]{a @class{gtk:column-view-row} object}
@@ -205,13 +205,12 @@
     The accessor for the @slot[gtk:column-view-row]{activatable} slot gets or
     sets whether the row has been set to be activatable.
   @end{short}
+  By default, the rows are activatable.
 
   If a row is activatable, double-clicking on the row, using the @kbd{Return}
   key or calling the @fun{gtk:widget-activate} function will activate the row.
   Activating instructs the containing columnview to emit the
   @sig[gtk:column-view]{activate} signal.
-
-  By default, the rows are activatable.
 
   Since 4.12
   @see-class{gtk:column-view-row}
@@ -229,7 +228,7 @@
 (setf (liber:alias-for-function 'column-view-row-focusable)
       "Accessor"
       (documentation 'column-view-row-focusable 'function)
- "@version{2026-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-row-focusable object) => focusable}
   @syntax{(setf (gtk:column-view-row-focusable object) focusable)}
   @argument[object]{a @class{gtk:column-view-row} object}
@@ -239,12 +238,11 @@
     whether the row can be focused with the keyboard.
   @end{short}
   If a row is focusable, it can be focused using the keyboard. This works
-  similar to the @fun{gtk:widget-focusable} function.
+  similar to the @fun{gtk:widget-focusable} function. By default, rows are
+  focusable.
 
   Note that if rows are not focusable, the contents of cells can still be
   focused if they are focusable.
-
-  By default, rows are focusable.
 
   Since 4.12
   @see-class{gtk:column-view-row}
@@ -261,7 +259,7 @@
 (setf (liber:alias-for-function 'column-view-row-item)
       "Accessor"
       (documentation 'column-view-row-item 'function)
- "@version{2026-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-row-item object) => item}
   @argument[object]{a @class{gtk:column-view-row} object}
   @argument[item]{a @class{g:object} instance for the item of the row}
@@ -272,8 +270,7 @@
   If @arg{object} is unbound, this function returns @code{nil}.
 
   Since 4.12
-  @see-class{gtk:column-view-row}
-  @see-class{g:object}")
+  @see-class{gtk:column-view-row}")
 
 ;;; --- gtk:column-view-row-position -------------------------------------------
 
@@ -299,8 +296,7 @@
   returned.
 
   Since 4.12
-  @see-class{gtk:column-view-row}
-  @see-class{g:object}")
+  @see-class{gtk:column-view-row}")
 
 ;;; --- gtk:column-view-row-selectable -----------------------------------------
 
@@ -314,7 +310,7 @@
 (setf (liber:alias-for-function 'column-view-row-selectable)
       "Accessor"
       (documentation 'column-view-row-selectable 'function)
- "@version{2026-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-row-selectable object) => selectable}
   @syntax{(setf (gtk:column-view-row-selectable object) selectable)}
   @argument[object]{a @class{gtk:column-view-row} object}
@@ -323,6 +319,7 @@
     The accessor for the @slot[gtk:column-view-row]{selectable} slot gets or
     sets whether the row can be selected by the user.
   @end{short}
+  By default, rows are selectable.
 
   If a row is selectable, clicking on the row or using the keyboard will try to
   select or unselect the row. Whether this succeeds is up to the model to
@@ -330,8 +327,6 @@
 
   Note that this means that making a row non-selectable has no influence on the
   selected state at all. A non-selectable row may still be selected.
-
-  By default, rows are selectable.
 
   Since 4.12
   @see-class{gtk:column-view-row}")

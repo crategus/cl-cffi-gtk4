@@ -138,10 +138,9 @@
     The accessor for the @slot[gtk:column-view-cell]{child} slot gets or sets
     the child widget to be used for this list item.
   @end{short}
-  Returns @code{nil} if none was set.
-
-  This function is typically called by applications when setting up a list item
-  so that the widget can be reused when binding it multiple times.
+  Returns @code{nil} if none was set. This function is typically called by
+  applications when setting up a list item so that the widget can be reused
+  when binding it multiple times.
 
   Since 4.12
   @see-class{gtk:column-view-cell}

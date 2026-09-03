@@ -152,7 +152,7 @@
 
 #+liber-documentation
 (setf (documentation 'column-view 'type)
- "@version{2025-07-25}
+ "@version{2026-09-03}
   @begin{short}
     The @class{gtk:column-view} widget is a widget to present a view into a
     large dynamic list of items using multiple columns with headers.
@@ -173,12 +173,12 @@
   clicking on column headers. To set this up, the @class{gtk:sorter} object
   returned by the @fun{gtk:column-view-sorter} function must be attached to a
   sort model for the data that the view is showing, and the columns must have
-  sorters attached to them by calling @setf{gtk:column-view-column-sorter}
+  sorters attached to them by calling the @fun{gtk:column-view-column-sorter}
   function. The initial sort order can be set with the
   @fun{gtk:column-view-sort-by-column} function.
 
   The column view also supports interactive resizing and reordering of columns,
-  via Drag-and-Drop of the column headers. This can be enabled or disabled with
+  via drag and drop of the column headers. This can be enabled or disabled with
   the @slot[gtk:column-view]{reorderable} and @slot[gtk:column-view]{resizable}
   properties.
 
@@ -216,7 +216,7 @@ lambda (columnview position)    :run-last
           activate.}
       @end{simple-table}
       The signal is emitted when a row has been activated by the user. This
-      allows for a convenient way to handle activation in a columnview. See
+      allows for a convenient way to handle activation in a column view. See
       the @fun{gtk:list-item-activatable} function for details on how to use
       this signal.
     @end{signal}
@@ -251,7 +251,7 @@ lambda (columnview position)    :run-last
 (setf (liber:alias-for-function 'column-view-columns)
       "Accessor"
       (documentation 'column-view-columns 'function)
- "@version{2026-08-20}
+ "@version{2026-00-03}
   @syntax{(gtk:column-view-columns object) => columns}
   @argument[object]{a @class{gtk:column-view} object}
   @argument[columns]{a @class{g:list-model} object for the list managing the
@@ -263,7 +263,8 @@ lambda (columnview position)    :run-last
   This list is constant over the lifetime of @arg{object} and can be used to
   monitor changes to the columns of @arg{object} by connecting to the
   @sig[g:list-model]{items-changed} signal.
-  @see-class{gtk:column-view}")
+  @see-class{gtk:column-view}
+  @see-class{g:list-model}")
 
 ;;; --- gtk:column-view-enable-rubberband --------------------------------------
 
@@ -380,7 +381,7 @@ lambda (columnview position)    :run-last
 (setf (liber:alias-for-function 'column-view-row-factory)
       "Accessor"
       (documentation 'column-view-row-factory 'function)
- "@version{2026-08-20}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-row-factory object) => factory}
   @syntax{(setf (gtk:column-view-row-factory object) factory)}
   @argument[object]{a @class{gtk:column-view} object}
@@ -400,7 +401,8 @@ lambda (columnview position)    :run-last
   @see-class{gtk:column-view}
   @see-class{gtk:list-item-factory}
   @see-class{gtk:column-view-row}
-  @see-class{gtk:column-view-cell}")
+  @see-class{gtk:column-view-cell}
+  @see-function{gtk:column-view-column-factory}")
 
 ;;; --- gtk:column-view-show-column-separators ---------------------------------
 
@@ -489,7 +491,7 @@ lambda (columnview position)    :run-last
 (setf (liber:alias-for-function 'column-view-sorter)
       "Accessor"
       (documentation 'column-view-sorter 'function)
- "@version{2026-08-20}
+ "@version{2026-09-03}
   @syntax{(gtk:column-view-sorter object) => sorter}
   @argument[object]{a @class{gtk:column-view} object}
   @argument[sorter]{a @class{gtk:sorter} object}
@@ -516,7 +518,7 @@ lambda (columnview position)    :run-last
     @end{pre}
   @end{dictionary}
   @see-class{gtk:column-view}
-  @see-class{gtk:selection-model}
+  @see-class{gtk:sorter}
   @see-function{gtk:column-view-column-sorter}")
 
 ;;; --- gtk:column-view-tab-behavior -------------------------------------------
@@ -639,7 +641,7 @@ lambda (columnview position)    :run-last
 (cffi:defcfun ("gtk_column_view_sort_by_column" column-view-sort-by-column)
     :void
  #+liber-documentation
- "@version{#2025-07-25}
+ "@version{#2026-09-03}
   @argument[columnview]{a @class{gtk:column-view} widget}
   @argument[column]{a @class{gtk:column-view-column} object to sort by,
     or @code{nil}}
@@ -648,14 +650,13 @@ lambda (columnview position)    :run-last
     Sets the sorting of the column view.
   @end{short}
   This function should be used to set up the initial sorting. At runtime, users
-  can change the sorting of a column view by clicking on the list headers.
+  can change the sorting of a column view by clicking on the list headers. If
+  @arg{column} is @code{nil}, the column view will be unsorted.
 
   This call only has an effect if the sorter returned by the
   @fun{gtk:column-view-sorter} function is set on a sort model, and the
-  @setf{gtk:column-view-column-sorter} function has been called on column to
-  associate a sorter with the column.
-
-  If @arg{column} is @code{nil}, the column view will be unsorted.
+  @fun{gtk:column-view-column-sorter} function has been called on @arg{column}
+  to associate a sorter with the column.
   @see-class{gtk:column-view}
   @see-class{gtk:column-view-column}
   @see-symbol{gtk:sort-type}
