@@ -2542,6 +2542,15 @@ GtkCellRenderer         GtkWidget
       @about-function{popover-present}
       @about-function{popover-offset}
     @end{subsection}
+    @begin[GtkPopoverBin]{subsection}
+      @about-class{gtk:popover-bin}
+      @about-generic{gtk:popover-bin-child}
+      @about-generic{gtk:popover-bin-handle-input}
+      @about-generic{gtk:popover-bin-menu-model}
+      @about-generic{gtk:popover-bin-popover}
+      @about-function{gtk:popover-bin-popup}
+      @about-function{gtk:popover-bin-popdown}
+    @end{subsection}
     @begin[GtkPopoverMenu]{subsection}
       @about-symbol{popover-menu-flags}
       @about-class{popover-menu}

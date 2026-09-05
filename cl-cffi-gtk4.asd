@@ -326,10 +326,9 @@
      (:file "gtk4.search-bar")
      (:file "gtk4.editable-label")
 
-     ;; Combo Box, Popover
-     (:file "gtk4.combo-box")
-     (:file "gtk4.combo-box-text")
+     ;; Popover
      (:file "gtk4.popover")
+     (:file "gtk4.popover-bin"                    :if-feature :gtk-4-22)
      (:file "gtk4.popover-menu")
      (:file "gtk4.popover-menu-bar")
 
@@ -468,6 +467,12 @@
      ;; Application support
      (:file "gtk4.application")
      (:file "gtk4.application-window")
+
+     ;; Deprecated
+
+     ;; Deprecated since GTK 4.10
+     (:file "gtk4.combo-box")
+     (:file "gtk4.combo-box-text")
 
      ;; Miscellaneous
      (:file "gtk4.init")
@@ -786,10 +791,9 @@
      (:file "rtest-gtk4-search-bar")
      (:file "rtest-gtk4-editable-label")
 
-     ;; Combo Box, Popover
-     (:file "rtest-gtk4-combo-box")
-     (:file "rtest-gtk4-combo-box-text")
+     ;; Popover
      (:file "rtest-gtk4-popover")
+     (:file "rtest-gtk4-popover-bin")
      (:file "rtest-gtk4-popover-menu")
      (:file "rtest-gtk4-popover-menu-bar")
 
@@ -928,6 +932,10 @@
      ;; Application support
      (:file "rtest-gtk4-application")
      (:file "rtest-gtk4-application-window")
+
+     ;; Deprecated
+     (:file "rtest-gtk4-combo-box")
+     (:file "rtest-gtk4-combo-box-text")
 
      (:file "rtest-gtk4-finish")
 ))))
