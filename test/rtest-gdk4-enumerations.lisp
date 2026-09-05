@@ -96,4 +96,38 @@
                                      (:META-MASK 268435456))
              (gobject:get-gtype-definition "GdkModifierType"))))
 
-;;; 2024-09-18
+;;;     GdkColorChannel
+
+(test gdk-color-channel
+  ;; Check type
+  (is (g:type-is-enum "GdkColorChannel"))
+  ;; Check type initializer
+  (is (eq (g:gtype "GdkColorChannel")
+          (g:gtype (cffi:foreign-funcall "gdk_color_channel_get_type" :size))))
+  ;; Check registered name
+  (is (eq 'gdk:color-channel
+          (glib:symbol-for-gtype "GdkColorChannel")))
+  ;; Check names
+  (is (equal '("GDK_COLOR_CHANNEL_RED"
+               "GDK_COLOR_CHANNEL_GREEN"
+               "GDK_COLOR_CHANNEL_BLUE"
+               "GDK_COLOR_CHANNEL_ALPHA")
+             (glib-test:list-enum-item-names "GdkColorChannel")))
+  ;; Check values
+  (is (equal '(0 1 2 3)
+             (glib-test:list-enum-item-values "GdkColorChannel")))
+  ;; Check nick names
+  (is (equal '("red" "green" "blue" "alpha")
+             (glib-test:list-enum-item-nicks "GdkColorChannel")))
+  ;; Check enum definition
+  (is (equal '(GOBJECT:DEFINE-GENUM "GdkColorChannel" GDK:COLOR-CHANNEL
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gdk_color_channel_get_type")
+                                    (:RED 0)
+                                    (:GREEN 1)
+                                    (:BLUE 2)
+                                    (:ALPHA 3))
+             (gobject:get-gtype-definition "GdkColorChannel"))))
+
+;;; 2026-09-04

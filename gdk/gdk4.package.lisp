@@ -200,6 +200,7 @@
       @about-symbol{gdk:gravity}
       @about-variable{gdk:+modifier-mask+}
       @about-symbol{gdk:modifier-type}
+      @about-symbol{gdk:color-channel}
     @end{subsection}
     @begin[GdkRectangle]{subsection}
       @about-struct{rectangle}

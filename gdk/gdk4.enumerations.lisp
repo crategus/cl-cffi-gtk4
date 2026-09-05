@@ -32,6 +32,7 @@
 ;;;     GdkGravity
 ;;;     GDK_MODIFIER_MASK
 ;;;     GdkModifierType
+;;;     GdkColorChannel
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gdk)
@@ -217,5 +218,49 @@
   remove all private values.
   @see-class{gdk:event}
   @see-variable{gdk:+modifier-mask+}")
+
+;;; ----------------------------------------------------------------------------
+;;; GdkColorChannel
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(gobject:define-genum "GdkColorChannel" color-channel
+  (:export t
+   :type-initializer "gdk_color_channel_get_type")
+  (:red 0)
+  (:green 1)
+  (:blue 2)
+  (:alpha 3))
+
+#+(and gtk-4-22 liber-documentation)
+(setf (liber:alias-for-symbol 'color-channel)
+      "GEnum"
+      (liber:symbol-documentation 'color-channel)
+ "@version{2026-09-04}
+  @begin{declaration}
+(gobject:define-genum \"GdkColorChannel\" color-channel
+  (:export t
+   :type-initializer \"gdk_color_channel_get_type\")
+  (:red 0)
+  (:green 1)
+  (:blue 2)
+  (:alpha 3))
+  @end{declaration}
+  @begin{values}
+    @begin[code]{simple-table}
+      @entry[:red]{The red color channel, aka 0.}
+      @entry[:green]{The green color channel, aka 1.}
+      @entry[:blue]{The blue color channel, aka 2.}
+      @entry[:alpha]{The alpha color channel, aka 3.}
+    @end{simple-table}
+  @end{values}
+  @begin{short}
+    Enumerates the color channels of RGBA values as used in @code{GdkColor} and
+    OpenGL or Vulkan shaders.
+  @end{short}
+  Note that this is not the order of pixel values in Cairo and GdkMemoryFormat
+  can have many different orders.
+
+  Since 4.22")
 
 ;;; --- End of file gdk4.enumerations.lisp -------------------------------------
