@@ -28,11 +28,11 @@
              (glib-test:list-enum-item-nicks "GtkSorterOrder")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkSorterOrder" GTK:SORTER-ORDER
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_sorter_order_get_type")
-                       (:PARTIAL 0)
-                       (:NONE 1)
-                       (:TOTAL 2))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER "gtk_sorter_order_get_type")
+                                    (:PARTIAL 0)
+                                    (:NONE 1)
+                                    (:TOTAL 2))
              (gobject:get-gtype-definition "GtkSorterOrder"))))
 
 ;;;     GtkSorterChange
@@ -58,12 +58,12 @@
              (glib-test:list-enum-item-nicks "GtkSorterChange")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkSorterChange" GTK:SORTER-CHANGE
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_sorter_change_get_type")
-                       (:DIFFERENT 0)
-                       (:INVERTED 1)
-                       (:LESS-STRICT 2)
-                       (:MORE-STRICT 3))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER "gtk_sorter_change_get_type")
+                                    (:DIFFERENT 0)
+                                    (:INVERTED 1)
+                                    (:LESS-STRICT 2)
+                                    (:MORE-STRICT 3))
              (gobject:get-gtype-definition "GtkSorterChange"))))
 
 ;;;     GtkSorter
