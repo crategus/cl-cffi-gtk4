@@ -48,18 +48,18 @@ Layout Widgets
 
 Layout Managers
 
-  gtk4.layout-manager.lisp              GtkLayoutManager             GTK 4.22 .
-  gtk4.layout-child.lisp                GtkLayoutChild               GTK 4.22 .
-  gtk4.bin-layout.lisp                  GtkBinLayout                 GTK 4.22 .
-  gtk4.box-layout.lisp                  GtkBoxLayout                 GTK 4.22 .
-  gtk4.center-layout.lisp               GtkCenterLayout              GTK 4.22 .
-  gtk4.fixed-layout.lisp                GtkFixedLayout               GTK 4.22 .
-  gtk4.grid-layout.lisp                 GtkGridLayout                GTK 4.22 .
-  gtk4.overlay-layout.lisp              GtkOverlayLayout             GTK 4.22 .
-  gtk4.custom-layout.lisp               GtkCustomLayout              GTK 4.22 +
+  gtk4.layout-manager.lisp              GtkLayoutManager             GTK 4.22
+  gtk4.layout-child.lisp                GtkLayoutChild               GTK 4.22
+  gtk4.bin-layout.lisp                  GtkBinLayout                 GTK 4.22
+  gtk4.box-layout.lisp                  GtkBoxLayout                 GTK 4.22
+  gtk4.center-layout.lisp               GtkCenterLayout              GTK 4.22
+  gtk4.fixed-layout.lisp                GtkFixedLayout               GTK 4.22
+  gtk4.grid-layout.lisp                 GtkGridLayout                GTK 4.22
+  gtk4.overlay-layout.lisp              GtkOverlayLayout             GTK 4.22
+  gtk4.custom-layout.lisp               GtkCustomLayout              GTK 4.22 &
 
-  gtk4.constraint.lisp                  GtkConstraint                GTK 4.22 .
-  gtk4.constraint-guide.lisp            GtkConstraintGuide           GTK 4.22 .
+  gtk4.constraint.lisp                  GtkConstraint                GTK 4.22
+  gtk4.constraint-guide.lisp            GtkConstraintGuide           GTK 4.22
   gtk4.constraint-layout.lisp           GtkConstraintLayout          GTK 4.22 +
 
 Display Widgets
@@ -107,8 +107,8 @@ Multiline Text Editor
 
 GListModel support
 
-  gtk4.bitset.lisp                      GtkBitset                    GTK 4.20 .
-  gtk4.expression.lisp                  GtkExpression, ...           GTK 4.20 +
+  gtk4.bitset.lisp                      GtkBitset                    GTK 4.22 .
+  gtk4.expression.lisp                  GtkExpression, ...           GTK 4.22 +
 
   gtk4.filter.lisp                      GtkFilter                    GTK 4.22 .
   gtk4.custom-filter.lisp               GtkCustomFilter              GTK 4.22 .
@@ -117,18 +117,18 @@ GListModel support
   gtk4.string-filter.lisp               GtkStringFilter              GTK 4.22 .
   gtk4.file-filter.lisp                 GtkFileFilter                GTK 4.22 &
 
-  gtk4.sorter.lisp                      GtkSorter                    GTK 4.20 .
-  gtk4.custom-sorter.lisp               GtkCustomSorter              GTK 4.20 .
-  gtk4.multi-sorter.lisp                GtkMultiSorter               GTK 4.20 .
-  gtk4.string-sorter.lisp               GtkStringSorter              GTK 4.20 .
-  gtk4.numeric-sorter.lisp              GtkNumericSorter             GTK 4.20 .
+  gtk4.sorter.lisp                      GtkSorter                    GTK 4.22
+  gtk4.custom-sorter.lisp               GtkCustomSorter              GTK 4.22
+  gtk4.multi-sorter.lisp                GtkMultiSorter               GTK 4.22
+  gtk4.string-sorter.lisp               GtkStringSorter              GTK 4.22
+  gtk4.numeric-sorter.lisp              GtkNumericSorter             GTK 4.22
 
   gtk4.selection-model.lisp             GtkSelectionModel            GTK 4.22 .
   gtk4.no-selection.lisp                GtkNoSelection               GTK 4.22 .
   gtk4.single-selection.lisp            GtkSingleSelection           GTK 4.22 .
   gtk4.multi-selection.lisp             GtkMultiSelection            GTK 4.22 .
 
-  gtk4.section-model.lisp               GtkSectionModel              GTK 4.20 .
+  gtk4.section-model.lisp               GtkSectionModel              GTK 4.22 .
 
   gtk4.filter-list-model.lisp           GtkFilterListModel           GTK 4.22 .
   gtk4.flatten-list-model.lisp          GtkFlattenListModel          GTK 4.22 .
@@ -152,19 +152,19 @@ List-based Widgets
   gtk4.list-view.lisp                   GtkListView                  GTK 4.22 .
   gtk4.grid-view.lisp                   GtkGridView                  GTK 4.22 .
 
-  gtk4.column-view.lisp                 GtkColumnView                GTK 4.22 .
-  gtk4.column-view-column.lisp          GtkColumnViewColumn          GTK 4.22 .
-  gtk4.column-view-cell.lisp            GtkColumnViewCell            GTK 4.22 .
-  gtk4.column-view-row.lisp             GtkColumnViewRow             GTK 4.22 .
-  gtk4.column-view-sorter.lisp          GtkColumnViewSorter          GTK 4.22 .
+  gtk4.column-view.lisp                 GtkColumnView                GTK 4.22
+  gtk4.column-view-column.lisp          GtkColumnViewColumn          GTK 4.22
+  gtk4.column-view-cell.lisp            GtkColumnViewCell            GTK 4.22
+  gtk4.column-view-row.lisp             GtkColumnViewRow             GTK 4.22
+  gtk4.column-view-sorter.lisp          GtkColumnViewSorter          GTK 4.22
 
-  gtk4.drop-down.lisp                   GtkDropDown                  GTK 4.20
+  gtk4.drop-down.lisp                   GtkDropDown                  GTK 4.22
 
 Tree support
 
-  gtk4.tree-list-model.lisp             GtkTreeListModel, ...        GTK 4.20 .
-  gtk4.tree-list-row-sorter.lisp        GtkTreeListRowSorter         GTK 4.20 .
-  gtk4.tree-expander.lisp               GtkTreeExpander              GTK 4.20 .
+  gtk4.tree-list-model.lisp             GtkTreeListModel, ...        GTK 4.22 .
+  gtk4.tree-list-row-sorter.lisp        GtkTreeListRowSorter         GTK 4.22 .
+  gtk4.tree-expander.lisp               GtkTreeExpander              GTK 4.22 .
 
 Accessibility & Input Methods
 
@@ -192,6 +192,7 @@ Media Support
 Popover
 
   gtk4.popover.lisp                     GtkPopover                   GTK 4.22 .
+  gtk4.popover-bin.lisp                 GtiPopoverBin                GTK 4.22 +
   gtk4.popover-menu.lisp                GtkPopoverMenu               GTK 4.22 .
   gtk4.popover-menu-bar.lisp            GtkPopoverMenuBar            GTK 4.22 .
 
@@ -208,15 +209,15 @@ Selector Widgets and Dialogs
 
 Widgets for custom drawing
 
-  gtk4.drawing-area.lisp                GtkDrawingArea               GTK 4.20 .
-  gtk4.gl-area.lisp                     GtkGlArea                    GTK 4.20 +
+  gtk4.drawing-area.lisp                GtkDrawingArea               GTK 4.22 .
+  gtk4.gl-area.lisp                     GtkGlArea                    GTK 4.22 +
 
 Scrolling
 
-  gtk4.scrollable.lisp                  GtkScrollable                GTK 4.20 .
-  gtk4.scrollbar.lisp                   GtkScrollbar                 GTK 4.20 .
+  gtk4.scrollable.lisp                  GtkScrollable                GTK 4.22 .
+  gtk4.scrollbar.lisp                   GtkScrollbar                 GTK 4.22 .
   gtk4.scrolled-window.lisp             GtkScrolledWindow            GTK 4.22 .
-  gtk4.viewport.lisp                    GtkViewport                  GTK 4.20 .
+  gtk4.viewport.lisp                    GtkViewport                  GTK 4.22 .
 
 Printing
 
@@ -257,7 +258,7 @@ Abstract Base Classes
 
 Recently Used Documents
 
-  gtk4.recent-manager.lisp              GtkRecentManager             GTK 4.20
+  gtk4.recent-manager.lisp              GtkRecentManager             GTK 4.22 .
 
 Gestures and event handling
 
@@ -393,4 +394,4 @@ Deprecated
   gtk4.shortcuts-shortcut.lisp          GtkShortcutsShortcut         GTK 4.18 .
   gtk4.shortcut-label.lisp              GtkShortcutLabel             GTK 4.18 .
 
-2026-07-28
+2026-09-03
