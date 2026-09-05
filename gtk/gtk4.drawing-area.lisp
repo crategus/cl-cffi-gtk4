@@ -2,7 +2,7 @@
 ;;; gtk4.drawing-area.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -207,15 +207,14 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'drawing-area-content-height)
       "Accessor"
       (documentation 'drawing-area-content-height 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:drawing-area-content-height object) => height}
   @syntax{(setf (gtk:drawing-area-content-height object) height)}
   @argument[object]{a @class{gtk:drawing-area} widget}
   @argument[height]{an integer for the content height}
   @begin{short}
-    The accessor for the @slot[gtk:drawing-area]{content-height} slot of the
-    @class{gtk:drawing-area} class gets or sets the content height of the
-    drawing area.
+    The accessor for the @slot[gtk:drawing-area]{content-height} slot gets or
+    sets the content height of the drawing area.
   @end{short}
 
   Note that because widgets may be allocated larger sizes than they requested,
@@ -242,15 +241,14 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'drawing-area-content-width)
       "Accessor"
       (documentation 'drawing-area-content-width 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:drawing-area-content-width object) => width}
   @syntax{(setf (gtk:drawing-area-content-width object) width)}
   @argument[object]{a @class{gtk:drawing-area} widget}
   @argument[width]{an integer for the content height}
   @begin{short}
-    The accessor for the @slot[gtk:drawing-area]{content-width} slot of the
-    @class{gtk:drawing-area} class gets or sets the content width of the drawing
-    area.
+    The accessor for the @slot[gtk:drawing-area]{content-width} slot gets or
+    sets the content width of the drawing area.
   @end{short}
 
   Note that because widgets may be allocated larger sizes than they requested,

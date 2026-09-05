@@ -2,7 +2,7 @@
 ;;; gtk4.expression.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -35,8 +35,13 @@
 ;;;
 ;;;     GtkExpression
 ;;;     GtkExpressionWatch
-;;;
+;;;     GtkObjectExpression
+;;;     GtkClosureExpression
+;;;     GtkCClosureExpression
+;;;     GtkConstantExpression
+;;;     GtkPropertyExpression
 ;;;     GtkParamSpecExpression                              not implemented
+;;;     GtkTryExpression                                    Since 4.22
 ;;;
 ;;; Functions
 ;;;
@@ -70,12 +75,12 @@
 ;;;     gtk_closure_expression_new
 ;;;     gtk_cclosure_expression_new
 ;;;
+;;;     gtk_try_expression_new                              Since 4.22
+;;;
 ;;;     gtk_value_set_expression
 ;;;     gtk_value_get_expression
 ;;;     gtk_value_take_expression                           not implemented
 ;;;     gtk_value_dup_expression                            not implemented
-;;;
-;;;     gtk_param_spec_expression                           not implemented
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gtk)

@@ -2,7 +2,7 @@
 ;;; gtk4.recent-manager.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -225,14 +225,14 @@ lambda (manager)    :run-first
 (setf (liber:alias-for-function 'recent-manager-filename)
       "Accessor"
       (documentation 'recent-manager-filename 'function)
- "@version{2026-04-19}
+ "@version{2026-09-03}
   @syntax{(gtk:recent-manager-filename object) => filename}
   @argument[object]{a @class{gtk:recent-manager} object}
   @argument[filename]{a string for the full path to the file}
   @begin{short}
-    The accessor for the @slot[gtk:recent-manager]{filename} slot of the
-    @class{gtk:recent-manager} class returns the full path to the file to be
-    used to store and read the recently used resources list.
+    The accessor for the @slot[gtk:recent-manager]{filename} slot returns the
+    full path to the file to be used to store and read the recently used
+    resources list.
   @end[short}
   @see-class{gtk:recent-manager}")
 
@@ -249,14 +249,13 @@ lambda (manager)    :run-first
 (setf (liber:alias-for-function 'recent-manager-size)
       "Accessor"
       (documentation 'recent-manager-size 'function)
- "@version{2026-04-19}
+ "@version{2026-09-03}
   @syntax{(gtk:recent-manager-size object) => size}
   @argument[object]{a @class{gtk:recent-manager} object}
   @argument[size]{an integer for the size of the resources list}
   @begin{short}
-    The accessor for the @slot[gtk:recent-manager]{size} slot of the
-    @class{gtk:recent-manager} class returns the size of the recently used
-    resources list.
+    The accessor for the @slot[gtk:recent-manager]{size} slot returns the size
+    of the recently used resources list.
   @end{short}
   @see-class{gtk:recent-manager}")
 

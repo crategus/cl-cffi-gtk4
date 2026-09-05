@@ -2,7 +2,7 @@
 ;;; gtk4.tree-expander.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -192,15 +192,14 @@
 (setf (liber:alias-for-function 'tree-expander-child)
       "Accessor"
       (documentation 'tree-expander-child 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-child object) => child}
   @syntax{(setf (gtk:tree-expander-child object) child)}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[child]{a @class{gtk:widget} object}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{child} slot of the
-    @class{gtk:tree-expander} class gets or sets the child widget with the
-    actual contents.
+    The accessor for the @slot[gtk:tree-expander]{child} slot gets or sets the
+    child widget with the actual contents.
   @end{short}
   @see-class{gtk:tree-expander}
   @see-class{gtk:widget}")
@@ -223,15 +222,15 @@
 (setf (liber:alias-for-function 'tree-expander-hide-expander)
       "Accessor"
       (documentation 'tree-expander-hide-expander 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-hide-expander object) => setting}
   @syntax{(setf (gtk:tree-expander-hide-expander object) setting)}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[setting]{a boolean whether the expander icon should be hidden}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{hide-expander} slot of the
-    @class{gtk:tree-expander} class gets or sets whether the tree expander
-    should be hidden in a @class{gtk:tree-list-row} object.
+    The accessor for the @slot[gtk:tree-expander]{hide-expander} slot gets
+    or sets whether the tree expander should be hidden in a
+    @class{gtk:tree-list-row} object.
   @end{short}
 
   Since 4.10
@@ -252,16 +251,16 @@
 (setf (liber:alias-for-function 'tree-expander-indent-for-depth)
       "Accessor"
       (documentation 'tree-expander-indent-for-depth 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-indent-for-depth object) => setting}
   @syntax{(setf (gtk:tree-expander-indent-for-depth object) setting)}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[setting]{a boolean whether the expander indents the child according
     to its depth}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{indent-for-depth} slot of the
-    @class{gtk:tree-expander} class gets or sets whether the tree expander
-    indents each level of depth with an additional indent.
+    The accessor for the @slot[gtk:tree-expander]{indent-for-depth} slot gets
+    or sets whether the tree expander indents each level of depth with an
+    additional indent.
   @end{short}
 
   Since 4.10
@@ -282,16 +281,16 @@
 (setf (liber:alias-for-function 'tree-expander-indent-for-icon)
       "Accessor"
       (documentation 'tree-expander-indent-for-icon 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-indent-for-icon object) => setting}
   @syntax{(setf (gtk:tree-expander-indent-for-icon object) setting)}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[setting]{@em{true} if the child should be indented without expander,
     otherwise @em{false}}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{indent-for-icon} slot of the
-    @class{gtk:tree-expander} class gets or sets whether the tree expander
-    indents the child by the width of an expander-icon if it is not expandable.
+    The accessor for the @slot[gtk:tree-expander]{indent-for-icon} slot gets
+    or sets whether the tree expander indents the child by the width of an
+    expander-icon if it is not expandable.
   @end{short}
 
   Since 4.6
@@ -308,14 +307,13 @@
 (setf (liber:alias-for-function 'tree-expander-item)
       "Accessor"
       (documentation 'tree-expander-item 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-item object) => item}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[item]{a @class{g:object} instance for the item of the row}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{item} slot of the
-    @class{gtk:tree-expander} class forwards the item set on the
-    @class{gtk:tree-list-row} object that @arg{object} is managing.
+    The accessor for the @slot[gtk:tree-expander]{item} slot forwards the item
+    set on the @class{gtk:tree-list-row} object that @arg{object} is managing.
   @end{short}
 
   This call is essentially equivalent to calling:
@@ -323,7 +321,7 @@
 (gtk:tree-list-row-item (gtk:tree-expander-list-row object))
   @end{pre}
   @see-class{gtk:tree-expander}
-  @see-class{g:object}")
+  @see-class{gtk:tree-list-row}")
 
 ;;; --- gtk:tree-expander-list-row ---------------------------------------------
 
@@ -337,15 +335,14 @@
 (setf (liber:alias-for-function 'tree-expander-list-row)
       "Accessor"
       (documentation 'tree-expander-list-row 'function)
- "@version{2025-09-22}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-expander-list-row object) => row}
   @syntax{(setf (gtk:tree-expander-list-row object) row)}
   @argument[object]{a @class{gtk:tree-expander} object}
   @argument[row]{a @class{gtk:tree-list-row} object}
   @begin{short}
-    The accessor for the @slot[gtk:tree-expander]{list-row} slot of the
-    @class{gtk:tree-expander} class gets or sets the tree list row that this
-    expander should manage.
+    The accessor for the @slot[gtk:tree-expander]{list-row} slot gets or sets
+    the tree list row that this expander should manage.
   @end{short}
   @see-class{gtk:tree-expander}
   @see-class{gtk:tree-list-row}")

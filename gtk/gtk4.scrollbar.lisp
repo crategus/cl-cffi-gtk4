@@ -2,7 +2,7 @@
 ;;; gtk4.scrollbar.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -150,15 +150,14 @@ scrollbar
 (setf (liber:alias-for-function 'scrollbar-adjustment)
       "Accessor"
       (documentation 'scrollbar-adjustment 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:scrollbar-adjustment object) => adjustment}
   @syntax{(setf (gtk:scrollbar-adjustment object) adjustment)}
   @argument[object]{a @class{gtk:scrollbar} widget}
   @argument[adjustment]{a @class{gtk:adjustment} object}
   @begin{short}
-    The accessor for the @slot[gtk:scrollbar]{adjustment} slot of the
-    @class{gtk:scrollbar} class gets or sets the adjustment that contains the
-    current value of this scrollbar.
+    The accessor for the @slot[gtk:scrollbar]{adjustment} slot gets or sets
+    the adjustment that contains the current value of this scrollbar.
   @end{short}
   @see-class{gtk:scrollbar}
   @see-class{gtk:adjustment}")

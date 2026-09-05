@@ -2,7 +2,7 @@
 ;;; gtk4.viewport.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -130,14 +130,14 @@
 (setf (liber:alias-for-function 'viewport-child)
       "Accessor"
       (documentation 'viewport-child 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:viewport-child object) => child}
   @syntax{(setf (gtk:viewport-child object) child)}
   @argument[object]{a @class{gtk:viewport} widget}
   @argument[child]{a @class{gtk:widget} child widget}
   @begin{short}
-    The accessor for the @slot[gtk:viewport]{child} slot of the
-    @class{gtk:viewport} class gets or sets the child widget of the viewport.
+    The accessor for the @slot[gtk:viewport]{child} slot gets or sets the
+    child widget of the viewport.
   @end{short}
   @see-class{gtk:viewport}
   @see-class{gtk:widget}")
@@ -156,16 +156,16 @@
 (setf (liber:alias-for-function 'viewport-scroll-to-focus)
       "Accessor"
       (documentation 'viewport-scroll-to-focus 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:viewport-scroll-to-focus object) => setting}
   @syntax{(setf (gtk:viewport-scroll-to-focus object) setting)}
   @argument[object]{a @class{gtk:viewport} widget}
   @argument[setting]{a boolean whether to keep the focus widget scrolled to
     view}
   @begin{short}
-    The accessor for the @slot[gtk:viewport]{scroll-to-focus} slot of the
-    @class{gtk:viewport} class gets or sets whether the viewport should
-    automatically scroll to keep the focused child in view.
+    The accessor for the @slot[gtk:viewport]{scroll-to-focus} slot gets or sets
+    whether the viewport should automatically scroll to keep the focused child
+    in view.
   @end{short}
   @see-class{gtk:viewport}")
 

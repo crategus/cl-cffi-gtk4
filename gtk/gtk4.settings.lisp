@@ -501,7 +501,7 @@
 (setf (liber:alias-for-function 'settings-gtk-alternative-button-order)
       "Accessor"
       (documentation 'settings-gtk-alternative-button-order 'function)
- "@version{2026-08-30}
+ "@version{2026-09-03}
   @syntax{(gtk:settings-gtk:alternative-button-order object) => setting}
   @syntax{(setf (gtk:settings-gtk-alternative-button-order object) setting)}
   @argument[object]{a @class{gtk:settings} object}
@@ -509,7 +509,7 @@
    alternative button order}
   @begin{short}
     The accessor for the @slot[gtk:settings]{gtk-alternative-button-order} slot
-    of gets or sets whether buttons in dialogs should use the alternative button
+    gets or sets whether buttons in dialogs should use the alternative button
     order.
   @end{short}
   @see-class{gtk:settings}")
@@ -530,14 +530,14 @@
 (setf (liber:alias-for-function 'settings-gtk-alternative-sort-arrows)
       "Accessor"
       (documentation 'settings-gtk-alternative-sort-arrows 'function)
- "@version{2026-08-30}
+ "@version{2026-09-03}
   @syntax{(gtk:settings-gtk-alternative-sort-arrows object) => setting}
   @syntax{(setf (gtk:settings-gtk-alternative-sort-arrows object) setting)}
   @argument[object]{a @class{gtk:settings} object}
   @argument[setting]{a boolean which controls the direction of sort indicators}
   @begin{short}
     The accessor for the @slot[gtk:settings]{gtk-alternative-sort-arrows} slot
-    of gets or sets the direction of the sort indicators in sorted list and
+    gets or sets the direction of the sort indicators in sorted list and
     tree views.
   @end{short}
   By default an arrow pointing down means the column is sorted in ascending

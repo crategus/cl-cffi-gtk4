@@ -2,7 +2,7 @@
 ;;; gsk4.renderer.lisp
 ;;;
 ;;; The documentation in this file is taken from the GSK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -124,15 +124,14 @@
 (setf (liber:alias-for-function 'renderer-realized)
       "Accessor"
       (documentation 'renderer-realized 'function)
- "@version{2026-02-08}
+ "@version{2026-09-03}
   @syntax{(gsk:renderer-realized object) => realized}
   @argument[object]{a @class{gsk:renderer} instance}
   @argument[realized]{a boolean whether the renderer has been associated with
     a surface or draw context}
   @begin{short}
-    The accessor for the @slot[gsk:renderer]{realized} slot of the
-    @class{gsk:renderer} class gets whether the renderer has been associated
-    with a surface or draw context.
+    The accessor for the @slot[gsk:renderer]{realized} slot retrieves whether
+    the renderer has been associated with a surface or draw context.
   @end{short}
   @see-class{gsk:renderer}")
 
@@ -147,14 +146,14 @@
 (setf (liber:alias-for-function 'renderer-surface)
       "Accessor"
       (documentation 'renderer-surface 'function)
- "@version{2026-02-11}
+ "@version{2026-09-03}
   @syntax{(gsk:renderer-surface object) => surface}
   @argument[object]{a @class{gsk:renderer} instance}
   @argument[surface]{a @class{gdk:surface} object}
   @begin{short}
-    The accessor for the @slot[gsk:renderer]{surface} slot of the
-    @class{gsk:renderer} class retrieves the @class{gdk:surface} object set
-    using the @fun{gsk:renderer-realize} function.
+    The accessor for the @slot[gsk:renderer]{surface} slot retrieves the
+    @class{gdk:surface} object set using the @fun{gsk:renderer-realize}
+    function.
   @end{short}
   If the renderer has not been realized yet, @code{nil} will be returned.
   @see-class{gsk:renderer}

@@ -2,7 +2,7 @@
 ;;; gtk4.tree-list-model.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -172,14 +172,13 @@
 (setf (liber:alias-for-function 'tree-list-row-children)
       "Accessor"
       (documentation 'tree-list-row-children 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-row-children object) => children}
   @argument[object]{a @class{gtk:tree-list-row} object}
   @argument[children]{a @class{g:list-model} object containing the children}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-row]{children} slot of the
-    @class{gtk:tree-list-row} class returns the model holding the children of
-    the row.
+    The accessor for the @slot[gtk:tree-list-row]{children} slot returns the
+    model holding the children of the row.
   @end{short}
   If the row is expanded, the @fun{gtk:tree-list-row-children} function gets
   the model holding the children of @arg{model}. This is the model created by
@@ -202,13 +201,13 @@
 (setf (liber:alias-for-function 'tree-list-row-depth)
       "Accessor"
       (documentation 'tree-list-row-depth 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-row-depth object) => depth}
   @argument[object]{a @class{gtk:tree-list-row} object}
   @argument[depth]{an unsigned integer for the depth of the row}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-row]{depth} slot of the
-    @class{gtk:tree-list-row} class returns the depth in the tree of the row.
+    The accessor for the @slot[gtk:tree-list-row]{depth} slot returns the depth
+    in the tree of the row.
   @end{short}
   Rows that correspond to items in the root model have a depth of zero, rows
   corresponding to items of models of direct children of the root model have a
@@ -228,14 +227,13 @@
 (setf (liber:alias-for-function 'tree-list-row-expandable)
       "Accessor"
       (documentation 'tree-list-row-expandable 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-row-expandable object) => expandable}
   @argument[object]{a @class{gtk:tree-list-row} object}
   @argument[expandable]{a boolean whether the row can ever be expanded}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-row]{expandable} slot of the
-    @class{gtk:tree-list-row} class returns whether the row can ever be
-    expanded.
+    The accessor for the @slot[gtk:tree-list-row]{expandable} slot returns
+    whether the row can ever be expanded.
   @end{short}
   @see-class{gtk:tree-list-row}")
 
@@ -251,14 +249,13 @@
 (setf (liber:alias-for-function 'tree-list-row-expanded)
       "Accessor"
       (documentation 'tree-list-row-expanded 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-row-expanded object) => expanded}
   @argument[object]{a @class{gtk:tree-list-row} object}
   @argument[expanded]{a boolean whether the row is currently expanded}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-row]{expanded} slot of the
-    @class{gtk:tree-list-row} class gets or sets whether the row is currently
-    expanded.
+    The accessor for the @slot[gtk:tree-list-row]{expanded} slot gets or sets
+    whether the row is currently expanded.
   @end{short}
   @see-class{gtk:tree-list-row}")
 
@@ -273,15 +270,14 @@
 (setf (liber:alias-for-function 'tree-list-row-item)
       "Accessor"
       (documentation 'tree-list-row-item 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-row-item object) => item}
   @argument[object]{a @class{gtk:tree-list-row} object}
   @argument[item]{a @class{g:object} instance for the item held in this
     list row}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-row]{item} slot of the
-    @class{gtk:tree-list-row} class returns the item corresponding to this list
-    row.
+    The accessor for the @slot[gtk:tree-list-row]{item} slot returns the item
+    corresponding to this list row.
   @end{short}
   @see-class{gtk:tree-list-row}")
 
@@ -398,7 +394,7 @@
 
 #+liber-documentation
 (setf (documentation 'tree-list-model 'type)
- "@version{2025-04-16}
+ "@version{2026-09-03}
   @begin{short}
     The @class{gtk:tree-list-model} object is a list model that can create
     child models on demand.
@@ -408,7 +404,8 @@
   @see-slot{gtk:tree-list-model-item-type}
   @see-slot{gtk:tree-list-model-model}
   @see-slot{gtk:tree-list-model-n-items}
-  @see-slot{gtk:tree-list-model-passthrough}")
+  @see-slot{gtk:tree-list-model-passthrough}
+  @see-class{g:list-model}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -426,15 +423,15 @@
 (setf (liber:alias-for-function 'tree-list-model-autoexpand)
       "Accessor"
       (documentation 'tree-list-model-autoexpand 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-model-autoexpand object) => autoexpand}
   @syntax{(setf (gtk:tree-list-model-autoexpand object) autoexpand)}
   @argument[object]{a @class{gtk:tree-list-model} object}
   @argument[autoexpand]{@em{true} if the model is set to autoexpand}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-model]{autoexpand} slot of the
-    @class{gtk:tree-list-model} class gets or sets whether the model is set to
-    automatically expand new rows that get added.
+    The accessor for the @slot[gtk:tree-list-model]{autoexpand} slot gets or
+    sets whether the model is set to automatically expand new rows that get
+    added.
   @end{short}
 
   If set to @em{true} the model will recursively expand all rows that get added
@@ -454,14 +451,13 @@
 (setf (liber:alias-for-function 'tree-list-model-item-type)
       "Accessor"
       (documentation 'tree-list-model-item-type 'function)
- "@version{2025-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-model-item-type object) => gtype}
   @argument[object]{a @class{gtk:tree-list-model} object}
   @argument[gtype]{a @class{g:type-t} type ID}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-model]{item-type} slot of the
-    @class{gtk:tree-list-model} class returns the type of items contained in
-    the list model.
+    The accessor for the @slot[gtk:tree-list-model]{item-type} slot returns the
+    type of items contained in the list model.
   @end{short}
   Items must be subclasses of the @class{g:object} class.
 
@@ -485,14 +481,13 @@
 (setf (liber:alias-for-function 'tree-list-model-model)
       "Accessor"
       (documentation 'tree-list-model-model 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-model-model object) => model}
   @argument[object]{a @class{gtk:tree-list-model} object}
   @argument[model]{a @class{g:list-model} object root model}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-model]{model} slot of the
-    @class{gtk:tree-list-model} class returns the root model that @arg{object}
-    was created with.
+    The accessor for the @slot[gtk:tree-list-model]{model} slot returns the
+    root model that @arg{object} was created with.
   @end{short}
   @see-class{gtk:tree-list-model}
   @see-class{g:list-model}")
@@ -509,15 +504,14 @@
 (setf (liber:alias-for-function 'tree-list-model-n-items)
       "Accessor"
       (documentation 'tree-list-model-n-items 'function)
- "@version{2025-08-17}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-model-n-items object) => n-items}
   @argument[object]{a @class{gtk:tree-list-model} object}
   @argument[n-items]{an unsigned integer for the number of items contained in
     the model}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-model]{n-items} slot of the
-    @class{gtk:tree-list-model} class returns the number of items contained in
-    the model.
+    The accessor for the @slot[gtk:tree-list-model]{n-items} slot returns the
+    number of items contained in the model.
   @end{short}
   @see-class{gtk:tree-list-model}
   @see-function{g:list-model-n-items}")
@@ -537,15 +531,15 @@
 (setf (liber:alias-for-function 'tree-list-model-passthrough)
       "Accessor"
       (documentation 'tree-list-model-passthrough 'function)
- "@version{2025-09-28}
+ "@version{2026-09-03}
   @syntax{(gtk:tree-list-model-passthrough object) => passthrough}
   @argument[object]{a @class{gtk:tree-list-model} object}
   @argument[passthrough]{@em{true} if the model is passing through original row
     items}
   @begin{short}
-    The accessor for the @slot[gtk:tree-list-model]{passthrough} slot of the
-    @class{gtk:tree-list-model} class returns whether the @class{g:list-model}
-    functions for this object return custom @class{gtk:tree-list-row} objects.
+    The accessor for the @slot[gtk:tree-list-model]{passthrough} slot returns
+    whether the @class{g:list-model} functions for this object return custom
+    @class{gtk:tree-list-row} objects.
   @end{short}
   If @em{false}, the @class{g:list-model} functions for @arg{object} return
   custom @class{gtk:tree-list-row} objects. You need to call the

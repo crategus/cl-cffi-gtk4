@@ -2,7 +2,7 @@
 ;;; gtk4.scrollable.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -183,15 +183,14 @@
 (setf (liber:alias-for-function 'scrollable-hadjustment)
       "Accessor"
       (documentation 'scrollable-hadjustment 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:scrollable-hadjustment object) => hadjustment}
   @syntax{(setf (gtk:scrollable-hadjustment object) hadjustment)}
   @argument[object]{a @class{gtk:scrollable} widget}
   @argument[hadjustment]{a @class{gtk:adjustment} object}
   @begin{short}
-    The accessor for the @slot[gtk:scrollable]{hadjustment} slot of the
-    @class{gtk:scrollable} interface gets or sets the adjustment used for
-    horizontal scrolling.
+    The accessor for the @slot[gtk:scrollable]{hadjustment} slot gets or sets
+    the adjustment used for horizontal scrolling.
   @end{short}
   @see-class{gtk:scrollable}
   @see-class{gtk:adjustment}
@@ -212,17 +211,16 @@
 (setf (liber:alias-for-function 'scrollable-hscroll-policy)
       "Accessor"
       (documentation 'scrollable-hscroll-policy 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:scrollable-hscroll-policy object) => policy}
   @syntax{(setf (gtk:scrollable-hscroll-policy object) policy)}
   @argument[object]{a @class{gtk:scrollable} widget}
   @argument[policy]{a @sym{gtk:scrollable-policy} value for the horizontal
     scrolling policy}
   @begin{short}
-    The accessor for the @slot[gtk:scrollable]{hscroll-policy} slot of the
-    @class{gtk:scrollable} interface gets or sets the horizontal scrolling
-    policy which determines whether horizontal scrolling should start below the
-    minimum width or below the natural width.
+    The accessor for the @slot[gtk:scrollable]{hscroll-policy} slot gets or
+    sets the horizontal scrolling policy which determines whether horizontal
+    scrolling should start below the minimum width or below the natural width.
   @end{short}
   @see-class{gtk:scrollable}
   @see-symbol{gtk:scrollable-policy}
@@ -241,15 +239,14 @@
 (setf (liber:alias-for-function 'scrollable-vadjustment)
       "Accessor"
       (documentation 'scrollable-vadjustment 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:scrollable-vadjustment object) => vadjustment}
   @syntax{(setf (gtk:scrollable-vadjustment object) vadjustment)}
   @argument[object]{a @class{gtk:scrollable} widget}
   @argument[vadjustment]{a @class{gtk:adjustment} object}
   @begin{short}
-    The accessor for the @slot[gtk:scrollable]{vadjustment} slot of the
-    @class{gtk:scrollable} interface gets or sets the adjustment used for
-    vertical scrolling.
+    The accessor for the @slot[gtk:scrollable]{vadjustment} slot gets or sets
+    the adjustment used for vertical scrolling.
   @end{short}
   @see-class{gtk:scrollable}
   @see-class{gtk:adjustment}
@@ -270,17 +267,16 @@
 (setf (liber:alias-for-function 'scrollable-vscroll-policy)
       "Accessor"
       (documentation 'scrollable-vscroll-policy 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:scrollable-vscroll-policy object) => policy}
   @syntax{(setf (gtk:scrollable-vscroll-policy object) policy)}
   @argument[object]{a @class{gtk:scrollable} widget}
   @argument[policy]{a @sym{gtk:scrollable-policy} value for the vertical
     scrolling policy}
   @begin{short}
-    The accessor for the @slot[gtk:scrollable]{vscroll-policy} slot of the
-    @class{gtk:scrollable} interface gets or sets the vertical scrolling policy
-    which determines whether vertical scrolling should start below the minimum
-    height or below the natural height.
+    The accessor for the @slot[gtk:scrollable]{vscroll-policy} slot gets or sets
+    the vertical scrolling policy which determines whether vertical scrolling
+    should start below the minimum height or below the natural height.
   @end{short}
   @see-class{gtk:scrollable}
   @see-symbol{gtk:scrollable-policy}

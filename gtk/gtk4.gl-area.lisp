@@ -2,7 +2,7 @@
 ;;; gtk4.gl-area.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -307,15 +307,14 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-allowed-apis)
       "Accessor"
       (documentation 'gl-area-allowed-apis 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-allowed-apis object) => apis}
   @syntax{(setf (gtk:gl-area-allowed-apis object) apis)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[apis]{a @sym{gdk:gl-api} value}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{allowed-apis} slot of the
-    @class{gtk:gl-area} class gets or sets the allowed APIs to create a context
-    with.
+    The accessor for the @slot[gtk:gl-area]{allowed-apis} slot gets or sets
+    the allowed APIs to create a context with.
   @end{short}
   You should check the @slot[gtk:gl-area]{api} property before drawing with
   either API. By default, all APIs are allowed.
@@ -337,13 +336,13 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-api)
       "Accessor"
       (documentation 'gl-area-api 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-api object) => api}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[api]{a @sym{gdk:gl-api} value}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{api} slot of the @class{gtk:gl-area}
-    class returns the API is currently in use.
+    The accessor for the @slot[gtk:gl-area]{api} slot returns the API is
+    currently in use.
   @end{short}
   If the GL area has not been realized yet, @code{'()} is returned.
 
@@ -370,15 +369,14 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-auto-render)
       "Accessor"
       (documentation 'gl-area-auto-render 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-auto-render object) => setting}
   @syntax{(setf (gtk:gl-area-auto-render object) setting)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[setting]{a boolean whether the area is auto rendering}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{auto-render} slot of the
-    @class{gtk:gl-area} class gets or sets whether the area is in auto render
-    mode or not.
+    The accessor for the @slot[gtk:gl-area]{auto-render} slot gets or sets
+    whether the area is in auto render mode or not.
   @end{short}
 
   If @arg{setting} is @em{true} the @sig[gtk:gl-area]{render} signal will be
@@ -405,15 +403,14 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-context)
       "Accessor"
       (documentation 'gl-area-context 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-context object) => context}
   @syntax{(setf (gtk:gl-area-context object) context)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[context]{a @class{gdk:gl-context} object}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{context} slot of the
-    @class{gtk:gl-area} class returns the @class{gdk:gl-context} instance used
-    by @arg{object}.
+    The accessor for the @slot[gtk:gl-area]{context} slot returns the
+    @class{gdk:gl-context} instance used by @arg{object}.
   @end{short}
   @see-class{gtk:gl-area}
   @see-class{gdk:gl-context}")
@@ -432,15 +429,15 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-has-depth-buffer)
       "Accessor"
       (documentation 'gl-area-has-depth-buffer 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-has-depth-buffer object) => setting}
   @syntax{(setf (gtk:gl-area-has-depth-buffer object) setting)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[setting]{a boolean whether the widget will allocate and enable a
     depth buffer}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{has-depth-buffer} slot of the
-    @class{gtk:gl-area} class gets or sets whether the area has a depth buffer.
+    The accessor for the @slot[gtk:gl-area]{has-depth-buffer} slot gets or
+    sets whether the area has a depth buffer.
   @end{short}
 
   If @arg{setting} is @em{true} the widget will allocate and enable a depth
@@ -461,16 +458,15 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-has-stencil-buffer)
       "Accessor"
       (documentation 'gl-area-has-stencil-buffer 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-has-stencil-buffer object) => setting}
   @syntax{(setf (gtk:gl-area-has-stencil-buffer object) setting)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[setting]{a boolean whether the widget will allocate and enable a
     stencil buffer}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{has-stencil-buffer} slot of the
-    @class{gtk:gl-area} class gets or sets whether the area has a stencil
-    buffer.
+    The accessor for the @slot[gtk:gl-area]{has-stencil-buffer} slot gets or
+    sets whether the area has a stencil buffer.
   @end{short}
 
   If @arg{setting} is @em{true} the widget will allocate and enable a stencil
@@ -490,16 +486,15 @@ lambda (area width height)    :run-last
 (setf (liber:alias-for-function 'gl-area-use-es)
       "Accessor"
       (documentation 'gl-area-use-es 'function)
- "@version{2025-09-29}
+ "@version{2026-09-03}
   @syntax{(gtk:gl-area-use-es object) => setting}
   @syntax{(setf (gtk:gl-area-use-es object) setting)}
   @argument[object]{a @class{gtk:gl-area} widget}
   @argument[setting]{a boolean whether the widget should create an OpenGL ES
     context}
   @begin{short}
-    The accessor for the @slot[gtk:gl-area]{use-es} slot of the
-    @class{gtk:gl-area} class gets or sets whether the area should create an
-    OpenGL or an OpenGL ES context.
+    The accessor for the @slot[gtk:gl-area]{use-es} slot gets or sets whether
+    the area should create an OpenGL or an OpenGL ES context.
   @end{short}
   You should check the capabilities of the @class{gdk:gl-context} instance
   before drawing with either API.

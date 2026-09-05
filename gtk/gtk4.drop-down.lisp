@@ -2,7 +2,7 @@
 ;;; gtk4.drop-down.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -248,15 +248,15 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-enable-search)
       "Accessor"
       (documentation 'drop-down-enable-search 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-enable-search object) => setting}
   @syntax{(setf (gtk:drop-down-enable-search object) setting)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[setting]{a boolean whether to enable search}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{enable-search} slot of the
-    @class{gtk:drop-down} class gets or sets whether a search entry will be
-    shown in the popup that allows to search for items in the list.
+    The accessor for the @slot[gtk:drop-down]{enable-search} slot gets or sets
+    whether a search entry will be shown in the popup that allows to search for
+    items in the list.
   @end{short}
   Note that the @slot[gtk:drop-down]{expression} property must be set for
   search to work.
@@ -279,16 +279,16 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-expression)
       "Accessor"
       (documentation 'drop-down-expression 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-expression object) => expression}
   @syntax{(setf (gtk:drop-down-expression object) expression)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[expression]{a @class{gtk:expression} object, or the
     @code{NULL} pointer}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{expression} slot of the
-    @class{gtk:drop-down} class gets or sets the expression that gets evaluated
-    to obtain strings from items when searching in the popup.
+    The accessor for the @slot[gtk:drop-down]{expression} slot gets or sets
+    the expression that gets evaluated to obtain strings from items when
+    searching in the popup.
   @end{short}
   The expression must have a value of @code{\"gchararray\"} type.
   @begin[Notes]{dictionary}
@@ -311,16 +311,15 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-factory)
       "Accessor"
       (documentation 'drop-down-factory 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-factory object) => factory}
   @syntax{(setf (gtk:drop-down-factory object) factory)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[factory]{a @class{gtk:list-item-factory} object, or @code{nil}
     for none}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{factory} slot of the
-    @class{gtk:drop-down} class gets or sets the factory that is used to
-    populate list items.
+    The accessor for the @slot[gtk:drop-down]{factory} slot gets or sets the
+    factory that is used to populate list items.
   @end{short}
   The factory is always used for the item in the button. It is also used for
   items in the popup if the @slot[gtk:drop-down]{list-factory} property is not
@@ -341,16 +340,15 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-header-factory)
       "Accessor"
       (documentation 'drop-down-header-factory 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-header-factory object) => factory}
   @syntax{(setf (gtk:drop-down-header-factory object) factory)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[factory]{a @class{gtk:list-item-factory} object, or @code{nil}
     for none}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{header-factory} slot of the
-    @class{gtk:drop-down} class gets or sets the factory that is used to create
-    header widgets for the popup.
+    The accessor for the @slot[gtk:drop-down]{header-factory} slot gets or sets
+    the factory that is used to create header widgets for the popup.
   @end{short}
 
   Since 4.12
@@ -370,16 +368,15 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-list-factory)
       "Accessor"
       (documentation 'drop-down-list-factory 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-list-factory object) => factory}
   @syntax{(setf (gtk:drop-down-list-factory object) factory)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[factory]{a @class{gtk:list-item-factory} object, or @code{nil}
     for none}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{list-factory} slot of the
-    @class{gtk:drop-down} class gets or sets the factory that is used to
-    populate list items in the popup.
+    The accessor for the @slot[gtk:drop-down]{list-factory} slot gets or sets
+    the factory that is used to populate list items in the popup.
   @end{short}
   @see-class{gtk:drop-down}
   @see-class{gtk:list-item-factory}")
@@ -395,15 +392,14 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-model)
       "Accessor"
       (documentation 'drop-down-model 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-model object) => model}
   @syntax{(setf (gtk:drop-down-model object) model)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[model]{a @class{g:list-model} object to use, or @code{nil} for none}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{model} slot of the
-    @class{gtk:drop-down} class gets or sets the model that provides the
-    displayed items.
+    The accessor for the @slot[gtk:drop-down]{model} slot gets or sets the
+    model that provides the displayed items.
   @end{short}
   @see-class{gtk:drop-down}
   @see-class{g:list-model}")
@@ -422,15 +418,14 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-search-match-mode)
       "Accessor"
       (documentation 'drop-down-search-match-mode 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-search-match-mode object) => mode}
   @syntax{(setf (gtk:drop-down-search-match-mode object) mode)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[mode]{a @sym{gtk:string-filter-match-mode} value for the match mode}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{search-match-mode} slot of the
-    @class{gtk:drop-down} class gets or sets the match mode that the search
-    filter is using.
+    The accessor for the @slot[gtk:drop-down]{search-match-mode} slot gets or
+    sets the match mode that the search filter is using.
   @end{short}
 
   Since 4.12
@@ -450,7 +445,7 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-selected)
       "Accessor"
       (documentation 'drop-down-selected 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-selected object) => selected}
   @syntax{(setf (gtk:drop-down-selected object) selected)}
   @argument[object]{a @class{gtk:drop-down} widget}
@@ -458,8 +453,8 @@ lambda (dropdown)    :action
     select, or the @var{gtk:+invalid-list-position+} value if no position is
     selected}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{selected} slot of the
-    @class{gtk:drop-down} class gets or sets the position of the selected item.
+    The accessor for the @slot[gtk:drop-down]{selected} slot gets or sets the
+    position of the selected item.
   @end{short}
   @see-class{gtk:drop-down}
   @see-variable{gtk:+invalid-list-position+}")
@@ -475,13 +470,13 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-selected-item)
       "Accessor"
       (documentation 'drop-down-selected-item 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-selected-item object) => item}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[item]{a @class{g:object} instance for the selected item}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{selected-item} slot of the
-    @class{gtk:drop-down} class returns the selected item.
+    The accessor for the @slot[gtk:drop-down]{selected-item} slot returns the
+    selected item.
   @end{short}
   If no item is selected, @code{nil} is returned.
   @see-class{gtk:drop-down}")
@@ -498,15 +493,14 @@ lambda (dropdown)    :action
 (setf (liber:alias-for-function 'drop-down-show-arrow)
       "Accessor"
       (documentation 'drop-down-show-arrow 'function)
- "@version{2026-04-12}
+ "@version{2026-09-03}
   @syntax{(gtk:drop-down-show-arrow object) => setting}
   @syntax{(setf (gtk:drop-down-show-arrow object) setting)}
   @argument[object]{a @class{gtk:drop-down} widget}
   @argument[setting]{a boolean whether to show an arrow within the widget}
   @begin{short}
-    The accessor for the @slot[gtk:drop-down]{show-arrow} slot of the
-    @class{gtk:drop-down} class gets or sets whether to show an arrow within the
-    widget.
+    The accessor for the @slot[gtk:drop-down]{show-arrow} slot gets or sets
+    whether to show an arrow within the widget.
   @end{short}
 
   Since 4.6

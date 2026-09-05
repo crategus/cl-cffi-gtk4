@@ -2,7 +2,7 @@
 ;;; gtk4.section-model.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.22 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -119,7 +119,7 @@ lambda (model pos n-items)    :run-last
 
 (defun section-model-section (model pos)
  #+liber-documentation
- "@version{2026-04-26}
+ "@version{2026-09-03}
   @syntax{(gtk:section-model-section model pos) => start, end}
   @argument[model]{a @class{gtk:section-model} object}
   @argument[pos]{an unsigned integer for the position of the item to query}
@@ -128,7 +128,7 @@ lambda (model pos n-items)    :run-last
   @argument[end]{an unsigned integer for the position of the first item not
     part of the section anymore}
   @begin{short}
-    Query the section that covers the given position.
+    Queries the section that covers the given position.
   @end{short}
   The number of items in the section can be computed by @arg{end} - @arg{start}.
   If the position is larger than the number of items, a single range from

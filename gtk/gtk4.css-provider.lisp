@@ -747,15 +747,14 @@ lambda (provider section error)    :run-last
 (setf (liber:alias-for-function 'css-provider-prefers-color-scheme)
       "Accessor"
       (documentation 'css-provider-prefers-color-scheme 'function)
- "@version{2026-05-16}
+ "@version{2026-09-03}
   @syntax{(gtk:css-provider-prefers-color-scheme object) => mode}
   @syntax{(setf (gtk:css-provider-prefers-color-scheme object) mode)}
   @argument[object]{a @class{gtk:css-provider} object}
-  @argument[mode]{a @sym{gtk:instance-color-scheme} value}
+  @argument[mode]{a @sym{gtk:interface-color-scheme} value}
   @begin{short}
     The accessor for the @slot[gtk:css-provider]{prefers-color-scheme} slot
-    of the @class{gtk:css-provider} class gets or sets the color scheme used for
-    rendering the user interface.
+    gets or sets the color scheme used for rendering the user interface.
   @end{short}
   The UI can be set to either @val[gtk:interface-color-scheme]{:light} or
   @val[gtk:interface-color-scheme]{:dark} mode. Other values will be interpreted
@@ -787,15 +786,14 @@ lambda (provider section error)    :run-last
 (setf (liber:alias-for-function 'css-provider-prefers-contrast)
       "Accessor"
       (documentation 'css-provider-prefers-contrast 'function)
- "@version{2026-05-16}
+ "@version{2026-09-03}
   @syntax{(gtk:css-provider-prefers-contrast object) => mode}
   @syntax{(setf (gtk:css-provider-prefers-contrast object) mode)}
   @argument[object]{a @class{gtk:css-provider} object}
-  @argument[mode]{a @sym{gtk:instance-contrast} value}
+  @argument[mode]{a @sym{gtk:interface-contrast} value}
   @begin{short}
-    The accessor for the @slot[gtk:css-provider]{prefers-contrast} slot
-    of the @class{gtk:css-provider} class gets or sets the contrast mode to use
-    for the user interface.
+    The accessor for the @slot[gtk:css-provider]{prefers-contrast} slot gets
+    or sets the contrast mode to use for the user interface.
   @end{short}
 
   When set to @val[gtk:interface-contrast]{:more} or
@@ -829,15 +827,14 @@ lambda (provider section error)    :run-last
 (setf (liber:alias-for-function 'css-provider-prefers-reduced-motion)
       "Accessor"
       (documentation 'css-provider-prefers-reduced-motion 'function)
- "@version{2026-05-16}
+ "@version{2026-09-03}
   @syntax{(gtk:css-provider-prefers-reduced-motion object) => setting}
   @syntax{(setf (gtk:css-provider-prefers-reduced-motion object) setting)}
   @argument[object]{a @class{gtk:css-provider} object}
   @argument[setting]{a @sym{gtk:reduced-motion} value}
   @begin{short}
     The accessor for the @slot[gtk:css-provider]{prefers-reduced-motion} slot
-    of the @class{gtk:css-provider} class gets or sets the type of reduced
-    motion to use for the user interface.
+    gets or sets the type of reduced motion to use for the user interface.
   @end{short}
   When set to @val[gtk:reduced-motion]{:reduce} the UI is rendered in
   with reduced motion animations. When set to
@@ -1051,7 +1048,7 @@ lambda (provider section error)    :run-last
 (cffi:defcfun ("gtk_css_provider_load_from_bytes" css-provider-load-from-bytes)
     :void
  #+liber-documentation
- "@version{2026-05-16}
+ "@version{2026-09-03}
   @argument[provider]{a @class{gtk:css-provider} object}
   @argument[data]{a @class{g:bytes} instance containing the CSS data to load}
   @begin{short}
@@ -1060,7 +1057,8 @@ lambda (provider section error)    :run-last
   This clears any previously loaded information.
 
   Since 4.12
-  @see-class{gtk:css-provider}"
+  @see-class{gtk:css-provider}
+  @see-class{g:bytes}"
   (provider (g:object css-provider))
   (data (g:boxed g:bytes)))
 
