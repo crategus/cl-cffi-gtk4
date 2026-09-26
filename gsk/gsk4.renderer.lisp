@@ -519,7 +519,7 @@
 
 (defun ngl-renderer-new ()
  #+liber-documentation
- "@version{2026-02-08}
+ "@version{2026-09-26}
   @return{The new @class{gsk:ngl-renderer} instance.}
   @begin{short}
     Creates an instance of the OpenGL renderer.
@@ -530,9 +530,9 @@
   @end{dictionary}
   @see-class{gsk:ngl-renderer}
   @see-class{gsk:renderer}"
-  #+(and gtk-4-18 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GSK:NGL-RENDERER-NEW is deprecated since 4.18."))
+  #+(and gtk-4-18 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GSK:NGL-RENDERER-NEW is deprecated since 4.18"))
   (%ngl-renderer-new))
 
 (export 'ngl-renderer-new)
