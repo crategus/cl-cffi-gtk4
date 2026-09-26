@@ -14,6 +14,7 @@ Application support
 Interface builder
 
   gtk4.buildable.lisp                   GtkBuildable                 GTK 4.22
+  gtk4.builder-scope.lisp               GtkBuilderCLScope, ...       GTK 4.22
   gtk4.builder.lisp                     GtkBuilder                   GTK 4.22 &
 
 Windows

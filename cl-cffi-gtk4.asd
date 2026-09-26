@@ -145,6 +145,7 @@
 
      ;; Interface builder
      (:file "gtk4.buildable")
+     (:file "gtk4.builder-scope")
      (:file "gtk4.builder")
 
      ;; GListModel support
@@ -612,6 +613,7 @@
 
      ;; Interface builder
      (:file "rtest-gtk4-buildable")
+     (:file "rtest-gtk4-builder-scope")
      (:file "rtest-gtk4-builder")
 
      ;; GListModel support
