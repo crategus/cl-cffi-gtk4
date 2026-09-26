@@ -1057,6 +1057,7 @@
        "GtkPicture" "gtk:picture"
        "GdkPaintable" "gdk:paintable"
        "GdkTexture" "gdk:texture"
+       "GdkPixbuf" "gdk:pixbuf"
        "GdkPixbufLoader" "gdk:pixbuf-loader"
        "GdkPixbufAnimation" "gdk:pixbuf-animation"
        "GdkPixbufAnimationIter" "gdk:pixbuf-animation-iter")
@@ -1292,7 +1293,6 @@
 ;       "gtk4-example"
 ;       "grid-view-colors.lisp")
 
-; TODO: This example is not finished
       ("Drop Down"
        ":window"
        "DO-DROP-DOWN"
@@ -2215,9 +2215,10 @@
        :keywords
        "GdkCursor"
        "gdk:cursor"
-       "gtk:builder-new-from-file"
-       "gtk:builder-object"
-       "gtk:window-application")
+       "gdk:cursor-new-from-callback"
+       "gtk:widget-cursor"
+       "gdk:pixbuf-new-from-resource-at-scale"
+       "gdk:texture-new-for-pixbuf")
       ("Monitors"
        ":window"
        "DO-MONITOR"
@@ -2276,7 +2277,18 @@
        "gdk:frame-clock-frame-time"
        "gtk:widget-frame-clock"
        "gtk:widget-add-tick-callback"
-       "gtk:widget-remove-tick-callback"))
+       "gtk:widget-remove-tick-callback")
+      ("Pixbufs"
+       ":window"
+       "DO-PIXBUFS"
+       "gtk4-example"
+       "pixbufs.lisp"
+       :keywords
+       "GdkPixbuf" "gdk:pixbuf"
+       "GdkRectangle" "gdk:rectangle"
+       "GdkTexture" "gdk:texture"
+       "GtkDrawingArea" "gtk:drawing-area"
+       "g:timeout-add"))
 
      "Deprecated in GTK"
      ("Since GTK 4.10"

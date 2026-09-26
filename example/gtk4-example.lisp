@@ -41,9 +41,10 @@
            #:do-fixed
 
            ;; Layout Managers
-           #:do-layout-manager-transition
            #:do-fixed-layout
+           #:do-fixed-layout-interactive
            #:do-fixed-layout-transformation
+           #:do-layout-manager-transition
            #:do-constraint-simple
            #:do-constraint-interactive
            #:do-constraint-builder
@@ -186,6 +187,11 @@
            #:do-paintable-simple
            #:do-paintable-animation
            #:do-paintable-emblem
+
+           #:do-pixbufs
+
+           ;; Path
+           #:do-path-fill-and-stroke
 
            ;; Deprecated
            #:create-message-dialog

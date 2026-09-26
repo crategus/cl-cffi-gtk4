@@ -45,9 +45,10 @@
                (:file "fixed")
 
                ;; Layout Managers
-               (:file "layout-manager-transition")
                (:file "fixed-layout")
+               (:file "fixed-layout-interactive")
                (:file "fixed-layout-transformation")
+               (:file "layout-manager-transition")
                (:file "constraint-simple")
                (:file "constraint-interactive")
                (:file "constraint-builder")
@@ -181,11 +182,15 @@
                ;; GDK examples
                (:file "app-launch-context")
                (:file "frame-clock")
+               (:file "pixbufs")
 
                ;; Paintable, Texture
                (:file "paintable-simple")
                (:file "paintable-animation")
                (:file "paintable-emblem")
+
+               ;; Path
+               (:file "path-fill-and-stroke")
               ))
 
 ;;; 2026-09-01
