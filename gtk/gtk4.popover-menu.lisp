@@ -141,7 +141,7 @@
 
 #+liber-documentation
 (setf (documentation 'popover-menu 'type)
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:popover-menu} class is a subclass of the @class{gtk:popover}
     class that treats its children like menus and allows switching between them.
@@ -226,7 +226,7 @@
   @end{table}
   Menu items will also show accelerators, which are usually associated with
   actions via the @fun{gtk:application-accels-for-action},
-  @fun{gtk:widget-class-add-binding-action} or
+  @code{gtk_widget_class_add_binding-action()} or
   @fun{gtk:shortcut-controller-add-shortcut} functions.
   @begin[CSS nodes]{dictionary}
     The @class{gtk:popover-menu} implementation is just a subclass of the
