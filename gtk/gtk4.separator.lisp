@@ -72,7 +72,7 @@
 
 #+liber-documentation
 (setf (documentation 'separator 'type)
- "@version{2024-10-27}
+ "@version{2026-09-05}
   @begin{short}
     The @class{gtk:separator} widget is a horizontal or vertical separator
     widget.
@@ -93,6 +93,7 @@
     @val[gtk:accessible-role]{:separator} role of the @sym{gtk:accessible-role}
     enumeration.
   @end{dictionary}
+  @see-constructor{gtk:separator-new}
   @see-class{gtk:orientable}")
 
 ;;; ----------------------------------------------------------------------------
