@@ -408,7 +408,10 @@
      (data :pointer))
   (let ((func (glib:get-stable-pointer-value data)))
     (declare (type function func))
-    (funcall func cursor size scale width height xhotspot yhotspot)))
+    (let (texture)
+      (when (setf texture
+                  (funcall func cursor size scale width height xhotspot yhotspot))
+        (g:object-ref texture)))))
 
 #+(and gtk-4-16 liber-documentation)
 (setf (liber:alias-for-symbol 'cursor-texture-callback)
@@ -474,6 +477,24 @@
   the callback is called.
 
   Since 4.16
+  @begin[Examples]{dictionary}
+    This example for a callback funtion is included in the GTK4 Demo.
+    @begin{pre}
+(defun cursor-callback (cursor size scale width height xhotspot yhotspot)
+  (declare (ignore cursor))
+  (let ((glib-sys:*warn-deprecated* nil)) ; for gdk:texture-new-for-pixbuf
+    (let* ((scaled (ceiling (* size scale)))
+           (path \"/images/cursors/gtk_logo_cursor.svg\")
+           (pixbuf (gdk:pixbuf-new-from-resource-at-scale path scaled scaled t)))
+      (when pixbuf
+        (setf (cffi:mem-ref width :int) (truncate size))
+        (setf (cffi:mem-ref height :int) (truncate size))
+        (setf (cffi:mem-ref xhotspot :int) (truncate (* 18 (/ size 32))))
+        (setf (cffi:mem-ref yhotspot :int) (truncate (* 2 (/ size 32))))
+        ;; Create texture for pixbuf
+        (gdk:texture-new-for-pixbuf pixbuf)))))
+    @end{pre}
+  @end{dictionary}
   @see-class{gdk:cursor}"
   (%cursor-new-from-callback (cffi:callback cursor-texture-callback)
                              (glib:allocate-stable-pointer func)
