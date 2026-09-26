@@ -97,7 +97,7 @@
 (setf (liber:alias-for-symbol 'propagation-phase)
       "GEnum"
       (liber:symbol-documentation 'propagation-phase)
- "@version{2025-07-22}
+ "@version{2026-09-12}
   @begin{declaration}
 (gobject:define-genum \"GtkPropagationPhase\" propagation-phase
   (:export t
@@ -142,7 +142,7 @@
 (setf (liber:alias-for-symbol 'propagation-limit)
       "GEnum"
       (liber:symbol-documentation 'propagation-limit)
- "@version{2025-07-22}
+ "@version{2026-09-12}
   @begin{declaration}
 (gobject:define-genum \"GtkPropagationLimit\" propagation-limit
   (:export t
@@ -189,7 +189,7 @@
 
 #+liber-documentation
 (setf (documentation 'event-controller 'type)
- "@version{2025-07-25}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:event-controller} class is the base class for event
     controllers.
@@ -199,7 +199,8 @@
 
   Event controllers are added to a widget with the
   @fun{gtk:widget-add-controller} function. It is rarely necessary to explicitly
-  remove a controller with the @fun{gtk:widget-remove-controller} function.
+  remove an event controller with the @fun{gtk:widget-remove-controller}
+  function.
 
   See the GTK documentation on
   @url[https://docs.gtk.org/gtk4/input-handling.html]{input handling} for an
@@ -209,8 +210,7 @@
   @see-slot{gtk:event-controller-propagation-limit}
   @see-slot{gtk:event-controller-propagation-phase}
   @see-slot{gtk:event-controller-widget}
-  @see-class{gdk:event}
-  @see-class{gtk:gesture}")
+  @see-class{gdk:event}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -228,11 +228,11 @@
 (setf (liber:alias-for-function 'event-controller-name)
       "Accessor"
       (documentation 'event-controller-name 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-name object) => name}
   @syntax{(setf (gtk:event-controller-name object) name)}
   @argument[object]{a @class{gtk:event-controller} object}
-  @argument[name]{a string for the name for the controller}
+  @argument[name]{a string for the name of the event controller}
   @begin{short}
     The accessor for the @slot[gtk:event-controller]{name} slot gets or sets
     the name of the event controller.
@@ -247,14 +247,14 @@
                                                'event-controller) t)
  "The @code{propagation-limit} property of type @sym{gtk:propagation-limit}
   (Read / Write) @br{}
-  The limit for which events the controller will handle. @br{}
+  The limit for which events the event controller will handle. @br{}
   Default value: @val[gtk:propagation-limit]{:same-native}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'event-controller-propagation-limit)
       "Accessor"
       (documentation 'event-controller-propagation-limit 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-propagation-limit object) => limit}
   @syntax{(setf (gtk:event-controller-propagation-limit object) limit)}
   @argument[object]{a @class{gtk:event-controller} object}
@@ -263,9 +263,9 @@
     The accessor for the @slot[gtk:event-controller]{propagation-limit} slot
     gets or sets the propagation limit of the event controller.
   @end{short}
-
-  If the limit is set to @code{:same-native}, the controller will not handle
-  events that are targeted at widgets on a different surface, such as popovers.
+  If the limit is set to @val[gtk:propagation-limit]{:same-native}, the event
+  controller will not handle events that are targeted at widgets on a different
+  surface, such as popovers.
   @see-class{gtk:event-controller}
   @see-symbol{gtk:propagation-limit}")
 
@@ -276,25 +276,25 @@
                                                'event-controller) t)
  "The @code{propagation-phase} property of type @sym{gtk:propagation-phase}
   (Read / Write) @br{}
-  The propagation phase at which this controller will handle events. @br{}
+  The propagation phase at which this event controller will handle events. @br{}
   Default value: @val[gtk:propagation-phase]{:bubble}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'event-controller-propagation-phase)
       "Accessor"
       (documentation 'event-controller-propagation-phase 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-propagation-phase object) => phase}
   @syntax{(setf (gtk:event-controller-propagation-phase object) phase)}
   @argument[object]{a @class{gtk:event-controller} object}
   @argument[phase]{a value of the @sym{gtk:propagation-phase} enumeration}
   @begin{short}
     The accessor for the @slot[gtk:event-controller]{propagation-phase} slot
-    gets or sets the propagation phase at which controller handles events.
+    gets or sets the propagation phase at which this event controller handles
+    events.
   @end{short}
-
-  If @arg{phase} is @code{:none}, no automatic event handling will be performed,
-  but other additional gesture maintenance will.
+  If @arg{phase} is @val[gtk:propagation-phase]{:none}, no automatic event
+  handling will be performed, but other additional gesture maintenance will.
   @see-class{gtk:event-controller}
   @see-symbol{gtk:propagation-phase}")
 
@@ -303,14 +303,14 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "widget" 'event-controller) t)
  "The @code{widget} property of type @class{gtk:widget} (Read) @br{}
-  The widget receiving the @class{gdk:event} instances that the controller will
-  handle.")
+  The widget receiving the @class{gdk:event} instances that the event controller
+  will handle.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'event-controller-widget)
       "Accessor"
       (documentation 'event-controller-widget 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-widget object) => widget}
   @argument[object]{a @class{gtk:event-controller} object}
   @argument[widget]{a @class{gtk:widget} object}
@@ -327,9 +327,9 @@
 
 (cffi:defcfun ("gtk_event_controller_reset" event-controller-reset) :void
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller} object}
-  @short{Resets the controller to a clean state.}
+  @short{Resets the event controller to a clean state.}
   @see-class{gtk:event-controller}"
   (controller (g:object event-controller)))
 
@@ -345,15 +345,15 @@
 
 (defun event-controller-current-event (controller)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller} object}
   @begin{return}
     The @class{gdk:event} instance that is currently handled by
     @arg{controller}, or @code{nil}.
   @end{return}
   @begin{short}
-    Returns the event that is currently being handled by the controller, and
-    @code{nil} at other times.
+    Returns the event that is currently being handled by the event controller,
+    and @code{nil} at other times.
   @end{short}
   @see-class{gtk:event-controller}
   @see-class{gdk:event}"
@@ -370,14 +370,14 @@
 (cffi:defcfun ("gtk_event_controller_get_current_event_device"
                event-controller-current-event-device) (g:object gdk:device)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller} object}
   @begin{return}
     The @class{gdk:device} object that is currently handled by @arg{controller}.
   @end{return}
   @begin{short}
     Returns the device of the event that is currently being handled by the
-    controller, and @code{nil} otherwise.
+    event controller, and @code{nil} otherwise.
   @end{short}
   @see-class{gtk:event-controller}
   @see-class{gdk:device}"
@@ -392,7 +392,7 @@
 (cffi:defcfun ("gtk_event_controller_get_current_event_state"
                event-controller-current-event-state) gdk:modifier-type
  #+liber-documentation
- "@version{2025-07-25}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller} object}
   @begin{return}
     The @sym{gdk:modifier-type} state that is currently handled by
@@ -400,7 +400,7 @@
   @end{return}
   @begin{short}
     Returns the modifier state of the event that is currently being handled by
-    the controller.
+    the event controller.
   @end{short}
   @see-class{gtk:event-controller}
   @see-symbol{gdk:modifier-type}"
@@ -415,7 +415,7 @@
 (cffi:defcfun ("gtk_event_controller_get_current_event_time"
                event-controller-current-event-time) :uint32
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller} object}
   @begin{return}
     The unsigned integer for the timestamp of the event that is currently

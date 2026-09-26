@@ -12,8 +12,7 @@
   (is (g:type-is-enum "GtkPropagationPhase"))
   ;; Check type initializer
   (is (eq (g:gtype "GtkPropagationPhase")
-          (g:gtype (cffi:foreign-funcall "gtk_propagation_phase_get_type"
-                                         :size))))
+          (g:gtype (cffi:foreign-funcall "gtk_propagation_phase_get_type" :size))))
   ;; Check registered name
   (is (eq 'gtk:propagation-phase
           (glib:symbol-for-gtype "GtkPropagationPhase")))
@@ -29,12 +28,13 @@
              (glib-test:list-enum-item-nicks "GtkPropagationPhase")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkPropagationPhase" GTK:PROPAGATION-PHASE
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_propagation_phase_get_type")
-                       (:NONE 0)
-                       (:CAPTURE 1)
-                       (:BUBBLE 2)
-                       (:TARGET 3))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gtk_propagation_phase_get_type")
+                                    (:NONE 0)
+                                    (:CAPTURE 1)
+                                    (:BUBBLE 2)
+                                    (:TARGET 3))
              (gobject:get-gtype-definition "GtkPropagationPhase"))))
 
 ;;;     GtkPropagationLimit
@@ -59,10 +59,11 @@
              (glib-test:list-enum-item-nicks "GtkPropagationLimit")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkPropagationLimit" GTK:PROPAGATION-LIMIT
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_propagation_limit_get_type")
-                       (:NONE 0)
-                       (:SAME-NATIVE 1))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gtk_propagation_limit_get_type")
+                                    (:NONE 0)
+                                    (:SAME-NATIVE 1))
              (gobject:get-gtype-definition "GtkPropagationLimit"))))
 
 ;;;     GtkEventController
@@ -97,17 +98,17 @@
              (glib-test:list-signals "GtkEventController")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkEventController" GTK:EVENT-CONTROLLER
-                       (:SUPERCLASS G:OBJECT
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_event_controller_get_type")
-                       ((NAME EVENT-CONTROLLER-NAME "name" "gchararray" T T)
-                        (PROPAGATION-LIMIT EVENT-CONTROLLER-PROPAGATION-LIMIT
-                         "propagation-limit" "GtkPropagationLimit" T T)
-                        (PROPAGATION-PHASE EVENT-CONTROLLER-PROPAGATION-PHASE
-                         "propagation-phase" "GtkPropagationPhase" T T)
-                        (WIDGET EVENT-CONTROLLER-WIDGET
-                         "widget" "GtkWidget" T NIL)))
+                      (:SUPERCLASS G:OBJECT
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_event_controller_get_type")
+                      ((NAME EVENT-CONTROLLER-NAME "name" "gchararray" T T)
+                       (PROPAGATION-LIMIT EVENT-CONTROLLER-PROPAGATION-LIMIT
+                        "propagation-limit" "GtkPropagationLimit" T T)
+                       (PROPAGATION-PHASE EVENT-CONTROLLER-PROPAGATION-PHASE
+                        "propagation-phase" "GtkPropagationPhase" T T)
+                       (WIDGET EVENT-CONTROLLER-WIDGET
+                        "widget" "GtkWidget" T NIL)))
              (gobject:get-gtype-definition "GtkEventController"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -159,4 +160,4 @@
     (is (= gdk:+current-time+
            (gtk:event-controller-current-event-time controller)))))
 
-;;; 2024-9-20
+;;; 2026-09-11

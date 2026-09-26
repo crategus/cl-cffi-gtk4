@@ -77,14 +77,13 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-pad-controller-properties
-  (when *first-run-testsuite*
-    (glib-test:with-check-memory ((group 2) controller :strong 1)
-      ;; Create group and controller
-      (setf group (g:simple-action-group-new))
-      (setf controller (gtk:pad-controller-new group nil))
-      ;; Retrieve properties
-      (is (eq group (gtk:pad-controller-action-group controller)))
-      (is-false (gtk:pad-controller-pad controller)))))
+  (glib-test:with-check-memory (controller)
+    ;; Create pad controller
+    (is (typep (setf controller
+                     (make-instance 'gtk:pad-controller)) 'gtk:pad-controller))
+    ;; Retrieve default properties
+    (is-false (gtk:pad-controller-action-group controller))
+    (is-false (gtk:pad-controller-pad controller))))
 
 ;;; --- Functions --------------------------------------------------------------
 

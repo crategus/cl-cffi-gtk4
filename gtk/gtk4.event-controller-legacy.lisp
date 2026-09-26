@@ -65,7 +65,7 @@
 
 #+liber-documentation
 (setf (documentation 'event-controller-legacy 'type)
- "@version{2025-07-20}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:event-controller-legacy} object is an event controller that
     gives you direct access to the event stream.
@@ -86,7 +86,7 @@ lambda (controller event)    :run-last
           the event and the emission of this signal. @em{False} to propagate
           the event further.}
       @end{simple-table}
-      The signal is emitted for each GDK event delivered to @arg{controller}.
+      The signal is emitted for each event delivered to @arg{controller}.
     @end{signal}
   @end{dictionary}
   @see-constructor{gtk:event-controller-legacy-new}
@@ -98,7 +98,7 @@ lambda (controller event)    :run-last
 
 (defun event-controller-legacy-new ()
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @return{The newly created @class{gtk:event-controller-legacy} object.}
   @short{Creates a new legacy event controller.}
   @see-class{gtk:event-controller-legacy}"

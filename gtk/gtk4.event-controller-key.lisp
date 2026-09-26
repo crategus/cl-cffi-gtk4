@@ -72,7 +72,7 @@
 
 #+liber-documentation
 (setf (documentation 'event-controller-key 'type)
- "@version{2025-07-19}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:event-controller-key} object is an event controller meant
     for situations where you need access to key events.
@@ -87,7 +87,7 @@ lambda (controller)    :run-last
           received the signal.}
       @end{simple-table}
       The signal is emitted whenever the input method context filters away a
-      keypress and prevents the controller receiving it. See the
+      keypress and prevents the key controller receiving it. See the
       @fun{gtk:event-controller-key-im-context} and
       @fun{gtk:im-context-filter-keypress} functions.
     @end{signal}
@@ -108,7 +108,7 @@ lambda (controller keyval keycode state)    :run-last
       @end{simple-table}
       The signal is emitted whenever a key is pressed.
     @end{signal}
-    @begin[event-controller-key::key-releaded]{signal}
+    @begin[event-controller-key::key-released]{signal}
       @begin{pre}
 lambda (controller keyval keycode state)    :run-last
       @end{pre}
@@ -130,7 +130,7 @@ lambda (controller state)    :run-last
       @begin[code]{simple-table}
         @entry[controller]{The @class{gtk:event-controller-key} object on
           which received the signal.}
-        @entry[state]{The @sym{gdk:modifier-type} bitmask, representing the
+        @entry[state]{The @sym{gdk:modifier-type} bitmask representing the
           state of modifier keys and pointer buttons.}
         @entry[Returns]{The boolean whether to ignore modifiers.}
       @end{simple-table}
@@ -149,7 +149,7 @@ lambda (controller state)    :run-last
 
 (defun event-controller-key-new ()
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @return{The new @class{gtk:event-controller-key} object.}
   @short{Creates a new event controller that will handle key events.}
   @see-class{gtk:event-controller-key}"
@@ -172,7 +172,7 @@ lambda (controller state)    :run-last
 (cffi:defcfun ("gtk_event_controller_key_get_im_context"
                event-controller-key-im-context) (g:object im-context)
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-key-im-context controller) => context}
   @syntax{(setf (gtk:event-controller-key-im-context controller) context)}
   @argument[controller]{a @class{gtk:event-controller-key} object}
@@ -193,12 +193,12 @@ lambda (controller state)    :run-last
 (cffi:defcfun ("gtk_event_controller_key_forward" event-controller-key-forward)
     :boolean
  #+liber-documentation
- "@version{#2025-07-24}
+ "@version{#2026-09-12}
   @argument[controller]{a @class{gtk:event-controller-key} object}
   @argument[widget]{a @class{gtk:widget} object}
   @return{The boolean whether the widget handled the event.}
   @begin{short}
-    Forwards the current event of this controller to a widget.
+    Forwards the current event of this key controller to a widget.
   @end{short}
   This function can only be used in handlers for the
   @sig[gtk:event-controller-key]{key-pressed},
@@ -218,10 +218,10 @@ lambda (controller state)    :run-last
 (cffi:defcfun ("gtk_event_controller_key_get_group" event-controller-key-group)
     :uint
  #+liber-documentation
- "@version{2025-07-27}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:event-controller-key} object}
   @return{The unsigned integer for the key group.}
-  @short{Gets the key group of the current event of the controller.}
+  @short{Gets the key group of the current event of the key controller.}
   @see-class{gtk:event-controller-key}"
   (controller (g:object event-controller-key)))
 

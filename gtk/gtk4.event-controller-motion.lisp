@@ -82,7 +82,7 @@
 
 #+liber-documentation
 (setf (documentation 'event-controller-motion 'type)
- "@version{2025-07-24}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:event-controller-motion} object is an event controller
     tracking the pointer position.
@@ -142,8 +142,8 @@ lambda (controller x y)    :run-first
 (setf (documentation (liber:slot-documentation "contains-pointer"
                                                'event-controller-motion) t)
  "The @code{contains-pointer} property of type @code{:boolean} (Read) @br{}
-  @em{True} if the pointer is in the controllers widget or a descendant. When
-  handling crossing events, this property is updated before the
+  @em{True} if the pointer is in the event controllers widget or a descendant.
+  When handling crossing events, this property is updated before the
   @sig[gtk:event-controller-motion]{enter} signal but after the
   @sig[gtk:event-controller-motion]{leave} signal is emitted. @br{}
   Default value: @em{false}")
@@ -152,14 +152,14 @@ lambda (controller x y)    :run-first
 (setf (liber:alias-for-function 'event-controller-motion-contains-pointer)
       "Accessor"
       (documentation 'event-controller-motion-contains-pointer 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-motion-contains-pointer object) => contains}
   @argument[object]{a @class{gtk:event-controller-motion} object}
   @argument[contains]{a boolean whether the pointer is within @arg{object}}
   @begin{short}
     The accessor for the @slot[gtk:event-controller-motion]{contains-pointer}
-    slot returns @em{true} if the pointer is within the controllers widget or
-    one of its children.
+    slot returns @em{true} if the pointer is within the event controllers widget
+    or one of its children.
   @end{short}
   @see-class{gtk:event-controller-motion}")
 
@@ -169,24 +169,25 @@ lambda (controller x y)    :run-first
 (setf (documentation (liber:slot-documentation "is-pointer"
                                                'event-controller-motion) t)
  "The @code{is-pointer} property of type @code{:boolean} (Read) @br{}
-  @em{True} if the pointer is contained in the controllers widget, as opposed
-  to in a descendent widget. When handling crossing events, this property is
-  updated before the @sig[gtk:event-controller-motion]{enter} signal, but after
-  the @sig[gtk:event-controller-motion]{leave} signal is emitted. @br{}
+  @em{True} if the pointer is contained in the event controllers widget, as
+  opposed to in a descendent widget. When handling crossing events, this
+  property is updated before the @sig[gtk:event-controller-motion]{enter}
+  signal, but after the @sig[gtk:event-controller-motion]{leave} signal is
+  emitted. @br{}
   Default value: @em{false}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'event-controller-motion-is-pointer)
       "Accessor"
       (documentation 'event-controller-motion-is-pointer 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-motion-is-pointer object) => is-pointer}
   @argument[object]{a @class{gtk:event-controller-motion} object}
   @argument[is-pointer]{a boolean whether the pointer is within @arg{object}}
   @begin{short}
     The accessor for the @slot[gtk:event-controller-motion]{is-pointer} slot
-    returns @em{true} if the pointer is within the controllers widget but not
-    one of its children.
+    returns @em{true} if the pointer is within the event controllers widget but
+    not one of its children.
   @end{short}
   @see-class{gtk:event-controller-motion}")
 
@@ -198,7 +199,7 @@ lambda (controller x y)    :run-first
 
 (defun event-controller-motion-new ()
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @return{The new @class{gtk:event-controller-motion} object.}
   @short{Creates a new event controller that will handle motion events.}
   @see-class{gtk:event-controller-motion}"

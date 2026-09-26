@@ -178,7 +178,7 @@ lambda (controller x y)    :run-first
 (setf (documentation (liber:slot-documentation "drop"
                                                'drop-controller-motion) t)
  "The @code{drop} property of type @class{gdk:drop} (Read) @br{}
-  The ongoing drop operation over the widget of the controller or its
+  The ongoing drop operation over the event controllers widget or its
   descendant. If no drop operation is going on, this property returns
   @code{nil}. The event controller should not modify the drop, but it might want
   to query its properties. When handling crossing events, this property is
@@ -189,14 +189,14 @@ lambda (controller x y)    :run-first
 (setf (liber:alias-for-function 'drop-controller-motion-drop)
       "Accessor"
       (documentation 'drop-controller-motion-drop 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:drop-controller-motion-drop object) => drop}
   @argument[object]{a @class{gtk:drop-controller-motion} object}
   @argument[drop]{a @class{gdk:drop} object currently happening within
     @arg{object} or @code{nil} if none}
   @begin{short}
     The accessor for the @slot[gtk:drop-controller-motion]{drop} slot returns
-    the ongoing drop operation over the widget of the controller or its
+    the ongoing drop operation over the event controllers widget or its
     descendant.
   @end{short}
   @see-class{gtk:drop-controller-motion}

@@ -74,7 +74,7 @@
 (setf (liber:alias-for-symbol 'pad-action-type)
       "GEnum"
       (liber:symbol-documentation 'pad-action-type)
- "@version{2025-11-08}
+ "@version{2026-09-12}
     @begin{declaration}
 (gobject:define-genum \"GtkPadActionType\" pad-action-type
   (:export t
@@ -123,7 +123,7 @@
 
 #+liber-documentation
 (setf (documentation 'pad-controller 'type)
- "@version{2025-02-23}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:pad-controller} object is an event controller for the pads
     found in drawing tablets.
@@ -137,11 +137,11 @@
   semantic meaning.
 
   Buttons and sensors are not constrained to triggering a single action, some
-  @code{:tablet-pad} devices feature multiple \"modes\", all these input
-  elements have one current mode, which may determine the final action being
-  triggered. Pad devices often divide buttons and sensors into groups, all
-  elements in a group share the same current mode, but different groups may
-  have different modes. See the @fun{gdk:device-pad-n-groups} and
+  @val[gdk:input-source]{:tablet-pad} devices feature multiple \"modes\", all
+  these input elements have one current mode, which may determine the final
+  action being triggered. Pad devices often divide buttons and sensors into
+  groups, all elements in a group share the same current mode, but different
+  groups may have different modes. See the @fun{gdk:device-pad-n-groups} and
   @fun{gdk:device-pad-group-n-modes} functions.
 
   Each of the actions that a given button/strip/ring performs for a given mode
@@ -195,7 +195,7 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
 (setf (liber:alias-for-function 'pad-controller-action-group)
       "Accessor"
       (documentation 'pad-controller-action-group 'function)
- "@version{2026-08-20}
+ "@version{2026-09-12}
   @syntax{(gtk:pad-controller-action-group object) => group}
   @argument[object]{a @class{gtk:pad-controller} object}
   @argument[group]{a @class{g:action-group} instance}
@@ -218,7 +218,7 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
 (setf (liber:alias-for-function 'pad-controller-pad)
       "Accessor"
       (documentation 'pad-controller-pad 'function)
- "@version{2026-08-20}
+ "@version{2026-09-12}
   @syntax{(gtk:pad-controller-pad object) => pad}
   @argument[object]{a @class{gtk:pad-controller} object}
   @argument[pad]{a @class{gdk:device} object}
@@ -240,20 +240,20 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
 
 (defun pad-controller-new (group &optional pad)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @argument[group]{a @class{g:action-group} instance to trigger actions from}
-  @argument[pad]{a @class{gdk:device} object of @code{:tablet-pad} type of the
-    @sym{gdk:input-source} enumeration, or the @code{nil} default value to
-    handle all pads}
+  @argument[pad]{a @class{gdk:device} object of
+    @val[gdk:input-source]{:tablet-pad} type of the @sym{gdk:input-source}
+    enumeration, or the @code{nil} default value to handle all pads}
   @return{The newly created @class{gtk:pad-controller} object.}
   @begin{short}
     Creates a new @class{gtk:pad-controller} object that will associate events
     from @arg{pad} to actions.
   @end{short}
-  A @code{NIL} pad may be provided so the controller manages all pad devices
-  generically, it is discouraged to mix @class{gtk:pad-controller} objects with
-  @code{NIL} and non-@code{NIL} @arg{pad} arguments on the same toplevel
-  window, as execution order is not guaranteed.
+  A @code{NIL} pad may be provided so the event controller manages all pad
+  devices generically, it is discouraged to mix @class{gtk:pad-controller}
+  objects with @code{NIL} and non-@code{NIL} @arg{pad} arguments on the same
+  toplevel window, as execution order is not guaranteed.
 
   The @class{gtk:pad-controller} object is created with no mapped actions. In
   order to map pad events to actions, use the
@@ -263,12 +263,12 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
   Be aware that pad events will only be delivered to @class{gtk:window} widgets
   so adding a pad controller to any other type of widget will not have an
   effect.
+  @see-class{gtk:pad-controller}
   @see-class{g:action-group}
   @see-class{gdk:device}
-  @see-class{gtk:pad-controller}
   @see-class{gtk:window}
-  @see-function{gtk:pad-controller-set-action-entries}
-  @see-function{gtk:pad-controller-set-action}"
+  @see-function{gtk:pad-controller-set-action}
+  @see-function{gtk:pad-controller-set-action-entries}"
   (%pad-controller-new group pad))
 
 (export 'pad-controller-new)
@@ -279,7 +279,7 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
 
 (defun pad-controller-set-action-entries (controller entries)
  #+liber-documentation
- "@version{2025-02-23}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:pad-controller} object}
   @argument[entries]{a @code{'((type1 index1 mode1 label1 name1) ...)} list
     with the action entries to set on @arg{controller}}
@@ -304,7 +304,7 @@ pad_controller = gtk_pad_controller_new (action_group, NULL);
 
 (cffi:defcfun ("gtk_pad_controller_set_action" pad-controller-set-action) :void
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:pad-controller} object}
   @argument[type]{a @sym{gtk:pad-action-type} value for the pad feature that
     will trigger the action}

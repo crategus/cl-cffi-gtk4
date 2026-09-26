@@ -81,18 +81,17 @@
 
 #+liber-documentation
 (setf (documentation 'event-controller-focus 'type)
- "@version{2025-07-23}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:event-controller-focus} class is an event controller to keep
     track of keyboard focus.
   @end{short}
-
   The event controller offers the @sig[gtk:event-controller-focus]{enter} and
   @sig[gtk:event-controller-focus]{leave} signals, as well as the
   @slot[gtk:event-controller-focus]{is-focus} and
   @slot[gtk:event-controller-focus]{contains-focus} properties which are updated
   to reflect focus changes inside the widget hierarchy that is rooted at the
-  controllers widget.
+  event controllers widget.
   @begin[Signal Details]{dictionary}
     @begin[event-controller-focus::enter]{signal}
       @begin{pre}
@@ -119,10 +118,10 @@ lambda (controller)    :run-last
           received the signal.}
       @end{simple-table}
       The signal is emitted whenever the focus leaves the widget hierarchy that
-      is rooted at the widget that the controller is attached to. Note that this
-      means you may not get a @sig[gtk:event-controller-focus]{leave} signal
-      even though the focus moves away from the widget, in certain cases, such
-      as when the focus moves from the widget to a descendent. If you are
+      is rooted at the widget that the event controller is attached to. Note
+      that this means you may not get a @sig[gtk:event-controller-focus]{leave}
+      signal even though the focus moves away from the widget, in certain cases,
+      such as when the focus moves from the widget to a descendent. If you are
       interested in these cases, you can monitor the
       @slot[gtk:event-controller-focus]{is-focus} property for changes.
     @end{signal}
@@ -142,7 +141,7 @@ lambda (controller)    :run-last
 (setf (documentation (liber:slot-documentation "contains-focus"
                                                'event-controller-focus) t)
  "The @code{contains-focus} property of type @code{:boolean} (Read) @br{}
-  @em{True} if focus is contained in the controllers widget. See the
+  @em{True} if focus is contained in the event controllers widget. See the
   @slot[gtk:event-controller-focus]{is-focus} property for whether the focus is
   in the widget itself or inside a descendent. When handling focus events, this
   property is updated before the @sig[gtk:event-controller-focus]{enter} or
@@ -153,14 +152,14 @@ lambda (controller)    :run-last
 (setf (liber:alias-for-function 'event-controller-focus-contains-focus)
       "Accessor"
       (documentation 'event-controller-focus-contains-focus 'function)
- "@version{2026-08-28}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-focus-contains-focus object) => contains}
   @argument[object]{a @class{gtk:event-controller-focus} object}
   @argument[contains]{a boolean whether focus is within @arg{object}}
   @begin{short}
     The accessor for the @slot[gtk:event-controller-focus]{contains-focus} slot
-    returns @em{true} if focus is within the controllers widget or one of its
-    children.
+    returns @em{true} if the focus is within the event controllers widget or
+    one of its children.
   @end{short}
   @see-class{gtk:event-controller-focus}")
 
@@ -170,9 +169,9 @@ lambda (controller)    :run-last
 (setf (documentation (liber:slot-documentation "is-focus"
                                                'event-controller-focus) t)
  "The @code{is-focus} property of type @code{:boolean} (Read) @br{}
-  @em{True} if focus is contained in the controllers widget, as opposed to in a
-  descendent widget. When handling focus events, this property is updated before
-  the @sig[gtk:event-controller-focus]{enter} or
+  @em{True} if focus is contained in the event controllers widget, as opposed
+  to in a descendent widget. When handling focus events, this property
+  is updated before the @sig[gtk:event-controller-focus]{enter} or
   @sig[gtk:event-controller-focus]{leave} signals are emitted. @br{}
   Default value: @em{false}")
 
@@ -180,11 +179,11 @@ lambda (controller)    :run-last
 (setf (liber:alias-for-function 'event-controller-focus-is-focus)
       "Accessor"
       (documentation 'event-controller-focus-is-focus 'function)
- "@version{2026-08-28}
+ "@version{2026-09-12}
   @syntax{(gtk:event-controller-focus-is-focus object) => is-focus}
   @argument[object]{a @class{gtk:event-controller-focus} object}
-  @argument[is-focus]{a boolean whether focus is within the controllers widget,
-    but not one of its children}
+  @argument[is-focus]{a boolean whether the focus is within the controllers
+    widget, but not one of its children}
   @begin{short}
     The accessor for the @slot[gtk:event-controller-focus]{is-focus} slot
     returns @em{true} if focus is within the controllers widget, but not one of
@@ -200,7 +199,7 @@ lambda (controller)    :run-last
 
 (defun event-controller-focus-new ()
  #+liber-documentation
- "@version{2024-07-26}
+ "@version{2026-09-12}
   @return{The new @class{gtk:event-controller-focus} object.}
   @short{Creates a new event controller that will handle focus events.}
   @see-class{gtk:event-controller-focus}"
