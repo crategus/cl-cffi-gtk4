@@ -100,7 +100,6 @@
 (unexport 'gdk:pixbuf-pixels :gdk)
 (unexport 'gdk:pixbuf-rowstride :gdk)
 (unexport 'gdk:pixbuf-width :gdk)
-(unexport 'gdk:pixbuf-pixels-with-length :gdk)
 (unexport 'gdk:pixbuf-byte-length :gdk)
 (unexport 'gdk:pixbuf-option :gdk)
 (unexport 'gdk:pixbuf-remove-option :gdk)
