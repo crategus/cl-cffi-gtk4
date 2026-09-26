@@ -256,7 +256,7 @@ lambda (range)    :run-last
 (setf (liber:alias-for-function 'range-fill-level)
       "Accessor"
       (documentation 'range-fill-level 'function)
- "@version{2026-08-17}
+ "@version{2026-09-12}
   @syntax{(range-fill-level object) => fill-level}
   @syntax{(setf (gtk:range-fill-level object) fill-level)}
   @argument[object]{a @class{gtk:range} widget}
@@ -266,7 +266,6 @@ lambda (range)    :run-last
     The accessor for the @slot[gtk:range]{fill-level} slot gets or sets the
     current position of the fill level indicator.
   @end{short}
-
   The \"fill level\" is probably best described by its most prominent use case,
   which is an indicator for the amount of pre-buffering in a streaming media
   player. In that use case, the value of the range would indicate the current
@@ -279,7 +278,7 @@ lambda (range)    :run-last
   showing the fill level.
 
   Additionally, it is possible to restrict the slider position of the range to
-  values which are smaller than the fill level. This is controller by the
+  values which are smaller than the fill level. This is controlled by the
   @fun{gtk:range-restrict-to-fill-level} function and is by default enabled.
   @see-class{gtk:range}
   @see-function{gtk:range-show-fill-level}
