@@ -731,26 +731,29 @@
 ;;; gdk_texture_new_for_pixbuf                              Deprecated 4.20
 ;;; ----------------------------------------------------------------------------
 
+;; TODO: Consider to implement LIBGLYCIN support for Lisp
+
 (cffi:defcfun ("gdk_texture_new_for_pixbuf" %texture-new-for-pixbuf)
     (g:object texture :return)
   (pixbuf (g:object gdk-pixbuf:pixbuf)))
 
 (defun texture-new-for-pixbuf (pixbuf)
  #+liber-documentation
- "@version{2026-08-09}
+ "@version{2026-09-26}
   @argument[pixbuf]{a @class{gdk-pixbuf:pixbuf} object}
   @return{The newly created @class{gdk:texture} object.}
   @begin{short}
     Creates a new texture object representing @arg{pixbuf}.
   @end{short}
   @begin[Warning]{dictionary}
-    This function is deprecated since 4.20.
+    This function is deprecated since 4.20. Use for example @code{libglycin},
+    which can load many image formats into a @code{GdkTexture}.
   @end{dictionary}
   @see-class{gdk:texture}
   @see-class{gdk-pixbuf:pixbuf}"
-  #+(and gtk-4-20 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:TEXTURE-NEW-FOR-PIXBUF is deprecated since 4.20."))
+  #+(and gtk-4-20 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:TEXTURE-NEW-FOR-PIXBUF is deprecated since 4.20"))
   (%texture-new-for-pixbuf pixbuf))
 
 (export 'texture-new-for-pixbuf)

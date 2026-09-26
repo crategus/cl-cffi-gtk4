@@ -663,7 +663,7 @@ lambda (display setting)    :run-last
 
 (defun display-notify-startup-complete (display startup)
  #+liber-documentation
- "@version{#2026-04-11}
+ "@version{#2026-09-26}
   @argument[display]{a @class{gdk:display} object}
   @argument[startup]{a string for a startup notification identifier, for which
     notification process should be completed}
@@ -683,9 +683,9 @@ lambda (display setting)    :run-last
   @see-class{gtk:window}
   @see-function{gdk:toplevel-startup-id}
   @see-function{gtk:window-set-auto-startup-notification}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:DISPLAY-NOTIFY-STARTUP-COMPLETE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:DISPLAY-NOTIFY-STARTUP-COMPLETE is deprecated since 4.10"))
   (%display-notify-startup-complete display startup))
 
 (export 'display-notify-startup-complete)
@@ -869,7 +869,7 @@ lambda (display setting)    :run-last
 
 (defun display-startup-notification-id (display)
  #+liber-documentation
- "@version{2025-08-04}
+ "@version{2026-09-26}
   @argument[display]{a @class{gdk:display} object}
   @return{The string for the startup notification ID for @arg{display}.}
   @begin{short}
@@ -880,9 +880,9 @@ lambda (display setting)    :run-last
     This function is deprecated since 4.10. Do not use it in newly written code.
   @end{dictionary}
   @see-class{gdk:display}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:DISPLAY-STARTUP-NOTIFICATION-ID is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:DISPLAY-STARTUP-NOTIFICATION-ID is deprecated since 4.10"))
   (%display-startup-notification-id display))
 
 (export 'display-startup-notification-id)

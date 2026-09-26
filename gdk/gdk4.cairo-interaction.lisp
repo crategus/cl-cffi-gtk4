@@ -90,7 +90,7 @@
 
 (defun cairo-set-source-pixbuf (cr pixbuf x y)
  #+liber-documentation
- "@version{#2026-08-08}
+ "@version{#2026-09-26}
   @argument[cr]{a @sym{cairo:context-t} instance}
   @argument[pixbuf]{a @class{gdk-pixbuf:pixbuf} object}
   @argument[x]{a number coerced to a double float for the x coordinate to
@@ -112,9 +112,9 @@
   @see-class{gdk-pixbuf:pixbuf}
   @see-function{cairo:set-source-surface}
   @see-function{gdk:texture-download}"
-  #+(and gtk-4-20 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:CAIRO-SET-SOURCE-PIXBUF is deprecated since 4.20."))
+  #+(and gtk-4-20 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:CAIRO-SET-SOURCE-PIXBUF is deprecated since 4.20"))
   (%cairo-set-source-pixbuf cr
                             pixbuf
                             (coerce x 'double-float)
