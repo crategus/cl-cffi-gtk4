@@ -4,7 +4,7 @@
                             #:approx-equal)
   (:import-from :gtk-init)
   (:import-from :glib-test  #:*first-run-testsuite*
-                            #:run-repeat
+                            #:run*
                             #:approx-equal)
   (:import-from :gobject)
   (:import-from :gio)
@@ -308,10 +308,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
           (format t "~&No printer for testsuite available~%")))
     default-printer))
 
-;;; Initialise some skeleton objects
-
-(eval-when (:compile-toplevel :load-toplevel :execute)
-  ;; Initialise default display manager
-  (gdk:display-manager-get))
-
-;;; 2026-08-08
+;;; 2026-09-12

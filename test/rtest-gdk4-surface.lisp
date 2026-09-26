@@ -3,8 +3,6 @@
 (def-suite gdk-surface :in gdk-suite)
 (in-suite gdk-surface)
 
-(defvar *display-default* (gdk:display-default))
-
 ;;; --- Type and Values --------------------------------------------------------
 
 ;;;     GdkSurface
@@ -162,7 +160,7 @@
 (test gdk-surface-properties
   (glib-test:with-check-memory (surface :strong 2)
     (is (typep (setf surface
-                     (gdk:surface-new-toplevel *display-default*))
+                     (gdk:surface-new-toplevel (gdk:display-default)))
                'gdk:surface))
     ;; Set cursor
     (is (typep (setf (gdk:surface-cursor surface)
@@ -393,4 +391,4 @@
       ;; Remove references
       (is-false (gdk:surface-destroy surface)))))
 
-;;; 2026-07-24
+;;; 2026-09-12

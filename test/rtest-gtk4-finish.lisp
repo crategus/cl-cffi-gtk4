@@ -54,9 +54,9 @@
   (cond (*first-run-testsuite*
          (setf *first-run-testsuite* nil)
          (when *test-dribble*
-           (format t "~%First run of the gtk-test suite finished.~%")))
+           (format t "~%First run of the GTK test suite finished.~%")))
         (t
          (when *test-dribble*
-           (format t "~%Second or more run of the gtk-test suite finished.~%")))))
+           (format t "~%Second or more run of the GTK test suite finished.~%")))))
 
-;;; 2026-05-15
+;;; 2026-09-13

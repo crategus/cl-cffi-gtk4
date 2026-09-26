@@ -8,7 +8,7 @@
 (let (context)
   (defun create-gl-context ()
     (unless context
-      (let ((surface (gdk:surface-new-toplevel *display-default*)))
+      (let ((surface (gdk:surface-new-toplevel (gdk:display-default))))
         (setf context (gdk:surface-create-gl-context surface))))
     (gdk:gl-context-realize context)
     (gdk:gl-context-make-current context)
@@ -203,4 +203,4 @@
     (is-false (gdk:gl-context-clear-current))
     (is-false (gdk:gl-context-current))))
 
-;;; 2026-08-11
+;;; 2026-00-12
