@@ -426,19 +426,19 @@
      (:file "gtk4.event-controller-scroll")
      (:file "gtk4.event-controller-motion")
 
-     (:file "gtk4.gesture")
-     (:file "gtk4.gesture-single")
-     (:file "gtk4.gesture-drag")
-     (:file "gtk4.gesture-long-press")
-     (:file "gtk4.gesture-click")
-     (:file "gtk4.gesture-pan")
-     (:file "gtk4.gesture-swipe")
-     (:file "gtk4.gesture-rotate")
-     (:file "gtk4.gesture-zoom")
-     (:file "gtk4.gesture-stylus")
-
      (:file "gtk4.pad-controller")
      (:file "gtk4.shortcut-controller")
+
+     (:file "gtk4.gesture")
+     (:file "gtk4.gesture-single")
+     (:file "gtk4.gesture-click")
+     (:file "gtk4.gesture-long-press")
+     (:file "gtk4.gesture-stylus")
+     (:file "gtk4.gesture-swipe")
+     (:file "gtk4.gesture-drag")
+     (:file "gtk4.gesture-pan")
+     (:file "gtk4.gesture-rotate")
+     (:file "gtk4.gesture-zoom")
 
      ;; Keyboard shortcuts
      (:file "gtk4.keyboard-accelerators")
@@ -891,19 +891,19 @@
      (:file "rtest-gtk4-event-controller-scroll")
      (:file "rtest-gtk4-event-controller-motion")
 
-     (:file "rtest-gtk4-gesture")
-     (:file "rtest-gtk4-gesture-single")
-     (:file "rtest-gtk4-gesture-drag")
-     (:file "rtest-gtk4-gesture-long-press")
-     (:file "rtest-gtk4-gesture-click")
-     (:file "rtest-gtk4-gesture-pan")
-     (:file "rtest-gtk4-gesture-swipe")
-     (:file "rtest-gtk4-gesture-rotate")
-     (:file "rtest-gtk4-gesture-zoom")
-     (:file "rtest-gtk4-gesture-stylus")
-
      (:file "rtest-gtk4-pad-controller")
      (:file "rtest-gtk4-shortcut-controller")
+
+     (:file "rtest-gtk4-gesture")
+     (:file "rtest-gtk4-gesture-single")
+     (:file "rtest-gtk4-gesture-click")
+     (:file "rtest-gtk4-gesture-long-press")
+     (:file "rtest-gtk4-gesture-stylus")
+     (:file "rtest-gtk4-gesture-swipe")
+     (:file "rtest-gtk4-gesture-drag")
+     (:file "rtest-gtk4-gesture-pan")
+     (:file "rtest-gtk4-gesture-rotate")
+     (:file "rtest-gtk4-gesture-zoom")
 
      ;; Keyboard shortcuts
      (:file "rtest-gtk4-keyboard-accelerators")

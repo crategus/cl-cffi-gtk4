@@ -3362,6 +3362,28 @@ GtkCellRenderer         GtkWidget
       @about-generic{event-controller-motion-is-pointer}
       @about-function{event-controller-motion-new}
     @end{subsection}
+    @begin[GtkPadController]{subsection}
+      @about-symbol{pad-action-type}
+      @about-class{pad-controller}
+      @about-generic{pad-controller-action-group}
+      @about-generic{pad-controller-pad}
+      @about-function{pad-controller-new}
+      @about-function{pad-controller-set-action}
+      @about-function{pad-controller-set-action-entries}
+    @end{subsection}
+    @begin[GtkShortcutController]{subsection}
+      @about-symbol{shortcut-scope}
+      @about-class{shortcut-controller}
+      @about-generic{shortcut-controller-item-type}
+      @about-generic{shortcut-controller-mnemonic-modifiers}
+      @about-generic{shortcut-controller-model}
+      @about-generic{shortcut-controller-n-items}
+      @about-generic{shortcut-controller-scope}
+      @about-function{shortcut-controller-new}
+      @about-function{shortcut-controller-new-for-model}
+      @about-function{shortcut-controller-add-shortcut}
+      @about-function{shortcut-controller-remove-shortcut}
+    @end{subsection}
     @begin[GtkGesture]{subsection}
       @about-symbol{event-sequence-state}
       @about-class{gesture}
@@ -3391,41 +3413,14 @@ GtkCellRenderer         GtkWidget
       @about-function{gesture-single-current-button}
       @about-function{gesture-single-current-sequence}
     @end{subsection}
-    @begin[GtkGestureDrag]{subsection}
-      @about-class{gesture-drag}
-      @about-function{gesture-drag-new}
-      @about-function{gesture-drag-start-point}
-      @about-function{gesture-drag-offset}
+    @begin[GtkGestureClick]{subsection}
+      @about-class{gesture-click}
+      @about-function{gesture-click-new}
     @end{subsection}
     @begin[GtkGestureLongPress]{subsection}
       @about-class{gesture-long-press}
       @about-generic{gesture-long-press-delay-factor}
       @about-function{gesture-long-press-new}
-    @end{subsection}
-    @begin[GtkGestureClick]{subsection}
-      @about-class{gesture-click}
-      @about-function{gesture-click-new}
-    @end{subsection}
-    @begin[GtkGesturePan]{subsection}
-      @about-symbol{pan-direction}
-      @about-class{gesture-pan}
-      @about-generic{gesture-pan-orientation}
-      @about-function{gesture-pan-new}
-    @end{subsection}
-    @begin[GtkGestureSwipe]{subsection}
-      @about-class{gesture-swipe}
-      @about-function{gesture-swipe-new}
-      @about-function{gesture-swipe-velocity}
-    @end{subsection}
-    @begin[GtkGestureRotate]{subsection}
-      @about-class{gesture-rotate}
-      @about-function{gesture-rotate-new}
-      @about-function{gesture-rotate-angle-delta}
-    @end{subsection}
-    @begin[GtkGestureZoom]{subsection}
-      @about-class{gesture-zoom}
-      @about-function{gesture-zoom-new}
-      @about-function{gesture-zoom-scale-delta}
     @end{subsection}
     @begin[GtkGestureStylus]{subsection}
       @about-class{gesture-stylus}
@@ -3436,27 +3431,32 @@ GtkCellRenderer         GtkWidget
       @about-function{gesture-stylus-backlog}
       @about-function{gesture-stylus-device-tool}
     @end{subsection}
-    @begin[GtkPadController]{subsection}
-      @about-symbol{pad-action-type}
-      @about-class{pad-controller}
-      @about-generic{pad-controller-action-group}
-      @about-generic{pad-controller-pad}
-      @about-function{pad-controller-new}
-      @about-function{pad-controller-set-action-entries}
-      @about-function{pad-controller-set-action}
+    @begin[GtkGestureSwipe]{subsection}
+      @about-class{gesture-swipe}
+      @about-function{gesture-swipe-new}
+      @about-function{gesture-swipe-velocity}
     @end{subsection}
-    @begin[GtkShortcutController]{subsection}
-      @about-symbol{shortcut-scope}
-      @about-class{shortcut-controller}
-      @about-generic{shortcut-controller-item-type}
-      @about-generic{shortcut-controller-mnemonic-modifiers}
-      @about-generic{shortcut-controller-model}
-      @about-generic{shortcut-controller-n-items}
-      @about-generic{shortcut-controller-scope}
-      @about-function{shortcut-controller-new}
-      @about-function{shortcut-controller-new-for-model}
-      @about-function{shortcut-controller-add-shortcut}
-      @about-function{shortcut-controller-remove-shortcut}
+    @begin[GtkGestureDrag]{subsection}
+      @about-class{gesture-drag}
+      @about-function{gesture-drag-new}
+      @about-function{gesture-drag-start-point}
+      @about-function{gesture-drag-offset}
+    @end{subsection}
+    @begin[GtkGesturePan]{subsection}
+      @about-symbol{pan-direction}
+      @about-class{gesture-pan}
+      @about-generic{gesture-pan-orientation}
+      @about-function{gesture-pan-new}
+    @end{subsection}
+    @begin[GtkGestureRotate]{subsection}
+      @about-class{gesture-rotate}
+      @about-function{gesture-rotate-new}
+      @about-function{gesture-rotate-angle-delta}
+    @end{subsection}
+    @begin[GtkGestureZoom]{subsection}
+      @about-class{gesture-zoom}
+      @about-function{gesture-zoom-new}
+      @about-function{gesture-zoom-scale-delta}
     @end{subsection}
   @end{section}
   @begin[Data exchange, Clipboards, Drag and Drop]{section}

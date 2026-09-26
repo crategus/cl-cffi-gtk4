@@ -2,7 +2,7 @@
 ;;; gdk4.package.lisp
 ;;;
 ;;; The documentation in this file is taken from the GDK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GDK library,
+;;; version 4.22 and modified to document the Lisp binding to the GDK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -33,9 +33,7 @@
   (:import-from #:glib)
   (:import-from #:gobject)
   ;; Import the symbols from GDK-PIXUF
-  ;; TODO: We have a problem with the documentation. The symbols are documented
-  ;; twice as gdk:pixbuf and as gdk-pixbuf:pixbuf. Resolve this issue.
-  (:import-from #:gdk-pixbuf ;; Symbols from gdk-pixbuf.structure.lisp
+  (:import-from #:gdk-pixbuf ;; Symbols from gdk-pixbuf.pixbuf.lisp
                              #:colorspace
                              #:pixbuf
                              #:pixbuf-bits-per-sample
@@ -47,54 +45,60 @@
                              #:pixbuf-pixels
                              #:pixbuf-rowstride
                              #:pixbuf-width
-                             #:pixbuf-pixels-with-length
                              #:pixbuf-byte-length
                              #:pixbuf-option
                              #:pixbuf-remove-option
                              #:pixbuf-copy-options
                              #:pixbuf-read-pixels
+                             #:pixbuf-add-alpha
+                             #:pixbuf-copy-area
+                             #:pixbuf-saturate-and-pixelate
+                             #:pixbuf-apply-embedded-orientation
+                             #:pixbuf-fill
+                             #:pixbuf-flip
+                             ;; Symbols from gdk-pixbuf.memory.lisp
+                             #:pixbuf-new
+                             #:pixbuf-new-from-bytes
+                             #:pixbuf-new-subpixbuf
+                             #:pixbuf-copy
                              ;; Symbols from gdk-pixbuf.load.lisp
-                             #:pixbuf-file-info
                              #:pixbuf-new-from-file
                              #:pixbuf-new-from-file-at-size
                              #:pixbuf-new-from-file-at-scale
                              #:pixbuf-new-from-resource
                              #:pixbuf-new-from-resource-at-scale
-                            ;; Symbols from gdk-pixbuf.loader.lisp
-                             #:pixbuf-loader
-                             #:pixbuf-loader-new
-                             #:pixbuf-loader-write
-                             #:pixbuf-loader-set-size
-                             #:pixbuf-loader-pixbuf
-                             #:pixbuf-loader-animation
-                             #:pixbuf-loader-close
+                             #:pixbuf-file-info
+                             #:pixbuf-file-info-async
+                             #:pixbuf-file-info-finish
                              ;; Symbols from gdk-pixbuf.save.lisp
                              #:pixbuf-save
-                             ;; Symbols from gdk-pixbuf.memory.lisp
-                             #:pixbuf-new
-                             #:pixbuf-new-subpixbuf
-                             #:pixbuf-copy
                              ;; Symbols from gdk-pixbuf.scaling.lisp
                              #:pixbuf-interp-type
                              #:pixbuf-rotation
                              #:pixbuf-scale-simple
                              #:pixbuf-scale
-                             #:pixbuf-composite-color-simple
                              #:pixbuf-composite
+                             #:pixbuf-composite-color-simple
                              #:pixbuf-composite-color
                              #:pixbuf-rotate-simple
-                             #:pixbuf-flip
-                             ;; Symbols from gdk-pixbuf.utilities.lisp
-                             #:pixbuf-add-alpha
-                             #:pixbuf-copy-area
-                             #:pixbuf-fill
+                            ;; Symbols from gdk-pixbuf.loader.lisp
+                             #:pixbuf-loader
+                             #:pixbuf-loader-new
+                             #:pixbuf-loader-new-with-type
+                             #:pixbuf-loader-new-with-mime-type
+                             #:pixbuf-loader-format
+                             #:pixbuf-loader-write
+                             #:pixbuf-loader-write-bytes
+                             #:pixbuf-loader-set-size
+                             #:pixbuf-loader-pixbuf
+                             #:pixbuf-loader-animation
+                             #:pixbuf-loader-close
                              ;; Symbols from gdk-pixbuf.animation.lisp
                              #:pixbuf-animation-iter
                              #:pixbuf-animation-iter-pixbuf
-                             #:pixbuf-animation-iter-advance
                              #:pixbuf-animation-iter-delay-time
+                             #:pixbuf-animation-iter-advance
                              #:pixbuf-animation-iter-on-currently-loading-frame
-
                              #:pixbuf-animation
                              #:pixbuf-animation-new-from-file
                              #:pixbuf-animation-new-from-resource
@@ -103,7 +107,6 @@
                              #:pixbuf-animation-iter
                              #:pixbuf-animation-is-static-image
                              #:pixbuf-animation-static-image
-
                              #:pixbuf-simple-anim
                              #:pixbuf-simple-anim-loop
                              #:pixbuf-simple-anim-new
@@ -121,52 +124,59 @@
                              #:pixbuf-pixels
                              #:pixbuf-rowstride
                              #:pixbuf-width
-                             #:pixbuf-pixels-with-length
                              #:pixbuf-byte-length
                              #:pixbuf-option
                              #:pixbuf-remove-option
                              #:pixbuf-copy-options
                              #:pixbuf-read-pixels
+                             #:pixbuf-add-alpha
+                             #:pixbuf-copy-area
+                             #:pixbuf-saturate-and-pixelate
+                             #:pixbuf-apply-embedded-orientation
+                             #:pixbuf-fill
+                             #:pixbuf-flip
+                             ;; Symbols from gdk-pixbuf.memory.lisp
+                             #:pixbuf-new
+                             #:pixbuf-new-from-bytes
+                             #:pixbuf-new-subpixbuf
+                             #:pixbuf-copy
                              ;; Symbols from gdk-pixbuf.load.lisp
-                             #:pixbuf-file-info
                              #:pixbuf-new-from-file
                              #:pixbuf-new-from-file-at-size
                              #:pixbuf-new-from-file-at-scale
                              #:pixbuf-new-from-resource
                              #:pixbuf-new-from-resource-at-scale
-                             ;; Symbols from gdk-pixbuf.loader.lisp
-                             #:pixbuf-loader
-                             #:pixbuf-loader-new
-                             #:pixbuf-loader-write
-                             #:pixbuf-loader-set-size
-                             #:pixbuf-loader-pixbuf
-                             #:pixbuf-loader-animation
-                             #:pixbuf-loader-close
+                             #:pixbuf-file-info
+                             #:pixbuf-file-info-async
+                             #:pixbuf-file-info-finish
                              ;; Symbols from gdk-pixbuf.save.lisp
                              #:pixbuf-save
-                             ;; Symbols from gdk-pixbuf.memory.lisp
-                             #:pixbuf-new
-                             #:pixbuf-new-subpixbuf
-                             #:pixbuf-copy
                              ;; Symbols from gdk-pixbuf.scaling.lisp
                              #:pixbuf-interp-type
                              #:pixbuf-rotation
                              #:pixbuf-scale-simple
                              #:pixbuf-scale
-                             #:pixbuf-composite-color-simple
                              #:pixbuf-composite
+                             #:pixbuf-composite-color-simple
                              #:pixbuf-composite-color
                              #:pixbuf-rotate-simple
-                             #:pixbuf-flip
-                             ;; Symbols from gdk-pixbuf.utilities.lisp
-                             #:pixbuf-add-alpha
-                             #:pixbuf-copy-area
-                             #:pixbuf-fill
+                            ;; Symbols from gdk-pixbuf.loader.lisp
+                             #:pixbuf-loader
+                             #:pixbuf-loader-new
+                             #:pixbuf-loader-new-with-type
+                             #:pixbuf-loader-new-with-mime-type
+                             #:pixbuf-loader-format
+                             #:pixbuf-loader-write
+                             #:pixbuf-loader-write-bytes
+                             #:pixbuf-loader-set-size
+                             #:pixbuf-loader-pixbuf
+                             #:pixbuf-loader-animation
+                             #:pixbuf-loader-close
                              ;; Symbols from gdk-pixbuf.animation.lisp
                              #:pixbuf-animation-iter
                              #:pixbuf-animation-iter-pixbuf
-                             #:pixbuf-animation-iter-advance
                              #:pixbuf-animation-iter-delay-time
+                             #:pixbuf-animation-iter-advance
                              #:pixbuf-animation-iter-on-currently-loading-frame
                              #:pixbuf-animation
                              #:pixbuf-animation-new-from-file
