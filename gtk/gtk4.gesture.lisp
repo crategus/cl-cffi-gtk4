@@ -95,7 +95,7 @@
 (setf (liber:alias-for-symbol 'event-sequence-state)
       "GEnum"
       (liber:symbol-documentation 'event-sequence-state)
- "@version{2025-07-23}
+ "@version{2026-09-21}
   @begin{declaration}
 (gobject:define-genum \"GtkEventSequenceState\" event-sequence-state
   (:export t
@@ -106,9 +106,9 @@
   @end{declaration}
   @begin{values}
     @begin[code]{simple-table}
-      @entry[:none]{The sequence is handled, but not grabbed.}
-      @entry[:claimed]{The sequence is handled and grabbed.}
-      @entry[:denied]{The sequence is denied.}
+      @entry[:none]{The event sequence is handled, but not grabbed.}
+      @entry[:claimed]{The event sequence is handled and grabbed.}
+      @entry[:denied]{The event sequence is denied.}
     @end{simple-table}
   @end{values}
   @begin{short}
@@ -133,7 +133,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture 'type)
- "@version{2025-07-27}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture} object is the base object for gesture recognition.
   @end{short}
@@ -142,8 +142,8 @@
 
   The number of touches that a @class{gtk:gesture} object need to be recognized
   is controlled by the @slot[gtk:gesture]{n-points} property, if a gesture is
-  keeping track of less or more than that number of sequences, it will not
-  check whether the gesture is recognized.
+  keeping track of less or more than that number of event sequences, it will
+  not check whether the gesture is recognized.
 
   As soon as the gesture has the expected number of touches, it will check
   regularly if it is recognized, the criteria to consider a gesture as
@@ -169,7 +169,7 @@
   toplevel, and gestures that are attached to containers above the widget get
   a chance to interact with events that have not been handled yet.
 
-  @subheading{States of a sequence}
+  @subheading{States of an event sequence}
   Whenever input interaction happens, a single event may trigger a cascade of
   gestures, both across the parents of the widget receiving the event and in
   parallel within an individual widget. It is a responsibility of the widgets
@@ -177,37 +177,39 @@
   to enable cooperation of gestures around the event sequences triggering those.
 
   Within a widget, gestures can be grouped through the @fun{gtk:gesture-group}
-  function, grouped gestures synchronize the state of sequences, so calling the
-  @fun{gtk:gesture-set-state} function on one will effectively propagate the
-  state throughout the group.
+  function, grouped gestures synchronize the state of event sequences, so
+  calling the @fun{gtk:gesture-set-state} function on one will effectively
+  propagate the state throughout the group.
 
-  By default, all sequences start out in the @val[gtk:propagation-phase]{:none}
-  state, sequences in this state trigger the gesture event handler, but event
-  propagation will continue unstopped by gestures.
+  By default, all event sequences start out in the
+  @val[gtk:propagation-phase]{:none} state, event sequences in this state
+  trigger the gesture event handler, but event propagation will continue
+  unstopped by gestures.
 
-  If a sequence enters into the @val[gtk:propagation-phase]{:denied} state, the
-  gesture group will effectively ignore the sequence, letting events go
-  unstopped through the gesture, but the \"slot\" will still remain occupied
-  while the touch is active.
+  If an event sequence enters into the @val[gtk:propagation-phase]{:denied}
+  state, the gesture group will effectively ignore the event sequence, letting
+  events go unstopped through the gesture, but the \"slot\" will still remain
+  occupied while the touch is active.
 
-  If a sequence enters in the @val[gtk:propagation-phase]{:claimed} state, the
-  gesture group will grab all interaction on the sequence, by:
+  If an event sequence enters in the @val[gtk:propagation-phase]{:claimed}
+  state, the gesture group will grab all interaction on the event sequence, by:
   @begin{itemize}
-    @item{Setting the same sequence to @val[gtk:propagation-phase]{:denied} on
-      every other gesture group within the widget, and every gesture on parent
-      widgets in the propagation chain.}
+    @item{Setting the same event sequence to
+      @val[gtk:propagation-phase]{:denied} on every other gesture group within
+      the widget, and every gesture on parent widgets in the propagation chain.}
     @item{Calling the @sig[gtk:gesture]{cancel} signal on every gesture in
       widgets underneath in the propagation chain.}
     @item{Stopping event propagation after the gesture group handles the event.}
   @end{itemize}
-  Note: if a sequence is set early to @val[gtk:propagation-phase]{:claimed} on
-  @val[gdk:event-type]{:touch-begin}/@val[gdk:event-type]{:button-press} events,
-  so those events are captured before reaching the event widget, this implies
+  Note: If an event sequence is set early to
+  @val[gtk:propagation-phase]{:claimed} on @val[gdk:event-type]{:touch-begin}
+  or @val[gdk:event-type]{:button-press} events, so those events are captured
+  before reaching the event widget, this implies
   @val[gtk:propagation-phase]{:phase-capture}, one similar event will emulated
-  if the sequence changes to @val[gtk:propagation-phase]{:denied}. This way
-  event coherence is preserved before event propagation is unstopped again.
+  if the event sequence changes to @val[gtk:propagation-phase]{:denied}. This
+  way event coherence is preserved before event propagation is unstopped again.
 
-  Sequence states can not be changed freely, see the
+  Event sequence states can not be changed freely, see the
   @fun{gtk:gesture-set-state} function to know about the possible lifetimes of
   a @class{gdk:event-sequence} instance.
 
@@ -234,11 +236,11 @@ lambda (gesture sequence)    :run-last
           gesture to be recognized.}
       @end{simple-table}
       The signal is emitted when the gesture is recognized. This means the
-      number of touch sequences matches @slot[gtk:gesture]{n-points} Note: These
-      conditions may also happen when an extra touch, for example, a third touch
-      on a 2-touches gesture, is lifted, in that situation sequence will not
-      pertain to the current set of active touches, so do not rely on this being
-      true.
+      number of touch sequences matches the @slot[gtk:gesture]{n-points} value.
+      Note: These conditions may also happen when an extra touch, for example,
+      a third touch on a 2-touches gesture, is lifted, in that situation
+      @arg{sequence} will not pertain to the current set of active touches, so
+      do not rely on this being true.
     @end{signal}
     @begin[gesture::cancel]{signal}
       @begin{pre}
@@ -250,11 +252,12 @@ lambda (gesture sequence)    :run-last
         @entry[sequence]{The @class{gdk:event-sequence} instance that was
           cancelled.}
       @end{simple-table}
-      The signal is emitted whenever a sequence is cancelled. This usually
-      happens on active touches when the @fun{gtk:event-controller-reset}
-      function is called on @arg{gesture}, manually, due to grabs ..., or the
-      individual sequence was claimed by controllers of the parent widgets, see
-      the @fun{gtk:gesture-set-state}) function. The @arg{gesture} argument must
+      The signal is emitted whenever an event sequence is cancelled. This
+      usually happens on active touches when the
+      @fun{gtk:event-controller-reset} function is called on @arg{gesture},
+      manually, due to grabs, and so on, or the individual event sequence was
+      claimed by controllers of the parent widgets, see the
+      @fun{gtk:gesture-set-state} function. The @arg{gesture} argument must
       forget everything about @arg{sequence} as a reaction to the signal.
     @end{signal}
     @begin[gesture::end]{signal}
@@ -267,14 +270,14 @@ lambda (gesture sequence)    :run-last
         @entry[sequence]{The @class{gdk:event-sequence} instance that made
           gesture recognition to finish.}
       @end{simple-table}
-      The signal is emitted when gesture either stopped recognizing the event
-      sequences as something to be handled, or the number of touch sequences
-      became higher or lower than the @slot[gtk:gesture]{n-points} value. Note:
-      The @arg{sequence} argument might not pertain to the group of sequences
-      that were previously triggering recognition on @arg{gesture}, that is a
-      just pressed touch sequence that exceeds the @slot[gtk:gesture]{n-points}
-      value. This situation may be detected by checking through the
-      @fun{gtk:gesture-handles-sequence} function.
+      The signal is emitted when @arg{gesture} either stopped recognizing the
+      event sequences as something to be handled, or the number of touch
+      sequences became higher or lower than the @slot[gtk:gesture]{n-points}
+      value. Note: The @arg{sequence} argument might not pertain to the group
+      of event sequences that were previously triggering recognition on
+      @arg{gesture}, that is a just pressed touch sequence that exceeds the
+      @slot[gtk:gesture]{n-points} value. This situation may be detected by
+      checking through the @fun{gtk:gesture-handles-sequence} function.
     @end{signal}
     @begin[gesture::sequence-state-changed]{signal}
       @begin{pre}
@@ -287,9 +290,9 @@ lambda (gesture sequence state)    :run-last
           cancelled.}
         @entry[state]{The new @sym{gtk:event-sequence-state} value.}
       @end{simple-table}
-      The signal is emitted whenever a sequence state changes. See the
+      The signal is emitted whenever an event sequence state changes. See the
       @fun{gtk:gesture-sequence-state} function to know more about the
-      expectable sequence lifetimes.
+      expectable event sequence lifetimes.
     @end{signal}
     @begin[gesture::update]{signal}
       @begin{pre}
@@ -328,7 +331,7 @@ lambda (gesture sequence)    :run-last
 (setf (liber:alias-for-function 'gesture-n-points)
       "Accessor"
       (documentation 'gesture-n-points 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-n-points object) => n-points}
   @argument[object]{a @class{gtk:gesture} object}
   @argument[n-points]{an integer for the number of touch points}
@@ -344,14 +347,15 @@ lambda (gesture sequence)    :run-last
 
 (cffi:defcfun ("gtk_gesture_get_device" gesture-device) (g:object gdk:device)
  #+liber-documentation
- "@version{2024-07-27}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @return{The @class{gdk:device} object, or @code{nil}.}
   @begin{short}
-    Returns the logical @class{gdk:device} object that is currently operating
-    on @arg{gesture}, or @code{nil} if the gesture is not being interacted.
+    Returns the logical device that is currently operating on @arg{gesture}, or
+    @code{nil} if the gesture is not being interacted.
   @end{short}
-  @see-class{gtk:gesture}"
+  @see-class{gtk:gesture}
+  @see-class{gdk:device}"
   (gesture (g:object gesture)))
 
 (export 'gesture-device)
@@ -362,7 +366,7 @@ lambda (gesture sequence)    :run-last
 
 (cffi:defcfun ("gtk_gesture_is_active" gesture-is-active) :boolean
  #+liber-documentation
- "@version{2024-07-27}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @return{@em{True} if @arg{gesture} is active.}
   @begin{short}
@@ -381,7 +385,7 @@ lambda (gesture sequence)    :run-last
 
 (cffi:defcfun ("gtk_gesture_is_recognized" gesture-is-recognized) :boolean
  #+liber-documentation
- "@version{2024-07-27}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @return{@em{True} if @arg{gesture} is recognized.}
   @begin{short}
@@ -400,6 +404,9 @@ lambda (gesture sequence)    :run-last
 ;;; ----------------------------------------------------------------------------
 
 (defun (setf gesture-sequence-state) (value gesture sequence)
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "(SETF GTK:GESTURE-SEQUENCE-STATE) is deprecated since 4.10"))
   (when (cffi:foreign-funcall "gtk_gesture_set_sequence_state"
                               (g:object gesture) gesture
                               (g:boxed gdk:event-sequence) sequence
@@ -410,14 +417,14 @@ lambda (gesture sequence)    :run-last
 (cffi:defcfun ("gtk_gesture_get_sequence_state" gesture-sequence-state)
     event-sequence-state
  #+liber-documentation
- "@version{#2025-07-27}
+ "@version{#2026-09-21}
   @syntax{(gtk:gesture-sequence-state gesture sequence) => state}
   @syntax{(setf (gtk:gesture-sequence-state gesture sequence) state)}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[sequence]{a @class{gdk:event-sequence} instance}
   @argument[state]{a @sym{gtk:event-sequence-state} value}
   @begin{short}
-    Gets or sets the sequence state, as seen by the gesture.
+    Gets or sets the event sequence state, as seen by the gesture.
   @end{short}
   @begin[Warning]{dictionary}
     The @setf{gtk:gesture-sequence-state} function is deprecated since 4.10.
@@ -437,20 +444,22 @@ lambda (gesture sequence)    :run-last
 
 (cffi:defcfun ("gtk_gesture_set_state" gesture-set-state) :boolean
  #+liber-documentation
- "@version{#2025-07-24}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[state]{a @sym{gtk:event-sequence-state} value}
   @begin{return}
-    @em{True} if the state of at least one sequence was changed successfully.
+    @em{True} if the state of at least one event sequence was changed
+    successfully.
   @end{return}
   @begin{short}
-    Sets the state of all sequences that the gesture is currently interacting
-    with.
+    Sets the state of all event sequences that the gesture is currently
+    interacting with.
   @end{short}
-  Sequences start in @code{:none} state, and whenever they change state, they
-  can never go back to that state. Likewise, sequences in @code{:denied} state
-  cannot turn back to a not denied state. With these rules, the lifetime of an
-  event sequence is constrained to the next four:
+  Event sequences start in @val[gdk:event-sequence-state]{:none} state, and
+  whenever they change state, they can never go back to that state. Likewise,
+  event sequences in @val[gdk:event-sequence-state]{:denied} state cannot turn
+  back to a not denied state. With these rules, the lifetime of an event
+  sequence is constrained to the next four:
   @begin{itemize}
     @item{None}
     @item{None → Denied}
@@ -459,7 +468,8 @@ lambda (gesture sequence)    :run-last
   @end{itemize}
   Note: Due to event handling ordering, it may be unsafe to set the state on
   another gesture within a @sig[gtk:gesture]{begin} signal handler, as the
-  callback might be executed before the other gesture knows about the sequence.
+  callback might be executed before the other gesture knows about the event
+  sequence.
   A safe way to perform this could be:
   @begin{pre}
 static void
@@ -485,8 +495,8 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 @}
   @end{pre}
   If both gestures are in the same group, just set the state on the gesture
-  emitting the event, the sequence will be already be initialized to the
-  group's global state when the second gesture processes the event.
+  emitting the event, the event sequence will be already be initialized to the
+  global state of the group when the second gesture processes the event.
   @see-class{gtk:gesture}
   @see-symbol{gtk:event-sequence-state}"
   (gesture (g:object gesture))
@@ -501,12 +511,12 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 (cffi:defcfun ("gtk_gesture_get_sequences" gesture-sequences)
     (g:list-t (g:boxed gdk:event-sequence))
  #+liber-documentation
- "@version{2024-07-27}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @return{The list of @class{gdk:event-sequence} instances.}
   @begin{short}
-    Returns the list of @class{gdk:event-sequence} instances currently being
-    interpreted by @arg{gesture}.
+    Returns the list of event sequences currently being interpreted by
+    @arg{gesture}.
   @end{short}
   @see-class{gtk:gesture}
   @see-class{gdk:event-sequence}"
@@ -520,7 +530,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (cffi:defcfun ("gtk_gesture_handles_sequence" gesture-handles-sequence) :boolean
  #+liber-documentation
- "@version{#2025-07-26}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[sequence]{a @class{gdk:event-sequence} instance, or @code{nil}}
   @begin{return}
@@ -544,12 +554,11 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 (cffi:defcfun ("gtk_gesture_get_last_updated_sequence"
                gesture-last-updated-sequence) (g:boxed gdk:event-sequence)
  #+liber-documentation
- "@version{#2024-07-27}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @return{The last updated @class{gdk:event-sequence} instance.}
   @begin{short}
-    Returns the @class{gdk:event-sequence} instance that was last updated on
-    @arg{gesture}.
+    Returns the event sequence that was last updated on @arg{gesture}.
   @end{short}
   @see-class{gtk:gesture}
   @see-class{gdk:event-sequence}"
@@ -563,15 +572,16 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (cffi:defcfun ("gtk_gesture_get_last_event" gesture-last-event) gdk:event
  #+liber-documentation
- "@version{#2024-07-27}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[sequence]{a @class{gdk:event-sequence} instance}
   @return{The last @class{gdk:event} instance from @arg{sequence}.}
   @begin{short}
     Returns the last event that was processed for @arg{sequence}.
   @end{short}
-  Note that the returned pointer is only valid as long as the sequence is still
-  interpreted by the gesture. If in doubt, you should make a copy of the event.
+  Note that the returned pointer is only valid as long as the event sequence is
+  still interpreted by the gesture. If in doubt, you should make a copy of the
+  event.
   @see-class{gtk:gesture}
   @see-class{gdk:event}
   @see-class{gdk:event-sequence}"
@@ -592,17 +602,17 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (defun gesture-point (gesture sequence)
  #+liber-documentation
- "@version{#2025-07-26}
+ "@version{#2026-09-21}
   @syntax{(gtk:gesture-point gesture sequence) => x, y}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[sequence]{a @class{gdk:event-sequence} instance, or @code{nil}
     for pointer events}
-  @argument[x]{a double float for the x axis of the sequence coordinates}
-  @argument[y]{a double float for the y axis of the sequence coordinates}
+  @argument[x]{a double float for the x axis of the event sequence coordinates}
+  @argument[y]{a double float for the y axis of the event sequence coordinates}
   @begin{short}
     If @arg{sequence} is currently being interpreted by @arg{gesture}, this
-    function returns x and y with the last coordinates stored for that event
-    sequence.
+    function returns @arg{x} and @arg{y} with the last coordinates stored for
+    that event sequence.
   @end{short}
   The coordinates are always relative to the widget allocation.
   @see-class{gtk:gesture}
@@ -624,7 +634,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (defun gesture-bounding-box (gesture)
  #+liber-documentation
- "@version{#2025-08-04}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @begin{return}
     The @class{gdk:rectangle} instance for the bounding box containing all
@@ -635,11 +645,12 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
     function returns the bounding box containing all active touches.
   @end{short}
   Otherwise, @em{false} will be returned.
-
-  Note: This function will yield unexpected results on touchpad gestures. Since
-  there is no correlation between physical and pixel distances, these will look
-  as if constrained in an infinitely small area, rect width and height will thus
-  be 0 regardless of the number of touchpoints.
+  @begin[Notes]{dictionary}
+    This function will yield unexpected results on touchpad gestures. Since
+    there is no correlation between physical and pixel distances, these will
+    look as if constrained in an infinitely small area, the width and height of
+    the rectangle will thus be 0 regardless of the number of touch points.
+  @end{dictionary}
   @see-class{gtk:gesture}
   @see-class{gdk:rectangle}"
   (let ((rect (gdk:rectangle-new)))
@@ -660,7 +671,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (defun gesture-bounding-box-center (gesture)
  #+liber-documentation
- "@version{#2025-07-26}
+ "@version{#2026-09-21}
   @syntax{(gtk:gesture-bounding-box-center gesture) => x, y}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[x]{a double float for the x coordinate of the bounding box center}
@@ -685,7 +696,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (cffi:defcfun ("gtk_gesture_group" gesture-group) :void
  #+liber-documentation
- "@version{#2024-07-27}
+ "@version{#2026-09-21}
   @argument[group]{a @class{gtk:gesture} object to group @arg{gesture} with}
   @argument[gesture]{a @class{gtk:gesture} object}
   @begin{short}
@@ -699,10 +710,11 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
   @fun{gtk:gesture-sequence-state} function, on one will transfer the same value
   to the others.
 
-  Groups also perform an  \"implicit grabbing\" of sequences, if a
-  @class{gdk:event-sequence} instance is set to @code{:claimed} on one group,
+  Groups also perform an  \"implicit grabbing\" of sequences, if a event
+  sequence is set to @val[gtk:event-sequence-state]{:claimed} on one group,
   every other gesture group attached to the same @class{gtk:widget} object will
-  switch the state for that sequence to @code{:denied}.
+  switch the state for that event sequence to
+  @val[gtk:event-sequence-state]{:denied}.
   @see-class{gtk:gesture}
   @see-class{gdk:event-sequence}
   @see-class{gtk:widget}
@@ -718,7 +730,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (cffi:defcfun ("gtk_gesture_ungroup" gesture-ungroup) :void
  #+liber-documentation
- "@version{#2024-07-27}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @short{Separates @arg{gesture} into an isolated group.}
   @see-class{gtk:gesture}"
@@ -733,7 +745,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 (cffi:defcfun ("gtk_gesture_get_group" gesture-get-group)
     (g:list-t (g:object gesture))
  #+liber-documentation
- "@version{#2025-07-26}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @begin{return}
     The list of all @class{gtk:gesture} objects in the group of @arg{gesture}.
@@ -750,7 +762,7 @@ second_gesture_begin_cb (GtkGesture       *second_gesture,
 
 (cffi:defcfun ("gtk_gesture_is_grouped_with" gesture-is-grouped-with) :boolean
  #+liber-documentation
- "@version{#2024-07-27}
+ "@version{#2026-09-21}
   @argument[gesture]{a @class{gtk:gesture} object}
   @argument[other]{another @class{gtk:gesture} object}
   @return{The boolean whether the gestures are grouped.}

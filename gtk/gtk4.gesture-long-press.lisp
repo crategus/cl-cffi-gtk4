@@ -79,13 +79,13 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-long-press 'type)
- "@version{2025-10-19}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-long-press} object is a gesture for long presses.
   @end{short}
   This gesture is also known as \"Press and Hold\".
 
-  When the timeout is exceeded, the gesture is triggering the
+  When the timeout is exceeded, the long press gesture is triggering the
   @sig[gtk:gesture-long-press]{pressed} signal. If the touchpoint is lifted
   before the timeout passes, or if it drifts too far of the initial press point,
   the @sig[gtk:gesture-long-press]{cancelled} signal will be emitted. How long
@@ -143,7 +143,7 @@ lambda (gesture x y)    :run-last
 (setf (liber:alias-for-function 'gesture-long-press-delay-factor)
       "Accessor"
       (documentation 'gesture-long-press-delay-factor 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-long-press-delay-factor object) => factor}
   @syntax{(setf (gtk:gesture-long-press-delay-factor object) factor)}
   @argument[object]{a @class{gtk:gesture-long-press} object}
@@ -163,7 +163,7 @@ lambda (gesture x y)    :run-last
 
 (defun gesture-long-press-new ()
  #+liber-documentation
- "@version{2024-02-19}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-long-press} object.}
   @begin{short}
     Returns a newly created gesture that recognizes long presses.

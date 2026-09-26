@@ -67,7 +67,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-rotate 'type)
- "@version{2025-07-24}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-rotate} class is a @class{gtk:gesture} implementation
     for 2-finger rotations.
@@ -101,7 +101,7 @@ lambda (gesture angle delta)    :run-first
 
 (defun gesture-rotate-new ()
  #+liber-documentation
- "@version{2024-02-19}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-rotate} object.}
   @begin{short}
     Returns a newly created gesture that recognizes 2-touch rotation gestures.
@@ -118,14 +118,14 @@ lambda (gesture angle delta)    :run-first
 (cffi:defcfun ("gtk_gesture_rotate_get_angle_delta" gesture-rotate-angle-delta)
     :double
  #+liber-documentation
- "@version{2025-07-24}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-rotate} object}
   @return{The double float for the angle delta in radians.}
   @begin{short}
-    If the gesture is active, this function returns the angle difference in
-    radians since the gesture was first recognized.
+    If the rotate gesture is active, this function returns the angle difference
+    in radians since the gesture was first recognized.
   @end{short}
-  If gesture is not active, 0.0d0 is returned.
+  If the rotate gesture is not active, @code{0.0d0} is returned.
   @see-class{gtk:gesture-rotate}"
   (gesture (g:object gesture-rotate)))
 

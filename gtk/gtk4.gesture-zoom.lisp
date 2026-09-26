@@ -67,7 +67,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-zoom 'type)
- "@version{2025-07-23}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-zoom} class is a @class{gtk:gesture} implementation
     for 2-finger pinch/zoom gestures.
@@ -101,7 +101,7 @@ lambda (gesture scale)    :run-first
 
 (defun gesture-zoom-new ()
  #+liber-documentation
- "@version{2024-07-27}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-zoom} object.}
   @begin{short}
     Returns a newly created gesture that recognizes pinch/zoom gestures.
@@ -118,14 +118,15 @@ lambda (gesture scale)    :run-first
 (cffi:defcfun ("gtk_gesture_zoom_get_scale_delta" gesture-zoom-scale-delta)
     :double
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @argument[widget]{a @class{gtk:gesture-zoom} object}
   @return{The double float for the scale delta.}
   @begin{short}
-    If the gesture is active, this function returns the zooming difference since
-    the gesture was recognized, hence the starting point is considered 1:1.
+    If the zoom gesture is active, this function returns the zooming difference
+    since the zoom gesture was recognized, hence the starting point is
+    considered 1:1.
   @end{short}
-  If the gesture is not active, 1.0d0 is returned.
+  If the zoom gesture is not active, @code{1.0d0} is returned.
   @see-class{gtk:gesture-zoom}"
   (gesture (g:object gesture-zoom)))
 

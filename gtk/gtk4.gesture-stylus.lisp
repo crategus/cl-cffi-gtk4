@@ -86,7 +86,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-stylus 'type)
- "@version{2025-07-19}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-stylus} class is a @class{gtk:gesture} implementation
     specific to stylus input.
@@ -161,15 +161,15 @@ lambda (gesture x y)    :run-last
 (setf (liber:alias-for-function 'gesture-stylus-stylus-only)
       "Accessor"
       (documentation 'gesture-stylus-stylus-only 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-stylus-only object) => setting}
   @syntax{(setf (gtk:gesture-stylus-only object) setting)}
   @argument[object]{a @class{gtk:gesture-stylus} object}
-  @argument[setting]{a boolean whether the gesture is used exclusivly for
-    stylus events}
+  @argument[setting]{a boolean whether the stylus gesture is used exclusivly
+    for stylus events}
   @begin{short}
     The accessor for the @slot[gtk:gesture-stylus]{stylus-only} slot gets or
-    sets whether the gesture handle events from stylus input devices.
+    sets whether the stylus gesture handle events from stylus input devices.
   @end{short}
   Otherwise it will handle events from any pointing device.
 
@@ -182,7 +182,7 @@ lambda (gesture x y)    :run-last
 
 (defun gesture-stylus-new ()
  #+liber-documentation
- "@version{2024-02-21}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-stylus} object.}
   @begin{short}
     Creates a new stylus gesture.
@@ -203,7 +203,7 @@ lambda (gesture x y)    :run-last
 
 (defun gesture-stylus-axis (gesture axis)
  #+liber-documentation
- "@version{2025-07-24}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-stylus} object}
   @argument[axis]{a @sym{gdk:axis-use} value for the requested device axis}
   @return{The double float for the current value for the axis.}
@@ -257,7 +257,7 @@ lambda (gesture x y)    :run-last
 
 (defun gesture-stylus-backlog (gesture)
  #+liber-documentation
- "@version{2026-02-21}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-stylus} instance}
   @begin{return}
     The list of @class{gdk:time-coord} instances for the coordinates and times
@@ -295,11 +295,11 @@ lambda (gesture x y)    :run-last
 (cffi:defcfun ("gtk_gesture_stylus_get_device_tool" gesture-stylus-device-tool)
     (g:object gdk:device-tool)
  #+liber-documentation
- "@version{2025-07-24}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-stylus} object}
   @return{The current @class{gdk:device-tool} object.}
   @begin{short}
-    Returns the device tool currently driving input through this gesture.
+    Returns the device tool currently driving input through this stylus gesture.
   @end{short}
   This function must be called from either the @sig[gtk:gesture-stylus]{down},
   @sig[gtk:gesture-stylus]{motion}, @sig[gtk:gesture-stylus]{up} or

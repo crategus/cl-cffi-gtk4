@@ -72,14 +72,14 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-drag 'type)
- "@version{2025-07-12}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-drag} class is a @class{gtk:gesture} implementation
     that recognizes drag operations.
   @end{short}
   The drag operation itself can be tracked throught the
   @sig[gtk:gesture-drag]{drag-begin}, @sig[gtk:gesture-drag]{drag-update} and
-  @val[gtk:gesture-drag]{drag-end} signals, or the relevant coordinates be
+  @sig[gtk:gesture-drag]{drag-end} signals, or the relevant coordinates be
   extracted through the @fun{gtk:gesture-drag-offset} and
   @fun{gtk:gesture-drag-start-point} functions.
   @begin[Signal Details]{dictionary}
@@ -136,7 +136,7 @@ lambda (gesture xoffset yoffset)    :run-last
 
 (defun gesture-drag-new ()
  #+liber-documentation
- "@version{2024-04-29}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-drag} object.}
   @short{Returns a newly created gesture that recognizes drags.}
   @see-class{gtk:gesture-drag}"
@@ -156,7 +156,7 @@ lambda (gesture xoffset yoffset)    :run-last
 
 (defun gesture-drag-start-point (gesture)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-drag-start-point gesture) => x, y}
   @argument[gesture]{a @class{gtk:gesture-drag} object}
   @argument[x]{a double float for the x coordinate of the drag start point}
@@ -184,13 +184,13 @@ lambda (gesture xoffset yoffset)    :run-last
 
 (defun gesture-drag-offset (gesture)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-drag-offset gesture) => x, y}
   @argument[gesture]{a @class{gtk:gesture-drag} object}
   @argument[x]{a double float for the x offset of the current point}
   @argument[y]{a double float for the y offset of the current point}
   @begin{short}
-    If the gesture is active, this function returns the coordinates of the
+    If the drag gesture is active, this function returns the coordinates of the
     current point, as an offset to the starting drag point, otherwise @code{nil}
     is returned.
   @end{short}

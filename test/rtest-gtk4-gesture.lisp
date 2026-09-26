@@ -28,13 +28,13 @@
   (is (equal '("none" "claimed" "denied")
              (glib-test:list-enum-item-nicks "GtkEventSequenceState")))
   ;; Check enum definition
-  (is (equal '(GOBJECT:DEFINE-GENUM "GtkEventSequenceState"
-                                    GTK:EVENT-SEQUENCE-STATE
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_event_sequence_state_get_type")
-                       (:NONE 0)
-                       (:CLAIMED 1)
-                       (:DENIED 2))
+  (is (equal '(GOBJECT:DEFINE-GENUM "GtkEventSequenceState" GTK:EVENT-SEQUENCE-STATE
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gtk_event_sequence_state_get_type")
+                                    (:NONE 0)
+                                    (:CLAIMED 1)
+                                    (:DENIED 2))
              (gobject:get-gtype-definition "GtkEventSequenceState"))))
 
 ;;;     GtkGesture
@@ -65,11 +65,11 @@
              (glib-test:list-signals "GtkGesture")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkGesture" GTK:GESTURE
-                       (:SUPERCLASS GTK:EVENT-CONTROLLER
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_gesture_get_type")
-                       ((N-POINTS GESTURE-N-POINTS "n-points" "guint" T NIL)))
+                      (:SUPERCLASS GTK:EVENT-CONTROLLER
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_gesture_get_type")
+                      ((N-POINTS GESTURE-N-POINTS "n-points" "guint" T NIL)))
              (gobject:get-gtype-definition "GtkGesture"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -211,4 +211,4 @@
 ;;;     gtk_gesture_get_group
 ;;;     gtk_gesture_is_grouped_with
 
-;; 2024-9-20
+;; 2026-09-09

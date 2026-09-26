@@ -81,7 +81,7 @@
 (setf (liber:alias-for-symbol 'pan-direction)
       "GEnum"
       (liber:symbol-documentation 'pan-direction)
- "@version{2025-06-29}
+ "@version{2026-09-21}
   @begin{declaration}
 (gobject:define-genum \"GtkPanDirection\" pan-direction
   (:export t
@@ -119,7 +119,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-pan 'type)
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-pan} class is a @class{gtk:gesture} implementation
     for pan gestures.
@@ -173,7 +173,7 @@ lambda (gesture direction offset)    :run-last
 (setf (liber:alias-for-function 'gesture-pan-orientation)
       "Accessor"
       (documentation 'gesture-pan-orientation 'function)
- "@version{2026-08-17}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-pan-orientation object) => orientation}
   @syntax{(setf (gtk:gesture-pan-orientation object) orientation)}
   @argument[object]{a @class{gtk:gesture} object}
@@ -193,7 +193,7 @@ lambda (gesture direction offset)    :run-last
 
 (defun gesture-pan-new (orientation)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @argument[orientation]{a @sym{gtk:orientation} value}
   @return{The newly created @class{gtk:gesture-pan} object.}
   @begin{short}

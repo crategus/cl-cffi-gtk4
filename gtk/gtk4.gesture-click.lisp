@@ -70,7 +70,7 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-click 'type)
- "@version{2025-07-24}
+ "@version{2029-09-21}
   @begin{short}
     The @class{gtk:gesture-click} class is a @class{gtk:gesture} implementation
     for clicks.
@@ -158,7 +158,7 @@ lambda (gesture x y button sequence)    :run-last
 
 (defun gesture-click-new ()
  #+liber-documentation
- "@version{2025-02-22}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-click} object.}
   @begin{short}
     Returns a newly created gesture that recognizes single and multiple presses.

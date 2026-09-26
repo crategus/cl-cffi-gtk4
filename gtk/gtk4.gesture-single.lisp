@@ -92,21 +92,21 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-single 'type)
- "@version{2025-09-25}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-single} class is a @class{gtk:gesture} implementation
     optimized for single-touch and mouse gestures.
   @end{short}
   Under interaction, these gestures stick to the first interacting sequence,
   which is accessible through the @fun{gtk:gesture-single-current-sequence}
-  function while the gesture is being interacted with.
+  function while the single gesture is being interacted with.
 
-  By default gestures react to both the button primary and touch events. The
-  @fun{gtk:gesture-single-touch-only} function can be used to change the touch
-  behavior. Callers may also specify a different mouse button number to
+  By default single gestures react to both the button primary and touch events.
+  The @fun{gtk:gesture-single-touch-only} function can be used to change the
+  touch behavior. Callers may also specify a different mouse button number to
   interact with through the @fun{gtk:gesture-single-button} function, or react
-  to any mouse button by setting 0. While the gesture is active, the button
-  being currently pressed can be known through the
+  to any mouse button by setting 0. While the single gesture is active, the
+  button being currently pressed can be known through the
   @fun{gtk:gesture-single-current-button} function.
   @see-slot{gtk:gesture-single-button}
   @see-slot{gtk:gesture-single-exclusive}
@@ -129,7 +129,7 @@
 (setf (liber:alias-for-function 'gesture-single-button)
       "Accessor"
       (documentation 'gesture-single-button 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-single-button object) => button}
   @syntax{(setf (gtk:gesture-single-button object) button)}
   @argument[object]{a @class{gtk:gesture-single} object}
@@ -137,11 +137,11 @@
     or 0 for any button}
   @begin{short}
     The accessor for the @slot[gtk:gesture-single]{button} slot gets or sets
-    the button number the gesture listens to.
+    the button number the single gesture listens to.
   @end{short}
-  If 0 the gesture listen for any button. If non-0, every button press from a
-  different button number will be ignored. Touch events implicitly match with
-  button 1.
+  If 0 the single gesture listen for any button. If non-0, every button press
+  from a different button number will be ignored. Touch events implicitly match
+  with button 1.
   @see-class{gtk:gesture-single}")
 
 ;;; --- gtk:gesture-single-exclusive -------------------------------------------
@@ -157,18 +157,18 @@
 (setf (liber:alias-for-function 'gesture-single-exclusive)
       "Accessor"
       (documentation 'gesture-single-exclusive 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-single-exclusive object) => exclusive}
   @syntax{(setf (gtk:gesture-single-exclusive object) exclusive)}
   @argument[object]{a @class{gtk:gesture-single} object}
   @argument[exclusive]{@em{true} to make the gesture exclusive}
   @begin{short}
     The accessor for the @slot[gtk:gesture-single]{exclusive} slot gets or sets
-    whether the gesture is exclusive.
+    whether the single gesture is exclusive.
   @end{short}
-  An exclusive gesture will only handle pointer and \"pointer emulated\" touch
-  events, so at any given time, there is only one sequence able to interact
-  with those.
+  An exclusive single gesture will only handle pointer and \"pointer emulated\"
+  touch events, so at any given time, there is only one sequence able to
+  interact with those.
   @see-class{gtk:gesture-single}")
 
 ;;; --- gtk:gesture-single-touch-only ------------------------------------------
@@ -183,17 +183,18 @@
 (setf (liber:alias-for-function 'gesture-single-touch-only)
       "Accessor"
       (documentation 'gesture-single-touch-only 'function)
- "@version{2026-08-30}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-single-touch-only object) => touch-only}
   @syntax{(setf (gtk:gesture-single-touch-only object) touch-only)}
   @argument[object]{a @class{gtk:gesture-single} object}
-  @argument[touch-only]{a boolean whether gesture handles only touch events}
+  @argument[touch-only]{a boolean whether @arg{gesture} handles only touch
+    events}
   @begin{short}
     The accessor for the @slot[gtk:gesture-single]{touch-only} slot gets or
-    sets whether the gesture handles only touch events.
+    sets whether the singe gesture handles only touch events.
   @end{short}
-  If the @arg{touch-only} argument is @em{true}, the gesture will only handle
-  events of type @val[gdk:event-type]{:touch-begin},
+  If the @arg{touch-only} argument is @em{true}, the single gesture will only
+  handle events of type @val[gdk:event-type]{:touch-begin},
   @val[gdk:event-type]{:touch-update} or @val[gdk:event-type]{:touch-end}.
   If @em{false}, mouse events will be handled too.
   @see-class{gtk:gesture-single}")
@@ -205,7 +206,7 @@
 (cffi:defcfun ("gtk_gesture_single_get_current_button"
                gesture-single-current-button) :uint
  #+liber-documentation
- "@version{2025-07-27}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-single} object}
   @return{The unsigned integer for the current button number.}
   @begin{short}
@@ -224,11 +225,11 @@
 (cffi:defcfun ("gtk_gesture_single_get_current_sequence"
                gesture-single-current-sequence) (g:boxed gdk:event-sequence)
  #+liber-documentation
- "@version{2024-02-19}
+ "@version{2026-09-21}
   @argument[gesture]{a @class{gtk:gesture-single} object}
   @return{The current @class{gdk:event-sequence} instance.}
   @begin{short}
-    Returns the event sequence currently interacting with the gesture.
+    Returns the event sequence currently interacting with the single gesture.
   @end{short}
   This is only meaningful if the @fun{gtk:gesture-is-active} function returns
   @em{true}.

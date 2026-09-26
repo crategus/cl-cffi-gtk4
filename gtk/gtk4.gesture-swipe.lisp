@@ -68,19 +68,19 @@
 
 #+liber-documentation
 (setf (documentation 'gesture-swipe 'type)
- "@version{2025-07-19}
+ "@version{2026-09-21}
   @begin{short}
     The @class{gtk:gesture-swipe} class is a @class{gtk:gesture} implementation
     for swipe gestures.
   @end{short}
-  After a press/move/.../move/release sequence happens, the @code{\"swipe\"}
-  signal will be emitted, providing the velocity and directionality of the
-  sequence at the time it was lifted.
+  After a press/move/.../move/release sequence happens, the
+  @sig[gtk:gesture-swipe]{swipe} signal will be emitted, providing the velocity
+  and directionality of the sequence at the time it was lifted.
 
   If the velocity is desired in intermediate points, the
-  @fun{gtk:gesture-swipe-velocity} function can be called in a @code{\"update\"}
-  signal handler for the @class{gdk:frame-clock} object. All velocities are
-  reported in pixels/sec units.
+  @fun{gtk:gesture-swipe-velocity} function can be called in a
+  @sig[gdk:frame-clock]{update} signal handler for the @class{gdk:frame-clock}
+  object. All velocities are reported in pixels/sec units.
   @begin[Signal Details]{dictionary}
     @begin[gesture-swipe::swipe]{signal}
       @begin{pre}
@@ -94,8 +94,8 @@ lambda (gesture xvel yvel)    :run-last
         @entry[yvel]{The double float for the velocity in the y axis,
           in pixels/sec.}
     @end{simple-table}
-    The signal is emitted when the recognized gesture is finished, velocity
-    and direction are a product of previously recorded events.
+    The signal is emitted when the recognized swipe gesture is finished,
+    velocity and direction are a product of previously recorded events.
     @end{signal}
   @end{dictionary}
   @see-constructor{gtk:gesture-swipe-new}
@@ -109,7 +109,7 @@ lambda (gesture xvel yvel)    :run-last
 
 (defun gesture-swipe-new ()
  #+liber-documentation
- "@version{2024-02-19}
+ "@version{2026-09-21}
   @return{The newly created @class{gtk:gesture-swipe} object.}
   @begin{short}
     Returns a newly created gesture that recognizes swipes.
@@ -131,14 +131,15 @@ lambda (gesture xvel yvel)    :run-last
 
 (defun gesture-swipe-velocity (gesture)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-09-21}
   @syntax{(gtk:gesture-swipe-velocity gesture) => xvel, yvel}
   @argument[gesture]{a @class{gtk:gesture-swipe} object}
   @argument[xvel]{a double float for the velocity in the x axis, in pixels/sec}
   @argument[yvel]{a double float for the velocity in the y axis, in pixels/sec}
   @begin{short}
-    If the gesture is recognized, this function returns the recorded velocity,
-    as per the last event(s) processed, otherwise @code{nil} is returned.
+    If the swipe gesture is recognized, this function returns the recorded
+    velocity, as per the last event(s) processed, otherwise @code{nil} is
+    returned.
   @end{short}
   @see-class{gtk:gesture-swipe}"
   (cffi:with-foreign-objects ((xvel :double) (yvel :double))
