@@ -84,7 +84,7 @@
 
 #+liber-documentation
 (setf (documentation 'shortcut 'type)
- "@version{2025-09-27}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:shortcut} object is the low level object used for managing
     keyboard shortcuts.
@@ -94,7 +94,7 @@
   widget via the @class{gtk:shortcut-action} object.
 
   The actual work is usually done via the @class{gtk:shortcut-controller}
-  object, which decides if and when to activate a shortcut. Using that
+  object, which decides if and when to activate a shortcut. Using that event
   controller directly however is rarely necessary as various higher level
   convenience APIs exist on @class{gtk:widget} objects that make it easier to
   use shortcuts in GTK.

@@ -88,7 +88,7 @@
 (setf (liber:alias-for-symbol 'shortcut-scope)
       "GEnum"
       (liber:symbol-documentation 'shortcut-scope)
- "@version{2026-01-11}
+ "@version{2026-09-12}
   @begin{declaration}
 (gobject:define-genum \"GtkShortcutScope\" shortcut-scope
   (:export t
@@ -99,8 +99,8 @@
   @end{declaration}
   @begin{values}
     @begin[code]{simple-table}
-      @entry[:local]{Shortcuts are handled inside the widget the controller
-        belongs to.}
+      @entry[:local]{Shortcuts are handled inside the widget the event
+        controller belongs to.}
       @entry[:managed]{Shortcuts are handled by the first ancestor that is a
         @class{gtk:shortcut-manager} object.}
       @entry[:global]{Shortcuts are handled by the root widget.}
@@ -144,14 +144,14 @@
 
 #+liber-documentation
 (setf (documentation 'shortcut-controller 'type)
- "@version{2026-01-11}
+ "@version{2026-09-12}
   @begin{short}
     The @class{gtk:shortcut-controller} class is an event controller that
     manages shortcuts.
   @end{short}
-  Most common shortcuts are using this controller implicitly, for example, by
-  adding a mnemonic underline to a @class{gtk:label} widget, or by installing a
-  key binding using the @fun{gtk:widget-class-add-binding} function, or by
+  Most common shortcuts are using this event controller implicitly, for example,
+  by adding a mnemonic underline to a @class{gtk:label} widget, or by installing
+  a key binding using the @code{gtk_widget_class_add_binding()} function, or by
   adding accelerators to global actions using the
   @fun{gtk:application-accels-for-action} function. But it is possible to
   create your own shortcut controller, and add shortcuts to it.
@@ -210,7 +210,7 @@
 (setf (liber:alias-for-function 'shortcut-controller-item-type)
       "Accessor"
       (documentation 'shortcut-controller-item-type 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:shortcut-controller-item-type object) => gtype}
   @argument[object]{a @class{gtk:shortcut-controller} object}
   @argument[gtype]{a @class{g:type-t} item type ID}
@@ -237,7 +237,7 @@
 (setf (liber:alias-for-function 'shortcut-controller-mnemonic-modifiers)
       "Accessor"
       (documentation 'shortcut-controller-mnemonic-modifiers 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:shortcut-controller-mnemonic-modifiers object) => modifiers}
   @syntax{(setf (gtk:shortcut-controller-mnemonic-modifiers object) modifiers)}
   @argument[object]{a @class{gtk:shortcut-controller} object}
@@ -273,7 +273,7 @@
 (setf (liber:alias-for-function 'shortcut-controller-model)
       "Accessor"
       (documentation 'shortcut-controller-model 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:shortcut-controller-model object) => model}
   @argument[object]{a @class{gtk:shortcut-controller} object}
   @argument[model]{a @class{g:list-model} object}
@@ -299,7 +299,7 @@
 (setf (liber:alias-for-function 'shortcut-controller-n-items)
       "Accessor"
       (documentation 'shortcut-controller-n-items 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:shortcut-controller-n-items object) => n-items}
   @argument[object]{a @class{gtk:shortcut-controller} object}
   @argument[n-items]{an unsigned integer for the number of items in the list
@@ -325,14 +325,14 @@
 (setf (liber:alias-for-function 'shortcut-controller-scope)
       "Accessor"
       (documentation 'shortcut-controller-scope 'function)
- "@version{2026-08-30}
+ "@version{2026-09-12}
   @syntax{(gtk:shortcut-controller-scope object) => scope}
   @syntax{(setf (gtk:shortcut-controller-scope object) scope)}
   @argument[object]{a @class{gtk:shortcut-controller} object}
   @argument[scope]{a @sym{gtk:shortcut-scope} value}
   @begin{short}
     The accessor for the @slot[gtk:shortcut-controller]{scope} slot gets or
-    sets the scope for when the controller activates its shortcuts.
+    sets the scope for when the shortcut controller activates its shortcuts.
   @end{short}
   The scope allows shortcuts to be activated outside of the normal event
   propagation. In particular, it allows installing global keyboard shortcuts
@@ -351,7 +351,7 @@
 
 (defun shortcut-controller-new ()
  #+liber-documentation
- "@version{2026-01-11}
+ "@version{2026-09-12}
   @return{The newly created @class{gtk:shortcut-controller} object.}
   @short{Creates a new shortcut controller.}
   @see-class{gtk:shortcut-controller}
@@ -368,14 +368,14 @@
 
 (defun shortcut-controller-new-for-model (model)
   #+liber-documentation
-  "@version{2026-01-11}
+  "@version{2026-09-12}
   @argument[model]{a @class{g:list-model} object containing shortcuts}
   @return{The newly created @class{gtk:shortcut-controller} object.}
   @begin{short}
     Creates a new shortcut controller that takes its shortcuts from the given
     list model.
   @end{short}
-  A controller created by this function does not let you add or remove
+  A shortcut controller created by this function does not let you add or remove
   individual shortcuts using the shortcut controller API, but you can change
   the contents of the model.
   @see-class{gtk:shortcut-controller}
@@ -396,13 +396,14 @@
 
 (defun shortcut-controller-add-shortcut (controller shortcut)
  #+liber-documentation
- "@version{2026-01-11}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:shortcut-controller} object}
   @argument[shortcut]{a @class{gtk:shortcut} object to add}
   @begin{short}
     Adds a shortcut to the list of shortcuts handled by @arg{controller}.
   @end{short}
-  If this controller uses an external shortcut list, this function does nothing.
+  If this shortcut controller uses an external shortcut list, this function
+  does nothing.
   @see-class{gtk:shortcut-controller}
   @see-class{gtk:shortcut}
   @see-function{gtk:shortcut-controller-remove-shortcut}"
@@ -417,14 +418,14 @@
 (cffi:defcfun ("gtk_shortcut_controller_remove_shortcut"
                shortcut-controller-remove-shortcut) :void
  #+liber-documentation
- "@version{2026-01-11}
+ "@version{2026-09-12}
   @argument[controller]{a @class{gtk:shortcut-controller} object}
   @argument[shortcut]{a @class{gtk:shortcut} object to remove}
   @begin{short}
     Removes a shortcut from the list of shortcuts handled by @arg{controller}.
   @end{short}
-  If @arg{shortcut} had not been added to @arg{controller} or this controller
-  uses an external shortcut list, this function does nothing.
+  If @arg{shortcut} had not been added to @arg{controller} or this shortcut
+  controller uses an external shortcut list, this function does nothing.
   @see-class{gtk:shortcut-controller}
   @see-class{gtk:shortcut}
   @see-function{gtk:shortcut-controller-add-shortcut}"
