@@ -75,6 +75,8 @@
 ;;;     gtk_closure_expression_new
 ;;;     gtk_cclosure_expression_new
 ;;;
+;;;     gtk_param_spec_expression
+;;;
 ;;;     gtk_try_expression_new                              Since 4.22
 ;;;
 ;;;     gtk_value_set_expression
@@ -964,9 +966,21 @@ this->item->name
 ;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_param_spec_expression ()
+;;; gtk_param_spec_expression
 ;;;
 ;;; Creates a new GParamSpec instance for a property holding a GtkExpression.
 ;;; ----------------------------------------------------------------------------
+
+(cffi:defcfun ("gtk_param_spec_expression" param-spec-expression)
+    (:pointer (:struct g:param-spec))
+  (name :string)
+  (nick :string)
+  (blurb :string)
+  (flags g:param-flags))
+
+;; Extend subclassing for property of type GtkExpression
+(defmethod gobject::param-spec-for-gtype
+           ((gtype (eql (glib:gtype "GtkExpression"))) gname flags)
+  (param-spec-expression gname gname gname flags))
 
 ;;; --- End of file gtk4.expression.lisp ---------------------------------------
