@@ -1,9 +1,12 @@
 ;;;; Text Entry Completion
 ;;;;
-;;;; <tt>GtkEntryCompletion</tt> provides a mechanism for adding support for
-;;;; completion in <tt>GtkEntry</tt>.
+;;;; The <tt>GtkEntryCompletion</tt> object provides a mechanism for adding
+;;;; support for completion in the <tt>GtkEntry</tt> widget.
 ;;;;
-;;;; 2024-4-6
+;;;; Warning: This object is deprecated since GTK 4.10 and will be removed in
+;;;; GTK 5.
+;;;;
+;;;; 2026-10-02
 
 (in-package :gtk4-example)
 
@@ -19,7 +22,8 @@
 ;; the text.
 
 (defun do-entry-completion (&optional application)
-  (let* ((hbox (make-instance 'gtk:box
+  (let* ((glib-sys:*warn-deprecated* nil) ; no deprecated warnings
+         (hbox (make-instance 'gtk:box
                               :orientation :horizontal
                               :spacing 30
                               :margin-top 12
@@ -59,5 +63,5 @@
                                    :label
                                    (format nil
                                            "Try writing <b>total</b> or ~
-                                            <b>GNOME</b> for example.")))
+                                            <b>GNOME</b>.")))
     (gtk:window-present window)))
