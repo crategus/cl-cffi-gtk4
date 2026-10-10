@@ -35,11 +35,11 @@
 ;;;
 ;;;     GtkBuildable
 ;;;
-;;; Functions
+;;; Instance methods
 ;;;
 ;;;     gtk_buildable_get_buildable_id
 ;;;
-;;; Virtual functions
+;;; Virtual methods
 ;;;
 ;;;     gtk_buildable_add_child
 ;;;     gtk_buildable_construct_child
@@ -73,7 +73,7 @@
 (setf (liber:alias-for-class 'buildable)
       "Interface"
       (documentation 'buildable 'type)
- "@version{2025-04-17}
+ "@version{2026-09-27}
   @begin{short}
     The @class{gtk:buildable} interface allows objects to extend and customize
     their deserialization from @class{gtk:builder} UI descriptions.
@@ -96,7 +96,7 @@
 
 (cffi:defcfun ("gtk_buildable_get_buildable_id" buildable-buildable-id) :string
  #+liber-documentation
- "@version{2025-07-11}
+ "@version{2026-09-27}
   @argument[buildable]{a @class{gtk:buildable} object}
   @return{The string for the ID of the buildable object.}
   @begin{short}

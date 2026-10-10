@@ -38,11 +38,11 @@
 ;;;     GtkBuilderScope
 ;;;     GtkBuilderClScope
 ;;;
-;;; Virtual functions for GtkBuilderScope
+;;; Virtual methods
 ;;;
 ;;;     gtk_builder_scope_create_closure
-;;;     gtk_builder_scope_get_type_from_function
-;;;     gtk_builder_scope_get_type_from_name
+;;;     gtk_builder_scope_get_type_from_function            not implemented
+;;;     gtk_builder_scope_get_type_from_name                not implemented
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gtk)
@@ -59,32 +59,6 @@
    :type-initializer "gtk_builder_closure_flags_get_type")
   (:swapped #.(ash 1 0)))
 
-#+liber-documentation
-(setf (liber:alias-for-symbol 'builder-closure-flags)
-      "GFlags"
-      (liber:symbol-documentation 'builder-closure-flags)
- "@version{2025-07-12}
-  @begin{declaration}
-(gobject:define-gflags \"GtkBuilderClosureFlags\" builder-closure-flags
-  (:export t
-   :type-initializer \"gtk_builder_closure_flags_get_type\")
-  (:swapped #.(ash 1 0)))
-  @end{declaration}
-  @begin{values}
-    @begin[code]{simple-table}
-      @entry[:swapped]{The closure should be created swapped.}
-    @end{simple-table}
-  @end{values}
-  @begin{short}
-    The list of flags that can be passed to the @fun{gtk:builder-create-closure}
-    function.
-  @end{short}
-  New values may be added in the future for new features, so external
-  implementations of the @class{gtk:builder-scope} interface should test the
-  flags for unknown values and raise an error when they encounter one.
-  @see-class{gtk:builder}
-  @see-function{gtk:builder-create-closure}")
-
 ;;; ----------------------------------------------------------------------------
 ;;; GtkBuilderScope
 ;;; ----------------------------------------------------------------------------
@@ -98,16 +72,15 @@
 (setf (liber:alias-for-class 'builder-scope)
       "Interface"
       (documentation 'builder-scope 'type)
- "@version{2024-10-06}
+ "@version{2026-09-27}
   @begin{short}
     The @class{gtk:builder-scope} interface is an interface to provide language
     binding support to the @class{gtk:builder} object.
   @end{short}
-  The goal of the @class{gtk:builder-scope} interface is to look up programming
-  language specific values for strings that are given in a @class{gtk:builder}
-  UI definition file. The primary intended audience is bindings that want to
-  provide deeper integration of the @class{gtk:builder} object into the
-  language.
+  The goal of this interface is to look up programming language specific values
+  for strings that are given in a @class{gtk:builder} UI definition file. The
+  primary intended audience is bindings that want to provide deeper integration
+  of the @class{gtk:builder} object into the language.
 
   The @class{gtk:builder-scope} instance may be used with multiple
   @class{gtk:builder} objects, even at once. By default, GTK will use its own
@@ -126,7 +99,7 @@
   @see-class{gtk:builder-cl-scope}")
 
 ;;; ----------------------------------------------------------------------------
-;;; GtkBuilderScope Inferface vtable
+;;; GtkBuilderScope Inferface vtable                        not exported
 ;;; ----------------------------------------------------------------------------
 
 (gobject:define-vtable ("GtkBuilderScope" builder-scope)
@@ -156,7 +129,7 @@
 (setf (liber:alias-for-class 'builder-cl-scope)
       "Class"
       (documentation 'builder-cl-scope 'type)
- "@version{2024-11-03}
+ "@version{2026-09-27}
   @begin{short}
     The @class{gtk:builder-cl-scope} class is the implementation of the
     @class{gtk:builder-scope} interface for the Lisp binding.

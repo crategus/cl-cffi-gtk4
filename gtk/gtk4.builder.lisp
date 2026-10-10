@@ -72,7 +72,7 @@
 ;;;     gtk_builder_expose_object
 ;;;     gtk_builder_create_closure                          not exported
 ;;;
-;;;     gtk_builder_get_type_from_name                      not exported
+;;;     gtk_builder_get_type_from_name                      not implemented
 ;;;     gtk_builder_value_from_string                       not implemented
 ;;;     gtk_builder_value_from_string_type                  not implemented
 ;;;
@@ -83,29 +83,6 @@
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gtk)
-
-;;; ----------------------------------------------------------------------------
-;;; GtkBuilderError                                         not exported
-;;; ----------------------------------------------------------------------------
-
-(gobject:define-genum "GtkBuilderError" builder-error
-  (:export nil
-   :type-initializer "gtk_builder_error_get_type")
-  (:invalid-type-function 0)
-  (:unhandled-tag 1)
-  (:missing-attribute 2)
-  (:invalid-attribute 3)
-  (:invalid-tag 4)
-  (:missing-property-value 5)
-  (:invalid-value 6)
-  (:version-mismatch 7)
-  (:duplicate-id 8)
-  (:type-refused 9)
-  (:template-mismatch 10)
-  (:invalid-property 11)
-  (:invalid-signal 12)
-  (:invalid-id 13)
-  (:invalid-function 14))
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkBuilder
@@ -139,7 +116,7 @@
 
 #+liber-documentation
 (setf (documentation 'builder 'type)
- "@version{2025-06-21}
+ "@version{2026-10-01}
   @begin{short}
     The @class{gtk:builder} object reads XML descriptions of a user interface
     and instantiates the described objects.
@@ -418,18 +395,20 @@
   @subheading{Example UI Definition}
   @begin{pre}
 <interface>
-  <object class=\"GtkDialog\" id=\dialog1\">
-    <child internal-child=\"content_area\">
-      <object class=\"GtkBox\">
-        <child internal-child=\"action_area\">
-          <object class=\"GtkBox\">
-            <child>
-              <object class=\"GtkButton\" id=\"ok-button\">
-                <property name=\"label\" translatable=\"yes\">_Ok</property>
-                <property name=\"use-underline\">True</property>
-                <signal name=\"clicked\" handler=\"ok-button-clicked\" object=\"ok-button\"/>
-              </object>
-            </child>
+  <object class='GtkHeaderBar' id='header'>
+    <child>
+      <object class='GtkBox'>
+        <child>
+          <object class='GtkButton' id='ok-button'>
+            <property name='label'>_Ok</property>
+            <property name='use-underline'>True</property>
+            <signal name='clicked' handler='ok-button-clicked' object='ok-button'/>
+          </object>
+        </child>
+        <child>
+          <object class='GtkButton' id='cancel-button'>
+            <property name='label'>_Cancel</property>
+            <property name='use-underline'>True</property>
           </object>
         </child>
       </object>
@@ -474,7 +453,7 @@
 (setf (liber:alias-for-function 'builder-current-object)
       "Accessor"
       (documentation 'builder-current-object 'function)
- "@version{2026-07-12}
+ "@version{2026-10-01}
   @syntax{(gtk:builder-current-object object) => current}
   @syntax{(setf (gtk:builder-current-object object) current)}
   @argument[object]{a @class{gtk:builder} object}
@@ -500,17 +479,16 @@
 
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "scope" 'builder) t)
- "The @code{scope} property of type @code{GtkBuilderScope}
+ "The @code{scope} property of type @class{gtk:builder-scope}
   (Read / Write / Construct) @br{}
-  The scope the builder is operating in. If the @slot[gtk:builder]{scope}
-  property is @code{nil}, a @class{gtk:builder-cl-scope} instance will be set
-  as the default value.")
+  The scope the builder is operating in. A @class{gtk:builder-cl-scope}
+  instance will be set as the default value.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'builder-scope)
       "Accessor"
       (documentation 'builder-scope 'function)
- "@version{2026-07-12}
+ "@version{2026-10-01}
   @syntax{(gtk:builder-scope object) => scope}
   @syntax{(setf (gtk:builder-scope object) scope)}
   @argument[object]{a @class{gtk:builder} object}
@@ -519,8 +497,7 @@
     The accessor for the @slot[gtk:builder]{scope} slot gets or sets the scope
     the builder should operate in.
   @end{short}
-  If the @arg{scope} argument is @code{nil}, a @class{gtk:builder-cl-scope}
-  instance will be set as the default value.
+  A @class{gtk:builder-cl-scope} instance will be set as the default value.
   @see-class{gtk:builder}
   @see-class{gtk:builder-cl-scope}")
 
@@ -540,7 +517,7 @@
 (setf (liber:alias-for-function 'builder-translation-domain)
       "Accessor"
       (documentation 'builder-translation-domain 'function)
- "@version{2026-07-12}
+ "@version{2026-10-01}
   @syntax{(gtk:builder-translation-domain object) => domain}
   @syntax{(setf (gtk:builder-translation-domain object) domain)}
   @argument[object]{a @class{gtk:builder} object}
@@ -563,7 +540,7 @@
 
 (defun builder-new ()
  #+liber-documentation
- "@version{2024-09-15}
+ "@version{2026-10-01}
   @return{The new @class{gtk:builder} object.}
   @begin{short}
     Creates a new builder object.
@@ -586,8 +563,8 @@
 
 (defun builder-new-from-file (path)
  #+liber-documentation
- "@version{2024-10-06}
-  @argument[path]{a pathname or namestring for the file}
+ "@version{2026-10-01}
+  @argument[path]{a pathname or namestring for the file to parse}
   @return{The @class{gtk:builder} object containing the described interface.}
   @begin{short}
     Builds the @class{gtk:builder} UI definition from an user interface
@@ -609,7 +586,7 @@
 
 (defun builder-new-from-resource (path)
  #+liber-documentation
- "@version{2025-12-06}
+ "@version{2026-10-01}
   @argument[path]{a string for the resource path to parse}
   @begin{return}
     The new @class{gtk:builder} object containing the described interface.
@@ -638,7 +615,7 @@
 
 (defun builder-new-from-string (string)
  #+liber-documentation
- "@version{2025-05-03}
+ "@version{2026-10-01}
   @argument[string]{a string for the user interface description}
   @begin{return}
     The new @class{gtk:builder} object containing the interface described by
@@ -666,7 +643,7 @@
 
 (defun builder-add-from-file (builder path)
  #+liber-documentation
- "@version{2025-05-03}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[path]{a pathname or namestring for the name of the file to parse}
   @begin{short}
@@ -699,7 +676,7 @@
 
 (defun builder-add-from-resource (builder path)
  #+liber-documentation
- "@version{2025-12-06}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[path]{a string for the resource path to parse}
   @begin{short}
@@ -734,7 +711,7 @@
 
 (defun builder-add-from-string (builder string)
  #+liber-documentation
- "@version{2024-10-05}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[string]{a string to parse}
   @return{@em{True} on sucess, @em{false} if an error occured.}
@@ -767,30 +744,9 @@
   (strptr :pointer)
   (err :pointer))
 
-;; TODO: Search a better place for this utility macro.
-;; The macro is implemented for this file, but can be used generally to copy
-;; a list of Lisp strings into a C array of strings.
-(defmacro with-foreign-string-array ((strptr strs) &body body)
-  (let ((i (gensym))
-        (str (gensym)))
-    `(let ((,strptr (cffi:foreign-alloc :pointer :count (1+ (length ,strs)))))
-       (iter (for ,i from 0)
-             (for ,str in ,strs)
-             (setf (cffi:mem-aref ,strptr :pointer ,i)
-                   (cffi:foreign-string-alloc ,str)))
-       (setf (cffi:mem-aref ,strptr :pointer (length ,strs)) (cffi:null-pointer))
-       (unwind-protect
-         (progn ,@body)
-         (progn
-           (iter (for ,i from 0)
-                 (repeat (1- (length ,strs)))
-                 (cffi:foreign-string-free (cffi:mem-aref ,strptr
-                                                          :pointer ,i)))
-           (cffi:foreign-string-free ,strptr))))))
-
 (defun builder-add-objects-from-file (builder path &rest args)
  #+liber-documentation
- "@version{2025-07-11}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[path]{a pathname or namestring for the name of the file to parse}
   @argument[args]{strings for the object IDs to build}
@@ -809,7 +765,7 @@
   @see-class{gtk:builder}
   @see-function{gtk:builder-add-objects-from-string}
   @see-function{gtk:builder-add-objects-from-resource}"
-  (with-foreign-string-array (strptr args)
+  (glib-sys:with-foreign-string-array (strptr args)
     (glib:with-error (err)
       (%builder-add-objects-from-file builder (namestring path) strptr err))))
 
@@ -828,7 +784,7 @@
 
 (defun builder-add-objects-from-resource (builder path &rest args)
  #+liber-documentation
- "@version{2025-12-06}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[path]{a string for the resource path to parse}
   @argument[args]{strings for the object IDs to build}
@@ -847,7 +803,7 @@
   @see-class{gtk:builder}
   @see-function{gtk:builder-add-objects-from-file}
   @see-function{gtk:builder-add-objects-from-string}"
-  (with-foreign-string-array (strptr args)
+  (glib-sys:with-foreign-string-array (strptr args)
     (glib:with-error (err)
       (%builder-add-objects-from-resource builder path strptr err))))
 
@@ -867,7 +823,7 @@
 
 (defun builder-add-objects-from-string (builder string &rest args)
  #+liber-documentation
- "@version{2025-07-11}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[string]{a string to parse}
   @argument[args]{strings for the object IDs to build}
@@ -885,49 +841,14 @@
   @see-class{gtk:builder}
   @see-function{gtk:builder-add-objects-from-file}
   @see-function{gtk:builder-add-objects-from-resource}"
-  (with-foreign-string-array (strptr args)
+  (glib-sys:with-foreign-string-array (strptr args)
     (glib:with-error (err)
       (%builder-add-objects-from-string builder string -1 strptr err))))
 
 (export 'builder-add-objects-from-string)
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_builder_extend_with_template
-;;;
-;;; guint
-;;; gtk_builder_extend_with_template (GtkBuilder *builder,
-;;;                                   GtkWidget *widget,
-;;;                                   GType template_type,
-;;;                                   const gchar *buffer,
-;;;                                   gsize length,
-;;;                                   GError **error)
-;;;
-;;; Main private entry point for building composite container components from
-;;; template XML.
-;;;
-;;; This is exported purely to let gtk:builder-tool validate templates,
-;;; applications have no need to call this function.
-;;;
-;;; builder :
-;;;     a GtkBuilder
-;;;
-;;; widget :
-;;;     the widget that is being extended
-;;;
-;;; template_type :
-;;; the type that the template is for
-;;;
-;;; buffer :
-;;;     the string to parse
-;;;
-;;; length :
-;;;     the length of buffer (may be -1 if buffer is nul-terminated)
-;;;
-;;; error :
-;;;     return location for an error, or NULL.
-;;;
-;;; Returns :
-;;;     A positive value on success, 0 if an error occurred
+;;; gtk_builder_extend_with_template                        not implemented
 ;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
@@ -936,7 +857,7 @@
 
 (cffi:defcfun ("gtk_builder_get_object" builder-object) g:object
  #+liber-documentation
- "@version{2025-01-03}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[name]{a string for the name of the object to get}
   @begin{return}
@@ -960,7 +881,7 @@
 
 (cffi:defcfun ("gtk_builder_get_objects" builder-objects) (g:slist-t g:object)
  #+liber-documentation
- "@version{2024-09-15}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @begin{return}
     The list containing all the @class{g:object} instances constructed by the
@@ -982,7 +903,7 @@
 
 (cffi:defcfun ("gtk_builder_expose_object" builder-expose-object) :void
  #+liber-documentation
- "@version{2025-05-03}
+ "@version{2026-10-01}
   @argument[builder]{a @class{gtk:builder} object}
   @argument[name]{a string for the name of the object exposed to the builder}
   @argument[object]{a @class{g:object} instance to expose}
@@ -1000,39 +921,6 @@
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_builder_create_closure                              not exported
-;;;
-;;; GClosure*
-;;; gtk_builder_create_closure (GtkBuilder* builder,
-;;;                             const char* function_name,
-;;;                             GtkBuilderClosureFlags flags,
-;;;                             GObject* object,
-;;;                             GError** error)
-;;;
-;;; Creates a closure to invoke the function called function_name.
-;;;
-;;; This is using the create_closure() implementation of builder‘s
-;;; GtkBuilderScope.
-;;;
-;;; If no closure could be created, NULL will be returned and error will be set.
-;;;
-;;; function_name :
-;;;     Name of the function to look up. The data is owned by the caller of the
-;;;     function. The value is a NUL terminated UTF-8 string.
-;;;
-;;; flags :
-;;;     Closure creation flags
-;;;
-;;; object :
-;;;     Object to create the closure with. The argument can be NULL. The data
-;;;     is owned by the caller of the function.
-;;;
-;;; error :
-;;;     The return location for a GError*, or NULL.
-;;;
-;;; Returns :
-;;;     A new closure for invoking function_name. The caller of the method
-;;;     takes ownership of the data, and is responsible for freeing it. The
-;;;     return value can be NULL.
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_builder_create_closure" %builder-create-closure) :pointer
@@ -1047,102 +935,15 @@
     (%builder-create-closure builder func flags object err)))
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_builder_get_type_from_name                          not exported
-;;; ----------------------------------------------------------------------------
-
-(cffi:defcfun ("gtk_builder_get_type_from_name" builder-type-from-name) g:type-t
- #+liber-documentation
- "@version{#2025-05-03}
-  @argument[builder]{a @class{gtk:builder} object}
-  @argument[name]{a string for the type name to lookup}
-  @return{The @class{g:type-t} type ID found for @arg{name}.}
-  @begin{short}
-    Looks up a type by name, using the virtual function that the
-    @class{gtk:builder} class has for that purpose.
-  @end{short}
-  This is mainly used when implementing the @class{gtk:buildable} interface on
-  a type.
-  @see-class{gtk:builder}
-  @see-class{gtk:buildable}
-  @see-class{g:type-t}"
-  (builder (g:object builder))
-  (name :string))
-
-;;; ----------------------------------------------------------------------------
-;;; gtk_builder_value_from_string
-;;;
-;;; gboolean
-;;; gtk_builder_value_from_string (GtkBuilder *builder,
-;;;                                GParamSpec *pspec,
-;;;                                const gchar *string,
-;;;                                GValue *value,
-;;;                                GError **error)
-;;;
-;;; This function demarshals a value from a string. This function calls
-;;; g_value_init() on the value argument, so it need not be initialised
-;;; beforehand.
-;;;
-;;; This function can handle char, uchar, boolean, int, uint, long, ulong, enum,
-;;; flags, float, double, string, GdkColor, GdkRGBA and GtkAdjustment type
-;;; values. Support for GtkWidget type values is still to come.
-;;;
-;;; Upon errors FALSE will be returned and error will be assigned a GError from
-;;; the GTK_BUILDER_ERROR domain.
-;;;
-;;; builder :
-;;;     a GtkBuilder
-;;;
-;;; pspec :
-;;;     the GParamSpec for the property
-;;;
-;;; string :
-;;;     the string representation of the value
-;;;
-;;; value :
-;;;     the GValue to store the result in
-;;;
-;;; error :
-;;;     return location for an error, or NULL
-;;;
-;;; Returns :
-;;;     TRUE on success
+;;; gtk_builder_get_type_from_name                          not implemented
 ;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_builder_value_from_string_type
-;;;
-;;; gboolean
-;;; gtk_builder_value_from_string_type (GtkBuilder *builder,
-;;;                                     GType type,
-;;;                                     const gchar *string,
-;;;                                     GValue *value,
-;;;                                     GError **error)
-;;;
-;;; Like gtk_builder_value_from_string(), this function demarshals a value from
-;;; a string, but takes a GType instead of GParamSpec. This function calls
-;;; g_value_init() on the value argument, so it need not be initialised
-;;; beforehand.
-;;;
-;;; Upon errors FALSE will be returned and error will be assigned a GError from
-;;; the GTK_BUILDER_ERROR domain.
-;;;
-;;; builder :
-;;;     a GtkBuilder
-;;;
-;;; type :
-;;;     the GType of the value
-;;;
-;;; string :
-;;;     the string representation of the value
-;;;
-;;; value :
-;;;     the GValue to store the result in
-;;;
-;;; error :
-;;;     return location for an error, or NULL
-;;;
-;;; Returns :
-;;;     TRUE on success
+;;; gtk_builder_value_from_string                           not implemented
+;;; ----------------------------------------------------------------------------
+
+;;; ----------------------------------------------------------------------------
+;;; gtk_builder_value_from_string_type                      not implemented
 ;;; ----------------------------------------------------------------------------
 
 ;;; --- End of file gtk4.builder.lisp ------------------------------------------
