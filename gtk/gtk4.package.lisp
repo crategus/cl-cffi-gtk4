@@ -92,10 +92,12 @@
       @about-class{buildable}
       @about-function{buildable-buildable-id}
     @end{subsection}
-    @begin[GtkBuilder]{subsection}
+    @begin[GtkBuilderScope]{subsection}
       @about-symbol{builder-closure-flags}
       @about-class{builder-scope}
       @about-class{builder-cl-scope}
+    @end{subsection}
+    @begin[GtkBuilder]{subsection}
       @about-class{builder}
       @about-generic{builder-current-object}
       @about-generic{builder-scope}
@@ -166,6 +168,7 @@
       @about-generic{window-transient-for}
       @about-function{window-new}
       @about-function{window-destroy}
+      @about-function{window-close}
       @about-function{window-default-size}
       @about-function{window-is-active}
       @about-function{window-is-maximized}
@@ -176,7 +179,6 @@
       @about-function{window-focus}
       @about-function{window-present}
       @about-function{window-present-with-time}
-      @about-function{window-close}
       @about-function{window-minimize}
       @about-function{window-unminimize}
       @about-function{window-maximize}

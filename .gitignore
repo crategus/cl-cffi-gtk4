@@ -18,3 +18,4 @@ demo/gtk-getting-started/binary/
 demo/gtk-getting-started/README
 demo/gtk-getting-started/*.desktop
 example/FILES
+test/FILES

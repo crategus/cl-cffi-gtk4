@@ -319,7 +319,6 @@
      (:file "gtk4.entry-buffer")
      (:file "gtk4.text")
      (:file "gtk4.entry")
-     (:file "gtk4.entry-completion")
      (:file "gtk4.password-entry")
      (:file "gtk4.scale")
      (:file "gtk4.spin-button")
@@ -472,6 +471,7 @@
      ;; Deprecated
 
      ;; Deprecated since GTK 4.10
+     (:file "gtk4.entry-completion")
      (:file "gtk4.combo-box")
      (:file "gtk4.combo-box-text")
 
@@ -785,7 +785,6 @@
      (:file "rtest-gtk4-entry-buffer")
      (:file "rtest-gtk4-text")
      (:file "rtest-gtk4-entry")
-     (:file "rtest-gtk4-entry-completion")
      (:file "rtest-gtk4-password-entry")
      (:file "rtest-gtk4-scale")
      (:file "rtest-gtk4-spin-button")
@@ -936,6 +935,7 @@
      (:file "rtest-gtk4-application-window")
 
      ;; Deprecated
+     (:file "rtest-gtk4-entry-completion")
      (:file "rtest-gtk4-combo-box")
      (:file "rtest-gtk4-combo-box-text")
 
