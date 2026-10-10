@@ -69,9 +69,9 @@
    :type-initializer "gtk_tree_drag_source_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj tree-drag-source) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TREE-DRAG-SOURCE is deprecated since 4.10")))
 
 #+liber-documentation
@@ -209,9 +209,9 @@
    :type-initializer "gtk_tree_drag_dest_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj tree-drag-dest) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TREE-DRAG-DEST is deprecated since 4.10")))
 
 #+liber-documentation

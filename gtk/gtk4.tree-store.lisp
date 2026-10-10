@@ -137,8 +137,8 @@
             &rest initargs &key (column-types nil column-types-p)
             &allow-other-keys)
   (declare (ignore initargs))
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TREE-STORE is deprecated since 4.10"))
   (when column-types-p
     (tree-store-set-column-types store column-types)))

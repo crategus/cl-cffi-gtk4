@@ -923,9 +923,9 @@
    :type-initializer "gtk_tree_model_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj tree-model) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TREE-MODEL is deprecated since 4.10")))
 
 #+liber-documentation
