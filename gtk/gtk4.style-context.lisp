@@ -320,10 +320,10 @@
     style-context-display
     "display" "GdkDisplay" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj style-context) &key)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT is deprecated since 4.10.")))
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT is deprecated since 4.10")))
 
 #+liber-documentation
 (setf (documentation 'style-context 'type)
@@ -460,9 +460,9 @@
   @see-class{gtk:style-context}
   @see-class{gtk:style-provider}
   @see-function{gtk:style-context-add-provider-for-display}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-ADD-PROVIDER is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-ADD-PROVIDER is deprecated since 4.10"))
   (%style-context-add-provider context provider priority))
 
 (export 'style-context-add-provider)
@@ -494,9 +494,9 @@
   @see-class{gtk:style-context}
   @see-class{gtk:style-provider}
   @see-function{gtk:style-context-add-provider}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-REMOVE-PROVIDER is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-REMOVE-PROVIDER is deprecated since 4.10"))
   (%style-context-remove-provider context provider))
 
 (export 'style-context-remove-provider)
@@ -615,9 +615,9 @@
   @see-symbol{gtk:state-flags}
   @see-function{gtk:widget-state-flags}
   @see-function{gtk:style-context-padding}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-STATE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-STATE is deprecated since 4.10"))
   (%style-context-state context))
 
 (export 'style-context-state)
@@ -653,9 +653,9 @@
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-function{gtk:widget-scale-factor}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-SCALE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-SCALE is deprecated since 4.10"))
   (%style-context-scale context))
 
 (export 'style-context-scale)
@@ -683,9 +683,9 @@
   @see-class{gtk:style-context}
   @see-class{gdk:rgba}
   @see-function{gtk:widget-color}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-COLOR is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-COLOR is deprecated since 4.10"))
   (let ((color (gdk:rgba-new)))
     (%style-context-color context color)
     color))
@@ -713,9 +713,9 @@
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-class{gtk:border}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-BORDER is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-BORDER is deprecated since 4.10"))
   (let ((border (border-new)))
     (%style-context-border context border)
     border))
@@ -744,9 +744,9 @@
   @see-class{gtk:style-context}
   @see-class{gtk:border}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-PADDING is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-PADDING is deprecated since 4.10"))
   (let ((padding (border-new)))
     (%style-context-padding context padding)
     padding))
@@ -775,9 +775,9 @@
   @see-class{gtk:style-context}
   @see-class{gtk:border}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-MARGIN is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-MARGIN is deprecated since 4.10"))
   (let ((margin (border-new)))
     (%style-context-margin context margin)
     margin))
@@ -808,9 +808,9 @@
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-class{gdk:rgba}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-LOOKUP-COLOR is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-LOOKUP-COLOR is deprecated since 4.10"))
   (let ((color (gdk:rgba-new)))
     (when (%style-context-lookup-color context name color)
       color)))
@@ -845,9 +845,9 @@
   @see-function{gtk:style-context-remove-class}
   @see-function{gtk:style-context-state}
   @see-function{gtk:style-context-restore}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-SAVE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-SAVE is deprecated since 4.10"))
   (%style-context-save context))
 
 (export 'style-context-save)
@@ -874,9 +874,9 @@
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-function{gtk:style-context-save}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-RESTORE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-RESTORE is deprecated since 4.10"))
   (%style-context-restore context))
 
 (export 'style-context-restore)
@@ -907,9 +907,9 @@
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-function{gtk:widget-has-css-class}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-HAS-CLASS is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-HAS-CLASS is deprecated since 4.10"))
   (%style-context-has-class context classname))
 
 (export 'style-context-has-class)
@@ -950,9 +950,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-function{gtk:widget-add-css-class}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-ADD-CLASS is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-ADD-CLASS is deprecated since 4.10"))
   (%style-context-add-class context classname))
 
 (export 'style-context-add-class)
@@ -982,9 +982,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-function{gtk:widget-remove-css-class}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-REMOVE-CLASS is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-REMOVE-CLASS is deprecated since 4.10"))
   (%style-context-remove-class context classname))
 
 (export 'style-context-remove-class)
@@ -1036,9 +1036,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{gtk:style-context-print-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:STYLE-CONTEXT-TO-STRING is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:STYLE-CONTEXT-TO-STRING is deprecated since 4.10"))
   (%style-context-to-string context flags))
 
 (export 'style-context-to-string)
@@ -1081,9 +1081,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:range}
   @see-symbol{cairo:context-t}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-ACTIVITY is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-ACTIVITY is deprecated since 4.10"))
   (%render-activity context cr (coerce x 'double-float)
                                (coerce y 'double-float)
                                (coerce width 'double-float)
@@ -1128,9 +1128,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-ARROW is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-ARROW is deprecated since 4.10"))
   (%render-arrow context cr (coerce angle 'double-float)
                             (coerce x 'double-float)
                             (coerce y 'double-float)
@@ -1173,9 +1173,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-BACKGROUND is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-BACKGROUND is deprecated since 4.10"))
   (%render-background context cr (coerce x 'double-float)
                                  (coerce y 'double-float)
                                  (coerce width 'double-float)
@@ -1224,9 +1224,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:check-button}
   @see-symbol{cairo:context-t}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-CHECK is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-CHECK is deprecated since 4.10"))
   (%render-check context cr (coerce x 'double-float)
                             (coerce y 'double-float)
                             (coerce width 'double-float)
@@ -1276,9 +1276,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:tree-view}
   @see-symbol{cairo:context-t}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-EXPANDER is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-EXPANDER is deprecated since 4.10"))
   (%render-expander context cr (coerce x 'double-float)
                                (coerce y 'double-float)
                                (coerce width 'double-float)
@@ -1322,9 +1322,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-FOCUS is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-FOCUS is deprecated since 4.10"))
   (%render-focus context cr (coerce x 'double-float)
                             (coerce y 'double-float)
                             (coerce width 'double-float)
@@ -1370,9 +1370,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-FRAME is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-FRAME is deprecated since 4.10"))
   (%render-frame context cr (coerce x 'double-float)
                             (coerce y 'double-float)
                             (coerce width 'double-float)
@@ -1418,9 +1418,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:paned}
   @see-class{gtk:window}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-HANDLE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-HANDLE is deprecated since 4.10"))
   (%render-handle context cr (coerce x 'double-float)
                              (coerce y 'double-float)
                              (coerce width 'double-float)
@@ -1463,9 +1463,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}
   @see-class{gdk:texture}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-ICON is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-ICON is deprecated since 4.10"))
   (%render-icon context cr texture (coerce x 'double-float)
                                    (coerce y 'double-float)))
 
@@ -1502,9 +1502,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}
   @see-symbol{pango:layout}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-LAYOUT is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-LAYOUT is deprecated since 4.10"))
   (%render-layout context cr (coerce x 'double-float)
                              (coerce y 'double-float)
                              layout))
@@ -1545,9 +1545,9 @@ GtkEntry.entry { ... @}
   @end{dictionary}
   @see-class{gtk:style-context}
   @see-symbol{cairo:context-t}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-LINE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-LINE is deprecated since 4.10"))
   (%render-line context cr (coerce x0 'double-float)
                            (coerce y0 'double-float)
                            (coerce x1 'double-float)
@@ -1596,9 +1596,9 @@ GtkEntry.entry { ... @}
   @see-class{gtk:check-button}
   @see-symbol{cairo:context-t}
   @see-symbol{gtk:state-flags}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:RENDER-OPTION is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:RENDER-OPTION is deprecated since 4.10"))
   (%render-option context cr (coerce x 'double-float)
                              (coerce y 'double-float)
                              (coerce width 'double-float)

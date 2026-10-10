@@ -90,9 +90,9 @@
     shortcuts-window-view-name
     "view-name" "gchararray" t t)))
 
-#+(and gtk-4-18 gtk-warn-deprecated)
+#+(and gtk-4-18 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj shortcuts-window) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:SHORTCUTS-WINDOW is deprecated since 4.18")))
 
 #+liber-documentation

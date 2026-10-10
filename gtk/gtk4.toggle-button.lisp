@@ -365,8 +365,8 @@ lambda (toggle)    :run-first
     application ever to call this function.
   @end{dictionary}
   @see-class{gtk:toggle-button}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TOGGLE-BUTTON-TOGGLED is deprecated since 4.10"))
   (%toggle-button-toggled button))
 

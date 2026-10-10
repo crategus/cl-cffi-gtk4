@@ -150,9 +150,9 @@
   @see-class{gtk:tree-sortable}
   @see-class{gtk:sort-list-model}")
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj tree-model-sort) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:TREE-MODEL-SORT is deprecated since 4.10")))
 
 ;;; ----------------------------------------------------------------------------

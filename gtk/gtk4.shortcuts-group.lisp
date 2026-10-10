@@ -93,9 +93,9 @@
     shortcuts-group-view
     "view" "gchararray" t t)))
 
-#+(and gtk-4-18 gtk-warn-deprecated)
+#+(and gtk-4-18 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj shortcuts-group) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:SHORTCUTS-GROUP is deprecated since 4.18")))
 
 #+liber-documentation

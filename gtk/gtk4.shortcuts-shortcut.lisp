@@ -181,9 +181,9 @@
     shortcuts-shortcut-title-size-group
     "title-size-group" "GtkSizeGroup" nil t)))
 
-#+(and gtk-4-18 gtk-warn-deprecated)
+#+(and gtk-4-18 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj shortcuts-shortcut) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:SHORTCUTS-SHORTCUT is deprecated since 4.18")))
 
 #+liber-documentation

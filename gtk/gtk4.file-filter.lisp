@@ -336,9 +336,9 @@
   @see-class{gtk:file-filter}
   @see-class{gdk-pixbuf:pixbuf}
   @see-function{gtk:file-filter-add-mime-type}"
-  #+(and gtk-4-20 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:FILE-FILTER-ADD-PIXBUF-FORMATS is deprecated since 4.20."))
+  #+(and gtk-4-20 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:FILE-FILTER-ADD-PIXBUF-FORMATS is deprecated since 4.20"))
   (%file-filter-add-pixbuf-formats filter))
 
 (export 'file-filter-add-pixbuf-formats)

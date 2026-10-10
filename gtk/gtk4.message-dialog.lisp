@@ -169,9 +169,9 @@
     message-dialog-use-markup
     "use-markup" "gboolean" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj message-dialog) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:MESSAGE-DIALOG is deprecated since 4.10")))
 
 #+liber-documentation
