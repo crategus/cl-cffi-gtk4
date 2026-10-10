@@ -103,9 +103,9 @@
   @see-class{gtk:app-chooser-dialog}
   @see-class{gtk:app-chooser-button}")
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj app-chooser) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:APP-CHOOSER is deprecated since 4.10")))
 
 ;;; ----------------------------------------------------------------------------

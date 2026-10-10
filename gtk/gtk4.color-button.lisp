@@ -97,9 +97,9 @@
     color-button-title
     "title" "gchararray" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj color-button) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:COLOR-BUTTON is deprecated since 4.10")))
 
 #+liber-documentation

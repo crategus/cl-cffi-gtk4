@@ -95,9 +95,9 @@
     app-chooser-dialog-heading
     "heading" "gchararray" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj app-chooser-dialog) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:APP-CHOOSER-DIALOG is deprecated since 4.10")))
 
 #+liber-documentation

@@ -81,9 +81,9 @@
     file-chooser-native-cancel-label
     "cancel-label" "gchararray" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj file-chooser-native) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:FILE-CHOOSER-NATIVE is deprecated since 4.10")))
 
 #+liber-documentation

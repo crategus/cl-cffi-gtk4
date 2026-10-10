@@ -82,9 +82,9 @@
    :type-initializer "gtk_file_chooser_dialog_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj file-chooser-dialog) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:FILE-CHOOSER-DIALOG is deprecated since 4.10")))
 
 #+liber-documentation

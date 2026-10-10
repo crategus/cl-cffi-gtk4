@@ -83,9 +83,9 @@
    :type-initializer "gtk_combo_box_text_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj combo-box-text) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:COMBO-BOX-TEXT is deprecated since 4.10")))
 
 #+liber-documentation

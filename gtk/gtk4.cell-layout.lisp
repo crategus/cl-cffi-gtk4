@@ -67,16 +67,16 @@
    :type-initializer "gtk_cell_layout_get_type")
   nil)
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj cell-layout) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:CELL-LAYOUT is deprecated since 4.10")))
 
 #+liber-documentation
 (setf (liber:alias-for-class 'cell-layout)
       "Interface"
       (documentation 'cell-layout 'type)
- "@version{2024-07-08}
+ "@version{2026-10-02}
   @begin{short}
     The @class{gtk:cell-layout} interface is an interface to be implemented by
     all objects which want to provide a @class{gtk:tree-view-column} object
@@ -92,7 +92,6 @@
   rendered by the cell renderer. Finally, it is possible to specify a function
   with the @fun{gtk:cell-layout-set-cell-data-func} function that is called to
   determine the value of the attribute for each cell that is rendered.
-
   @begin[GtkCellLayouts as GtkBuildable]{dictionary}
     Implementations of the @class{gtk:cell-layout} interface which also
     implement the @class{gtk:buildable} interface accept

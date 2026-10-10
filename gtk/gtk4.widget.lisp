@@ -2307,9 +2307,9 @@ lambda (widget)    :run-last
   @end{dictionary}
   @see-class{gtk:widget}
   @see-function{gtk:widget-visible}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-SHOW is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-SHOW is deprecated since 4.10"))
   (%widget-show widget))
 
 (export 'widget-show)
@@ -2338,9 +2338,9 @@ lambda (widget)    :run-last
   @see-class{gtk:widget}
   @see-function{gtk:widget-show}
   @see-function{gtk:widget-visible}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-HIDE is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-HIDE is deprecated since 4.10"))
   (%widget-hide widget))
 
 (export 'widget-hide)
@@ -3260,9 +3260,9 @@ lambda (widget)    :run-last
   @end{dictionary}
   @see-class{gtk:widget}
   @see-function{gtk:widget-compute-point}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:TRANSLATE-COORDINATES is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:TRANSLATE-COORDINATES is deprecated since 4.12"))
   (cffi:with-foreign-objects ((xdst :int) (ydst :int))
     (when (%widget-translate-coordinates src dst xsrc ysrc xdst ydst)
       (values (cffi:mem-ref xdst :int)
@@ -3449,9 +3449,9 @@ lambda (widget)    :run-last
 ;;; ----------------------------------------------------------------------------
 
 (defun (setf widget-font-options) (options widget)
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-FONT-OPTIONS is deprecated since 4.16."))
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-FONT-OPTIONS is deprecated since 4.16"))
   (let ((options1 (or options (cffi:null-pointer))))
     (cffi:foreign-funcall "gtk_widget_set_font_options"
                           (g:object widget) widget
@@ -3483,9 +3483,9 @@ lambda (widget)    :run-last
   @see-class{gtk:widget}
   @see-class{gdk:screen}
   @see-symbol{cairo:font-options-t}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-FONT-OPTIONS is deprecated since 4.16."))
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-FONT-OPTIONS is deprecated since 4.16"))
   (let ((options (%widget-font-options widget)))
     (unless (cffi:null-pointer-p options)
       options)))
@@ -4117,9 +4117,9 @@ lambda (widget)    :run-last
   @see-class{gtk:widget}
   @see-function{gtk:widget-allocated-height}
   @see-function{gtk:widget-allocation}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-ALLOCATED-WIDTH is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-ALLOCATED-WIDTH is deprecated since 4.12"))
   (%widget-allocated-width widget))
 
 (export 'widget-allocated-width)
@@ -4153,9 +4153,9 @@ lambda (widget)    :run-last
   @see-function{gtk:widget-allocated-width}
   @see-function{gtk:widget-allocation}
   @see-function{gtk:widget-height}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-ALLOCATED-HEIGHT is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-ALLOCATED-HEIGHT is deprecated since 4.12"))
   (%widget-allocated-height widget))
 
 (export 'widget-allocated-height)
@@ -4204,9 +4204,9 @@ lambda (widget)    :run-last
   @see-function{gtk:widget-compute-bounds}
   @see-function{gtk:widget-width}
   @see-function{gtk:widget-height}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-ALLOCATION is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-ALLOCATION is deprecated since 4.12"))
   (let ((allocation (gdk:rectangle-new)))
     (%widget-allocation widget allocation)
     allocation))
@@ -4235,9 +4235,9 @@ lambda (widget)    :run-last
   @end{dictionary}
   @see-class{gtk:widget}
   @see-function{gtk:widget-baseline}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-ALLOCATED-BASELINE is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-ALLOCATED-BASELINE is deprecated since 4.12"))
   (%widget-allocated-baseline widget))
 
 (export 'widget-allocated-baseline)
@@ -5197,9 +5197,9 @@ lambda (widget)    :run-last
   @end{dictionary}
   @see-class{gtk:widget}
   @see-class{gtk:style-context}"
-  #+(and gtk-4-10 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:WIDGET-STYLE-CONTEXT is deprecated since 4.10."))
+  #+(and gtk-4-10 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:WIDGET-STYLE-CONTEXT is deprecated since 4.10"))
   (%widget-style-context widget))
 
 (export 'widget-style-context)

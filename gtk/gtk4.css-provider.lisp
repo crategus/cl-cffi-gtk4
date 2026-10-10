@@ -919,9 +919,9 @@ lambda (provider section error)    :run-last
     and combine them with media queries.
   @end{dictionary}
   @see-class{gtk:css-provider}"
-  #+(and gtk-4-20 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:CSS-PROVIDER-LOAD-NAMED is deprecated since 4.20."))
+  #+(and gtk-4-20 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:CSS-PROVIDER-LOAD-NAMED is deprecated since 4.20"))
   (%css-provider-load-named provider
                             name
                             (or variant (cffi:null-pointer))))
@@ -958,9 +958,9 @@ lambda (provider section error)    :run-last
   @see-class{gtk:css-provider}
   @see-function{gtk:css-provider-load-from-string}
   @see-function{gtk:css-provider-load-from-bytes}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GTK:CSS-PROVIDER-LOAD-FROM-DATA is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GTK:CSS-PROVIDER-LOAD-FROM-DATA is deprecated since 4.12"))
   (%css-provider-load-from-data provider data -1))
 
 (export 'css-provider-load-from-data)

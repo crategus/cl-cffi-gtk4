@@ -108,9 +108,9 @@
     app-chooser-button-show-dialog-item
     "show-dialog-item" "gboolean" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj app-chooser-button) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:APP-CHOOSER-BUTTON is deprecated since 4.10")))
 
 #+liber-documentation
