@@ -136,14 +136,14 @@
     entry-completion-text-column
     "text-column" "gint" t t)))
 
-#+(and gtk-4-10 gtk-warn-deprecated)
+#+(and gtk-4-10 glib-warn-deprecated)
 (defmethod initialize-instance :after ((obj entry-completion) &key)
-  (when gtk-init:*warn-deprecated*
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:ENTRY-COMPLETION is deprecated since 4.10")))
 
 #+liber-documentation
 (setf (documentation 'entry-completion 'type)
- "@version{2025-07-22}
+ "@version{2026-10-02}
   @begin{short}
     The @class{gtk:entry-completion} object is an auxiliary object to be used in
     conjunction with the @class{gtk:entry} widget to provide the completion
@@ -173,8 +173,7 @@
 
   The @class{gtk:entry-completion} object uses a @class{gtk:tree-model-filter}
   model to represent the subset of the entire model that is currently matching.
-  While the @class{gtk:entry-completion} widget
-  @sig[gtk:entry-completion]{match-selected} and
+  While the @sig[gtk:entry-completion]{match-selected} and
   @sig[gtk:entry-completion]{cursor-on-match} signals take the original model
   and an iterator pointing to that model as arguments, other callbacks and
   signals, such as a @sym{gtk:cell-layout-data-func} function or the
@@ -266,9 +265,7 @@ lambda (widget)    :run-last
   @see-slot{gtk:entry-completion-popup-single-match}
   @see-slot{gtk:entry-completion-text-column}
   @see-class{gtk:entry}
-  @see-class{gtk:cell-layout}
-  @see-class{gtk:tree-view}
-  @see-class{gtk:tree-model-filter}")
+  @see-class{gtk:cell-layout}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -289,7 +286,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-cell-area)
       "Accessor"
       (documentation 'entry-completion-cell-area 'function)
- "@version{2026-08-27}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-cell-area object) => area}
   @argument[object]{a @class{gtk:entry-completion} object}
   @argument[area]{a @class{gtk:cell-area} object}
@@ -326,7 +323,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-inline-completion)
       "Accessor"
       (documentation 'entry-completion-inline-completion 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-inline-completion object) => setting}
   @syntax{(setf (gtk:entry-completion-inline-completion object) setting)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -357,7 +354,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-inline-selection)
       "Accessor"
       (documentation 'entry-completion-inline-selection 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-inline-selection object) => setting}
   @syntax{(setf (gtk:entry-completion-inline-selection object) setting)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -388,7 +385,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-minimum-key-length)
       "Accessor"
       (documentation 'entry-completion-minimum-key-length 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-minimum-key-length object) => length}
   @syntax{(setf (gtk:entry-completion-minimum-key-length object) length)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -398,7 +395,6 @@ lambda (widget)    :run-last
     The accessor for the @slot[gtk:entry-completion]{minimum-key-length} slot
     gets or sets the minimum key length as set for the entry completion.
   @end{short}
-
   This is useful for long lists, where completing using a small key takes a
   lot of time and will come up with meaningless results anyway, that is, a too
   large dataset.
@@ -419,7 +415,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-model)
       "Accessor"
       (documentation 'entry-completion-model 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-model object) => model}
   @syntax{(setf (gtk:entry-completion-model object) model)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -453,7 +449,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-popup-completion)
       "Accessor"
       (documentation 'entry-completion-popup-completion 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-popup object) => setting}
   @syntax{(setf (gtk:entry-completion-popup object) setting)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -483,7 +479,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-popup-set-width)
       "Accessor"
       (documentation 'entry-completion-popup-set-width 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-popup-set-width object) => setting}
   @syntax{(setf (gtk:entry-completion-popup-set-width object) setting)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -516,7 +512,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-popup-single-match)
       "Accessor"
       (documentation 'entry-completion-popup-single-match 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-popup-single-match object) => setting}
   @syntax{(setf (gtk:entry-completion-popup-single-match object) setting)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -549,7 +545,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-function 'entry-completion-text-column)
       "Accessor"
       (documentation 'entry-completion-text-column 'function)
- "@version{2026-08-28}
+ "@version{2026-10-02}
   @syntax{(gtk:entry-completion-text-column) => column}
   @syntax{(setf (gtk:entry-completion-text-column object) column)}
   @argument[object]{a @class{gtk:entry-completion} object}
@@ -560,8 +556,8 @@ lambda (widget)    :run-last
     sets the column in the model of the completion to get strings from.
   @end{short}
   This function will set up completion to have a list displaying all, and just,
-  strings in the completion list, and to get those strings from column in the
-  model of completion.
+  strings in the completion list, and to get those strings from @arg{column} in
+  the model of completion.
 
   This functions creates and adds a @class{gtk:cell-renderer-text} object for
   the selected column. If you need to set the text column, but do not want the
@@ -583,7 +579,7 @@ lambda (widget)    :run-last
 
 (defun entry-completion-new ()
  #+liber-documentation
- "@version{#2024-05-02}
+ "@version{2026-10-02}
   @return{The newly created @class{gtk:entry-completion} object.}
   @short{Creates a new entry completion.}
   @begin[Warning]{dictionary}
@@ -603,7 +599,7 @@ lambda (widget)    :run-last
 
 (defun entry-completion-new-with-area (area)
  #+liber-documentation
- "@version{2024-02-19}
+ "@version{2026-10-02}
   @argument[area]{a @class{gtk:cell-area} object used to layout cells}
   @return{The newly created @class{gtk:entry-completion} object.}
   @begin{short}
@@ -629,7 +625,7 @@ lambda (widget)    :run-last
 (cffi:defcfun ("gtk_entry_completion_get_entry" entry-completion-entry)
     (g:object widget)
  #+liber-documentation
- "@version{#2025-03-19}
+ "@version{2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @begin{return}
     The @class{gtk:widget} object the entry completion has been attached to.
@@ -662,7 +658,7 @@ lambda (widget)    :run-last
 (setf (liber:alias-for-symbol 'entry-completion-match-func)
       "Callback"
       (liber:symbol-documentation 'entry-completion-match-func)
- "@version{#2026-07-12}
+ "@version{#2026-10-02}
   @syntax{lambda (completion key iter) => result}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @argument[key]{a string to match, normalized and case-folded}
@@ -701,7 +697,7 @@ lambda (widget)    :run-last
 
 (defun entry-completion-set-match-func (completion func)
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @argument[func]{a @sym{gtk:entry-completion-match-func} callback function
     to use}
@@ -737,7 +733,7 @@ lambda (widget)    :run-last
 (cffi:defcfun ("gtk_entry_completion_compute_prefix"
                entry-completion-compute-prefix) :string
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @argument[key]{a string for the text to complete for}
   @begin{return}
@@ -768,7 +764,7 @@ lambda (widget)    :run-last
 
 (cffi:defcfun ("gtk_entry_completion_complete" entry-completion-complete) :void
  #+liber-documentation
- "@version{#2025-03-19}
+ "@version{#2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @begin{short}
     Requests a completion operation, or in other words a refiltering of the
@@ -792,7 +788,7 @@ lambda (widget)    :run-last
                entry-completion-completion-prefix)
     (:string :free-from-foreign t)
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @return{The string for the prefix for the current completion.}
   @begin{short}
@@ -815,7 +811,7 @@ lambda (widget)    :run-last
 (cffi:defcfun ("gtk_entry_completion_insert_prefix"
                entry-completion-insert-prefix) :void
  #+liber-documentation
- "@version{#2025-03-19}
+ "@version{#2026-10-02}
   @argument[completion]{a @class{gtk:entry-completion} object}
   @begin{short}
     Requests a prefix insertion.

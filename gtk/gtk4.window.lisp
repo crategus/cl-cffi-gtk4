@@ -1339,9 +1339,12 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_destroy" window-destroy) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget to destroy}
-  @short{Drop the internal reference GTK holds on toplevel windows.}
+  @begin{short}
+    Removes @arg{window} from the list of toplevels and frees all resources
+    associated with the window.
+  @end{short}
   @begin[Examples]{dictionary}
     Signal handler for a Cancel button that gets the toplevel window and
     destroys it to quit the window.
@@ -1353,7 +1356,7 @@ lambda (window)    :run-first
     @end{pre}
   @end{dictionary}
   @see-class{gtk:window}
-  @see-function{gtk:widget-root}"
+  @see-function{gtk:window-list-toplevels}"
   (window (g:object window)))
 
 (export 'window-destroy)
@@ -1423,7 +1426,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_is_maximized" window-is-maximized) :boolean
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @return{The boolean whether the window is maximized.}
   @begin{short}
@@ -1433,10 +1436,8 @@ lambda (window)    :run-first
   happens asynchronously to an application request, you should not assume the
   return value of this function changing immediately, or at all, as an effect
   of calling the @fun{gtk:window-maximize} or @fun{gtk:window-unmaximize}
-  functions.
-
-  If the window is not yet mapped, the value returned will whether the initial
-  requested state is maximized.
+  functions. If the window is not yet mapped, the returned value will indicate
+  whether the initial state is maximized.
   @see-class{gtk:window}
   @see-function{gtk:window-maximize}
   @see-function{gtk:window-unmaximize}"
@@ -1450,20 +1451,18 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_is_fullscreen" window-is-fullscreen) :boolean
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @return{The boolean whether the window has a fullscreen state.}
   @begin{short}
-    Retrieves the current fullscreen state of window.
+    Retrieves the current fullscreen state of the window.
   @end{short}
   Note that since fullscreening is ultimately handled by the window manager and
   happens asynchronously to an application request, you should not assume the
-  return value of this function changing immediately, or at all, as an effect of
-  calling the @fun{gtk:window-fullscreen} or @fun{gtk:window-unfullscreen}
-  functions.
-
-  If the window is not yet mapped, the value returned will whether the initial
-  requested state is fullscreen.
+  return value of this function changing immediately, or at all, as an effect
+  of calling the @fun{gtk:window-fullscreen} or @fun{gtk:window-unfullscreen}
+  functions. If the window is not yet mapped, the returned value will indicate
+  whether the initial state is fullscreen.
   @see-class{gtk:window}
   @see-function{gtk:window-fullscreen}
   @see-function{gtk:window-unfullscreen}"
@@ -1478,7 +1477,7 @@ lambda (window)    :run-first
 (cffi:defcfun ("gtk_window_get_toplevels" window-toplevels)
     (g:object g:list-model)
  #+liber-documentation
- "@version{2026-07-12}
+ "@version{2026-10-03}
   @return{The @class{g:list-model} object for the list of toplevel widgets.}
   @begin{short}
     Returns a list of all existing toplevel windows.
@@ -1487,6 +1486,11 @@ lambda (window)    :run-first
   callbacks that might destroy the widgets or add new ones, be aware that the
   list of toplevels will change and emit the @sig[g:list-model]{items-changed}
   signal.
+  @begin[Notes]{dictionary}
+    The @fun{gtk:window-list-toplevels} function is more convenient to use in
+    the Lisp binding because it returns a Lisp list containing the toplevel
+    window.
+  @end{dictionary}
   @see-class{gtk:window}
   @see-class{g:list-model}
   @see-function{gtk:window-list-toplevels}")
@@ -1500,7 +1504,7 @@ lambda (window)    :run-first
 (cffi:defcfun ("gtk_window_list_toplevels" window-list-toplevels)
     (g:list-t (g:object window))
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @return{The list of toplevel @class{gtk:widget} objects.}
   @begin{short}
     Returns a list of all existing toplevel windows.
@@ -1585,7 +1589,7 @@ lambda (window)    :run-first
 
 (defun window-present-with-time (window timestamp)
  #+liber-documentation
- "@version{2026-04-21}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @argument[timestamp]{an unsigned integer for the timestamp of the user
     interaction, typically a button or key press event, which triggered this
@@ -1604,8 +1608,8 @@ lambda (window)    :run-first
   @end{dictionary}
   @see-class{gtk:window}
   @see-function{gtk:window-present}"
-  #+(and gtk-4-14 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-14 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GTK:WIDGET-PRESENT-WITH-TIME is deprecated since 4.14"))
   (%window-present-with-time window timestamp))
 
@@ -1617,14 +1621,20 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_close" window-close) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Requests that the window is closed.
   @end{short}
-  This is similar to what happens when a window manager Close button is clicked.
+  This is similar to what happens when the Close button in a window is clicked.
   This function can be used with Close buttons in custom titlebars.
-  @see-class{gtk:window}"
+  @begin[Notes:]{dictionary}
+    This function emits the @sig[gtk:window]{close-request} signal on
+    @arg{window}. If the close request is not stopped, the window will be
+    destroyed using the @fun{gtk:window-destroy} function.
+  @end{dictionary}
+  @see-class{gtk:window}
+  @see-function{gtk:window-destroy}"
   (window (g:object window)))
 
 (export 'window-close)
@@ -1635,7 +1645,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_minimize" window-minimize) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to minimize the window.
@@ -1646,10 +1656,8 @@ lambda (window)    :run-first
   minimization is not possible.
 
   It is permitted to call this function before showing a window, in which case
-  the window will be minimized before it ever appears onscreen.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property.
+  the window will be minimized before it ever appears onscreen. You can track
+  the result of this operation via the @slot[gdk:toplevel]{state} property.
   @see-class{gtk:window}
   @see-function{gdk:toplevel-state}
   @see-function{gtk:window-maximize}"
@@ -1663,7 +1671,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_unminimize" window-unminimize) :void
  #+liber-documentation
- "@version{2025-12-08}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to unminimize the window.
@@ -1672,10 +1680,8 @@ lambda (window)    :run-first
   afterward, because the windowing system might not support this functionality.
   Other entities, for example, the user or the window manager could minimize it
   again, or there may not be a window manager in which case minimization is not
-  possible.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property.
+  possible. You can track the result of this operation via the
+  @slot[gdk:toplevel]{state} property.
   @see-class{gtk:window}
   @see-function{gdk:toplevel-state}
   @see-function{gtk:window-maximized}"
@@ -1689,7 +1695,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_maximize" window-maximize) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to maximize the window, so that it becomes full screen.
@@ -1699,11 +1705,9 @@ lambda (window)    :run-first
   unmaximize it again, and not all window managers support maximization.
 
   It is permitted to call this function before showing a window, in which case
-  the window will be maximized when it appears onscreen initially.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property, or by listening to notifications on the
-  @slot[gtk:window]{maximized} property.
+  the window will be maximized when it appears onscreen initially. You can track
+  the result of this operation via the @slot[gdk:toplevel]{state} property, or
+  by listening to notifications on the @slot[gtk:window]{maximized} property.
   @see-class{gtk:window}
   @see-function{gdk:toplevel-state}
   @see-function{gtk:window-maximized}"
@@ -1717,7 +1721,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_unmaximize" window-unmaximize) :void
  #+liber-documentation
- "@version{2025-12-08}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to unmaximize the window.
@@ -1725,7 +1729,6 @@ lambda (window)    :run-first
   Note that you should not assume the window is definitely unmaximized
   afterward, because other entities, for example, the user or window manager
   maximize it again, and not all window managers honor requests to unmaximize.
-
   You can track the result of this operation via the @slot[gdk:toplevel]{state}
   property, or by listening to notifications on the @slot[gtk:window]{maximized}
   property.
@@ -1742,7 +1745,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_fullscreen" window-fullscreen) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to place the window in the fullscreen state.
@@ -1750,10 +1753,8 @@ lambda (window)    :run-first
   Note that you should not assume the window is definitely full screen
   afterward, because other entities, for example, the user or window manager,
   could unfullscreen it again, and not all window managers honor requests to
-  fullscreen windows.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property, or by listening to notifications of the
+  fullscreen windows. You can track the result of this operation via the
+  @slot[gdk:toplevel]{state} property, or by listening to notifications of the
   @slot[gtk:window]{fullscreened} property.
   @see-class{gtk:window}
   @see-function{gdk:toplevel-state}
@@ -1769,7 +1770,7 @@ lambda (window)    :run-first
 (cffi:defcfun ("gtk_window_fullscreen_on_monitor" window-fullscreen-on-monitor)
     :void
  #+liber-documentation
- "@version{2026-04-05}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @argument[monitor]{a @class{gdk:monitor} object to go fullscreen on}
   @begin{short}
@@ -1777,10 +1778,8 @@ lambda (window)    :run-first
   @end{short}
   Note that you should not assume the window is definitely full screen
   afterward, or that the windowing system allows fullscreen windows on any
-  given monitor.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property, or by listening to notifications of the
+  given monitor. You can track the result of this operation via the
+  @slot[gdk:toplevel]{state} property, or by listening to notifications of the
   @slot[gtk:window]{fullscreened} property.
   @see-class{gtk:window}
   @see-class{gdk:monitor}
@@ -1797,7 +1796,7 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_unfullscreen" window-unfullscreen) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @begin{short}
     Asks to toggle off the fullscreen state for the window.
@@ -1806,11 +1805,9 @@ lambda (window)    :run-first
   afterward, because other entities, for example, the user or window manager,
   could fullscreen it again, and not all window managers honor requests to
   unfullscreen windows. But normally the window will end up restored to its
-  normal state. Just do not write code that crashes if not.
-
-  You can track the result of this operation via the @slot[gdk:toplevel]{state}
-  property, or by listening to notifications of the
-  @slot[gtk:window]{fullscreened} property.
+  normal state. Just do not write code that crashes if not. You can track the
+  result of this operation via the @slot[gdk:toplevel]{state} property, or by
+  listening to notifications of the @slot[gtk:window]{fullscreened} property.
   @see-class{gtk:window}
   @see-function{gdk:toplevel-state}
   @see-function{gtk:window-fullscreened}"
@@ -1853,11 +1850,11 @@ lambda (window)    :run-first
 (cffi:defcfun ("gtk_window_get_group" window-group)
     (g:object window-group)
  #+liber-documentation
- "@version{2025-03-30}
-  @argument[window]{a @class{gtk:window} widget, or @code{nil}}
+ "@version{2026-10-03}
+  @argument[window]{a @class{gtk:window} widget}
   @begin{return}
-    The @class{gtk:window-group} object for the @arg{window} argument or the
-    default window group.
+    The @class{gtk:window-group} object for @arg{window} or the default window
+    group.
   @end{return}
   @begin{short}
     Returns the window group for the window.
@@ -1875,9 +1872,9 @@ lambda (window)    :run-first
 
 (cffi:defcfun ("gtk_window_has_group" window-has-group) :boolean
  #+liber-documentation
- "@version{2024-10-12}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
-  @return{@em{True} if the @arg{window} argument has an explicit window group.}
+  @return{@em{True} if @arg{window} has an explicit window group.}
   @short{Returns whether the window has an explicit window group.}
   @see-class{gtk:window}
   @see-class{gtk:window-group}"
@@ -1987,14 +1984,14 @@ lambda (window)    :run-first
 #+gtk-4-12
 (cffi:defcfun ("gtk_window_is_suspended" window-is-suspended) :boolean
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-03}
   @argument[window]{a @class{gtk:window} widget}
   @return{The boolean whether the window is suspended.}
   @begin{short}
     Retrieves the current suspended state of the window.
   @end{short}
-  A window being suspended means it is currently not visible to the user, for
-  example by being on a inactive workspace, minimized, obstructed.
+  A suspended window is not currently visible to the user, for example because
+  it is on an inactive workspace, minimized or obstructed.
 
   Since 4.12
   @see-class{gtk:window}"
