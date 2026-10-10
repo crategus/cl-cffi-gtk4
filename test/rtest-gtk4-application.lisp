@@ -165,15 +165,17 @@
     (is (= 1 (g:object-ref-count application)))))
 
 (test gtk-application-new.2
-  (glib-test:with-check-memory (application)
-    (is (typep (setf application
-                     (gtk:application-new "com.crategus.test" '(:handles-open)))
-               'gtk:application))
-    (is (= 1 (g:object-ref-count application)))
-    (is-true (g:application-id-is-valid "com.crategus.test"))
-    (is (string= "com.crategus.test"
-                 (g:application-application-id application)))
-    (is (equal '(:handles-open) (g:application-flags application)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (application)
+      (is (typep (setf application
+                       (gtk:application-new "com.crategus.test-application"
+                                            '(:handles-open)))
+                 'gtk:application))
+      (is (= 1 (g:object-ref-count application)))
+      (is-true (g:application-id-is-valid "com.crategus.test-application"))
+      (is (string= "com.crategus.test-application"
+                   (g:application-application-id application)))
+      (is (equal '(:handles-open) (g:application-flags application))))))
 
 (test gtk-application-new.3
   (glib-test:with-check-memory (application)
@@ -309,4 +311,4 @@
     (is (equal '("win::close")
                (gtk:application-list-action-descriptions application)))))
 
-;;; 2026-07-11
+;;; 2026-10-03

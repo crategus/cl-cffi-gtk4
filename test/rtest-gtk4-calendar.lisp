@@ -182,7 +182,7 @@
 ;;;     gtk_calendar_get_date
 
 (test gtk-calendar-select-day
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (calendar)
       (is (typep (setf calendar (gtk:calendar-new)) 'gtk:calendar))
       ;; Month is a value in [0,11], July is 6 and not 7

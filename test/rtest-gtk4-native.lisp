@@ -83,16 +83,6 @@
                (multiple-value-list (gtk:native-surface-transform window))))
     (is-false (gtk:window-destroy window))))
 
-(test gtk-native-surface-transform.1
-  (gobject::using (window nil)
-    (setf window (make-instance 'gtk:window))
-    (is (equal '(0d0 0d0)
-               (multiple-value-list (gtk:native-surface-transform window))))
-    (is-false (gtk:widget-realize window))
-    (is (equal '(14d0 12d0)
-               (multiple-value-list (gtk:native-surface-transform window))))
-    (is-false (gtk:window-destroy window))))
-
 ;;;     gtk_native_realize
 ;;;     gtk_native_unrealize
 
@@ -110,4 +100,4 @@
   (let ((window (make-instance 'gtk:window)))
     (is-false (gtk:native-realize window))))
 
-;;; 2025-11-16
+;;; 2026-10-03

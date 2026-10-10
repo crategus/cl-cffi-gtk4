@@ -88,9 +88,10 @@
 ;;;     gtk_file_filter_add_pixbuf_formats
 
 (test gtk-file-filter-add-pixbuf-formats
-  (glib-test:with-check-memory (filter)
-    (is (typep (setf filter (gtk:file-filter-new)) 'gtk:file-filter))
-    (is-false (gtk:file-filter-add-pixbuf-formats filter))))
+  (let ((glib-sys:*warn-deprecated* nil))
+    (glib-test:with-check-memory (filter)
+      (is (typep (setf filter (gtk:file-filter-new)) 'gtk:file-filter))
+      (is-false (gtk:file-filter-add-pixbuf-formats filter)))))
 
 ;;;     gtk_file_filter_add_suffix                         Since 4.4
 
@@ -118,12 +119,13 @@
                (gtk:file-filter-attributes filter)))))
 
 (test gtk-file-filter-attributes.3
-  (glib-test:with-check-memory (filter)
-    (is (typep (setf filter (gtk:file-filter-new)) 'gtk:file-filter))
-    (is-false (gtk:file-filter-attributes filter))
-    (is-false (gtk:file-filter-add-pixbuf-formats filter))
-    (is (equal '("standard::content-type")
-               (gtk:file-filter-attributes filter)))))
+  (let ((glib-sys:*warn-deprecated* nil))
+    (glib-test:with-check-memory (filter)
+      (is (typep (setf filter (gtk:file-filter-new)) 'gtk:file-filter))
+      (is-false (gtk:file-filter-attributes filter))
+      (is-false (gtk:file-filter-add-pixbuf-formats filter))
+      (is (equal '("standard::content-type")
+                 (gtk:file-filter-attributes filter))))))
 
 ;;;     gtk_file_filter_new_from_gvariant
 ;;;     gtk_file_filter_to_gvariant
@@ -151,4 +153,4 @@
       (is (string= "('.txt-Dateityp', [(1, '*')])"
                    (g:variant-print variant))))))
 
-;;; 2026-01-09
+;;; 2026-10-09

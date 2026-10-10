@@ -394,7 +394,7 @@
 
 #+crategus
 (test gtk-css-provider-load-named.1
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (provider)
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-named provider "Yaru"))
@@ -402,7 +402,7 @@
 
 #+crategus
 (test gtk-css-provider-load-named.2
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (provider)
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-named provider "Yaru" "dark"))
@@ -425,7 +425,7 @@
 ;;;     gtk_css_provider_load_from_data
 
 (test gtk-css-provider-load-from-data
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (provider)
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-from-data provider +css-button+))

@@ -163,7 +163,7 @@
 ;;;     gtk_picture_new_for_pixbuf
 
 (test gtk-picture-new-for-pixbuf
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (picture)
       (let* ((path (glib-sys:sys-path "test/resource/gtk-logo-24.png"))
              (pixbuf (gdk:pixbuf-new-from-file path)))
@@ -200,7 +200,7 @@
 ;;;     gtk_picture_set_pixbuf
 
 (test gtk-picture-set-pixbuf
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (picture)
       (let* ((path (glib-sys:sys-path "test/resource/gtk-logo-24.png"))
              (pixbuf (gdk:pixbuf-new-from-file path)))

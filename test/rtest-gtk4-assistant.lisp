@@ -85,7 +85,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-assistant-page-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (page)
       (setf page (make-instance 'gtk:assistant-page))
       (is-false (gtk:assistant-page-child page)))))
@@ -93,7 +93,7 @@
 ;;;     GtkAssistant
 
 (test gtk-assistant-class
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     ;; Check type
     (is (g:type-is-object "GtkAssistant"))
     ;; Check registered name
@@ -151,7 +151,7 @@
 
 (test gtk-assistant-properties
   (when *first-run-testsuite*
-    (let ((gtk-init:*warn-deprecated* nil))
+    (let ((glib-sys:*warn-deprecated* nil))
       (glib-test:with-check-memory (assistant :strong 1)
         (setf assistant (make-instance 'gtk:assistant))
         (is (typep (gtk:assistant-pages assistant) 'g:object))
@@ -164,7 +164,7 @@
 ;;;     gtk_assistant_new
 
 (test gtk-assistant-new
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (assistant)
       (is (typep (setf assistant (gtk:assistant-new)) 'gtk:assistant))
       (is-false (gtk:window-destroy assistant)))))

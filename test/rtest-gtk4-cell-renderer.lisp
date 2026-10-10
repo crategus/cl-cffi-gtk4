@@ -181,7 +181,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-cell-renderer-properties
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (renderer (make-instance 'gtk:cell-renderer-text)))
     (signals (error) (gtk:cell-renderer-cell-background renderer))
     (is (typep (gtk:cell-renderer-cell-background-rgba renderer) 'gdk:rgba))
@@ -205,7 +205,7 @@
 
 #+crategus
 (test gtk-cell-renderer-aligned-area
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (renderer widget)
       (let ((rect (gdk:rectangle-new :width 24 :height 24)))
         (setf renderer (gtk:cell-renderer-text-new))
@@ -224,7 +224,7 @@
 
 (test gtk-cell-renderer-fixed-size
   (glib-test:with-check-memory (renderer)
-    (let ((gtk-init:*warn-deprecated* nil))
+    (let ((glib-sys:*warn-deprecated* nil))
       (is (typep (setf renderer
                        (make-instance 'gtk:cell-renderer-text))
                  'gtk:cell-renderer-text))
@@ -241,7 +241,7 @@
 
 (test gtk-cell-renderer-alignment.1
   (glib-test:with-check-memory (renderer)
-    (let ((gtk-init:*warn-deprecated* nil))
+    (let ((glib-sys:*warn-deprecated* nil))
       (is (typep (setf renderer
                        (make-instance 'gtk:cell-renderer-text))
                  'gtk:cell-renderer-text))
@@ -255,7 +255,7 @@
 
 (test gtk-cell-renderer-alignment.2
   (glib-test:with-check-memory (renderer)
-    (let ((gtk-init:*warn-deprecated* nil))
+    (let ((glib-sys:*warn-deprecated* nil))
 
       (is (typep (setf renderer
                        (make-instance 'gtk:cell-renderer-text))
@@ -271,7 +271,7 @@
 
 (test gtk-cell-renderer-padding
   (glib-test:with-check-memory (renderer)
-    (let ((gtk-init:*warn-deprecated* nil))
+    (let ((glib-sys:*warn-deprecated* nil))
       (is (typep (setf renderer
                        (make-instance 'gtk:cell-renderer-text))
                  'gtk:cell-renderer-text))

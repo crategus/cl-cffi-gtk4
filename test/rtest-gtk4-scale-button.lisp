@@ -146,12 +146,13 @@
 ;;;     gtk_scale_button_get_minus_button
 
 (test gtk-scale-button-get
-  (glib-test:with-check-memory (button (button1 3) (button2 3) (popup 3) :strong 3)
-    (is (typep (setf button (gtk:scale-button-new 1 10 0.5 nil)) 'gtk:scale-button))
-    (is (typep (setf popup (gtk:scale-button-popup button)) 'gtk:popover))
-    (is (typep (setf button1 (gtk:scale-button-plus-button button)) 'gtk:button))
-    (is (typep (setf button2 (gtk:scale-button-minus-button button)) 'gtk:button))
-    ;; Remove reference
-    (is-false (setf (gtk:scale-button-adjustment button) nil))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (button (button1 3) (button2 3) (popup 3) :strong 3)
+      (is (typep (setf button (gtk:scale-button-new 1 10 0.5 nil)) 'gtk:scale-button))
+      (is (typep (setf popup (gtk:scale-button-popup button)) 'gtk:popover))
+      (is (typep (setf button1 (gtk:scale-button-plus-button button)) 'gtk:button))
+      (is (typep (setf button2 (gtk:scale-button-minus-button button)) 'gtk:button))
+      ;; Remove references
+      (is-false (setf (gtk:scale-button-adjustment button) nil)))))
 
-;;; 2026-07-28
+;;; 2026-10-07

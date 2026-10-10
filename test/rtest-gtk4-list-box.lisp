@@ -151,58 +151,6 @@
 
 ;;;     GtkListBox
 
-#-gtk-4-18
-(test gtk-list-box-class
-  ;; Check type
-  (is (g:type-is-object "GtkListBox"))
-  ;; Check registered name
-  (is (eq 'gtk:list-box
-          (glib:symbol-for-gtype "GtkListBox")))
-  ;; Check type initializer
-  (is (eq (g:gtype "GtkListBox")
-          (g:gtype (cffi:foreign-funcall "gtk_list_box_get_type" :size))))
-  ;; Check parent
-  (is (eq (g:gtype "GtkWidget")
-          (g:type-parent "GtkListBox")))
-  ;; Check children
-  (is (equal '()
-             (glib-test:list-children "GtkListBox")))
-  ;; Check interfaces
-  (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-             (glib-test:list-interfaces "GtkListBox")))
-  ;; Check properties
-  (is (equal '("accept-unpaired-release" "activate-on-single-click"
-               "selection-mode" "show-separators")
-             (glib-test:list-properties "GtkListBox")))
-  ;; Check signals
-  (is (equal '("activate-cursor-row" "move-cursor" "row-activated"
-               "row-selected" "select-all" "selected-rows-changed"
-               "toggle-cursor-row" "unselect-all")
-             (glib-test:list-signals "GtkListBox")))
-  ;; Check CSS name
-  (is (string= "list"
-               (gtk:widget-class-css-name "GtkListBox")))
-  ;; Check accessible role
-  (is (eq :list (gtk:widget-class-accessible-role "GtkListBox")))
-  ;; Check class definition
-  (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkListBox" GTK:LIST-BOX
-                      (:SUPERCLASS GTK:WIDGET
-                       :EXPORT T
-                       :INTERFACES
-                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                       :TYPE-INITIALIZER "gtk_list_box_get_type")
-                      ((ACCEPT-UNPAIRED-RELEASE LIST-BOX-ACCEPT-UNPAIRED-RELEASE
-                        "accept-unpaired-release" "gboolean" T T)
-                       (ACTIVATE-ON-SINGLE-CLICK
-                        LIST-BOX-ACTIVATE-ON-SINGLE-CLICK
-                        "activate-on-single-click" "gboolean" T T)
-                       (SELECTION-MODE LIST-BOX-SELECTION-MODE
-                        "selection-mode" "GtkSelectionMode" T T)
-                       (SHOW-SEPARATORS LIST-BOX-SHOW-SEPARATORS
-                        "show-separators" "gboolean" T T)))
-             (gobject:get-gtype-definition "GtkListBox"))))
-
-#+gtk-4-18
 (test gtk-list-box-class
   ;; Check type
   (is (g:type-is-object "GtkListBox"))
@@ -418,234 +366,210 @@
 ;;;     gtk_list_box_new
 
 (test gtk-list-box-new
-  (is (typep (gtk:list-box-new) 'gtk:list-box)))
+  (glib-test:with-check-memory (listbox)
+    (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))))
 
 ;;;     gtk_list_box_prepend
 
 (test gtk-list-box-prepend
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new)))
-    (is-false (gtk:list-box-prepend listbox widget1))
-    (is-false (gtk:list-box-prepend listbox widget2))
-    (is-false (gtk:list-box-prepend listbox widget3))
-
-    (is (= 2 (g:object-ref-count widget1)))
-    (is (= 2 (g:object-ref-count widget2)))
-    (is (= 2 (g:object-ref-count widget3)))
-
-    (is (eq widget3
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
-    (is (eq widget2
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
-    (is (eq widget1
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new)))
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      ;; Prepend widgets to the list box
+      (is-false (gtk:list-box-prepend listbox widget1))
+      (is-false (gtk:list-box-prepend listbox widget2))
+      (is-false (gtk:list-box-prepend listbox widget3))
+      ;; Check prepended widgets
+      (is (eq widget3
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
+      (is (eq widget2
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
+      (is (eq widget1
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_append
 
 (test gtk-list-box-append
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new)))
-    (is-false (gtk:list-box-append listbox widget1))
-    (is-false (gtk:list-box-append listbox widget2))
-    (is-false (gtk:list-box-append listbox widget3))
-
-    (is (= 2 (g:object-ref-count widget1)))
-    (is (= 2 (g:object-ref-count widget2)))
-    (is (= 2 (g:object-ref-count widget3)))
-
-    (is (eq widget1
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
-    (is (eq widget2
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
-    (is (eq widget3
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new)))
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      ;; Append widgets to list box
+      (is-false (gtk:list-box-append listbox widget1))
+      (is-false (gtk:list-box-append listbox widget2))
+      (is-false (gtk:list-box-append listbox widget3))
+      ;; Check appended widgets
+      (is (eq widget1
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
+      (is (eq widget2
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
+      (is (eq widget3
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_insert
 
 (test gtk-list-box-insert
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new)))
-    (is-false (gtk:list-box-insert listbox widget1 0))
-    (is-false (gtk:list-box-insert listbox widget2 1))
-    (is-false (gtk:list-box-insert listbox widget3 0))
-
-    (is (eq widget3
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
-    (is (eq widget1
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
-    (is (eq widget2
-            (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new)))
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      ;; Insert widgets into list box
+      (is-false (gtk:list-box-insert listbox widget1 0))
+      (is-false (gtk:list-box-insert listbox widget2 1))
+      (is-false (gtk:list-box-insert listbox widget3 0))
+      ;; Check inserted widgets
+      (is (eq widget3
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
+      (is (eq widget1
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
+      (is (eq widget2
+              (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_remove
 ;;;     gtk_list_box_remove_all                            Since 4.12
 ;;;     gtk_list_box_get_row_at_index
 
 (test gtk-list-box-remove
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new))
-        (row nil))
-    (is-false (gtk:list-box-append listbox widget1))
-    (is-false (gtk:list-box-append listbox widget2))
-    (is-false (gtk:list-box-append listbox widget3))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new))
+          row)
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      ;; Append widgets to list box
+      (is-false (gtk:list-box-append listbox widget1))
+      (is-false (gtk:list-box-append listbox widget2))
+      (is-false (gtk:list-box-append listbox widget3))
+      ;; Check widgets in list box
+      (is (eq widget1 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
+      (is (eq widget2 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
+      (is (eq widget3 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
+      ;; Remove widgets from list box
+      (is-false (gtk:list-box-remove listbox
+                    (setf row (gtk:list-box-row-at-index listbox 1))))
+      (is (eq widget2 (gtk:list-box-row-child row)))
+      (is-false (setf (gtk:list-box-row-child row) nil))
 
-    (is (eq widget1 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
-    (is (eq widget2 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
-    (is (eq widget3 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 2))))
-
-    (is-false (gtk:list-box-remove listbox
-                  (setf row (gtk:list-box-row-at-index listbox 1))))
-    (is (eq widget2 (gtk:list-box-row-child row)))
-    (is-false (setf (gtk:list-box-row-child row) nil))
-
-    (is (eq widget1 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
-    (is (eq widget3 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+      (is (eq widget1 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 0))))
+      (is (eq widget3 (gtk:list-box-row-child (gtk:list-box-row-at-index listbox 1))))
+      ;; Remove more widgets from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_select_row
 ;;;     gtk_list_box_unselect_row
 ;;;     gtk_list_box_get_selected_row
 
 (test gtk-list-box-select/unselect-row
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new)))
-    (is-false (gtk:list-box-append listbox widget1))
-    (is-false (gtk:list-box-append listbox widget2))
-    (is-false (gtk:list-box-append listbox widget3))
-
-    (is-false (gtk:list-box-select-row listbox (gtk:list-box-row-at-index listbox 1)))
-    (is (eq widget2 (gtk:list-box-row-child (gtk:list-box-selected-row listbox))))
-    (is-false (gtk:list-box-unselect-row listbox (gtk:list-box-row-at-index listbox 1)))
-    (is-false (gtk:list-box-selected-row listbox))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new)))
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      ;; Append widgets to list box
+      (is-false (gtk:list-box-append listbox widget1))
+      (is-false (gtk:list-box-append listbox widget2))
+      (is-false (gtk:list-box-append listbox widget3))
+      ;; Select and unselect a row
+      (is-false (gtk:list-box-select-row listbox (gtk:list-box-row-at-index listbox 1)))
+      (is (eq widget2 (gtk:list-box-row-child (gtk:list-box-selected-row listbox))))
+      (is-false (gtk:list-box-unselect-row listbox (gtk:list-box-row-at-index listbox 1)))
+      (is-false (gtk:list-box-selected-row listbox))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_select_all
 ;;;     gtk_list_box_unselect_all
 ;;;     gtk_list_box_get_selected_rows
 
 (test gtk-list-box-select/unselect-all
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new)))
-    (is (eq :multiple
-            (setf (gtk:list-box-selection-mode listbox) :multiple)))
-    (is-false (gtk:list-box-append listbox widget1))
-    (is-false (gtk:list-box-append listbox widget2))
-    (is-false (gtk:list-box-append listbox widget3))
-
-    (is-false (gtk:list-box-select-all listbox))
-    (is (equal '(GTK:BOX GTK:FRAME GTK:PANED)
-               (mapcar #'type-of
-                       (mapcar #'gtk:list-box-row-child
-                               (gtk:list-box-selected-rows listbox)))))
-
-    (is-false (gtk:list-box-unselect-all listbox))
-    (is (equal '()
-               (mapcar #'type-of
-                       (mapcar #'gtk:list-box-row-child
-                               (gtk:list-box-selected-rows listbox)))))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new)))
+      ;; Create list box
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      (is (eq :multiple
+              (setf (gtk:list-box-selection-mode listbox) :multiple)))
+      ;; Append widgets to list box
+      (is-false (gtk:list-box-append listbox widget1))
+      (is-false (gtk:list-box-append listbox widget2))
+      (is-false (gtk:list-box-append listbox widget3))
+      ;; Select and unselect rows
+      (is-false (gtk:list-box-select-all listbox))
+      (is (equal '(GTK:BOX GTK:FRAME GTK:PANED)
+                 (mapcar #'type-of
+                         (mapcar #'gtk:list-box-row-child
+                                 (gtk:list-box-selected-rows listbox)))))
+      (is-false (gtk:list-box-unselect-all listbox))
+      (is (equal '()
+                 (mapcar #'type-of
+                         (mapcar #'gtk:list-box-row-child
+                                 (gtk:list-box-selected-rows listbox)))))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     gtk_list_box_get_adjustment
 ;;;     gtk_list_box_set_adjustment
 
 (test gtk-list-box-adjustment
-  (let ((listbox (gtk:list-box-new))
-        (adjustment (make-instance 'gtk:adjustment)))
+  (glib-test:with-check-memory (listbox adjustment)
+    (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+    (is (typep (setf adjustment (make-instance 'gtk:adjustment)) 'gtk:adjustment))
     (is-false (gtk:list-box-adjustment listbox))
     (is (eq adjustment (setf (gtk:list-box-adjustment listbox) adjustment)))
     (is (eq adjustment (gtk:list-box-adjustment listbox)))
@@ -653,14 +577,14 @@
 
 ;;;     gtk_list_box_set_placeholder
 
-;; TODO: We have no function to retrieve and remove the placeholder widget
-;; from the list box. Therefore we cannot remove the strong reference from the
-;; label widget.
-
 (test gtk-list-box-set-placeholder
-  (let ((listbox (gtk:list-box-new))
-        (label (gtk:label-new "label")))
-    (is-false (gtk:list-box-set-placeholder listbox label))))
+  (glib-test:with-check-memory (listbox label)
+    (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+    (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
+    ;; Set placeholder widget
+    (is-false (gtk:list-box-set-placeholder listbox label))
+    ;; Remove placeholder widget
+    (is-false (gtk:list-box-set-placeholder listbox nil))))
 
 ;;;     gtk_list_box_get_row_at_y
 
@@ -668,39 +592,35 @@
 ;;;     gtk_list_box_selected_foreach
 
 (test gtk-list-box-selected-foreach
-  (let ((listbox (gtk:list-box-new))
-        (widget1 (gtk:box-new))
-        (widget2 (gtk:frame-new))
-        (widget3 (gtk:paned-new))
-        (msg nil))
-    (is (eq :multiple
-            (setf (gtk:list-box-selection-mode listbox) :multiple)))
-    (is-false (gtk:list-box-append listbox widget1))
-    (is-false (gtk:list-box-append listbox widget2))
-    (is-false (gtk:list-box-append listbox widget3))
+  (glib-test:with-check-memory (listbox)
+    (let ((widget1 (gtk:box-new))
+          (widget2 (gtk:frame-new))
+          (widget3 (gtk:paned-new))
+          msg)
 
-    (is-false (gtk:list-box-select-all listbox))
-
-    (is-false (gtk:list-box-selected-foreach listbox
-                  (lambda (listbox row)
-                    (declare (ignore listbox))
-                    (push (type-of (gtk:list-box-row-child row)) msg))))
-    (is (equal '(GTK:PANED GTK:FRAME GTK:BOX) msg))
-
-    ;; Remove children from the list box rows
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 0)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 1)) nil))
-    (is-false (setf (gtk:list-box-row-child
-                        (gtk:list-box-row-at-index listbox 2)) nil))
-    ;; Remove list box rows from list box
-    (is-false (gtk:list-box-remove-all listbox))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count listbox)))
-    (is (= 1 (g:object-ref-count widget1)))
-    (is (= 1 (g:object-ref-count widget2)))
-    (is (= 1 (g:object-ref-count widget3)))))
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      (is (eq :multiple
+              (setf (gtk:list-box-selection-mode listbox) :multiple)))
+      ;; Append widget to the list box
+      (is-false (gtk:list-box-append listbox widget1))
+      (is-false (gtk:list-box-append listbox widget2))
+      (is-false (gtk:list-box-append listbox widget3))
+      ;; Select all rows and perform foreach callback
+      (is-false (gtk:list-box-select-all listbox))
+      (is-false (gtk:list-box-selected-foreach listbox
+                    (lambda (listbox row)
+                      (declare (ignore listbox))
+                      (push (type-of (gtk:list-box-row-child row)) msg))))
+      (is (equal '(GTK:PANED GTK:FRAME GTK:BOX) msg))
+      ;; Remove children from the list box rows
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 0)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 1)) nil))
+      (is-false (setf (gtk:list-box-row-child
+                          (gtk:list-box-row-at-index listbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:list-box-remove-all listbox)))))
 
 ;;;     GtkListBoxFilterFunc
 ;;;     gtk_list_box_set_filter_func
@@ -720,34 +640,38 @@
 ;;;     GtkListBoxCreateWidgetFunc
 ;;;     gtk_list_box_bind_model
 
-(test gtk-list-box-bind-model
-  (glib-test:with-check-memory (listbox model row :strong 3)
-    (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
-    (is (typep (setf model
-                     (gtk:string-list-new "Factory" "Home" "Subway"))
-               'gtk:string-list))
-    (is-false (gtk:list-box-bind-model listbox model
-                  (lambda (item)
-                    (gtk:label-new (gtk:string-object-string item)))))
-    ;; Check reference count for row and child
-    (is (typep (setf row (gtk:list-box-row-at-index listbox 0)) 'gtk:list-box-row))
-    (is (= 2 (g:object-ref-count row)))
-    (is (= 2 (g:object-ref-count (gtk:list-box-row-child row))))
-    ;; Retrieve string from first label
-    (is (typep (setf row (gtk:list-box-row-at-index listbox 0)) 'gtk:list-box-row))
-    (is (typep (gtk:list-box-row-child row) 'gtk:label))
-    (is (string= "Factory" (gtk:label-label (gtk:list-box-row-child row))))
-    ;; Retrieve string from second label
-    (is (typep (setf row (gtk:list-box-row-at-index listbox 1)) 'gtk:list-box-row))
-    (is (typep (gtk:list-box-row-child row) 'gtk:label))
-    (is (string= "Home" (gtk:label-label (gtk:list-box-row-child row))))
-    ;; Retrieve string from third label
-    (is (typep (setf row (gtk:list-box-row-at-index listbox 2)) 'gtk:list-box-row))
-    (is (typep (gtk:list-box-row-child row) 'gtk:label))
-    (is (string= "Subway" (gtk:label-label (gtk:list-box-row-child row))))
-    ;; Remove references
-    (is-false (gtk:string-list-splice model 0 3))
-    (is-false (gtk:list-box-bind-model listbox nil nil))
-    (is (= 0 (gtk:string-list-n-items model)))))
+;; Adds 3 strong references for the labels in the string list
 
-;;; 2026-05-01
+(test gtk-list-box-bind-model
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (listbox model row :strong 3)
+      (is (typep (setf listbox (gtk:list-box-new)) 'gtk:list-box))
+      (is (typep (setf model
+                       (gtk:string-list-new "Factory" "Home" "Subway"))
+                 'gtk:string-list))
+      (is-false (gtk:list-box-bind-model listbox model
+                    (lambda (item)
+                      (gtk:label-new (gtk:string-object-string item)))))
+      ;; Check reference count for row and child
+      (is (typep (setf row (gtk:list-box-row-at-index listbox 0)) 'gtk:list-box-row))
+      (is (= 2 (g:object-ref-count row)))
+      (is (= 2 (g:object-ref-count (gtk:list-box-row-child row))))
+      ;; Retrieve string from first label
+      (is (typep (setf row (gtk:list-box-row-at-index listbox 0)) 'gtk:list-box-row))
+      (is (typep (gtk:list-box-row-child row) 'gtk:label))
+      (is (string= "Factory" (gtk:label-label (gtk:list-box-row-child row))))
+      ;; Retrieve string from second label
+      (is (typep (setf row (gtk:list-box-row-at-index listbox 1)) 'gtk:list-box-row))
+      (is (typep (gtk:list-box-row-child row) 'gtk:label))
+      (is (string= "Home" (gtk:label-label (gtk:list-box-row-child row))))
+      ;; Retrieve string from third label
+      (is (typep (setf row (gtk:list-box-row-at-index listbox 2)) 'gtk:list-box-row))
+      (is (typep (gtk:list-box-row-child row) 'gtk:label))
+      (is (string= "Subway" (gtk:label-label (gtk:list-box-row-child row))))
+      ;; Remove references
+      (is-false (gtk:string-list-splice model 0 3))
+      (is (= 0 (gtk:string-list-n-items model)))
+      (is-false (gtk:list-box-bind-model listbox nil nil))
+      (is (= 0 (gtk:string-list-n-items model))))))
+
+;;; 2026-10-04

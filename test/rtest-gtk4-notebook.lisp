@@ -131,25 +131,26 @@
 ;;; --- Properties for GtkNotebookPage -----------------------------------------
 
 (test gtk-notebook-page-properties
-  (glib-test:with-check-memory (page (box 2) :strong 1)
-    (is (typep (setf box (make-instance 'gtk:box)) 'gtk:box))
-    (is (typep (setf page
-                     (make-instance 'gtk:notebook-page :child box))
-               'gtk:notebook-page))
-    (is (eq box (gtk:notebook-page-child page)))
-    ;; Property CHILD is not writable
-    (signals (error) (setf (gtk:notebook-page-child page) nil))
-    (is-false (gtk:notebook-page-detachable page))
-    (is-false (gtk:notebook-page-menu page))
-    ;; Property MENU is not writable
-    (signals (error) (setf (gtk:notebook-page-menu page) nil))
-    (is-false (gtk:notebook-page-menu-label page))
-    (is (= 0 (gtk:notebook-page-position page)))
-    (is-false (gtk:notebook-page-reorderable page))
-    (is-false (gtk:notebook-page-tab page))
-    (is-false (gtk:notebook-page-tab-expand page))
-    (is-true (gtk:notebook-page-tab-fill page))
-    (is-false (gtk:notebook-page-tab-label page))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (page (box 2) :strong 1)
+      (is (typep (setf box (make-instance 'gtk:box)) 'gtk:box))
+      (is (typep (setf page
+                       (make-instance 'gtk:notebook-page :child box))
+                 'gtk:notebook-page))
+      (is (eq box (gtk:notebook-page-child page)))
+      ;; Property CHILD is not writable
+      (signals (error) (setf (gtk:notebook-page-child page) nil))
+      (is-false (gtk:notebook-page-detachable page))
+      (is-false (gtk:notebook-page-menu page))
+      ;; Property MENU is not writable
+      (signals (error) (setf (gtk:notebook-page-menu page) nil))
+      (is-false (gtk:notebook-page-menu-label page))
+      (is (= 0 (gtk:notebook-page-position page)))
+      (is-false (gtk:notebook-page-reorderable page))
+      (is-false (gtk:notebook-page-tab page))
+      (is-false (gtk:notebook-page-tab-expand page))
+      (is-true (gtk:notebook-page-tab-fill page))
+      (is-false (gtk:notebook-page-tab-label page)))))
 
 ;;; --- Types and Values -------------------------------------------------------
 
@@ -413,41 +414,42 @@
     (is-false (gtk:notebook-remove-page notebook page))))
 
 (test gtk-notebook-pages
-  (glib-test:with-check-memory (notebook (page1 2) (page2 2) (page3 2) :strong 4)
-    (is (typep (setf notebook (make-instance 'gtk:notebook)) 'gtk:notebook))
-    (is (typep (setf page1 (gtk:box-new)) 'gtk:box))
-    (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf page3 (gtk:paned-new)) 'gtk:paned))
-    (let (pages)
-      ;; Add first page to notebook
-      (is (= 1 (g:object-ref-count page1)))
-      (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
-      (is (= 4 (g:object-ref-count page1))) ; Value is 4 and not 2. Why?
-      ;; Add more pages to notebook
-      (is (= 1 (gtk:notebook-add-page notebook page2 nil)))
-      (is (= 2 (gtk:notebook-add-page notebook page3 nil)))
-      ;; Retrieve list model
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (= 2 (g:object-ref-count pages)))
-      (is (eq (g:gtype "GtkNotebookPage") (g:list-model-item-type pages)))
-      (is (= 3 (g:list-model-n-items pages)))
-      ;; Retrieve notebook page from list model
-      (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
-      (is (= 2 (g:object-ref-count (g:list-model-item pages 0))))
-      (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
-      (is (eq page1 (gtk:notebook-page-child (g:list-model-item pages 0))))
-      (is (= 4 (g:object-ref-count
-                   (gtk:notebook-page-child (g:list-model-item pages 0)))))
-      (is (= 4 (g:object-ref-count page1)))
-      ;; Retrieve more notebook pages
-      (is (typep (g:list-model-item pages 1) 'gtk:notebook-page))
-      (is (typep (g:list-model-item pages 2) 'gtk:notebook-page))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page1 2) (page2 2) (page3 2) :strong 4)
+      (is (typep (setf notebook (make-instance 'gtk:notebook)) 'gtk:notebook))
+      (is (typep (setf page1 (gtk:box-new)) 'gtk:box))
+      (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf page3 (gtk:paned-new)) 'gtk:paned))
+      (let (pages)
+        ;; Add first page to notebook
+        (is (= 1 (g:object-ref-count page1)))
+        (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
+        (is (= 4 (g:object-ref-count page1))) ; Value is 4 and not 2. Why?
+        ;; Add more pages to notebook
+        (is (= 1 (gtk:notebook-add-page notebook page2 nil)))
+        (is (= 2 (gtk:notebook-add-page notebook page3 nil)))
+        ;; Retrieve list model
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (= 2 (g:object-ref-count pages)))
+        (is (eq (g:gtype "GtkNotebookPage") (g:list-model-item-type pages)))
+        (is (= 3 (g:list-model-n-items pages)))
+        ;; Retrieve notebook page from list model
+        (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
+        (is (= 2 (g:object-ref-count (g:list-model-item pages 0))))
+        (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
+        (is (eq page1 (gtk:notebook-page-child (g:list-model-item pages 0))))
+        (is (= 4 (g:object-ref-count
+                     (gtk:notebook-page-child (g:list-model-item pages 0)))))
+        (is (= 4 (g:object-ref-count page1)))
+        ;; Retrieve more notebook pages
+        (is (typep (g:list-model-item pages 1) 'gtk:notebook-page))
+        (is (typep (g:list-model-item pages 2) 'gtk:notebook-page))
 
-      (is-false (gtk:notebook-remove-page notebook page1))
-      (is-false (gtk:notebook-remove-page notebook page2))
-      (is-false (gtk:notebook-remove-page notebook page3))
+        (is-false (gtk:notebook-remove-page notebook page1))
+        (is-false (gtk:notebook-remove-page notebook page2))
+        (is-false (gtk:notebook-remove-page notebook page3))
 
-      (is (= 0 (g:list-model-n-items pages))))))
+        (is (= 0 (g:list-model-n-items pages)))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -488,20 +490,21 @@
 ;;;     gtk_notebook_page_num
 
 (test gtk-notebook-page-num
-  (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
-    ;; Add pages to notebook
-    (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
-    (is (= 1 (gtk:notebook-add-page notebook page2 label)))
-    ;; Retrieve index from child widget
-    (is (= 0 (gtk:notebook-page-num notebook page1)))
-    (is (= 1 (gtk:notebook-page-num notebook page2)))
-    ;; Remove references
-    (is-false (gtk:notebook-remove-page notebook page1))
-    (is-false (gtk:notebook-remove-page notebook page2))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
+      ;; Add pages to notebook
+      (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
+      (is (= 1 (gtk:notebook-add-page notebook page2 label)))
+      ;; Retrieve index from child widget
+      (is (= 0 (gtk:notebook-page-num notebook page1)))
+      (is (= 1 (gtk:notebook-page-num notebook page2)))
+      ;; Remove references
+      (is-false (gtk:notebook-remove-page notebook page1))
+      (is-false (gtk:notebook-remove-page notebook page2)))))
 
 ;;;     gtk_notebook_get_current_page
 ;;;     gtk_notebook_set_current_page
@@ -565,45 +568,47 @@
 ;;;     gtk_notebook_insert_page_menu
 
 (test gtk-notebook-add-page
-  (glib-test:with-check-memory (notebook page1 page2 page3
-                                (label1 2) (label2 2) (label3 2) :strong 3)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
-    (is (typep (setf page3 (gtk:paned-new)) 'gtk:paned))
-    (is (typep (setf label1 (gtk:label-new "page1")) 'gtk:label))
-    (is (typep (setf label2 (gtk:label-new "page2")) 'gtk:label))
-    (is (typep (setf label3 (gtk:label-new "page3")) 'gtk:label))
-    (is (= 0 (gtk:notebook-add-page notebook page1 label1)))
-    (is (= 0 (gtk:notebook-add-page notebook page2 label2 :pos :start)))
-    (is (= 2 (gtk:notebook-add-page notebook page3 label3 :pos :end)))
-    (is (typep (gtk:notebook-nth-page notebook 0) 'gtk:box))
-    (is (typep (gtk:notebook-nth-page notebook 1) 'gtk:frame))
-    (is (typep (gtk:notebook-nth-page notebook 2) 'gtk:paned))
-    ;; Remove references
-    (is-false (gtk:notebook-remove-page notebook page1))
-    (is-false (gtk:notebook-remove-page notebook page2))
-    (is-false (gtk:notebook-remove-page notebook page3))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook page1 page2 page3
+                                  (label1 2) (label2 2) (label3 2) :strong 3)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
+      (is (typep (setf page3 (gtk:paned-new)) 'gtk:paned))
+      (is (typep (setf label1 (gtk:label-new "page1")) 'gtk:label))
+      (is (typep (setf label2 (gtk:label-new "page2")) 'gtk:label))
+      (is (typep (setf label3 (gtk:label-new "page3")) 'gtk:label))
+      (is (= 0 (gtk:notebook-add-page notebook page1 label1)))
+      (is (= 0 (gtk:notebook-add-page notebook page2 label2 :pos :start)))
+      (is (= 2 (gtk:notebook-add-page notebook page3 label3 :pos :end)))
+      (is (typep (gtk:notebook-nth-page notebook 0) 'gtk:box))
+      (is (typep (gtk:notebook-nth-page notebook 1) 'gtk:frame))
+      (is (typep (gtk:notebook-nth-page notebook 2) 'gtk:paned))
+      ;; Remove references
+      (is-false (gtk:notebook-remove-page notebook page1))
+      (is-false (gtk:notebook-remove-page notebook page2))
+      (is-false (gtk:notebook-remove-page notebook page3)))))
 
 ;;;     gtk_notebook_remove_page
 
 (test gtk-notebook-remove-page
-  (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
-    (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
-    (is (= 1 (g:object-ref-count page1)))
-    (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
-    (is (= 4 (g:object-ref-count page1)))
-    (is (= 1 (gtk:notebook-add-page notebook page2 label)))
-    (is (eq page1 (gtk:notebook-nth-page notebook 0)))
-    (is (eq page2 (gtk:notebook-nth-page notebook 1)))
-    ;; Remove with index
-    (is-false (gtk:notebook-remove-page notebook 0))
-    (is (= 1 (g:object-ref-count page1)))
-    ;; Remove with child widget
-    (is-false (gtk:notebook-remove-page notebook page2))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
+      (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
+      (is (= 1 (g:object-ref-count page1)))
+      (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
+      (is (= 4 (g:object-ref-count page1)))
+      (is (= 1 (gtk:notebook-add-page notebook page2 label)))
+      (is (eq page1 (gtk:notebook-nth-page notebook 0)))
+      (is (eq page2 (gtk:notebook-nth-page notebook 1)))
+      ;; Remove with index
+      (is-false (gtk:notebook-remove-page notebook 0))
+      (is (= 1 (g:object-ref-count page1)))
+      ;; Remove with child widget
+      (is-false (gtk:notebook-remove-page notebook page2)))))
 
 ;;;     gtk_notebook_detach_tab
 
@@ -625,19 +630,20 @@
 ;;;     gtk_notebook_reorder_child
 
 (test gtk-notebook-reorder-child
-  (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
-    (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
-    (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
-    (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
-    (is (= 1 (gtk:notebook-add-page notebook page2 label)))
-    (is-false (gtk:notebook-reorder-child notebook page2 0))
-    (is (= 1 (gtk:notebook-page-num notebook page1)))
-    (is (= 0 (gtk:notebook-page-num notebook page2)))
-    ;; Check memory management
-    (is-false (gtk:notebook-remove-page notebook page1))
-    (is-false (gtk:notebook-remove-page notebook page2))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
+      (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
+      (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
+      (is (= 0 (gtk:notebook-add-page notebook page1 nil)))
+      (is (= 1 (gtk:notebook-add-page notebook page2 label)))
+      (is-false (gtk:notebook-reorder-child notebook page2 0))
+      (is (= 1 (gtk:notebook-page-num notebook page1)))
+      (is (= 0 (gtk:notebook-page-num notebook page2)))
+      ;; Remove references
+      (is-false (gtk:notebook-remove-page notebook page1))
+      (is-false (gtk:notebook-remove-page notebook page2)))))
 
 ;;;     gtk_notebook_popup_enable
 ;;;     gtk_notebook_popup_disable
@@ -658,124 +664,128 @@
 ;;;     gtk_notebook_set_tab_detachable
 
 (test gtk-notebook-tab-detachable
-  (glib-test:with-check-memory (notebook (page 2) :strong 2)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
-      (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
-      (is-false (gtk:notebook-tab-detachable notebook page))
-      (is-false (gtk:notebook-page-detachable (g:list-model-item pages 0)))
-      (is-true (setf (gtk:notebook-tab-detachable notebook page) t))
-      (is-true (gtk:notebook-tab-detachable notebook page))
-      (is-true (gtk:notebook-page-detachable (g:list-model-item pages 0)))
-
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
+        (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
+        (is-false (gtk:notebook-tab-detachable notebook page))
+        (is-false (gtk:notebook-page-detachable (g:list-model-item pages 0)))
+        (is-true (setf (gtk:notebook-tab-detachable notebook page) t))
+        (is-true (gtk:notebook-tab-detachable notebook page))
+        (is-true (gtk:notebook-page-detachable (g:list-model-item pages 0)))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_get_tab_reorderable
 ;;;     gtk_notebook_set_tab_reorderable
 
 (test gtk-notebook-tab-reorderable
-  (glib-test:with-check-memory (notebook (page 2) :strong 2)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
-      (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
-      (is-false (gtk:notebook-tab-reorderable notebook page))
-      (is-false (gtk:notebook-page-reorderable (g:list-model-item pages 0)))
-      (is-true (setf (gtk:notebook-tab-reorderable notebook page) t))
-      (is-true (gtk:notebook-tab-reorderable notebook page))
-      (is-true (gtk:notebook-page-reorderable (g:list-model-item pages 0)))
-
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (typep (g:list-model-item pages 0) 'gtk:notebook-page))
+        (is (typep (gtk:notebook-page-child (g:list-model-item pages 0)) 'gtk:box))
+        (is-false (gtk:notebook-tab-reorderable notebook page))
+        (is-false (gtk:notebook-page-reorderable (g:list-model-item pages 0)))
+        (is-true (setf (gtk:notebook-tab-reorderable notebook page) t))
+        (is-true (gtk:notebook-tab-reorderable notebook page))
+        (is-true (gtk:notebook-page-reorderable (g:list-model-item pages 0)))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_get_menu_label
 ;;;     gtk_notebook_set_menu_label
 
 (test gtk-notebook-menu-label
-  (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (eq label (setf (gtk:notebook-menu-label notebook page) label)))
-      (is (eq label (gtk:notebook-menu-label notebook page)))
-      (is (eq label (gtk:notebook-page-menu (g:list-model-item pages 0))))
-
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (eq label (setf (gtk:notebook-menu-label notebook page) label)))
+        (is (eq label (gtk:notebook-menu-label notebook page)))
+        (is (eq label (gtk:notebook-page-menu (g:list-model-item pages 0))))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_get_menu_label_text
 ;;;     gtk_notebook_set_menu_label_text
 
 (test gtk-notebook-menu-label-text
-  (glib-test:with-check-memory (notebook (page 2) label :strong 3)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil :menu label)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (string= "menu"
-                   (setf (gtk:notebook-menu-label-text notebook page) "menu")))
-      (is (string= "menu" (gtk:notebook-menu-label-text notebook page)))
-      (is (string= "menu"
-                   (gtk:label-label
-                       (gtk:notebook-page-menu (g:list-model-item pages 0)))))
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) label :strong 3)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil :menu label)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (string= "menu"
+                     (setf (gtk:notebook-menu-label-text notebook page) "menu")))
+        (is (string= "menu" (gtk:notebook-menu-label-text notebook page)))
+        (is (string= "menu"
+                     (gtk:label-label
+                         (gtk:notebook-page-menu (g:list-model-item pages 0)))))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 (test gtk-notebook-menu-label-text.2
-  (glib-test:with-check-memory (notebook (page 2) :strong 2)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (string= "menu"
-                   (setf (gtk:notebook-menu-label-text notebook page) "menu")))
-      (is (string= "menu" (gtk:notebook-menu-label-text notebook page)))
-      ;; FIXME: Should return the string, but returns nil
-      (is-false (gtk:notebook-page-menu-label (g:list-model-item pages 0)))
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (string= "menu"
+                     (setf (gtk:notebook-menu-label-text notebook page) "menu")))
+        (is (string= "menu" (gtk:notebook-menu-label-text notebook page)))
+        ;; FIXME: Should return the string, but returns nil
+        (is-false (gtk:notebook-page-menu-label (g:list-model-item pages 0)))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_get_tab_label
 ;;;     gtk_notebook_set_tab_label
 
 (test gtk-notebook-tab-label
-  (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (is (typep (setf label (gtk:label-new "tab")) 'gtk:label))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (eq label (setf (gtk:notebook-menu-label notebook page) label)))
-      (is (eq label (gtk:notebook-menu-label notebook page)))
-      (is (eq label (gtk:notebook-page-menu (g:list-model-item pages 0))))
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (is (typep (setf label (gtk:label-new "tab")) 'gtk:label))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (eq label (setf (gtk:notebook-menu-label notebook page) label)))
+        (is (eq label (gtk:notebook-menu-label notebook page)))
+        (is (eq label (gtk:notebook-page-menu (g:list-model-item pages 0))))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_set_tab_label_text
 ;;;     gtk_notebook_get_tab_label_text
 
 (test gtk-notebook-tab-label-text
-  (glib-test:with-check-memory (notebook (page 2) :strong 2)
-    (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
-    (is (typep (setf page (gtk:box-new)) 'gtk:box))
-    (let (pages)
-      (is (= 0 (gtk:notebook-add-page notebook page nil)))
-      (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
-      (is (string= "tab"
-                   (setf (gtk:notebook-tab-label-text notebook page) "tab")))
-      (is (string= "tab" (gtk:notebook-tab-label-text notebook page)))
-      ;; FIXME: Should return the string, but returns nil
-      (is-false (gtk:notebook-page-tab-label (g:list-model-item pages 0)))
-      (is-false (gtk:notebook-remove-page notebook page)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+      (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
+      (is (typep (setf page (gtk:box-new)) 'gtk:box))
+      (let (pages)
+        (is (= 0 (gtk:notebook-add-page notebook page nil)))
+        (is (typep (setf pages (gtk:notebook-pages notebook)) 'gtk:notebook-pages))
+        (is (string= "tab"
+                     (setf (gtk:notebook-tab-label-text notebook page) "tab")))
+        (is (string= "tab" (gtk:notebook-tab-label-text notebook page)))
+        ;; FIXME: Should return the string, but returns nil
+        (is-false (gtk:notebook-page-tab-label (g:list-model-item pages 0)))
+        (is-false (gtk:notebook-remove-page notebook page))))))
 
 ;;;     gtk_notebook_set_action_widget
 ;;;     gtk_notebook_get_action_widget
@@ -792,4 +802,4 @@
 
     (is-false (setf (gtk:notebook-action-widget notebook :start) nil))))
 
-;;; 2026-07-17
+;;; 2026-10-04

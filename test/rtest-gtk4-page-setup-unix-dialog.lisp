@@ -8,7 +8,7 @@
 ;;;     GtkPageSetupUnixDialog
 
 (test gtk-page-setup-unix-dialog-class
- (let ((gtk-init:*warn-deprecated*))
+ (let ((glib-sys:*warn-deprecated*))
     ;; Check type
     (is (g:type-is-object "GtkPageSetupUnixDialog"))
     ;; Check registered name

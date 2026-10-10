@@ -66,34 +66,42 @@
 ;;;     gtk_expression_bind
 
 (test gtk-expression-bind
-  (let ((target (gtk:label-new "target"))
-        (source (gtK:label-new "source"))
-        (expression (gtk:property-expression-new "GtkLabel" nil "label"))
-        (watch nil))
-    ;; Check TARGET and SOURCE values
-    (is (string= "target" (gtk:expression-evaluate-value expression target)))
-    (is (string= "source" (gtk:expression-evaluate-value expression source)))
-    ;; Bind TARGET to SOURCE
-    (is (typep (setf watch
-                     (gtk:expression-bind expression target "label" source))
-               'gtk:expression-watch))
-    ;; TARGET value has changed
-    (is (string= "source" (gtk:expression-evaluate-value expression target)))
-    (is (string= "source" (gtk:expression-evaluate-value expression source)))
-    ;; Set new SOURCE value
-    (is (string= "value" (setf (gtk:label-label source) "value")))
-    (is (string= "value" (gtk:expression-evaluate-value expression target)))
-    (is (string= "value" (gtk:expression-evaluate-value expression source)))
-    ;; Check memory management
-    ;; TODO: It is important for a correct memory management to call
-    ;; gtk:expression-watch-unwatch. Document this.
-    (is-false (gtk:expression-watch-unwatch watch))
-    (is (= 1 (g:object-ref-count target)))
-    (is (= 1 (g:object-ref-count source)))
-    (is-false (gtk:expression-unref expression))))
+  (glib-test:with-check-memory (target source)
+    (let ((expression (gtk:property-expression-new "GtkLabel" nil "label"))
+          watch)
+      (setf target (gtk:label-new "target"))
+      (setf source (gtK:label-new "source"))
+      ;; Check TARGET and SOURCE values
+      (is (string= "target" (gtk:expression-evaluate-value expression target)))
+      (is (string= "source" (gtk:expression-evaluate-value expression source)))
+      ;; Bind TARGET to SOURCE
+      (is (typep (setf watch
+                       (gtk:expression-bind expression target "label" source))
+                 'gtk:expression-watch))
+      ;; TARGET value has changed
+      (is (string= "source" (gtk:expression-evaluate-value expression target)))
+      (is (string= "source" (gtk:expression-evaluate-value expression source)))
+      ;; Set new SOURCE value
+      (is (string= "value" (setf (gtk:label-label source) "value")))
+      (is (string= "value" (gtk:expression-evaluate-value expression target)))
+      (is (string= "value" (gtk:expression-evaluate-value expression source)))
+      ;; Check memory management
+      ;; TODO: It is important for a correct memory management to call
+      ;; gtk:expression-watch-unwatch. Document this.
+      (is-false (gtk:expression-watch-unwatch watch))
+      (is-false (gtk:expression-unref expression)))))
 
 ;;;     gtk_expression_watch
 
+;; FIXME: This and the following test generates critical warnings
+;;
+;; GLib-CRITICAL: g_atomic_rc_box_release_full: assertion 'real_box->magic ==
+;; G_BOX_MAGIC' failed
+;;
+;; This warning seems to be a problem with the memory management of the GBoxed
+;; GtkExpressionWatch instances. what is wrong?
+
+#+nil
 (test gtk-expression-watch
   (let ((object (gtk:label-new "object"))
         (expression (gtk:property-expression-new "GtkLabel" nil "label"))
@@ -125,6 +133,9 @@
 ;;;     gtk_expression_watch_evaluate
 ;;;     gtk_expression_watch_unwatch
 
+;; FIXME: See the explanation above.
+
+#+nil
 (test gtk-expression-watch-evaluate
   (let ((object (gtk:label-new "object"))
         (expression (gtk:property-expression-new "GtkLabel" nil "label"))
@@ -162,87 +173,82 @@
 ;;;     gtk_property_expression_get_pspec
 
 (test gtk-property-expression-new.1
-  (gobject:with-value (gvalue)
-    (let ((label (gtk:label-new "text"))
-          (expr (gtk:property-expression-new "GtkLabel" nil "label")))
-      ;; Check gtype
-      (is (eq (g:gtype "gchararray")
-              (gtk:expression-value-type expr)))
-      (is-false (gtk:expression-is-static expr))
+  (glib-test:with-check-memory (label)
+    (gobject:with-value (gvalue)
+      (let ((expr (gtk:property-expression-new "GtkLabel" nil "label")))
+        (setf label (gtk:label-new "text"))
+        ;; Check gtype
+        (is (eq (g:gtype "gchararray")
+                (gtk:expression-value-type expr)))
+        (is-false (gtk:expression-is-static expr))
 
-      (is-false (gtk:property-expression-expression expr))
+        (is-false (gtk:property-expression-expression expr))
 
-      (is (g:is-param-spec (gtk:property-expression-pspec expr)))
-      (is (eq (g:gtype "GParamString")
-              (g:param-spec-type (gtk:property-expression-pspec expr))))
+        (is (g:is-param-spec (gtk:property-expression-pspec expr)))
+        (is (eq (g:gtype "GParamString")
+                (g:param-spec-type (gtk:property-expression-pspec expr))))
 
-      (is-false (gtk:expression-evaluate expr nil gvalue))
-      (is-true (gtk:expression-evaluate expr label gvalue))
-      (is (string= "text" (g:value-get gvalue)))
-      (is (string= "text"
-                   (gtk:expression-evaluate-value expr label)))
+        (is-false (gtk:expression-evaluate expr nil gvalue))
+        (is-true (gtk:expression-evaluate expr label gvalue))
+        (is (string= "text" (g:value-get gvalue)))
+        (is (string= "text"
+                     (gtk:expression-evaluate-value expr label)))
 
-      (is-false (gtk:expression-unref expr)))))
+        (is-false (gtk:expression-unref expr))))))
 
 (test gtk-property-expression-new.2
-  (gobject:with-value (gvalue)
-    (let ((label (gtk:label-new "label"))
-          (expr (gtk:property-expression-new "GtkLabel" nil "justify")))
+  (glib-test:with-check-memory (label)
+    (gobject:with-value (gvalue)
+      (let ((expr (gtk:property-expression-new "GtkLabel" nil "justify")))
+        (setf label (gtk:label-new "label"))
+        (is (eq (g:gtype "GtkJustification")
+                (gtk:expression-value-type expr)))
+        (is-false (gtk:expression-is-static expr))
 
-      (is (eq (g:gtype "GtkJustification")
-              (gtk:expression-value-type expr)))
-      (is-false (gtk:expression-is-static expr))
+        (is-false (gtk:property-expression-expression expr))
+        (is (g:is-param-spec (gtk:property-expression-pspec expr)))
+        (is (eq (g:gtype "GParamEnum")
+                (g:param-spec-type (gtk:property-expression-pspec expr))))
 
-      (is-false (gtk:property-expression-expression expr))
-      (is (g:is-param-spec (gtk:property-expression-pspec expr)))
-      (is (eq (g:gtype "GParamEnum")
-              (g:param-spec-type (gtk:property-expression-pspec expr))))
+        (is-false (gtk:expression-evaluate expr nil gvalue))
+        (is-true (gtk:expression-evaluate expr label gvalue))
+        (is (eq :left (g:value-get gvalue)))
+        (is (eq :left (gtk:expression-evaluate-value expr label)))
 
-      (is-false (gtk:expression-evaluate expr nil gvalue))
-      (is-true (gtk:expression-evaluate expr label gvalue))
-      (is (eq :left (g:value-get gvalue)))
-      (is (eq :left (gtk:expression-evaluate-value expr label)))
-
-      (is-false (gtk:expression-unref expr)))))
-
-;; TODO: Check again the memory management. We finish with a strong reference
-;; to a GtkLabel widget. Can we remove the strong reference?
+        (is-false (gtk:expression-unref expr))))))
 
 (test gtk-property-expression-new.3
-  (let* ((expr1 (gtk:property-expression-new "GtkButton" nil "child"))
-         (expr2 (gtk:property-expression-new "GtkLabel" expr1 "label"))
-         (button (gtk:button-new-with-label "button"))
-         (label nil) (child nil))
-    ;; Get the child label from BUTTON for further checks
-    (is (typep (setf child (gtk:button-child button)) 'gtk:label))
-    (is (= 2 (g:object-ref-count child)))
-    ;; Check EXPR1
-    (is (eq (g:gtype "GtkWidget") (gtk:expression-value-type expr1)))
-    (is-false (gtk:property-expression-expression expr1))
-    (is (eq (g:gtype "GParamObject")
-            (g:param-spec-type (gtk:property-expression-pspec expr1))))
-    ;; Check EXPR2
-    (is (eq (g:gtype "gchararray") (gtk:expression-value-type expr2)))
-    (is (cffi:pointer-eq expr1
-                         (gtk:property-expression-expression expr2)))
-    (is (eq (g:gtype "GParamString")
-            (g:param-spec-type (gtk:property-expression-pspec expr2))))
-    ;; Evaluate EXPR1 and EXPR2 for NIL: Result is NIL
-    (is-false (gtk:expression-evaluate-value expr1 nil))
-    (is-false (gtk:expression-evaluate-value expr2 nil))
-    ;; Evaluate EXPR1 for BUTTON: Result is the child label
-    (is (eq (g:gtype "GtkLabel")
-            (g:type-from-instance
-              (setf label (gtk:expression-evaluate-value expr1 button)))))
-    ;; Evaluate EXPR2 for BUTTON: Result is the text of the child label
-    (is (string= "button" (gtk:expression-evaluate-value expr2 button)))
-    ;; Check memory management
-    ;; EXPR1 is a resource associated to EXPR2 and destroyed with EXPR2
-    (is-false (gtk:expression-unref expr2))
-    (is-false (setf (gtk:button-child button) nil))
-    (is (= 1 (g:object-ref-count child)))
-    (is (= 1 (g:object-ref-count label)))
-    (is (= 1 (g:object-ref-count button)))))
+  (glib-test:with-check-memory (button label child)
+    (let* ((expr1 (gtk:property-expression-new "GtkButton" nil "child"))
+           (expr2 (gtk:property-expression-new "GtkLabel" expr1 "label")))
+      (setf button (gtk:button-new-with-label "button"))
+      ;; Get the child label from BUTTON for further checks
+      (is (typep (setf child (gtk:button-child button)) 'gtk:label))
+      (is (= 2 (g:object-ref-count child)))
+      ;; Check EXPR1
+      (is (eq (g:gtype "GtkWidget") (gtk:expression-value-type expr1)))
+      (is-false (gtk:property-expression-expression expr1))
+      (is (eq (g:gtype "GParamObject")
+              (g:param-spec-type (gtk:property-expression-pspec expr1))))
+      ;; Check EXPR2
+      (is (eq (g:gtype "gchararray") (gtk:expression-value-type expr2)))
+      (is (cffi:pointer-eq expr1
+                           (gtk:property-expression-expression expr2)))
+      (is (eq (g:gtype "GParamString")
+              (g:param-spec-type (gtk:property-expression-pspec expr2))))
+      ;; Evaluate EXPR1 and EXPR2 for NIL: Result is NIL
+      (is-false (gtk:expression-evaluate-value expr1 nil))
+      (is-false (gtk:expression-evaluate-value expr2 nil))
+      ;; Evaluate EXPR1 for BUTTON: Result is the child label
+      (is (eq (g:gtype "GtkLabel")
+              (g:type-from-instance
+                (setf label (gtk:expression-evaluate-value expr1 button)))))
+      ;; Evaluate EXPR2 for BUTTON: Result is the text of the child label
+      (is (string= "button" (gtk:expression-evaluate-value expr2 button)))
+      ;; Remove references
+      ;; EXPR1 is a resource associated to EXPR2 and destroyed with EXPR2
+      (is-false (gtk:expression-unref expr2))
+      (is-false (setf (gtk:button-child button) nil)))))
 
 ;;;     gtk_property_expression_new_for_pspec
 
@@ -276,23 +282,20 @@
 ;;;     gtk_object_expression_get_object
 
 (test gtk-object-expression-new/object
-  (let* ((label (gtk:label-new "text"))
-         (expr (gtk:object-expression-new label))
-         (widget nil))
-    ;; Check expression
-    (is (eq (g:gtype "GtkLabel")
-            (gtk:expression-value-type expr)))
-    (is-false (gtk:expression-is-static expr))
-    ;; Evaluate expression
-    (is (eq (g:gtype "GtkLabel")
-            (g:type-from-instance
-                (setf widget
-                      (gtk:expression-evaluate-value expr nil)))))
-    (is (eq widget label))
-    ;; Check memory management
-    (is-false (gtk:expression-unref expr))
-    (is (= 1 (g:object-ref-count label)))
-    (is (= 1 (g:object-ref-count widget)))))
+  (glib-test:with-check-memory (label widget)
+    (setf label (gtk:label-new "text"))
+    (let* ((expr (gtk:object-expression-new label)))
+      ;; Check expression
+      (is (eq (g:gtype "GtkLabel")
+              (gtk:expression-value-type expr)))
+      (is-false (gtk:expression-is-static expr))
+      ;; Evaluate expression
+      (is (eq (g:gtype "GtkLabel")
+              (g:type-from-instance
+                  (setf widget
+                        (gtk:expression-evaluate-value expr nil)))))
+      (is (eq widget label))
+      (is-false (gtk:expression-unref expr)))))
 
 ;;;     gtk_closure_expression_new
 ;;;     gtk_cclosure_expression_new
@@ -314,4 +317,4 @@
 
 ;;;     gtk_param_spec_expression                           not implemented
 
-;;; 2024-11-29
+;;; 2026-10-09

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
   <gresource prefix="/com/crategus/test">
+    <file>buildable.ui</file>
+    <file>builder-scope.ui</file>
     <file>ducky.png</file>
     <file>floppybuddy.gif</file>
     <file>gtk-logo-24.png</file>

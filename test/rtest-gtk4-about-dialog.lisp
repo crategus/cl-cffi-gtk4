@@ -38,27 +38,27 @@
              (glib-test:list-enum-item-nicks "GtkLicense")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkLicense" GTK:LICENSE
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_license_get_type")
-                       (:UNKNOWN 0)
-                       (:CUSTOM 1)
-                       (:GPL-2-0 2)
-                       (:GPL-3-0 3)
-                       (:LGPL-2-1 4)
-                       (:LGPL-3-0 5)
-                       (:BSD 6)
-                       (:MIT-X11 7)
-                       (:ARTISTIC 8)
-                       (:GPL-2-0-ONLY 9)
-                       (:GPL-3-0-ONLY 10)
-                       (:LGPL-2-1-ONLY 11)
-                       (:LGPL-3-0-ONLY 12)
-                       (:AGPL-3-0 13)
-                       (:AGPL-3-0-ONLY 14)
-                       (:BSD-3 15)
-                       (:APACHE-2-0 16)
-                       (:MPL-2-0 17)
-                       (:0BSD 18))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER "gtk_license_get_type")
+                                    (:UNKNOWN 0)
+                                    (:CUSTOM 1)
+                                    (:GPL-2-0 2)
+                                    (:GPL-3-0 3)
+                                    (:LGPL-2-1 4)
+                                    (:LGPL-3-0 5)
+                                    (:BSD 6)
+                                    (:MIT-X11 7)
+                                    (:ARTISTIC 8)
+                                    (:GPL-2-0-ONLY 9)
+                                    (:GPL-3-0-ONLY 10)
+                                    (:LGPL-2-1-ONLY 11)
+                                    (:LGPL-3-0-ONLY 12)
+                                    (:AGPL-3-0 13)
+                                    (:AGPL-3-0-ONLY 14)
+                                    (:BSD-3 15)
+                                    (:APACHE-2-0 16)
+                                    (:MPL-2-0 17)
+                                    (:0BSD 18))
              (gobject:get-gtype-definition "GtkLicense"))))
 
 ;;;     GtkAboutDialog
@@ -189,4 +189,4 @@
 ;;;     gtk_about_dialog_add_credit_section
 ;;;     gtk_show_about_dialog
 
-;;; 2026-06-13
+;;; 2026-10-04

@@ -84,7 +84,7 @@
 ;;;     view-name
 
 (test gtk-shortcuts-section-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (section)
     (is (typep (setf section (make-instance 'gtk:shortcuts-section))
                'gtk:shortcuts-section))

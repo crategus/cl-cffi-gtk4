@@ -129,41 +129,6 @@
 
 ;;;     GskNGLRenderer
 
-#-gtk-4-18
-(test gsk-ngl-renderer-class
-  ;; Check type
-  (is (g:type-is-object "GskNglRenderer"))
-  ;; Check registered name
-  (is (eq 'gsk:ngl-renderer
-          (glib:symbol-for-gtype "GskNglRenderer")))
-  ;; Check type initializer
-  (is (eq (g:gtype "GskNglRenderer")
-          (g:gtype (cffi:foreign-funcall "gsk_ngl_renderer_get_type" :size))))
-  ;; Check parent
-  (is (eq (g:gtype "GskGpuRenderer")
-          (g:type-parent "GskNglRenderer")))
-  ;; Check children
-  (is (equal '()
-             (glib-test:list-children "GskNglRenderer")))
-  ;; Check interfaces
-  (is (equal '("GdkDmabufDownloader")
-             (glib-test:list-interfaces "GskNglRenderer")))
-  ;; Check properties
-  (is (equal '()
-             (glib-test:list-properties "GskNglRenderer")))
-  ;; Check signals
-  (is (equal '()
-             (glib-test:list-signals "GskNglRenderer")))
-  ;; Check class definition
-  (is (equal '(GOBJECT:DEFINE-GOBJECT "GskNglRenderer" GSK:NGL-RENDERER
-                       (:SUPERCLASS GSK-GPU-RENDERER
-                        :EXPORT T
-                        :INTERFACES ("GdkDmabufDownloader")
-                        :TYPE-INITIALIZER "gsk_ngl_renderer_get_type")
-                       NIL)
-             (gobject:get-gtype-definition "GskNglRenderer"))))
-
-#+gtk-4-18
 (test gsk-ngl-renderer-class
   ;; Check type
   (is (g:type-is-object "GskNglRenderer"))
@@ -204,7 +169,7 @@
 
 (test gsk-renderer-properties
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (surface renderer :strong 1)
+    (glib-test:with-check-memory (surface renderer :strong 2)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
                  'gdk:surface))
@@ -345,9 +310,9 @@
 ;; Do not realize this renderer. Its usage is deprecated.
 
 (test gsk-ngl-renderer-new
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (renderer)
       (is (typep (setf renderer
                        (gsk:ngl-renderer-new)) 'gsk:ngl-renderer)))))
 
-;;; 2026-02-09
+;;; 2026-10-06

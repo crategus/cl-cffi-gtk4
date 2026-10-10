@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class='GtkHeaderBar' id='header'>
+    <child>
+      <object class='GtkBox'>
+        <child>
+          <object class='GtkButton' id='ok-button'>
+            <property name='label'>_Ok</property>
+            <property name='use-underline'>True</property>
+            <signal name='clicked' handler='ok-button-clicked' object='ok-button'/>
+          </object>
+        </child>
+        <child>
+          <object class='GtkButton' id='cancel-button'>
+            <property name='label'>_Cancel</property>
+            <property name='use-underline'>True</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

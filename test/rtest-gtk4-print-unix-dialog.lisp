@@ -52,7 +52,7 @@
 ;;;     GtkPrintUnixDialog
 
 (test gtk-print-unix-dialog-class
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     ;; Check type
     (is (g:type-is-object "GtkPrintUnixDialog"))
     ;; Check registered name
@@ -117,7 +117,7 @@
 ;; TODO: Might cause an unexpected error. Check this?!
 
 (test gtk-print-unix-dialog-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     ;; Adds a strong reference for the returned gtk:page-setup object
     (glib-test:with-check-memory (dialog :strong 1)
       (setf dialog (make-instance 'gtk:print-unix-dialog))
@@ -140,7 +140,7 @@
 
 #+nil
 (test gtk-print-unix-dialog-new
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (dialog (gtk:print-unix-dialog-new "Title" nil)))
     (is (typep dialog 'gtk:print-unix-dialog))
     (is (= -1 (gtk:print-unix-dialog-current-page dialog)))
@@ -159,7 +159,7 @@
 
 #+nil
 (test gtk-print-unix-dialog-settings
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (dialog (gtk:print-unix-dialog-new "Title" nil)))
     (is (typep (setf (gtk:print-unix-dialog-settings dialog)
                      (gtk:print-settings-new)) 'gtk:print-settings))

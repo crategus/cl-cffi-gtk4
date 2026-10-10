@@ -77,7 +77,7 @@
 
 #+nil
 (test gtk-accessible-properties.2
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory ()
       (let ((children (remove nil
                               (mapcar #'glib:symbol-for-gtype

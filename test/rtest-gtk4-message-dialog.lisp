@@ -42,7 +42,7 @@
 ;;;     GtkMessageDialog
 
 (test gtk-message-dialog-class
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     ;; Check type
     (is (g:type-is-object "GtkMessageDialog"))
     ;; Check registered name
@@ -101,7 +101,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-message-dialog-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog :strong 1)
       (setf dialog (make-instance 'gtk:message-dialog))
       (is (typep  (gtk:message-dialog-message-area dialog) 'gtk:box))
@@ -117,7 +117,7 @@
 ;;;     gtk_message_dialog_new
 
 (test gtk-message-dialog-new
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog parent)
       (setf parent (gtk:window-new))
       (setf dialog
@@ -131,7 +131,7 @@
 ;;;     gtk_message_dialog_new_with_markup
 
 (test gtk-message-dialog-new-with-markup
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog parent)
       (setf parent (gtk:window-new))
       (setf dialog
@@ -149,7 +149,7 @@
 ;;;     gtk_message_dialog_format_secondary_markup
 
 (test gtk-message-dialog-format-secondary-text/markup
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog parent)
       (setf parent (gtk:window-new))
       (setf dialog

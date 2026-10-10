@@ -155,8 +155,10 @@
 
 ;;; --- Properties -------------------------------------------------------------
 
+;; Adds strong references for default GdkDisplay and GdkDisplayManager
+
 (test gtk-window-properties
-  (glib-test:with-check-memory (window :strong 1)
+  (glib-test:with-check-memory (window :strong 2)
     (setf window (make-instance 'gtk:window))
     (is-false (gtk:window-application window))
     (is-false (gtk:window-child window))
@@ -190,32 +192,16 @@
 
 ;;;     gtk:window-focus-widget
 
-;; TODO: Does not work as expected. Improve the test.
-
-#+nil
 (test gtk-window-focus-widget
-  (let* ((button1 (gtk:button-new))
-         (button2 (make-instance 'gtk:button :focusable t))
-         (window (make-instance 'gtk:window :child button1
-                                            :focus-widget button2)))
-
-    (is (= 2 (g:object-ref-count button1)))
-    (is (= 2 (g:object-ref-count button2)))
-
-    (is-false (gtk:window-focus-widget window))
-
-;    (is (eq button2 (setf (gtk:window-focus-widget window) button2)))
-;    (is (eq button2 (gtk:window-focus-widget window)))
-
-    (is (= 1 (g:object-ref-count button2)))
-
-    ;; Remove BUTTON from the window and destroy WINDOW
-    (is-false (setf (gtk:window-child window) nil))
-;    (is-false (setf (gtk:window-focus-widget window) nil))
-    (is-false (gtk:window-destroy window))
-    (is (= 1 (g:object-ref-count window)))
-    (is (= 1 (g:object-ref-count button1)))
-    (is (= 1 (g:object-ref-count button2)))))
+  (glib-test:with-check-memory ()
+    (let* ((button (make-instance 'gtk:button :focusable t))
+           (window (make-instance 'gtk:window :child button)))
+      (is (eq button (setf (gtk:window-focus-widget window) button)))
+      (is (eq button (gtk:window-focus-widget window)))
+      ;; Remove BUTTON from the window and destroy WINDOW
+      (is-false (setf (gtk:window-focus-widget window) nil))
+      (is-false (setf (gtk:window-child window) nil))
+      (is-false (gtk:window-destroy window)))))
 
 ;;; --- Signals ----------------------------------------------------------------
 
@@ -293,14 +279,6 @@
 
 ;;;     gtk_window_new
 
-;; TODO: Check this error:
-;; --------------------------------
-;;  GTK-WINDOW-NEW in GTK-WINDOW []:
-;;       Unexpected Error: #<SIMPLE-ERROR "Object ~a has been disposed" {1201A8A5F3}>
-;; Object #<WINDOW {1201A60533}> has been disposed.
-;;  --------------------------------
-
-#+nil
 (test gtk-window-new
   (glib-test:with-check-memory (window)
      ;; Create with constructor function
@@ -316,74 +294,37 @@
 ;;;     gtk_window_close
 ;;;     gtk_window_destroy
 
-#+nil
-(test gtk-window-close/destroy.1
-  (let ((application (make-instance 'gtk:application
-                                    :application-id "com.crategus.test"
-                                    :flags :default-flags
-                                    :register-session nil)))
-    ;; Connect signal "activate"
-    (g:signal-connect application "activate"
-        (lambda (app)
-;          (g:application-hold app)
-          (when *verbose-gtk-window*
-            (format t "~&Signal handler ACTIVATE~%"))
-          (let ((window (gtk:application-window-new app)))
-            ;; Connect signal "close-request"
-            (g:signal-connect window "close-request"
-                (lambda (window)
-                  (declare (ignore window))
-                  (when *verbose-gtk-window*
-                    (format t "~&Signal handler CLOSE-REQUEST~%"))
-                  ;; Stop the propagation of the event
-                  gdk:+event-stop+))
-
-            (is (typep window 'gtk:window))
-            (is (eq app (gtk:window-application window)))
-            (when *verbose-gtk-window*
-              (format t "~&Emit 'close-request' signal~%"))
-            (is-true (g:signal-emit window "close-request"))
-            (when *verbose-gtk-window*
-              (format t "~&Back from signal handler~%"))
-;            (g:application-release app)
-            ;; Destroy the window, this shuts down the application
-            (is-false (gtk:window-destroy window)))))
-    ;; Run the application
-    (g:application-run application nil)))
-
-#+nil
-(test gtk-window-close/destroy.2
-  (let ((application (make-instance 'gtk:application
-                                    :application-id "com.crategus.test"
-                                    :flags :default-flags
-                                    :register-session nil)))
-    ;; Connect signal "activate"
-    (g:signal-connect application "activate"
-        (lambda (app)
-          (g:application-hold app)
-          (when *verbose-gtk-window*
-            (format t "~&Signal handler ACTIVATE~%"))
-          (let ((window (gtk:application-window-new app)))
-            ;; Connect signal "close-request"
-            (g:signal-connect window "close-request"
-                (lambda (window)
-                  (declare (ignore window))
-                  (when *verbose-gtk-window*
-                    (format t "~&Signal handler CLOSE-REQUEST~%"))
-                  ;; Stop the propagation of the event
-                  gdk:+event-stop+))
-            (is (typep window 'gtk:window))
-            (is (eq app (gtk:window-application window)))
-            (when *verbose-gtk-window*
-              (format t "~&Call function GTK-WINDOW-CLOSE~%"))
-            (is-false (gtk:window-close window))
-            (when *verbose-gtk-window*
-              (format t "~&Back from signal handler~%"))
-            ;; Destroy the window, this shuts down the application
-            (is-false (gtk:window-destroy window)))
-          (g:application-release app)))
-    ;; Run the application
-    (g:application-run application nil)))
+(test gtk-window-close/destroy
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ()
+      (let ((application (make-instance 'gtk:application
+                                        :application-id "com.crategus.test-window"
+                                        :flags :default-flags
+                                        :register-session nil)))
+        ;; Connect signal "activate"
+        (g:signal-connect application "activate"
+            (lambda (app)
+              (when *verbose-gtk-window*
+                (format t "~&Signal handler ACTIVATE~%"))
+              (let ((window (gtk:application-window-new app)))
+                (g:signal-connect window "close-request"
+                    (lambda (window)
+                      (declare (ignore window))
+                      (when *verbose-gtk-window*
+                        (format t "~&Signal handler CLOSE-REQUEST~%"))
+                      ;; Stop the propagation of the event
+                      gdk:+event-stop+))
+                (is (typep window 'gtk:window))
+                (is (eq app (gtk:window-application window)))
+                (when *verbose-gtk-window*
+                  (format t "~&Emit 'close-request' signal~%"))
+                (is-false (gtk:window-close window))
+                (when *verbose-gtk-window*
+                  (format t "~&Back from signal handler~%"))
+                ;; Destroy the window, this shuts down the application
+                (is-false (gtk:window-destroy window)))))
+        ;; Run the application
+        (g:application-run application)))))
 
 ;;;     gtk_window_fullscreen
 ;;;     gtk_window_fullscreen_on_monitor
@@ -392,7 +333,7 @@
 
 (test gtk-window-fullscreen
   (glib-test:with-check-memory (window)
-    (setf window (gtk:window-new))
+    (is (typep (setf window (gtk:window-new)) 'gtk:window))
     (is-false (gtk:window-is-fullscreen window))
     (is-false (gtk:window-fullscreen window))
     (is-true (gtk:window-is-fullscreen window))
@@ -405,7 +346,7 @@
 
 (test gtk-window-default-size
   (glib-test:with-check-memory (window)
-    (setf window (make-instance 'gtk:window))
+    (is (typep (setf window (gtk:window-new)) 'gtk:window))
     (is (equal '(0 0)
                (multiple-value-list (gtk:window-default-size window))))
     (is (equal '(100 200)
@@ -423,28 +364,27 @@
 ;;;     gtk_window_get_group
 ;;;     gtk_window_has_group
 
+;; Adds a strong reference for default GtkWindowGroup object
+;; Do this only when the list of toplevels is empty
 (test gtk-window-has-group
-  (let ((gtk-init:*warn-deprecated* nil))
-    (glib-test:with-check-memory (window group :strong 7) ; for default group
-      (setf window (make-instance 'gtk:window))
-      (setf group (gtk:window-group-new))
-      (is (= 2 (g:object-ref-count window)))
-      (is (= 1 (g:object-ref-count group)))
-      ;; Not in a group
-      (is-false (gtk:window-has-group window))
-      ;; But in the default group
-      (is (typep (gtk:window-group window) 'gtk:window-group))
-      (is (member window
-                  (gtk:window-group-list-windows (gtk:window-group window))
-                  :test #'eq))
-      ;; Add window to a group
-      (is-false (gtk:window-group-add-window group window))
-      (is (= 2 (g:object-ref-count window)))
-      (is-true (gtk:window-has-group window))
-      (is (eq group (gtk:window-group window)))
-      (is (member window (gtk:window-group-list-windows group) :test #'eq))
-      (is-false (gtk:window-group-remove-window group window))
-      (is-false (gtk:window-destroy window)))))
+  (unless (gtk:window-list-toplevels)
+    (glib-test:with-check-memory (window :strong 1)
+      (let ((group (gtk:window-group-new)))
+        (is (typep (setf window (make-instance 'gtk:window)) 'gtk:window))
+        ;; Not in a group
+        (is-false (gtk:window-has-group window))
+        ;; But in the default group
+        (is (typep (gtk:window-group window) 'gtk:window-group))
+        (is (member window
+                    (gtk:window-group-list-windows (gtk:window-group window))
+                    :test #'eq))
+        ;; Add window to a group
+        (is-false (gtk:window-group-add-window group window))
+        (is-true (gtk:window-has-group window))
+        (is (eq group (gtk:window-group window)))
+        (is (member window (gtk:window-group-list-windows group) :test #'eq))
+        (is-false (gtk:window-group-remove-window group window))
+        (is-false (gtk:window-destroy window))))))
 
 ;;;     gtk_window_maximize
 ;;;     gtk_window_unmaximize
@@ -452,7 +392,7 @@
 
 (test gtk-window-maximize
   (glib-test:with-check-memory (window)
-    (setf window (gtk:window-new))
+    (is (typep (setf window (gtk:window-new)) 'gtk:window))
     (is-false (gtk:window-is-maximized window))
     (is-false (gtk:window-maximize window))
     (is-true (gtk:window-is-maximized window))
@@ -463,7 +403,7 @@
 
 (test gtk-window-minimize
   (glib-test:with-check-memory (window)
-    (setf window (gtk:window-new))
+    (is (typep (setf window (gtk:window-new)) 'gtk:window))
     (is-false (gtk:window-minimize window))
     (is-false (gtk:window-unminimize window))
     (is-false (gtk:window-destroy window))))
@@ -471,19 +411,21 @@
 ;;;     gtk_window_present
 
 (test gtk-window-present
-  (glib-test:with-check-memory (window)
-    (setf window (make-instance 'gtk:window))
-    (is-false (gtk:window-present window))
-    (is-false (gtk:window-destroy window))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (window)
+      (is (typep (setf window (make-instance 'gtk:window)) 'gtk:window))
+      (is-false (gtk:window-present window))
+      (is-false (gtk:window-destroy window)))))
 
 ;;;     gtk_window_present_with_time
 
 (test gtk-window-present-with-time
-  (let ((gtk-init:*warn-deprecated* nil))
-    (glib-test:with-check-memory (window)
-      (setf window (make-instance 'gtk:window))
-      (is-false (gtk:window-present-with-time window gdk:+current-time+))
-      (is-false (gtk:window-destroy window)))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory (window)
+        (is (typep (setf window (make-instance 'gtk:window)) 'gtk:window))
+        (is-false (gtk:window-present-with-time window gdk:+current-time+))
+        (is-false (gtk:window-destroy window))))))
 
 ;;;     gtk_window_get_default_icon_name
 ;;;     gtk_window_set_default_icon_name
@@ -499,46 +441,44 @@
 
 ;;;     gtk_window_get_toplevels
 
-#+nil
+;; Adds a strong reference for GListStore object
+;; Do this test only when the list of toplevels is empty
 (test gtk-window-toplevels
-  ; Destroy already existing windows
-; (dolist (window (gtk:window-list-toplevels))
-;   (gtk:window-destroy window))
-  (glib-test:with-check-memory (window1 window2 window3 :strong 1)
-    (is-false (gtk:window-list-toplevels))
-    (setf window1 (make-instance 'gtk:window))
-    (setf window2 (make-instance 'gtk:application-window))
-    (setf window3 (make-instance 'gtk:about-dialog))
-    (is (typep (gtk:window-toplevels) 'g:list-store))
-    (is (= 3 (g:list-store-n-items (gtk:window-toplevels))))
-    (is (eq window1 (g:list-model-item (gtk:window-toplevels) 0)))
-    (is (eq window2 (g:list-model-item (gtk:window-toplevels) 1)))
-    (is (eq window3 (g:list-model-item (gtk:window-toplevels) 2)))
-    (is-false (gtk:window-destroy window1))
-    (is-false (gtk:window-destroy window2))
-    (is-false (gtk:window-destroy window3))
-    (is (= 0 (g:list-store-n-items (gtk:window-toplevels))))
-    (is-false (gtk:window-list-toplevels))))
+  (when (and *first-run-testsuite*
+             (null (gtk:window-list-toplevels)))
+    (glib-test:with-check-memory (window1 window2 window3 :strong 1)
+      (is-false (gtk:window-list-toplevels))
+      (setf window1 (make-instance 'gtk:window))
+      (setf window2 (make-instance 'gtk:application-window))
+      (setf window3 (make-instance 'gtk:about-dialog))
+      (is (typep (gtk:window-toplevels) 'g:list-store))
+      (is (= 3 (g:list-store-n-items (gtk:window-toplevels))))
+      (is (eq window1 (g:list-model-item (gtk:window-toplevels) 0)))
+      (is (eq window2 (g:list-model-item (gtk:window-toplevels) 1)))
+      (is (eq window3 (g:list-model-item (gtk:window-toplevels) 2)))
+      (is-false (gtk:window-destroy window1))
+      (is-false (gtk:window-destroy window2))
+      (is-false (gtk:window-destroy window3))
+      (is (= 0 (g:list-store-n-items (gtk:window-toplevels))))
+      (is-false (gtk:window-list-toplevels)))))
 
 ;;;     gtk_window_list_toplevels
 
-#+nil
+;; Do this test only when the list of toplevels is empty
 (test gtk-window-list-toplevels
-  ;; Destroy already existing windows
-; (dolist (window (gtk:window-list-toplevels))
-;   (gtk:window-destroy window))
-  (is-false (gtk:window-list-toplevels))
-  (glib-test:with-check-memory (window1 window2 window3)
-    (setf window1 (make-instance 'gtk:window))
-    (setf window2 (make-instance 'gtk:application-window))
-    (setf window3 (make-instance 'gtk:about-dialog))
-    (is (= 3 (length (gtk:window-list-toplevels))))
-    (is (eq window1 (third (gtk:window-list-toplevels))))
-    (is (eq window2 (second (gtk:window-list-toplevels))))
-    (is (eq window3 (first (gtk:window-list-toplevels))))
-    (is-false (gtk:window-destroy window1))
-    (is-false (gtk:window-destroy window2))
-    (is-false (gtk:window-destroy window3))))
+  (unless (gtk:window-list-toplevels)
+    (glib-test:with-check-memory (window1 window2 window3)
+      (is-false (gtk:window-list-toplevels))
+      (setf window1 (make-instance 'gtk:window))
+      (setf window2 (make-instance 'gtk:application-window))
+      (setf window3 (make-instance 'gtk:about-dialog))
+      (is (= 3 (length (gtk:window-list-toplevels))))
+      (is (eq window1 (third (gtk:window-list-toplevels))))
+      (is (eq window2 (second (gtk:window-list-toplevels))))
+      (is (eq window3 (first (gtk:window-list-toplevels))))
+      (is-false (gtk:window-destroy window1))
+      (is-false (gtk:window-destroy window2))
+      (is-false (gtk:window-destroy window3)))))
 
 ;;;     gtk_window_set_auto_startup_notification
 ;;;     gtk_window_set_interactive_debugging
@@ -551,4 +491,4 @@
     (is-false (gtk:window-is-suspended window))
     (is-false (gtk:window-destroy window))))
 
-;;; 2025-11-03
+;;; 2026-10-03

@@ -3,6 +3,18 @@
 (def-suite gtk-text-view :in gtk-multiline-editor)
 (in-suite gtk-text-view)
 
+;; FIXME: Setting the buffer of the text view to NIL creates the following
+;; critical warnings when running the testsuite serveral timews:
+;;
+;; Gtk-CRITICAL: gtk_text_buffer_get_iter_at_mark: assertion 'GTK_IS_TEXT_MARK (mark)'failed
+;; Gtk-CRITICAL: gtk_text_layout_get_line_yrange: assertion '_gtk_text_iter_get_btree (iter)
+;; == _gtk_text_buffer_get_btree (layout->buffer)' failed
+;;
+;; The documentation allows to set the buffer to NIL (this is translated to the
+;; NULL-POINTER). The reference counting of the buffer in the text view seems to
+;; be correct. The warnings appear not immediatly when excuting the setting, but
+;; later when the garbage collector destroys the text view. What is wrong?
+
 ;;; --- Types and Values -------------------------------------------------------
 
 ;;;     GtkTextViewLayer
@@ -146,29 +158,33 @@
 ;;;     gtk_text_child_anchor_new
 
 (test gtk-text-child-anchor-new
-  (is (typep (gtk:text-child-anchor-new) 'gtk:text-child-anchor)))
+  (glib-test:with-check-memory (anchor)
+    (is (typep (setf anchor (gtk:text-child-anchor-new)) 'gtk:text-child-anchor))))
 
 ;;;     gtk_text_child_anchor_new_with_replacement          Since 4.6
 
 (test gtk-text-child-anchor-new-with-replacement
-  (is (typep (gtk:text-child-anchor-new-with-replacement "&")
-             'gtk:text-child-anchor)))
+  (glib-test:with-check-memory (anchor)
+    (is (typep (setf anchor (gtk:text-child-anchor-new-with-replacement "&"))
+               'gtk:text-child-anchor))))
 
 ;;;     gtk_text_child_anchor_get_widgets
 ;;;     gtk_text_child_anchor_get_deleted
 
 (test gtk-text-child-anchor-widgets
-  (let* ((buffer (make-instance 'gtk:text-buffer
-                                :text "Some text."))
-         (iter (gtk:text-buffer-start-iter buffer))
-         (anchor (gtk:text-buffer-create-child-anchor buffer iter))
-         (view (gtk:text-view-new-with-buffer buffer))
-         (child (gtk:button-new-with-label "label")))
-    (is-false (gtk:text-view-add-child-at-anchor view child anchor))
-    (is (member child (gtk:text-child-anchor-widgets anchor) :test #'eq))
-    (is-false (gtk:text-child-anchor-deleted anchor))
-    (setf (gtk:text-buffer-text buffer) "")
-    (is-true (gtk:text-child-anchor-deleted anchor))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((buffer 3) anchor view child :strong 1)
+      (let (iter)
+        (setf buffer (make-instance 'gtk:text-buffer :text "Some text."))
+        (setf iter (gtk:text-buffer-start-iter buffer))
+        (setf anchor (gtk:text-buffer-create-child-anchor buffer iter))
+        (setf view (gtk:text-view-new-with-buffer buffer))
+        (setf child (gtk:button-new-with-label "label"))
+        (is-false (gtk:text-view-add-child-at-anchor view child anchor))
+        (is (member child (gtk:text-child-anchor-widgets anchor) :test #'eq))
+        (is-false (gtk:text-child-anchor-deleted anchor))
+        (setf (gtk:text-buffer-text buffer) "")
+        (is-true (gtk:text-child-anchor-deleted anchor))))))
 
 ;;; ----------------------------------------------------------------------------
 
@@ -261,10 +277,29 @@
                         "wrap-mode" "GtkWrapMode" T T)))
              (gobject:get-gtype-definition "GtkTextView"))))
 
+;;; --- Signals ----------------------------------------------------------------
+
+;;;     backspace
+;;;     copy-clipboard
+;;;     cut-clipboard
+;;;     delete-from-cursor
+;;;     extend-selection
+;;;     insert-at-cursor
+;;;     insert-emoji
+;;;     move-cursor
+;;;     move-viewport
+;;;     paste-clipboard
+;;;     preedit-changed
+;;;     select-all
+;;;     set-anchor
+;;;     toggle-cursor-visible
+;;;     toggle-overwrite
+
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-text-view-properties
-  (let ((view (make-instance 'gtk:text-view)))
+  (glib-test:with-check-memory (view :strong 1)
+    (setf view (make-instance 'gtk:text-view))
     (is-true (gtk:text-view-accepts-tab view))
     (is (= 0 (gtk:text-view-bottom-margin view)))
     (is (typep (gtk:text-view-buffer view) 'gtk:text-buffer))
@@ -286,47 +321,31 @@
     (is-false (gtk:text-view-tabs view))
     (is (= 0 (gtk:text-view-top-margin view)))
     (is (eq :none (gtk:text-view-wrap-mode view)))
-    ;; Check memory management
-    (is-false (setf (gtk:text-view-buffer view) nil))
-    (is (= 1 (g:object-ref-count view)))))
-
-;;; --- Signals ----------------------------------------------------------------
-
-;;;     backspace
-;;;     copy-clipboard
-;;;     cut-clipboard
-;;;     delete-from-cursor
-;;;     extend-selection
-;;;     insert-at-cursor
-;;;     insert-emoji
-;;;     move-cursor
-;;;     move-viewport
-;;;     paste-clipboard
-;;;     preedit-changed
-;;;     select-all
-;;;     set-anchor
-;;;     toggle-cursor-visible
-;;;     toggle-overwrite
+    ;; Clear text view
+    ;; Fixme: See explanation above.
+;   (is-false (setf (gtk:text-view-buffer view) nil))
+    ))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_text_view_new
 
 (test gtk-text-view-new
-  (is (typep (gtk:text-view-new) 'gtk:text-view)))
+  (glib-test:with-check-memory (view)
+    (is (typep (setf view (gtk:text-view-new)) 'gtk:text-view))))
 
 ;;;     gtk_text_view_new_with_buffer
 
 (test gtk-text-view-new-with-buffer
-  (let ((buffer (gtk:text-buffer-new))
-        (view nil))
+  (glib-test:with-check-memory (view (buffer 3) :strong 1)
+    (setf buffer (gtk:text-buffer-new))
     (is (typep (setf view
                      (gtk:text-view-new-with-buffer buffer)) 'gtk:text-view))
     (is (eq buffer (gtk:text-view-buffer view)))
-    ;; Check memory management
-    (is-false (setf (gtk:text-view-buffer view) nil))
-    (is (= 1 (g:object-ref-count buffer)))
-    (is (= 1 (g:object-ref-count view)))))
+    ;; Clear text view
+    ;; FIXME: See explanation above.
+;   (is-false (setf (gtk:text-view-buffer view) nil))
+))
 
 ;;;     gtk_text_view_scroll_to_mark
 ;;;     gtk_text_view_scroll_to_iter
@@ -362,4 +381,4 @@
 ;;;     gtk_text_view_get_ltr_context                      Since 4.4
 ;;;     gtk_text_view_get_rtl_context                      Since 4.4
 
-;;; 2025-10-23
+;;; 2026-10-09

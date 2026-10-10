@@ -27,16 +27,18 @@
              (glib-test:list-signals "GtkRoot")))
   ;; Check interface definition
   (is (equal '(GOBJECT:DEFINE-GINTERFACE "GtkRoot" GTK:ROOT
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_root_get_type"))
+                      (:EXPORT T
+                       :TYPE-INITIALIZER "gtk_root_get_type"))
              (gobject:get-gtype-definition "GtkRoot"))))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_root_get_display
 
+;; Adds two strong references for default GdkDisplay and GdkDisplayManager
+
 (test gtk-root-display
-  (glib-test:with-check-memory (window :strong 1)
+  (glib-test:with-check-memory (window :strong 2)
     (is (typep (setf window (make-instance 'gtk:window)) 'gtk:window))
     (is (typep (gtk:root-display window) 'gdk:display))
     ;; Root display is the default display
@@ -67,4 +69,4 @@
     (is-false (setf (gtk:window-child window) nil))
     (is-false (gtk:window-destroy window))))
 
-;;; 2024-12-23
+;;; 2026-10-03

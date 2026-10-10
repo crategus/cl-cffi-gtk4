@@ -92,7 +92,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-shortcuts-window-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (window)
       ;; Create shortcuts window
       (is (typep (setf window

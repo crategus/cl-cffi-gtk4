@@ -260,7 +260,7 @@
 ;;;     gdk_surface_set_opaque_region
 
 (test gdk-surface-set-opaque-region
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (surface :strong 1)
       (let ((region (cairo:region-create-rectangle 10 20 100 200)))
         (is (typep (setf surface
@@ -293,7 +293,7 @@
 
 #+nil
 (test gdk-surface-create-cairo-context
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory ((surface 2) context :strong 1)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
@@ -308,7 +308,7 @@
 
 #+nil
 (test gdk-surface-create-similar-surface
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (surface :strong 1)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))

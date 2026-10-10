@@ -47,7 +47,7 @@
 ;;;     model
 
 (test gtk-tree-model-sort-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (model)
       (setf model (make-instance 'gtk:tree-model-sort))
       (is-false (gtk:tree-model-sort-model model)))))
@@ -57,9 +57,9 @@
 ;;;     gtk_tree_model_sort_new_with_model
 
 (test gtk-tree-model-sort-new-with-model
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (let ((gtk-init:*warn-deprecated* nil))
+      (let ((glib-sys:*warn-deprecated* nil))
         (glib-test:with-check-memory ((model 2) sortmodel :strong 1)
           (setf model (create-list-store-for-package))
           (is (typep (setf sortmodel
@@ -70,7 +70,7 @@
 ;;;     gtk_tree_model_sort_convert_child_path_to_path
 
 (test gtk-tree-model-sort-convert-child-path-to-path
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
       (glib-test:with-check-memory ((store 2) model :strong 1)
         (let* ((column 1)
@@ -103,7 +103,7 @@
 ;;;     gtk_tree_model_sort_convert_child_iter_to_iter
 
 (test gtk-tree-model-sort-convert-child-iter-to-iter
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
       (glib-test:with-check-memory ((store 2) model :strong 1)
         (let* ((column 1)
@@ -133,7 +133,7 @@
 ;;;     gtk_tree_model_sort_convert_path_to_child_path
 
 (test gtk-tree-model-sort-convert-path-to-child-path
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
       (glib-test:with-check-memory ((store 2) model :strong 1)
         (let* ((column 1)
@@ -166,7 +166,7 @@
 ;;;     gtk_tree_model_sort_convert_iter_to_child_iter
 
 (test gtk-tree-model-sort-convert-iter-to-child-iter
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
       (glib-test:with-check-memory ((store 2) model :strong 1)
         (let* ((column 1)

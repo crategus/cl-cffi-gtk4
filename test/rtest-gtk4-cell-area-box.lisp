@@ -46,7 +46,7 @@
 ;;;     spacing
 
 (test gtk-cell-area-box-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (box)
       (is (typep (setf box (make-instance 'gtk:cell-area-box)) 'gtk:cell-area-box))
       (is (=  0 (gtk:cell-area-box-spacing box)))
@@ -58,7 +58,7 @@
 ;;;     gtk_cell_area_box_new
 
 (test gtk-cell-area-box-new
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (box)
       (is (typep (setf box (gtk:cell-area-box-new)) 'gtk:cell-area-box)))))
 
@@ -66,7 +66,7 @@
 ;;;     gtk_cell_area_box_pack_end
 
 (test gtk-cell-area-box-pack-start/end
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (box renderer1 renderer2)
       ;; Create area box and renderer
       (is (typep (setf box (gtk:cell-area-box-new)) 'gtk:cell-area-box))

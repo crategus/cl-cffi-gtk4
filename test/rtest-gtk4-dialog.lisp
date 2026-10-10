@@ -39,7 +39,7 @@
 ;;;     GtkDialog
 
 (test gtk-dialog-class
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     ;; Check type
     (is (g:type-is-object "GtkDialog"))
     ;; Check registered name
@@ -120,7 +120,7 @@
 ;;;     use-header-bar
 
 (test gtk-dialog-properties
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog)
       (setf dialog (make-instance 'gtk:dialog))
       ;; The default value is not -1.
@@ -134,7 +134,7 @@
 ;;;     gtk_dialog_new
 
 (test gtk-dialog-new
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog)
       (is (typep (setf dialog (gtk:dialog-new)) 'gtk:dialog))
       (is-false (gtk:window-destroy dialog)))))
@@ -144,7 +144,7 @@
 ;; Adds two references for the buttons
 
 (test gtk-dialog-new-with-buttons
-  (let* ((gtk-init:*warn-deprecated* nil))
+  (let* ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (parent dialog :strong 2)
       (is (typep (setf parent (gtk:window-new)) 'gtk:window))
       (is (typep (setf dialog
@@ -164,7 +164,7 @@
 ;;;     gtk_dialog_response
 
 (test gtk-dialog-response
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog)
       (let (msg)
         (setf dialog (gtk:dialog-new))
@@ -187,7 +187,7 @@
 ;; Adds 3 strong references for the buttons
 
 (test gtk-dialog-add-buttons
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog (button1 2) (button2 2) (button3 2) :strong 3)
       (setf dialog (gtk:dialog-new))
       (setf button3 (gtk:button-new))
@@ -212,7 +212,7 @@
 ;; Adds 2 strong references or the buttons
 
 (test gtk-dialog-set-default-response/response-sensitive
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog :strong 2)
       (setf dialog (gtk:dialog-new))
       (is-false (gtk:dialog-add-buttons dialog "_OK" :accept "_Cancel" :reject))
@@ -228,7 +228,7 @@
 ;; Adds two strong references for the header bar and the content area
 
 (test gtk-dialog-content-area/header-bar
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (glib-test:with-check-memory (dialog :strong 2)
       (setf dialog (make-instance 'gtk:dialog
                                   :use-header-bar 1))

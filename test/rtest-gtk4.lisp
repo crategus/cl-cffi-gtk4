@@ -115,45 +115,33 @@
 (def-suite gtk-deprecated :in gtk-suite)
 
 (defvar gtk-suite
-        '(;; Application support
-;         gtk-application
-;         gtk-application-window
-          ;; Interface builder
-;         gtk-buildable
-;         gtk-builder
-          ;; Windows
-;         gtk-root
-;         gtk-native
-;         gtk-window
-;         gtk-about-dialog
-;         gtk-alert-dialog
-;         gtk-window-group
-;         gtk-native-dialog
-          ;; Layout Widgets
-          gtk-box gtk-center-box gtk-grid gtk-revealer gtk-list-box gtk-flow-box
-          gtk-stack gtk-stack-switcher gtk-stack-sidebar gtk-action-bar
-          gtk-header-bar gtk-overlay gtk-paned gtk-notebook gtk-expander
-          gtk-aspect-frame gtk-fixed
-          ;; Layout Managers
-          gtk-layout-manager gtk-layout-child gtk-bin-layout gtk-box-layout
-          gtk-center-layout gtk-fixed-layout gtk-grid-layout gtk-overlay-layout
-          gtk-custom-layout
-          gtk-constraint gtk-constraint-guide gtk-constraint-layout
-          ;; Display Widgets
-          gtk-label gtk-inscription gtk-image gtk-picture gtk-spinner
-          gtk-progress-bar gtk-level-bar  gtk-calendar
-          ;; Buttons and Toggles
-          gtk-button gtk-toggle-button gtk-check-button gtk-menu-button
-          gtk-link-button gtk-scale-button gtk-switch
-          ;; Numeric and Text Data Entry
-          gtk-editable
-          gtk-entry-buffer
-          gtk-text
-          gtk-entry
-          gtk-password-entry
-          gtk-scale
-          ;; Accessibility & Input Methods
-          gtk-accessible
+        '(gtk-application-support
+          gtk-interface-builder
+          gtk-windows
+          gtk-layout-widgets
+          gtk-layout-managers
+          gtk-display-widgets
+          gtk-buttons-and-toggles
+          gtk-data-entry
+          gtk-multiline-editor
+          ;; GListModel support
+          gtk-bitset
+          gtk-expression
+          gtk-filter
+          gtk-custom-filter
+          gtk-multi-filter
+          gtk-bool-filter
+          gtk-string-filter
+          gtk-file-filter
+          gtk-sorter
+          gtk-custom-sorter
+          gtk-multi-sorter
+          gtk-string-sorter
+          gtk-numeric-sorter
+          gtk-selection-model
+          gtk-no-selection
+          gtk-single-selection
+          gtk-multi-selection
           ))
 
 ;; push the hostname on *features*
@@ -174,7 +162,11 @@
   (glib-sys:check-and-create-resources "test/rtest-resource.xml"
                                        :package "cl-cffi-gtk4"
                                        :sourcedir "test/resource/"
-                                       :verbose t))
+                                       :verbose t)
+  ;; Load and register resources for testsuite
+  (let* ((path (glib-sys:sys-path "test/rtest-resource.gresource"))
+         (resource (g:resource-load path)))
+    (g:resources-register resource)))
 
 (defvar *some-text*
         (format nil "One of the important things to remember about text in ~
@@ -308,4 +300,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
           (format t "~&No printer for testsuite available~%")))
     default-printer))
 
-;;; 2026-09-12
+;;; 2026-10-03
