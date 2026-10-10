@@ -1097,13 +1097,14 @@ lambda (listbox)    :action :run-last
 
 (cffi:defcfun ("gtk_list_box_set_placeholder" list-box-set-placeholder) :void
  #+liber-documentation
- "@version{2026-05-01}
+ "@version{2026-10-04}
   @argument[listbox]{a @class{gtk:list-box} widget}
   @argument[placeholder]{a @class{gtk:widget} object}
   @begin{short}
     Sets the placeholder that is shown in the list box when it does not display
     any visible children.
   @end{short}
+  If @arg{placeholder} is @code{nil}, an existing placeholder is removed.
   @see-class{gtk:list-box}
   @see-class{gtk:widget}"
   (listbox (g:object list-box))
