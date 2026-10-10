@@ -81,7 +81,7 @@
   (setf (gtk:assistant-page-complete assistant pbar) nil))
 
 (defun do-assistant (&optional application)
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (assistant (make-instance 'gtk:assistant
                                    :title "Assistant"
                                    :use-header-bar 1

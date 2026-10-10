@@ -15,7 +15,7 @@
 (in-package :gtk4-example)
 
 (defun create-file-chooser-native (&optional parent)
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (native (gtk:file-chooser-native-new "Open File"
                                               parent
                                               :open

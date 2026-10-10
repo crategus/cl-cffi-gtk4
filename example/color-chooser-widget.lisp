@@ -12,7 +12,7 @@
 (in-package #:gtk4-example)
 
 (defun do-color-chooser-widget (&optional application)
-  (let* ((gtk-init:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)
          (chooser (make-instance 'gtk:color-chooser-widget
                                  :margin-top 12
                                  :margin-bottom 12

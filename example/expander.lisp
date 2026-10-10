@@ -16,7 +16,7 @@
 (in-package :gtk4-example)
 
 (defun create-expander (&optional parent)
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (let* ((dialog (make-instance 'gtk:message-dialog
                                   :transient-for parent
                                   :message-type :info

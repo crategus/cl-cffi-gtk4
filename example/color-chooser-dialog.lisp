@@ -69,7 +69,7 @@
       (g:signal-connect gesture "pressed"
           (lambda (gesture n x y)
             (declare (ignore gesture n x y))
-            (let* ((gtk-init:*warn-deprecated* nil)
+            (let* ((glib-sys:*warn-deprecated* nil)
                    (dialog (make-instance 'gtk:color-chooser-dialog
                                           :transient-for window
                                           :use-alpha nil)))

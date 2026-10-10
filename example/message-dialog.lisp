@@ -14,7 +14,7 @@
 ;;;; 4.10. See the <b><tt>GtkAlertDialog</tt></b> widget for a replacement of
 ;;;; the message dialog.
 ;;;;
-;;;; In this example, we bind the <b><tt>gtk-init:*warn-deprecated*</tt></b>
+;;;; In this example, we bind the <b><tt>glib-sys:*warn-deprecated*</tt></b>
 ;;;; global variable to <tt>NIL</tt> to avoid warnings.
 ;;;;
 ;;;; 2026-03-02
@@ -24,7 +24,7 @@
 ;; Variant 1
 
 (defun create-message-dialog-1 (parent)
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (let ((dialog (make-instance 'gtk:message-dialog
                                  :transient-for parent
                                  :modal t
@@ -42,7 +42,7 @@
 ;; Variant 2
 
 (defun create-message-dialog-2 (parent)
-  (let ((gtk-init:*warn-deprecated* nil))
+  (let ((glib-sys:*warn-deprecated* nil))
     (let ((dialog (gtk:message-dialog-new parent
                                           '(:modal)
                                           :info
