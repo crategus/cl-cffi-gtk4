@@ -250,9 +250,9 @@
   @see-class{gdk:surface}
   @see-function{gdk:gl-texture-new}
   @see-function{gdk:texture-download}"
-  #+(and gtk-4-6 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:CAIRO-DRAW-FROM-GL is deprecated since 4.6."))
+  #+(and gtk-4-6 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:CAIRO-DRAW-FROM-GL is deprecated since 4.6"))
   (%cairo-draw-from-gl cr surface source type scale x y width height))
 
 (export 'cairo-draw-from-gl)

@@ -196,8 +196,8 @@
   @see-class{gsk:renderer}
   @see-function{gdk:draw-context-frame-region}
   @see-function{gdk:draw-context-end-frame}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GDK:CONTEXT-BEGIN-FRAME is deprecated since 4.16"))
   (%draw-context-begin-frame context region))
 
@@ -230,8 +230,8 @@
   @end{dictionary}
   @see-class{gdk:draw-context}
   @see-function{gdk:draw-context-begin-frame}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GDK:CONTEXT-END-FRAME is deprecated since 4.16"))
   (%draw-context-end-frame context))
 
@@ -269,8 +269,8 @@
   @see-class{gdk:draw-context}
   @see-function{gdk:draw-context-begin-frame}
   @see-function{gdk:draw-context-end-frame}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GDK:CONTEXT-IS-IN-FRAME is deprecated since 4.16"))
   (%draw-context-is-in-frame context))
 
@@ -310,8 +310,8 @@
   @end{dictionary}
   @see-class{gdk:draw-context}
   @see-symbol{cairo:region-t}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
     (warn "GDK:CONTEXT-FRAME-REGION is deprecated since 4.16"))
   (%draw-context-frame-region context))
 

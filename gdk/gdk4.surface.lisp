@@ -640,9 +640,9 @@ lambda (surface region)    :run-last
   @end{dictionary}
   @see-class{gdk:surface}
   @see-symbol{cairo:region-t}"
-  #+(and gtk-4-16 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:SURFACE-SET-OPAQUE-REGION is deprecated since 4.16."))
+  #+(and gtk-4-16 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:SURFACE-SET-OPAQUE-REGION is deprecated since 4.16"))
   (%surface-set-opaque-region surface
                               (or region (cffi:null-pointer))))
 
@@ -705,9 +705,9 @@ lambda (surface region)    :run-last
   @end{dictionary}
   @see-class{gdk:surface}
   @see-class{gdk:cairo-context}"
-  #+(and gtk-4-18 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:SURFACE-CREATE-CAIRO-CONTEXT is deprecated since 4.18."))
+  #+(and gtk-4-18 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:SURFACE-CREATE-CAIRO-CONTEXT is deprecated since 4.18"))
   (%surface-create-cairo-context surface))
 
 (export 'surface-create-cairo-context)
@@ -760,9 +760,9 @@ lambda (surface region)    :run-last
   @see-symbol{cairo:content-t}
   @see-function{cairo:surface-destroy}
   @see-function{cairo:surface-type}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:SURFACE-CREATE-SIMILAR-SURFACE is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:SURFACE-CREATE-SIMILAR-SURFACE is deprecated since 4.12"))
   (%surface-create-similar-surface surface content width height))
 
 (export 'surface-create-similar-surface)

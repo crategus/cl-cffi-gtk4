@@ -77,9 +77,9 @@
   @see-class{gdk-pixbuf:pixbuf}
   @see-class{gdk:texture}
   @see-symbol{cairo:surface-t}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:PIXBUF-FROM-SURFACE is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:PIXBUF-FROM-SURFACE is deprecated since 4.12"))
   (%pixbuf-from-surface surface xsrc ysrc width height))
 
 (export 'pixbuf-from-surface)
@@ -108,9 +108,9 @@
   @end{dictionary}
   @see-class{gdk:texture}
   @see-class{gdk-pixbuf:pixbuf}"
-  #+(and gtk-4-12 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:PIXBUF-FROM-TEXTURE is deprecated since 4.12."))
+  #+(and gtk-4-12 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:PIXBUF-FROM-TEXTURE is deprecated since 4.12"))
   (%pixbuf-from-texture texture))
 
 (export 'pixbuf-from-texture)

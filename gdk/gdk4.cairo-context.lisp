@@ -102,9 +102,9 @@
   @see-symbol{cairo:context-t}
   @see-function{gdk:draw-context-begin-frame}
   @see-function{gdk:draw-context-end-frame}"
-  #+(and gtk-4-18 gtk-warn-deprecated)
-  (when gtk-init:*warn-deprecated*
-    (warn "GDK:CAIRO-CONTEXT-CAIRO-CREATE is deprecated since 4.18."))
+  #+(and gtk-4-18 glib-warn-deprecated)
+  (when glib-sys:*warn-deprecated*
+    (warn "GDK:CAIRO-CONTEXT-CAIRO-CREATE is deprecated since 4.18"))
   (%cairo-context-cairo-create context))
 
 (export 'cairo-context-cairo-create)
