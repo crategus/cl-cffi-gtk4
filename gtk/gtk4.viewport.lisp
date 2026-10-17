@@ -206,11 +206,11 @@
 #+gtk-4-12
 (defun viewport-scroll-to (viewport descendant &optional scroll)
  #+liber-documentation
- "@version{2025-04-07}
+ "@version{2026-10-11}
   @argument[viewport]{a @class{gtk:viewport} widget}
   @argument[descendant]{a descendant @class{gtk:widget} object of the viewport}
   @argument[scroll]{an optional @class{gtk:scroll-info} instance, or the default
-  @code{nil} value to scroll into view}
+    @code{nil} value to scroll into view}
   @begin{short}
     Scrolls a descendant of the viewport into view.
   @end{short}
@@ -221,7 +221,12 @@
   @see-class{gtk:viewport}
   @see-class{gtk:widget}
   @see-class{gtk:scroll-info}"
-  (%viewport-scroll-to viewport descendant scroll))
+  (let ((scroll (when scroll
+                      ;; The instance takes ownership. Add a reference.
+                      (cffi:foreign-funcall "gtk_scroll_info_ref"
+                                            (glib:boxed scroll-info) scroll
+                                            (glib:boxed scroll-info)))))
+    (%viewport-scroll-to viewport descendant scroll)))
 
 #+gtk-4-12
 (export 'viewport-scroll-to)
