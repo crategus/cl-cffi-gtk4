@@ -753,7 +753,15 @@
 ;;; GtkBitsetIter
 ;;; ----------------------------------------------------------------------------
 
-(cffi:defctype bitset-iter :pointer)
+(cffi:defcstruct %bitset-iter
+  (dummy :pointer :count 10))
+
+(cffi:defcfun ("gtk_bitset_new_empty" %bitset-iter-new-empty) :pointer)
+
+(glib:define-gboxed-opaque bitset-iter "GtkBitsetIter"
+  :export t
+  :type-initializer "gtk_bitset_iter_get_type"
+  :alloc (%bitset-iter-new-empty))
 
 #+liber-documentation
 (setf (liber:alias-for-symbol 'bitset-iter)
@@ -778,11 +786,18 @@
 (export 'bitset-iter)
 
 ;;; ----------------------------------------------------------------------------
+
+(defun bitset-iter-new ()
+  (make-instance 'bitset-iter))
+
+(export 'bitset-iter-new)
+
+;;; ----------------------------------------------------------------------------
 ;;; gtk_bitset_iter_init_first
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_bitset_iter_init_first" %bitset-iter-init-first) :boolean
-  (iter bitset-iter)
+  (iter (g:boxed bitset-iter))
   (bitset (g:boxed bitset))
   (value (:pointer :uint)))
 
@@ -813,7 +828,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_bitset_iter_init_last" %bitset-iter-init-last) :boolean
-  (iter bitset-iter)
+  (iter (g:boxed bitset-iter))
   (bitset (g:boxed bitset))
   (value (:pointer :uint)))
 
@@ -844,7 +859,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_bitset_iter_init_at" %bitset-iter-init-at) :boolean
-  (iter bitset-iter)
+  (iter (g:boxed bitset-iter))
   (bitset (g:boxed bitset))
   (target :uint)
   (value (:pointer :uint)))
@@ -878,7 +893,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_bitset_iter_next" %bitset-iter-next) :boolean
-  (iter bitset-iter)
+  (iter (g:boxed bitset-iter))
   (value (:pointer :uint)))
 
 (defun bitset-iter-next (iter)
@@ -906,7 +921,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_bitset_iter_previous" %bitset-iter-previous) :boolean
-  (iter bitset-iter)
+  (iter (g:boxed bitset-iter))
   (value (:pointer :uint)))
 
 (defun bitset-iter-previous (iter)
@@ -945,7 +960,7 @@
   returns @em{false}, this function returns 0.
   @see-class{gtk:bitset-iter}
   @see-function{gtk:bitset-iter-is-valid}"
-  (iter bitset-iter))
+  (iter (g:boxed bitset-iter)))
 
 (export 'bitset-iter-value)
 
@@ -962,7 +977,7 @@
     Checks if @arg{iter} points to a valid value.
   @end{short}
   @see-class{gtk:bitset-iter}"
-  (iter bitset-iter))
+  (iter (g:boxed bitset-iter)))
 
 (export 'bitset-iter-is-valid)
 
