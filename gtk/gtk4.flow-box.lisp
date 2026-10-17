@@ -176,11 +176,13 @@
 
 #+liber-documentation
 (setf (documentation 'flow-box-child 'type)
- "@version{2025-06-22}
+ "@version{2026-10-15}
   @begin{short}
     The @class{gtk:flow-box-child} widget is the kind of widget that can be
     added to a @class{gtk:flow-box} widget.
   @end{short}
+  The @class{gtk:flow-box} widget will automatically wrap its children in a
+  @class{gtk:flow-box-child} object when necessary.
   @begin[Accessibility]{dictionary}
     The @class{gtk:flow-box-child} implementation uses the
     @val[gtk:accessible-role]{:grid-cell} role of the @sym{gtk:accessible-role}
@@ -220,7 +222,7 @@ lambda (child)    :action
 (setf (liber:alias-for-function 'flow-box-child-child)
       "Accessor"
       (documentation 'flow-box-child-child 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-child-child object) => child}
   @syntax{(setf (gtk:flow-box-child-child object) child)}
   @argument[object]{a @class{gtk:flow-box-child} widget}
@@ -240,11 +242,11 @@ lambda (child)    :action
 
 (defun flow-box-child-new ()
  #+liber-documentation
- "@version{2024-04-14}
+ "@version{2026-10-15}
   @return{The new @class{gtk:flow-box-child} widget.}
   @begin{short}
-    Creates a new @class{gtk:flow-box-child} widget to be used as a child
-    widget of a @class{gtk:flow-box} widget.
+    Creates a new flow box child to be used as a child widget of a
+    @class{gtk:flow-box} widget.
   @end{short}
   @see-class{gtk:flow-box-child}
   @see-class{gtk:flow-box}"
@@ -258,7 +260,7 @@ lambda (child)    :action
 
 (cffi:defcfun ("gtk_flow_box_child_get_index" flow-box-child-index) :int
  #+liber-documentation
- "@version{2024-07-12}
+ "@version{2026-10-15}
   @argument[child]{a @class{gtk:flow-box-child} widget}
   @begin{return}
     The integer for the index of the child, or -1 if the child is not in a
@@ -278,7 +280,7 @@ lambda (child)    :action
 (cffi:defcfun ("gtk_flow_box_child_is_selected" flow-box-child-is-selected)
     :boolean
  #+liber-documentation
- "@version{2024-06-29}
+ "@version{2026-10-15}
   @argument[child]{a @class{gtk:flow-box-child} widget}
   @return{@em{True} if @arg{child} is selected.}
   @begin{short}
@@ -296,7 +298,7 @@ lambda (child)    :action
 
 (cffi:defcfun ("gtk_flow_box_child_changed" flow-box-child-changed) :void
  #+liber-documentation
- "@version{#2025-07-29}
+ "@version{#2026-10-15}
   @argument[child]{a @class{gtk:flow-box-child} widget}
   @begin{short}
     Marks the child widget as changed, causing any state that depends on it
@@ -307,9 +309,9 @@ lambda (child)    :action
   Note that calls to this method must be in sync with the data used for the
   sorting and filtering functions. For instance, if the list is mirroring some
   external data set and two children changed in the external data set, then
-  when you call the @fun{gtk:flow-box-child-changed} function on the first child
-  widget, the sort function must only read the new data for the first of the
-  two changed children, otherwise the resorting of the children will be wrong.
+  when you call this function on the first child widget, the sort function must
+  only read the new data for the first of the two changed children, otherwise
+  the resorting of the children will be wrong.
 
   This generally means that if you do not fully control the data model, you
   have to duplicate the data that affects the sorting and filtering functions
@@ -362,10 +364,10 @@ lambda (child)    :action
 
 #+liber-documentation
 (setf (documentation 'flow-box 'type)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @begin{short}
     The @class{gtk:flow-box} widget positions child widgets in sequence
-    according to its orientation.
+    according to its orientation in a reflowing grid.
   @end{short}
 
   @image[flow-box]{Figure: GtkFlowBox}
@@ -548,7 +550,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-accept-unpaired-release)
       "Accessor"
       (documentation 'flow-box-accept-unpaired-release 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-accept-unpaired-release object) => setting}
   @syntax{(setf (gtk:flow-box-accept-unpaired-release object) setting)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -574,7 +576,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-activate-on-single-click)
       "Accessor"
       (documentation 'flow-box-activate-on-single-click 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-activate-on-single-click object) => setting}
   @syntax{(setf (gtk:flow-box-activate-on-single-click object) setting)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -600,7 +602,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-column-spacing)
       "Accessor"
       (documentation 'flow-box-column-spacing 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-column-spacing object) => spacing}
   @syntax{(setf (gtk:flow-box-column-spacing object) spacing)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -624,7 +626,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-homogeneous)
       "Accessor"
       (documentation 'flow-box-homogeneous 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-homogeneous object) => homogeneous}
   @syntax{(setf (gtk:flow-box-homogeneous object) homogeneous)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -632,7 +634,7 @@ lambda (flowbox)    :action
     variable allotments}
   @begin{short}
     The accessor for the @slot[gtk:flow-box]{homogeneous} slot gets or sets
-    whether the flow box is homogeneous - all children are the same size.
+    whether the flow box is homogeneous, that is all children are the same size.
   @end{short}
   @see-class{gtk:flow-box}")
 
@@ -651,7 +653,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-max-children-per-line)
       "Accessor"
       (documentation 'flow-box-max-children-per-line 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-max-children-per-line object) => max}
   @syntax{(setf (gtk:flow-box-max-children-per-line object) max)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -685,7 +687,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-min-children-per-line)
       "Accessor"
       (documentation 'flow-box-min-children-per-line 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-min-children-per-line object) => min}
   @syntax{(setf (gtk:flow-box-min-children-per-line object) min)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -711,7 +713,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-row-spacing)
       "Accessor"
       (documentation 'flow-box-row-spacing 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-row-spacing object) => spacing}
   @syntax{(setf (gtk:flow-box-row-spacing object) spacing)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -736,7 +738,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-function 'flow-box-selection-mode)
       "Accessor"
       (documentation 'flow-box-selection-mode 'function)
- "@version{2026-07-14}
+ "@version{2026-10-15}
   @syntax{(gtk:flow-box-selection-mode object) => mode}
   @syntax{(setf (gtk:flow-box-selection-mode object) mode)}
   @argument[object]{a @class{gtk:flow-box} widget}
@@ -756,7 +758,7 @@ lambda (flowbox)    :action
 
 (defun flow-box-new ()
  #+liber-documentation
- "@version{2024-04-14}
+ "@version{2026-10-15}
   @return{The new @class{gtk:flow-box} widget.}
   @short{Creates a new flow box.}
   @see-class{gtk:flow-box}"
@@ -770,7 +772,7 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_insert" flow-box-insert) :void
  #+liber-documentation
- "@version{2025-06-22}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget to add}
   @argument[position]{an integer for the position to insert the child widget in}
@@ -799,7 +801,7 @@ lambda (flowbox)    :action
 #+gtk-4-6
 (cffi:defcfun ("gtk_flow_box_append" flow-box-append) :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget to append}
   @begin{short}
@@ -826,7 +828,7 @@ lambda (flowbox)    :action
 #+gtk-4-6
 (cffi:defcfun ("gtk_flow_box_append" flow-box-prepend) :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget to prepend}
   @begin{short}
@@ -852,7 +854,7 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_remove" flow-box-remove) :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget to remove}
   @short{Removes a child widget from the flow box.}
@@ -870,7 +872,7 @@ lambda (flowbox)    :action
 #+gtk-4-12
 (cffi:defcfun ("gtk_flow_box_remove_all" flow-box-remove-all) :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{short}
     Removes all child widgets from the flow box.
@@ -890,7 +892,7 @@ lambda (flowbox)    :action
 (cffi:defcfun ("gtk_flow_box_get_child_at_index" flow-box-child-at-index)
     (g:object flow-box-child)
  #+liber-documentation
- "@version{2025-07-26}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[index]{an integer for the position of the child widget}
   @begin{return}
@@ -914,7 +916,7 @@ lambda (flowbox)    :action
 (cffi:defcfun ("gtk_flow_box_get_child_at_pos" flow-box-child-at-pos)
     (g:object flow-box-child)
  #+liber-documentation
- "@version{#2025-07-12}
+ "@version{#2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[x]{an integer for the x coordinate of the child widget}
   @argument[y]{an integer for the y coordinate of the child widget}
@@ -939,7 +941,7 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_set_hadjustment" flow-box-set-hadjustment) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[adjustment]{a @class{gtk:adjustment} object that should be adjusted
     when the focus is moved among the descendents of @arg{flowbox}}
@@ -968,7 +970,7 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_set_vadjustment" flow-box-set-vadjustment) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[adjustment]{a @class{gtk:adjustment} object that should be adjusted
     when the focus is moved among the descendents of @arg{flowbox}}
@@ -1009,7 +1011,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-symbol 'flow-box-foreach-func)
       "Callback"
       (liber:symbol-documentation 'flow-box-foreach-func)
- "@version{#2026-07-12}
+ "@version{2026-10-15}
   @syntax{lambda (flowbox child)}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:flow-box-child} child widget}
@@ -1035,7 +1037,7 @@ lambda (flowbox)    :action
 
 (defun flow-box-selected-foreach (flowbox func)
  #+liber-documentation
- "@version{#2025-06-26}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[func]{a @sym{gtk:flow-box-foreach-func} callback function}
   @begin{short}
@@ -1058,7 +1060,7 @@ lambda (flowbox)    :action
 (cffi:defcfun ("gtk_flow_box_get_selected_children" flow-box-selected-children)
     (g:list-t (g:object flow-box-child))
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{return}
     The list containing the @class{gtk:flow-box-child} child widget for each
@@ -1079,15 +1081,17 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_select_child" flow-box-select-child) :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget for the flow box}
   @begin{short}
     Selects a single child widget of the flow box, if the selection mode allows
     it.
   @end{short}
+  See also the @prop[gtk:flow-box]{selection-mode} property.
   @see-class{gtk:flow-box}
-  @see-class{gtk:widget}"
+  @see-class{gtk:widget}
+  @see-function{gtk:flow-box-selection-mode}"
   (flowbox (g:object flow-box))
   (child (g:object flow-box-child)))
 
@@ -1099,15 +1103,17 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_unselect_child" flow-box-unselect-child) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[child]{a @class{gtk:widget} child widget for the flow box}
   @begin{short}
     Unselects a single child widget of the flow box, if the selection mode
     allows it.
   @end{short}
+  See also the @prop[gtk:flow-box]{selection-mode} property.
   @see-class{gtk:flow-box}
-  @see-class{gtk:widget}"
+  @see-class{gtk:widget}
+  @see-function{gtk:flow-box-selection-mode}"
   (flowbox (g:object flow-box))
   (child (g:object flow-box-child)))
 
@@ -1119,12 +1125,14 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_select_all" flow-box-select-all) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{short}
     Select all children of the flow box, if the selection mode allows it.
   @end{short}
-  @see-class{gtk:flow-box}"
+  See also the @prop[gtk:flow-box]{selection-mode} property.
+  @see-class{gtk:flow-box}
+  @see-function{gtk:flow-box-selection-mode}"
   (flowbox (g:object flow-box)))
 
 (export 'flow-box-select-all)
@@ -1135,12 +1143,14 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_unselect_all" flow-box-unselect-all) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{short}
     Unselect all children of the flow box, if the selection mode allows it.
   @end{short}
-  @see-class{gtk:flow-box}"
+  See also the @prop[gtk:flow-box]{selection-mode} property.
+  @see-class{gtk:flow-box}
+  @see-function{gtk:flow-box-selection-mode}"
   (flowbox (g:object flow-box)))
 
 (export 'flow-box-unselect-all)
@@ -1160,7 +1170,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-symbol 'flow-box-filter-func)
       "Callback"
       (liber:symbol-documentation 'flow-box-filter-func)
- "@version{2026-07-12}
+ "@version{2026-10-15}
   @syntax{lambda (child) => result}
   @argument[child]{a @class{gtk:flow-box-child} widget that may be filtered}
   @argument[result]{@em{true} if the child should be visible, @em{false}
@@ -1188,7 +1198,7 @@ lambda (flowbox)    :action
 
 (defun flow-box-set-filter-func (flowbox func)
  #+liber-documentation
- "@version{2025-06-26}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[func]{a @sym{gtk:flow-box-filter-func} callback function that lets
   you filter which children to show}
@@ -1225,7 +1235,7 @@ lambda (flowbox)    :action
 (cffi:defcfun ("gtk_flow_box_invalidate_filter" flow-box-invalidate-filter)
     :void
  #+liber-documentation
- "@version{2024-06-30}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{short}
     Updates the filtering for all children in the flow box.
@@ -1256,7 +1266,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-symbol 'flow-box-sort-func)
       "Callback"
       (liber:symbol-documentation 'flow-box-sort-func)
- "@version{2026-07-12}
+ "@version{2026-10-15}
   @syntax{lambda (child1 child2) => result}
   @argument[child1]{a first @class{gtk:flow-box-child} widget}
   @argument[child2]{a second @class{gtk:flow-box-child} widget}
@@ -1284,7 +1294,7 @@ lambda (flowbox)    :action
 
 (defun flow-box-set-sort-func (flowbox func)
  #+liber-documentation
- "@version{2025-06-26}
+ "@version{2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[func]{a @sym{gtk:flow-box-sort-func} callback function for the
     sort function}
@@ -1318,7 +1328,7 @@ lambda (flowbox)    :action
 
 (cffi:defcfun ("gtk_flow_box_invalidate_sort" flow-box-invalidate-sort) :void
  #+liber-documentation
- "@version{#2024-04-14}
+ "@version{2026-10-16}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @begin{short}
     Updates the sorting for all children in the flow box.
@@ -1347,7 +1357,7 @@ lambda (flowbox)    :action
 (setf (liber:alias-for-symbol 'flow-box-create-widget-func)
       "Callback"
       (liber:symbol-documentation 'flow-box-create-widget-func)
- "@version{#2026-07-12}
+ "@version{#2026-10-15}
   @syntax{lambda (object) => result}
   @argument[object]{a @class{g:object} instance for the item from the model for
     which to create a widget for}
@@ -1378,7 +1388,7 @@ lambda (flowbox)    :action
 
 (defun flow-box-bind-model (flowbox model func)
  #+liber-documentation
- "@version{#2025-06-26}
+ "@version{#2026-10-15}
   @argument[flowbox]{a @class{gtk:flow-box} widget}
   @argument[model]{a @class{g:list-model} object to be bound to @arg{flowbox}}
   @argument[func]{a @sym{gtk:flow-box-create-widget-func} callback function
