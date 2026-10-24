@@ -7,12 +7,12 @@
 ;;;; example the <tt>GtkFlowBox</tt> widget contains a <tt>GtkBox</tt> widget
 ;;;; which contains a drawing area and a label.
 ;;;;
-;;;; 2025-4-1
+;;;; 2026-10-16
 
 (in-package :gtk4-example)
 
 ;; The following is the list of recognized color keywords that can be used
-;; as a keyword value for data type <color> in a CSS definition.
+;; as a keyword value for the data type <color> in a CSS definition.
 ;; See https://www.w3.org/TR/SVG11/types.html#ColorKeywords
 
 (defparameter *colors*
@@ -24,49 +24,52 @@
     "Chocolate"         "Coral"             "CornflowerBlue"
     "Cornsilk"          "Crimson"           "Cyan"
     "DarkBlue"          "DarkCyan"          "DarkGoldenrod"
-    "DarkGray"          "DarkGreen"         "DarkGrey"
-    "DarkKhaki"         "DarkMagenta"       "DarkOliveGreen"
-    "DarkOrange"        "DarkOrchid"        "DarkRed"
-    "DarkSalmon"        "DarkSeaGreen"      "DarkSlateBlue"
-    "DarkSlateGray"     "DarkSlateGrey"     "DarkTurquoise"
-    "DarkViolet"        "DeepPink"          "DeepSkyBlue"
-    "DimGray"           "DimGrey"           "DodgerBlue"
+    "DarkGreen"         "DarkGrey"          "DarkKhaki"
+    "DarkMagenta"       "DarkOliveGreen"    "DarkOrange"
+    "DarkOrchid"        "DarkRed"           "DarkSalmon"
+    "DarkSeaGreen"      "DarkSlateBlue"     "DarkSlateGrey"
+    "DarkTurquoise"     "DarkViolet"        "DeepPink"
+    "DeepSkyBlue"       "DimGrey"           "DodgerBlue"
     "Firebrick"         "FloralWhite"       "ForestGreen"
     "Fuchsia"           "Gainsboro"         "GhostWhite"
-    "Gold"              "Goldenrod"         "Gray"
-    "Grey"              "Green"             "GreenYellow"
-    "Honeydew"          "HotPink"           "IndianRed"
-    "Indigo"            "Ivory"             "Khaki"
-    "Lavender"          "LavenderBlush"     "LawnGreen"
-    "LemonChiffon"      "LightBlue"         "LightCoral"
-    "LightCyan"         "LightGoldenrod"    "LightGoldenrodYellow"
-    "LightGray"         "LightGreen"        "LightGrey"
-    "LightPink"         "LightSalmon"       "LightSeaGreen"
-    "LightSkyBlue"      "LightSlateBlue"    "LightSlateGray"
-    "LightSlateGrey"    "LightSteelBlue"    "LightYellow"
-    "Lime"              "LimeGreen"         "Linen"
-    "Magenta"           "Maroon"            "MediumAquamarine"
-    "MediumBlue"        "MediumOrchid"      "MediumPurple"
-    "MediumSeaGreen"    "MediumSlateBlue"   "MediumSpringGreen"
-    "MediumTurquoise"   "MediumVioletRed"   "MidnightBlue"
-    "MintCream"         "MistyRose"         "Moccasin"
-    "NavajoWhite"       "NavyBlue"          "OldLace"
-    "Olive"             "OliveDrab"         "Orange"
-    "OrangeRed"         "Orchid"            "PaleGoldenrod"
-    "PaleGreen"         "PaleTurquoise"     "PaleVioletRed"
-    "PapayaWhip"        "PeachPuff"         "Peru"
-    "Pink"              "Plum"              "PowderBlue"
-    "Purple"            "Red"               "RosyBrown"
-    "RoyalBlue"         "SaddleBrown"       "Salmon"
-    "SandyBrown"        "SeaGreen"          "Seashell"
-    "Sienna"            "Silver"            "SkyBlue"
-    "SlateBlue"         "SlateGray"         "SlateGrey"
+    "Gold"              "Goldenrod"         "Grey"
+    "Green"             "GreenYellow"       "Honeydew"
+    "HotPink"           "IndianRed"         "Indigo"
+    "Ivory"             "Khaki"             "Lavender"
+    "LavenderBlush"     "LawnGreen"         "LemonChiffon"
+    "LightBlue"         "LightCoral"        "LightCyan"
+    "LightGoldenrod"    "LightGoldenrodYellow"
+    "LightGreen"        "LightGrey"         "LightPink"
+    "LightSalmon"       "LightSeaGreen"     "LightSkyBlue"
+    "LightSlateBlue"    "LightSlateGrey"    "LightSteelBlue"
+    "LightYellow"       "Lime"              "LimeGreen"
+    "Linen"             "Magenta"           "Maroon"
+    "MediumAquamarine"  "MediumBlue"        "MediumOrchid"
+    "MediumPurple"      "MediumSeaGreen"    "MediumSlateBlue"
+    "MediumSpringGreen" "MediumTurquoise"   "MediumVioletRed"
+    "MidnightBlue"      "MintCream"         "MistyRose"
+    "Moccasin"          "NavajoWhite"       "NavyBlue"
+    "OldLace"           "Olive"             "OliveDrab"
+    "Orange"            "OrangeRed"         "Orchid"
+    "PaleGoldenrod"     "PaleGreen"         "PaleTurquoise"
+    "PaleVioletRed"     "PapayaWhip"        "PeachPuff"
+    "Peru"              "Pink"              "Plum"
+    "PowderBlue"        "Purple"            "Red"
+    "RosyBrown"         "RoyalBlue"         "SaddleBrown"
+    "Salmon"            "SandyBrown"        "SeaGreen"
+    "Seashell"          "Sienna"            "Silver"
+    "SkyBlue"           "SlateBlue"         "SlateGrey"
     "Snow"              "SpringGreen"       "SteelBlue"
     "Tan"               "Teal"              "Thistle"
     "Tomato"            "Turquoise"         "Violet"
     "VioletRed"         "Wheat"             "White"
     "WhiteSmoke"        "Yellow"            "YellowGreen"
 ))
+
+(defun rgba-to-value (color)
+  (+ (truncate (* (gdk:rgba-red color) #xffff00000000))
+     (truncate (* (gdk:rgba-green color) #xffff0000))
+     (truncate (* (gdk:rgba-blue color) #xffff))))
 
 (defun flow-box-color-swatch-new (color)
   (let* ((vbox (make-instance 'gtk:box
@@ -95,7 +98,8 @@
     button))
 
 (defun do-flow-box (&optional application)
-  (let* ((vbox (make-instance 'gtk:box
+  (let* ((sortby 0)
+         (vbox (make-instance 'gtk:box
                               :orientation :vertical))
          (window (make-instance 'gtk:window
                                  :title "Flow Box"
@@ -104,6 +108,9 @@
                                  :default-width 600
                                  :default-height 480))
          (entry (make-instance 'gtk:search-entry))
+         (actionbar (make-instance 'gtk:action-bar))
+         (dropdown (gtk:drop-down-new-from-strings "Sort by name"
+                                                   "Sort by RGBA"))
          (flowbox (make-instance 'gtk:flow-box
                                  :valign :start
                                  :max-children-per-line 10
@@ -114,6 +121,11 @@
                                   :vexpand t
                                   :hscrollbar-policy :never
                                   :vscrollbar-policy :automatic)))
+    (g:signal-connect dropdown "notify::selected-item"
+                      (lambda (object pspec)
+                        (declare (ignore pspec))
+                        (setf sortby (gtk:drop-down-selected object))
+                        (gtk:flow-box-invalidate-sort flowbox)))
     (g:signal-connect entry "search-changed"
                       (lambda (entry)
                         (declare (ignore entry))
@@ -126,18 +138,29 @@
               (search (string-downcase text) (string-downcase color)))))
     (gtk:flow-box-set-sort-func flowbox
           (lambda (child1 child2)
-            (let* ((color1 (gtk:widget-name (gtk:flow-box-child-child child1)))
-                   (color2 (gtk:widget-name (gtk:flow-box-child-child child2))))
-              (if (string> (string-downcase color1) (string-downcase color2))
-                  1
-                  0))))
+            (let ((color1 (gtk:widget-name (gtk:flow-box-child-child child1)))
+                  (color2 (gtk:widget-name (gtk:flow-box-child-child child2))))
+              (cond ((= 0 sortby)
+                     (if (string> (string-downcase color1)
+                                  (string-downcase color2))
+                         1
+                         0))
+                    ;; TODO: Implement sorting by rgba value
+                    ((= 1 sortby)
+                     (let ((rgba1 (gdk:rgba-parse color1))
+                           (rgba2 (gdk:rgba-parse color2)))
+                       (if (< (rgba-to-value rgba1) (rgba-to-value rgba2))
+                           1
+                           0)))
+                    (t
+                     0)))))
     (g:signal-connect flowbox "child-activated"
           (lambda (flowbox child)
             (declare (ignore flowbox))
             (let* ((button (gtk:flow-box-child-child child))
                    (color (gtk:widget-name button))
                    (rgba (gdk:rgba-parse color)))
-              (format t "Color button selected :~%")
+              (format t "Color selected :~%")
               (format t "   color : ~a~%" color)
               (format t "    rgba : ~a~%" rgba))))
     (let ((count 0))
@@ -149,6 +172,8 @@
           (when (= count 1)
             (gtk:flow-box-select-child flowbox child))))
       (format t "~a colors loaded in the flow box.~%" count))
-    (gtk:box-append vbox entry)
+    (gtk:action-bar-pack-end actionbar entry)
+    (gtk:action-bar-pack-start actionbar dropdown)
+    (gtk:box-append vbox actionbar)
     (gtk:box-append vbox scrolled)
     (gtk:window-present window)))

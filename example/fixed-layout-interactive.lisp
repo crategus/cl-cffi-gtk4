@@ -27,7 +27,7 @@ frame.bottom {
   border: 2px solid white;
   background-color: rgba(114, 159, 207, 0.9); }")
 
-(defun create-cube (fixed xangle yangle)
+(defun create-cube1 (fixed xangle yangle)
   (let* (
 ;        (fixed (make-instance 'gtk:fixed
 ;                              :overflow :visible))
