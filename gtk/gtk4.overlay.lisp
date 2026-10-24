@@ -94,7 +94,7 @@
 
 #+liber-documentation
 (setf (documentation 'overlay 'type)
- "@version{2025-07-31}
+ "@version{2026-10-17}
   @begin{short}
     The @class{gtk:overlay} widget contains a single main widget, on top of
     which it can place overlay widgets.
@@ -173,7 +173,7 @@ lambda (overlay widget allocation)    :run-last
 (setf (liber:alias-for-function 'overlay-child)
       "Accessor"
       (documentation 'overlay-child 'function)
- "@version{2026-07-15}
+ "@version{2026-10-17}
   @syntax{(gtk:overlay-child object) => child}
   @syntax{(setf (gtk:overlay-child object) child)}
   @argument[object]{a @class{gtk:overlay} widget}
@@ -193,7 +193,7 @@ lambda (overlay widget allocation)    :run-last
 
 (defun overlay-new ()
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-17}
   @return{The new @class{gtk:overlay} widget.}
   @short{Creates a new overlay.}
   @see-class{gtk:overlay}"
@@ -207,7 +207,7 @@ lambda (overlay widget allocation)    :run-last
 
 (cffi:defcfun ("gtk_overlay_add_overlay" overlay-add-overlay) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-17}
   @argument[overlay]{a @class{gtk:overlay} widget}
   @argument[widget]{a @class{gtk:widget} overlay widget to be added}
   @begin{short}
@@ -233,7 +233,7 @@ lambda (overlay widget allocation)    :run-last
 
 (cffi:defcfun ("gtk_overlay_remove_overlay" overlay-remove-overlay) :void
  #+liber-documentation
- "@version{2024-10-02}
+ "@version{2026-10-17}
   @argument[overlay]{a @class{gtk:overlay} widget}
   @argument[widget]{a @class{gtk:widget} overlay widget to be removed}
   @begin{short}
@@ -264,7 +264,7 @@ lambda (overlay widget allocation)    :run-last
 (cffi:defcfun ("gtk_overlay_get_measure_overlay" overlay-measure-overlay)
     :boolean
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-17}
   @syntax{(gtk:overlay-measure-overlay overlay widget) => measure}
   @syntax{(setf (gtk:overlay-measure-overlay overlay widget) measure)}
   @argument[overlay]{a @class{gtk:overlay} widget}
@@ -274,7 +274,6 @@ lambda (overlay widget allocation)    :run-last
     Gets or sets whether the size of the overlay widget is included in the
     measurement of the overlay.
   @end{short}
-
   The overlay will request the size of the largest overlay widget that has this
   property set to @em{true}. Children who are not included may be drawn outside
   of the allocation of the overlay if they are too large.
@@ -300,7 +299,7 @@ lambda (overlay widget allocation)    :run-last
 
 (cffi:defcfun ("gtk_overlay_get_clip_overlay" overlay-clip-overlay) :boolean
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-17}
   @syntax{(gtk:overlay-clip-overlay overlay widget) => clip}
   @syntax{(setf (gtk:overlay-clip-overlay overlay widget) clip)}
   @argument[overlay]{a @class{gtk:overlay} widget}

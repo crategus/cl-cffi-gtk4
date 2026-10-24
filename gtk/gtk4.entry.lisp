@@ -627,7 +627,7 @@ lambda (entry pos)    :run-last
 (setf (liber:alias-for-function 'entry-completion)
       "Accessor"
       (documentation 'entry-completion 'function)
- "@version{2026-08-17}
+ "@version{2026-10-24}
   @syntax{(gtk:entry-completion object) => completion}
   @syntax{(setf (gtk:entry-completion object) completion)}
   @argument[object]{a @class{gtk:entry} widget}
@@ -636,7 +636,6 @@ lambda (entry pos)    :run-last
     The accessor for the @slot[gtk:entry]{completion} slot gets or sets the
     auxiliary completion object currently in use by the text entry.
   @end{short}
-
   All further configuration of the completion mechanism is done on
   @arg{completion} using the @class{gtk:entry-completion} API. Completion is
   disabled if the @slot[gtk:entry]{completion} property is set to @code{nil}.
@@ -2277,7 +2276,7 @@ lambda (entry pos)    :run-last
 
 (defun entry-icon-area (entry pos)
  #+liber-documentation
- "@version{#2025-07-17}
+ "@version{2026-10-24}
   @argument[entry]{a @class{gtk:entry} widget}
   @argument[pos]{a @sym{gtk:entry-icon-position} value for the icon position}
   @return{The @class{gdk:rectangle} instance for the area of the icon.}
@@ -2285,11 +2284,10 @@ lambda (entry pos)    :run-last
     Gets the area where the icon of the text entry at @arg{pos} is drawn.
   @end{short}
   This function is useful when drawing something to the text entry in a draw
-  callback function.
-
-  If the text entry is not realized or has no icon at the given position,
-  @arg{area} is filled with zeros. Otherwise, @arg{area} will be filled with
-  the allocation of the icon, relative to the allocation of the text entry.
+  callback function. If the text entry is not realized or has no icon at the
+  given position, @arg{area} is filled with zeros. Otherwise, @arg{area} will
+  be filled with the allocation of the icon, relative to the allocation of the
+  text entry.
   @see-class{gtk:entry}
   @see-class{gdk:rectangle}
   @see-symbol{gtk:entry-icon-position}"

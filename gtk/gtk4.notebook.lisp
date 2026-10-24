@@ -177,7 +177,7 @@
 (setf (liber:alias-for-symbol 'notebook-tab)
       "GEnum"
       (liber:symbol-documentation 'notebook-tab)
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @begin{declaration}
 (gobject:define-genum \"GtkNotebookTab\" notebook-tab
   (:export t
@@ -213,7 +213,7 @@
 
 #+liber-documentation
 (setf (documentation 'notebook-pages 'type)
- "@version{2024-11-10}
+ "@version{2026-10-19}
   @begin{short}
     The @class{gtk:notebook-pages} class holds a @class{g:list-model} object
     for the pages of a notebook.
@@ -265,7 +265,7 @@
 
 #+liber-documentation
 (setf (documentation 'notebook-page 'type)
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @begin{short}
     The @class{gtk:notebook-page} object is an auxiliary object used by the
     @class{gtk:notebook} widget.
@@ -298,7 +298,7 @@
 (setf (liber:alias-for-function 'notebook-page-child)
       "Accessor"
       (documentation 'notebook-page-child 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-child object) => child}
   @argument[object]{a @class{gtk:notebook-page} object}
   @argument[child]{a @class{gtk:widget} child widget}
@@ -321,11 +321,11 @@
 (setf (liber:alias-for-function 'notebook-page-detachable)
       "Accessor"
       (documentation 'notebook-page-detachable 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-detachable object) => detachable}
   @syntax{(setf (gtk:notebook-page-detachable object) detachable)}
   @argument[object]{a @class{gtk:notebook-page} object}
-  @argument[detachable]{a boolean whether the tab is detachable}
+  @argument[detachable]{a boolean whether the notebook tab is detachable}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{detachable} slot gets or sets
     whether the notebook tab is detachable.
@@ -338,20 +338,20 @@
 (setf (documentation (liber:slot-documentation "menu" 'notebook-page) t)
  "The @code{menu} property of type @class{gtk:widget}
   (Read / Write / Construct only) @br{}
-  The label displayed in the menu entry of the child widget.")
+  The label displayed in the popup menu of the notebook page.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'notebook-page-menu)
       "Accessor"
       (documentation 'notebook-page-menu 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-menu object) => menu}
   @argument[object]{a @class{gtk:notebook-page} object}
-  @argument[menu]{a @class{gtk:widget} object displayed in the menu entry of
-    the child widget}
+  @argument[menu]{a @class{gtk:widget} object displayed in the popup menu of
+    the notebook page}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{menu} slot returns the
-    label displayed in the menu entry of the child widget.
+    label displayed in the popup menu of the notebook page.
   @end{short}
   @see-class{gtk:notebook-page}
   @see-class{gtk:widget}")
@@ -361,21 +361,21 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "menu-label" 'notebook-page) t)
  "The @code{menu-label} property of type @code{:string} (Read / Write) @br{}
-  The text of the menu widget. @br{}
+  The text of the label in the popup menu. @br{}
   Default value: @code{nil}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'notebook-page-menu-label)
       "Accessor"
       (documentation 'notebook-page-menu-label 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-menu-label object) => label}
   @syntax{(setf (gtk:notebook-page-menu-label object) label)}
   @argument[object]{a @class{gtk:notebook-page} object}
   @argument[label]{a string for the text of the menu widget}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{menu-label} slot gets or sets
-    the text of the menu widget.
+    the text of the label in the popup menu.
   @end{short}
   @see-class{gtk:notebook-page}")
 
@@ -384,7 +384,7 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "position" 'notebook-page) t)
  "The @code{position} property of type @code{:int} (Read / Write) @br{}
-  The index of the child widget in the parent. @br{}
+  The index of the notebook page in the notebook. @br{}
   Allowed values: >= -1 @br{}
   Default value: 0")
 
@@ -392,15 +392,14 @@
 (setf (liber:alias-for-function 'notebook-page-position)
       "Accessor"
       (documentation 'notebook-page-position 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-position object) => position}
   @syntax{(setf (gtk:notebook-page-position object) position)}
   @argument[object]{a @class{gtk:notebook-page} object}
-  @argument[position]{an integer for the index of the child widget in the
-    parent}
+  @argument[position]{an integer for the index of the notebook page}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{position} slot gets or sets
-    the index of the child widget in the parent.
+    the index of the notebook page in the notebook.
   @end{short}
   @see-class{gtk:notebook-page}")
 
@@ -416,7 +415,7 @@
 (setf (liber:alias-for-function 'notebook-page-reorderable)
       "Accessor"
       (documentation 'notebook-page-reorderable 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-reorderable object) => reorderable}
   @syntax{(setf (gtk:notebook-page-reorderable object) reorderable)}
   @argument[object]{a @class{gtk:notebook-page} object}
@@ -439,7 +438,7 @@
 (setf (liber:alias-for-function 'notebook-page-tab)
       "Accessor"
       (documentation 'notebook-page-tab 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-tab object) => tab}
   @syntax{(setf (gtk:notebook-page-tab object) tab)}
   @argument[object]{a @class{gtk:notebook-page} object}
@@ -456,22 +455,21 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "tab-expand" 'notebook-page) t)
  "The @code{tab-expand} property of type @code{:boolean} (Read / Write) @br{}
-  Whether to expand the notebook tab of the child widget. @br{}
+  Whether to expand the notebook tab of the notebook page. @br{}
   Default value: @em{false}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'notebook-page-tab-expand)
       "Accessor"
       (documentation 'notebook-page-tab-expand 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-tab-expand object) => expand}
   @syntax{(setf (gtk:notebook-page-tab-expand object) expand)}
   @argument[object]{a @class{gtk:notebook-page} object}
-  @argument[expand]{a boolean whether to expand the notebook tab of the child
-    widget}
+  @argument[expand]{a boolean whether to expand the notebook tab}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{tab-expand} slot gets or sets
-    whether to expand the notebook tab of the child widget.
+    whether to expand the notebook tab of the notebook page.
   @end{short}
   @see-class{gtk:notebook-page}")
 
@@ -480,7 +478,7 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "tab-fill" 'notebook-page) t)
  "The @code{tab-fill} property of type @code{:boolean} (Read / Write) @br{}
-  Whether the notebook tab of the child widget should fill the allocated area.
+  Whether the notebook tab of the notebook page should fill the allocated area.
   @br{}
   Default value: @em{true}")
 
@@ -488,14 +486,14 @@
 (setf (liber:alias-for-function 'notebook-page-tab-fill)
       "Accessor"
       (documentation 'notebook-page-tab-fill 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-tab-fill object) => fill}
   @syntax{(setf (gtk:notebook-page-tab-fill object) fill)}
   @argument[object]{a @class{gtk:notebook-page} object}
-  @argument[fill]{a boolean whether to expand the tab of the child widget}
+  @argument[fill]{a boolean whether to expand the notebook tab}
   @begin{short}
     The accessor for the @slot[gtk:notebook-page]{tab-fill} slot gets or sets
-    whether to expand the notebook tab of the child widget.
+    whether to expand the notebook tab of the notebook page.
   @end{short}
   @see-class{gtk:notebook-page}")
 
@@ -504,14 +502,14 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "tab-label" 'notebook-page) t)
  "The @code{tab-label} property of type @code{:string} (Read / Write) @br{}
-  The text of the notbook tab. @br{}
+  The text of the notebook tab. @br{}
   Default value: @code{nil}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'notebook-page-tab-label)
       "Accessor"
       (documentation 'notebook-page-tab-label 'function)
- "@version{2026-07-16}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page-tab-label object) => label}
   @syntax{(setf (gtk:notebook-page-tab-label object) label)}
   @argument[object]{a @class{gtk:notebook-page} object}
@@ -560,7 +558,7 @@
 
 #+liber-documentation
 (setf (documentation 'notebook 'type)
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @begin{short}
     The @class{gtk:notebook} widget is a layout container whose children are
     pages that can be switched between using notebook tab labels along one edge.
@@ -786,7 +784,8 @@ lambda (notebook page num)    :run-last
   @see-slot{gtk:notebook-scrollable}
   @see-slot{gtk:notebook-show-border}
   @see-slot{gtk:notebook-show-tabs}
-  @see-slot{gtk:notebook-tab-pos}")
+  @see-slot{gtk:notebook-tab-pos}
+  @see-class{gtk:notebook-page}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -805,7 +804,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-enable-popup)
       "Accessor"
       (documentation 'notebook-enable-popup 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-enable-popup object) => enable}
   @syntax{(setf (gtk:notebook-enable-popup object) enable)}
   @argument[object]{a @class{gtk:notebook} widget}
@@ -831,7 +830,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-group-name)
       "Accessor"
       (documentation 'notebook-group-name 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-group-name object) => name}
   @syntax{(setf (gtk:notebook-group-name object) name)}
   @argument[object]{a @class{gtk:notebook} widget}
@@ -851,7 +850,7 @@ lambda (notebook page num)    :run-last
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "page" 'notebook) t)
  "The @code{page} property of type @code{:int} (Read / Write) @br{}
-  The index of the current page. @br{}
+  The index of the current notebook page. @br{}
   Allowed values: >= -1 @br{}
   Default value: -1")
 
@@ -859,14 +858,14 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-page)
       "Accessor"
       (documentation 'notebook-page 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-page object) => page}
   @syntax{(setf (gtk:notebook-page object) page)}
   @argument[object]{a @class{gtk:notebook} widget}
-  @argument[page]{an integer for the index of the current page}
+  @argument[page]{an integer for the index of the current notebook page}
   @begin{short}
     The accessor for the @slot[gtk:notebook]{page} slot gets or sets the index
-    of the current page.
+    of the current notebook page.
   @end{short}
   @see-class{gtk:notebook}")
 
@@ -894,7 +893,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-pages)
       "Accessor"
       (documentation 'notebook-pages 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-pages object) => pages}
   @argument[object]{a @class{gtk:notebook} widget}
   @argument[pages]{a @class{g:list-model} object for the pages of the notebook}
@@ -921,7 +920,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-scrollable)
       "Accessor"
       (documentation 'notebook-scrollable 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-scrollable object) => scrollable}
   @syntax{(setf (gtk:notebook-scrollable object) scrollable)}
   @argument[object]{a @class{gtk:notebook} widget}
@@ -945,7 +944,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-show-border)
       "Accessor"
       (documentation 'notebook-show-border 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-show-border object) => show-border}
   @syntax{(setf (gtk:notebook-show-border object) show-border)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -965,18 +964,18 @@ lambda (notebook page num)    :run-last
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "show-tabs" 'notebook) t)
  "The @code{show-tabs} property of type @code{:boolean} (Read / Write) @br{}
-  Whether tabs should be shown. @br{}
+  Whether notebook tabs should be shown. @br{}
   Default value: @em{true}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'notebook-show-tabs)
       "Accessor"
       (documentation 'notebook-show-tabs 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-show-tabs object) => show-tabs}
   @syntax{(setf (gtk:notebook-show-tabs object) show-tabs)}
   @argument[object]{a @class{gtk:notebook} widget}
-  @argument[show-tabs]{@em{true} if the tabs should be shown}
+  @argument[show-tabs]{@em{true} if the notebook tabs should be shown}
   @begin{short}
     The accessor for the @slot[gtk:notebook]{show-tabs} slot gets or sets
     whether the notebook tabs of the notebook are shown.
@@ -996,7 +995,7 @@ lambda (notebook page num)    :run-last
 (setf (liber:alias-for-function 'notebook-tab-pos)
       "Accessor"
       (documentation 'notebook-tab-pos 'function)
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-tab-pos object) => pos}
   @syntax{(setf (gtk:notebook-tab-pos object) pos)}
   @argument[object]{a @class{gtk:notebook} widget}
@@ -1018,7 +1017,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-new ()
  #+liber-documentation
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @return{The newly created @class{gtk:notebook} widget.}
   @short{Creates a new notebook with no pages.}
   @see-class{gtk:notebook}"
@@ -1032,7 +1031,7 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_get_n_pages" notebook-n-pages) :int
  #+liber-documentation
- "@version{2025-07-15}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @return{The integer for the number of pages in the notebook.}
   @short{Gets the number of pages in a notebook.}
@@ -1047,21 +1046,21 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_get_nth_page" notebook-nth-page) (g:object widget)
  #+liber-documentation
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
-  @argument[num]{an integer for the index of a page in the notebook, or -1 to
+  @argument[index]{an integer for the index of a page in the notebook, or -1 to
     get the last page}
   @begin{return}
-    The @class{gtk:widget} child page, or @code{nil} if @arg{num} is out
+    The @class{gtk:widget} child page, or @code{nil} if @arg{index} is out
     of bounds.
   @end{return}
   @begin{short}
-    Returns the child widget contained in page number @arg{num}.
+    Returns the child widget contained in page number @arg{index}.
   @end{short}
   @see-class{gtk:notebook}
   @see-class{gtk:widget}"
   (notebook (g:object notebook))
-  (num :int))
+  (index :int))
 
 (export 'notebook-nth-page)
 
@@ -1071,12 +1070,12 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_page_num" notebook-page-num) :int
  #+liber-documentation
- "@version{2025-07-12}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @argument[child]{a @class{gtk:widget} child}
   @begin{return}
-    The index for the page containing child, or -1 if child is not in the
-    notebook.
+    The index for the page containing @arg{child}, or -1 if @arg{child} is not
+    in the notebook.
   @end{return}
   @begin{short}
     Finds the index of the page which contains the given child widget.
@@ -1093,20 +1092,20 @@ lambda (notebook page num)    :run-last
 ;;; gtk_notebook_set_current_page
 ;;; ----------------------------------------------------------------------------
 
-(defun (setf notebook-current-page) (num notebook)
+(defun (setf notebook-current-page) (index notebook)
   (cffi:foreign-funcall "gtk_notebook_set_current_page"
                         (g:object notebook) notebook
-                        :int num
+                        :int index
                         :void)
-  num)
+  index)
 
 (cffi:defcfun ("gtk_notebook_get_current_page" notebook-current-page) :int
  #+liber-documentation
- "@version{2026-07-17}
-  @syntax{(gtk:notebook-current-page notebook) => num}
-  @syntax{(setf (gtk:notebook-current-page notebook) num)}
+ "@version{2026-10-19}
+  @syntax{(gtk:notebook-current-page notebook) => index}
+  @syntax{(setf (gtk:notebook-current-page notebook) index)}
   @argument[notebook]{a @class{gtk:notebook} widget}
-  @argument[num]{an integer for the index of the page to switch to, starting
+  @argument[index]{an integer for the index of the page to switch to, starting
     from 0, if negative, the last page will be used, if greater than the number
     of pages in the notebook, nothing will be done}
   @begin{short}
@@ -1126,7 +1125,7 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_next_page" notebook-next-page) :void
  #+liber-documentation
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @begin{short}
     Switches to the next page.
@@ -1144,7 +1143,7 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_prev_page" notebook-prev-page) :void
  #+liber-documentation
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @begin{short}
     Switches to the previous page.
@@ -1221,7 +1220,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-add-page (notebook child tab &key (pos :end) menu)
  #+liber-documentation
- "@version{2025-08-04}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @argument[child]{a @class{gtk:widget} child widget to use as the content of
     the page}
@@ -1320,7 +1319,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-remove-page (notebook page)
  #+liber-documentation
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @argument[page]{an integer for the index of a notebook page, starting from 0,
     if -1, the last page will be removed, or the @class{gtk:widget} child page}
@@ -1366,7 +1365,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-detach-tab (notebook page)
  #+liber-documentation
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @argument[page]{a @class{gtk:widget} child page, or an integer for the
     index of a notebook page}
@@ -1393,7 +1392,7 @@ lambda (notebook page num)    :run-last
 
 (cffi:defcfun ("gtk_notebook_reorder_child" notebook-reorder-child) :void
  #+liber-documentation
- "@version{2025-06-29}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @argument[child]{a @class{gtk:widget} child page to move}
   @argument[pos]{an integer for the position, or -1 to move to the end}
@@ -1419,7 +1418,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-popup-enable (notebook)
  #+liber-documentation
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @begin{short}
     Enables the popup menu.
@@ -1445,7 +1444,7 @@ lambda (notebook page num)    :run-last
 
 (defun notebook-popup-disable (notebook)
  #+liber-documentation
- "@version{2024-10-04}
+ "@version{2026-10-19}
   @argument[notebook]{a @class{gtk:notebook} widget}
   @begin{short}
     Disables the popup menu.
@@ -1480,7 +1479,7 @@ lambda (notebook page num)    :run-last
 (cffi:defcfun ("gtk_notebook_get_tab_detachable" notebook-tab-detachable)
     :boolean
  #+liber-documentation
- "@version{2026-07-17}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-tab-detachable notebook child) => detachable}
   @syntax{(setf (gtk:notebook-tab-detachable notebook child) detachable)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1494,9 +1493,9 @@ lambda (notebook page num)    :run-last
   @fun{gtk:notebook-group-name} function, to allow automatic notebook tabs
   interchange between them.
 
-  If you want a widget to interact with a notebook through DnD, that is,
-  accept dragged notebook tabs from it, it must be set as a drop destination by
-  adding to it a @class{gtk:drop-target} controller that accepts the GType
+  If you want a widget to interact with a notebook through drag and drop, that
+  is, accept dragged notebook tabs from it, it must be set as a drop destination
+  by adding to it a @class{gtk:drop-target} controller that accepts the GType
   @code{\"GtkNotebookPage\"}. The @code{:value} value of said drop target will
   be preloaded with a @class{gtk:notebook-page} object that corresponds to the
   dropped notebook tab, so you can process the value via
@@ -1562,7 +1561,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_tab_reorderable" notebook-tab-reorderable)
     :boolean
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-tab-reorderable notebook child) => reorderable}
   @syntax{(setf (gtk:notebook-tab-reorderable notebook child) reorderable)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1596,7 +1595,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_menu_label" notebook-menu-label)
     (g:object widget)
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-menu-label notebook child) => menu}
   @syntax{(setf (gtk:notebook-menu-label notebook child) menu)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1632,7 +1631,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_menu_label_text" notebook-menu-label-text)
     :string
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-menu-label-text notebook child) => text}
   @syntax{(setf (gtk:notebook-menu-label-text notebook child) text)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1667,7 +1666,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_tab_label" notebook-tab-label)
     (g:object widget)
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-tab-label notebook child) => tab}
   @syntax{(setf (gtk:notebook-tab-label notebook child) tab)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1704,7 +1703,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_tab_label_text" notebook-tab-label-text)
     :string
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-tab-label-text notebook child) => text}
   @syntax{(setf (gtk:notebook-tab-label-text notebook child) text)}
   @argument[notebook]{a @class{gtk:notebook} widget}
@@ -1741,7 +1740,7 @@ on_drag_data_received (GtkWidget        *widget,
 (cffi:defcfun ("gtk_notebook_get_action_widget" notebook-action-widget)
     (g:object widget)
  #+liber-documentation
- "@version{2025-07-31}
+ "@version{2026-10-19}
   @syntax{(gtk:notebook-action-widget notebook packtype) => widget}
   @syntax{(setf (gtk:notebook-action-widget notebook packtype) widget)}
   @argument[notebook]{a @class{gtk:notebook} widget}
