@@ -25,61 +25,33 @@
 (def-suite gdk-suite :in gtk-test)
 (def-suite gtk-suite :in gtk-test)
 
-(defvar gdk-suite
-        '(;; General
-          gdk-enumerations
-          gdk-rectangle
-          gdk-rgba
-          gdk-keyval
-          gdk-dmabuf-formats
-          gdk-color-state
-          gdk-cicp-params
-          ;; Display, Seat, Device, Monitor
-          gdk-display-manager
-          gdk-display
-          gdk-device-tool
-          gdk-device
-          gdk-pad-device
-          gdk-monitor
-          gdk-seat
-          ;; Paintables, Textures
-          gdk-paintable
-          gdk-texture
-          gdk-texture-downloader
-          gdk-dmabuf-texture
-          ;;Surfaces, Toplevels, Popups
-          gdk-surface
-          gdk-toplevel-size
-          gdk-toplevel-layout
-          gdk-toplevel
-          gdk-popup-layout
-          gdk-popup
-          ;; Draw Contexts
-          gdk-draw-context
-          gdk-gl-context
-          gdk-cairo-context
-          ;; Clipbord, Drag and Drop
-          gdk-content-formats
-          gdk-content-provider
-          gdk-content-serializer
-          gdk-content-deserializer
-          gdk-clipboard
-          gdk-drag
-          gdk-drop
-          gdk-drag-surface
-          ;; Application launching
-          gdk-app-launch-context
-          ;; Miscellaneous
-          gdk-event
-          gdk-cursor
-          gdk-frame-clock
-          gdk-frame-timings
+(def-suite gdk-general :in gdk-suite)
+(def-suite gdk-hardware :in gdk-suite)
+(def-suite gdk-paintables :in gdk-suite)
+(def-suite gdk-surfaces :in gdk-suite)
+(def-suite gdk-draw-contexts :in gdk-suite)
+(def-suite gdk-drag-and-drop :in gdk-suite)
+(def-suite gdk-miscellaneous :in gdk-suite)
+(def-suite gdk-backends :in gdk-suite)
 
-          ;; Pixbuf, Pango, Cairo and Backends interaction
-          gdk-pixbuf-interaction
-          gdk-pango-interaction
-          gdk-cairo-interaction
-))
+(defvar gdk-suite
+        '(gdk-general
+          gdk-hardware
+          gdk-paintables
+          gdk-surfaces
+          gdk-draw-contexts
+          gdk-drag-and-drop
+          gdk-miscellaneous
+          gdk-backends))
+
+(defvar gsk-suite
+        '(gsk-enums
+          gsk-rounded-rect
+          gsk-transform
+          gsk-path
+          gsk-path-builder
+          gsk-renderer
+          gsk-render-node))
 
 (def-suite gtk-list-model-support :in gtk-suite)
 (def-suite gtk-list-widgets :in gtk-suite)
@@ -124,25 +96,93 @@
           gtk-buttons-and-toggles
           gtk-data-entry
           gtk-multiline-editor
-          ;; GListModel support
-          gtk-bitset
-          gtk-expression
-          gtk-filter
-          gtk-custom-filter
-          gtk-multi-filter
-          gtk-bool-filter
-          gtk-string-filter
-          gtk-file-filter
-          gtk-sorter
-          gtk-custom-sorter
-          gtk-multi-sorter
-          gtk-string-sorter
-          gtk-numeric-sorter
-          gtk-selection-model
-          gtk-no-selection
-          gtk-single-selection
-          gtk-multi-selection
+          gtk-list-model-support
+          gtk-list-widgets
+          gtk-tree-support
+          gtk-accessibility
+          gtk-input-methods
+          gtk-media-support
+          gtk-popover-widgets
+          gtk-selector-widgets
+          gtk-custom-drawing
+          gtk-scrolling
+          gtk-printing
+          gtk-miscellaneous
+          gtk-interfaces
+          gtk-abstract-widgets
+          gtk-recent-manager
+          gtk-event-handling
+          gtk-keyboard-shortcuts
+          gtk-drag-and-drop
+          gtk-core
+          gtk-theming
+          ;; Deprecated
+          gtk-dialog
+          gtk-message-dialog
+          gtk-assistant
+          gtk-info-bar
+          gtk-statusbar
+          gtk-lock-button
+          gtk-volume-button
+          gtk-entry-completion
+          gtk-tree-model
+          gtk-tree-selection
+          gtk-tree-view-column
+          gtk-tree-view
+          gtk-tree-view-dnd
+
+          gtk-cell-layout
+          gtk-cell-view
+          gtk-icon-view
+          gtk-tree-sortable
+          gtk-tree-model-sort
+          gtk-tree-model-filter
+          gtk-cell-area
+          gtk-cell-area-box
+          gtk-cell-area-context
+          gtk-cell-editable
+          gtk-cell-renderer
+          gtk-cell-renderer-text
+          gtk-cell-renderer-accel
+          gtk-cell-renderer-combo
+          gtk-cell-renderer-pixbuf
+          gtk-cell-renderer-progress
+          gtk-cell-renderer-spin
+          gtk-cell-renderer-toggle
+          gtk-cell-renderer-spinner
+
+          gtk-list-store
+          gtk-tree-store
+          gtk-combo-box
+          gtk-combo-box-text
+          gtk-app-chooser
+          gtk-app-chooser-widget
+          gtk-app-chooser-dialog
+          gtk-app-chooser-button
+
+          gtk-color-chooser
+          gtk-color-chooser-widget
+          gtk-color-chooser-dialog
+          gtk-color-button
+          gtk-file-chooser
+          gtk-file-chooser-widget
+          gtk-file-chooser-dialog
+          gtk-file-chooser-native
+          gtk-font-chooser
+          gtk-font-chooser-widget
+          gtk-font-chooser-dialog
+          gtk-font-button
+
+          gtk-style-context
+
+          gtk-shortcuts-window
+          gtk-shortcuts-section
+          gtk-shortcuts-group
+          gtk-shortcuts-shortcut
+          gtk-shortcut-label
           ))
+
+(defvar gtk-test '(gsk-suite gdk-suite gtk-suite))
 
 ;; push the hostname on *features*
 (pushnew (intern (string-upcase (machine-instance)) :keyword) *features*)

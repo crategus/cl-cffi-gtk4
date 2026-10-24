@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-monitor :in gdk-suite)
+(def-suite gdk-monitor :in gdk-hardware)
 (in-suite gdk-monitor)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -165,4 +165,4 @@
     (let ((monitor (first (gdk:display-monitors (gdk:display-default)))))
       (is-true (gdk:monitor-is-valid monitor)))))
 
-;;; 2026-07-31
+;;; 2026-10-18

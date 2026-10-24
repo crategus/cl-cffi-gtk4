@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-device-tool :in gdk-suite)
+(def-suite gdk-device-tool :in gdk-hardware)
 (in-suite gdk-device-tool)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -94,4 +94,4 @@
     (is (= 0 (gdk:device-tool-serial tool)))
     (is (eq :unknown (gdk:device-tool-tool-type tool)))))
 
-;;; 2026-07-30
+;;; 2026-10-18

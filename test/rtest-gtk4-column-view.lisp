@@ -110,19 +110,20 @@
 ;;;     tab-behavior                                        Since 4.12
 
 (test gtk-column-view-properties
-  (glib-test:with-check-memory (view :strong 2)
-    (is (typep (setf view (make-instance 'gtk:column-view)) 'gtk:column-view))
-    (is (typep (gtk:column-view-columns view) 'g:list-store))
-    (is-false (gtk:column-view-enable-rubberband view))
-    (is-false (gtk:column-view-header-factory view))
-    (is-false (gtk:column-view-model view))
-    (is-true (gtk:column-view-reorderable view))
-    (is-false (gtk:column-view-row-factory view))
-    (is-false (gtk:column-view-show-column-separators view))
-    (is-false (gtk:column-view-show-row-separators view))
-    (is-false (gtk:column-view-single-click-activate view))
-    (is (typep (gtk:column-view-sorter view) 'gtk:column-view-sorter))
-    (is (eq :all (gtk:column-view-tab-behavior view)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (view :strong 2)
+      (is (typep (setf view (make-instance 'gtk:column-view)) 'gtk:column-view))
+      (is (typep (gtk:column-view-columns view) 'g:list-store))
+      (is-false (gtk:column-view-enable-rubberband view))
+      (is-false (gtk:column-view-header-factory view))
+      (is-false (gtk:column-view-model view))
+      (is-true (gtk:column-view-reorderable view))
+      (is-false (gtk:column-view-row-factory view))
+      (is-false (gtk:column-view-show-column-separators view))
+      (is-false (gtk:column-view-show-row-separators view))
+      (is-false (gtk:column-view-single-click-activate view))
+      (is (typep (gtk:column-view-sorter view) 'gtk:column-view-sorter))
+      (is (eq :all (gtk:column-view-tab-behavior view))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -141,21 +142,22 @@
 ;;;     gtk_column_view_remove_column
 
 (test gtk-column-view-append/insert/remove-column
-  (glib-test:with-check-memory (view column1 column2 :strong 1)
-    (is (typep (setf view (gtk:column-view-new)) 'gtk:column-view))
-    (is (typep (setf column1
-                     (gtk:column-view-column-new)) 'gtk:column-view-column))
-    (is (typep (setf column2
-                     (gtk:column-view-column-new)) 'gtk:column-view-column))
-    (is-false (gtk:column-view-append-column view column1))
-    (is-false (gtk:column-view-insert-column view 0 column2))
-    (is (eq column2
-            (g:list-model-item (gtk:column-view-columns view) 0)))
-    (is (eq column1
-            (g:list-model-item (gtk:column-view-columns view) 1)))
-    (is-false (gtk:column-view-remove-column view column1))
-    (is-false (gtk:column-view-remove-column view column2))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (view column1 column2 :strong 1)
+      (is (typep (setf view (gtk:column-view-new)) 'gtk:column-view))
+      (is (typep (setf column1
+                       (gtk:column-view-column-new)) 'gtk:column-view-column))
+      (is (typep (setf column2
+                       (gtk:column-view-column-new)) 'gtk:column-view-column))
+      (is-false (gtk:column-view-append-column view column1))
+      (is-false (gtk:column-view-insert-column view 0 column2))
+      (is (eq column2
+              (g:list-model-item (gtk:column-view-columns view) 0)))
+      (is (eq column1
+              (g:list-model-item (gtk:column-view-columns view) 1)))
+      (is-false (gtk:column-view-remove-column view column1))
+      (is-false (gtk:column-view-remove-column view column2)))))
 
 ;;;     gtk_column_view_sort_by_column
 
-;;; 2025-4-13
+;;; 2026-10-10

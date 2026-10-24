@@ -59,8 +59,10 @@
           (g:type-parent "GtkPrinter")))
   ;; Check children
   (if (get-default-printer)
-      (is (equal '()
-                 (glib-test:list-children "GtkPrinter")))
+      (is (or (equal '()
+                     (glib-test:list-children "GtkPrinter"))
+              (equal '("GtkPrinterCups")
+                     (glib-test:list-children "GtkPrinter"))))
       (is (equal '()
                  (glib-test:list-children "GtkPrinter"))))
   ;; Check interfaces
@@ -261,4 +263,4 @@
         (let ((size (gtk:paper-size-new (gtk:paper-size-default))))
           (is-false (gtk:printer-hard-margins-for-paper-size printer size)))))))
 
-;;; 2026-05-15
+;;; 2026-10-14

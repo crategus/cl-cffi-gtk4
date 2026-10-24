@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-paintable :in gdk-suite)
+(def-suite gdk-paintable :in gdk-paintables)
 (in-suite gdk-paintable)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -127,4 +127,4 @@
 ;;;     gdk_paintable_invalidate_size
 ;;;     gdk_paintable_new_empty
 
-;;; 2026-08-09
+;;; 2026-10-18

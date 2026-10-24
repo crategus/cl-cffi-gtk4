@@ -86,7 +86,8 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-shortcut-controller-properties
-  (let ((controller (make-instance 'gtk:shortcut-controller)))
+  (glib-test:with-check-memory (controller)
+    (setf controller (make-instance 'gtk:shortcut-controller))
     (is (eq (g:gtype "GObject")
             (gtk:shortcut-controller-item-type controller)))
     (is (equal '(:ALT-MASK)
@@ -147,4 +148,4 @@
     (is-false (gtk:shortcut-controller-remove-shortcut controller shortcut))
     (is (= 0 (gtk:shortcut-controller-n-items controller)))))
 
-;;; 2026-01-11
+;;; 2026-10-13

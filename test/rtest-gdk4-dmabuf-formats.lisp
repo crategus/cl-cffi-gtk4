@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-dmabuf-formats :in gdk-suite)
+(def-suite gdk-dmabuf-formats :in gdk-general)
 (in-suite gdk-dmabuf-formats)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -22,13 +22,16 @@
 ;;;     gdk_dmabuf-formats-contains
 
 (test gdk-dmabuf-formats-contains
-  (glib-test:with-check-memory (:strong 1)
-    (let* ((display (gdk:display-default))
-           (formats (gdk:display-dmabuf-formats display)))
-      #-windows
-      (is-true (gdk:dmabuf-formats-contains formats 538982482 72057594037927937))
-      #+windows
-      (is-false (gdk:dmabuf-formats-contains formats 538982482 72057594037927937)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 2)
+      (let* ((display (gdk:display-default))
+             (formats (gdk:display-dmabuf-formats display)))
+        #-windows
+        (is-true (gdk:dmabuf-formats-contains formats
+                                              538982482 72057594037927937))
+        #+windows
+        (is-false (gdk:dmabuf-formats-contains formats
+                                               538982482 72057594037927937))))))
 
 ;;;     gdk_dmabuf-formats-equal
 
@@ -63,4 +66,4 @@
       #+windows
       (is (= 0 (gdk:dmabuf-formats-n-formats formats))))))
 
-;;; 2026-05-14
+;;; 2026-10-18

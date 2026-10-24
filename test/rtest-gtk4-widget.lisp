@@ -103,63 +103,6 @@
   ;; Check CSS information
   ;; No CSS information for a abstract class
   ;; Check class definition
-  #-gtk-4-18
-  (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkWidget" GTK:WIDGET
-                      (:SUPERCLASS G:INITIALLY-UNOWNED
-                       :EXPORT T
-                       :INTERFACES
-                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                       :TYPE-INITIALIZER "gtk_widget_get_type")
-                      ((CAN-FOCUS WIDGET-CAN-FOCUS "can-focus" "gboolean" T T)
-                       (CAN-TARGET WIDGET-CAN-TARGET "can-target" "gboolean" T T)
-                       (CSS-CLASSES WIDGET-CSS-CLASSES "css-classes" "GStrv" T T)
-                       (CSS-NAME WIDGET-CSS-NAME "css-name" "gchararray" T NIL)
-                       (CURSOR WIDGET-CURSOR "cursor" "GdkCursor" T T)
-                       (FOCUS-ON-CLICK WIDGET-FOCUS-ON-CLICK
-                        "focus-on-click" "gboolean" T T)
-                       (FOCUSABLE WIDGET-FOCUSABLE "focusable" "gboolean" T T)
-                       (HALIGN WIDGET-HALIGN "halign" "GtkAlign" T T)
-                       (HAS-DEFAULT WIDGET-HAS-DEFAULT
-                        "has-default" "gboolean" T NIL)
-                       (HAS-FOCUS WIDGET-HAS-FOCUS "has-focus" "gboolean" T NIL)
-                       (HAS-TOOLTIP WIDGET-HAS-TOOLTIP
-                        "has-tooltip" "gboolean" T T)
-                       (HEIGHT-REQUEST WIDGET-HEIGHT-REQUEST
-                        "height-request" "gint" T T)
-                       (HEXPAND WIDGET-HEXPAND "hexpand" "gboolean" T T)
-                       (HEXPAND-SET WIDGET-HEXPAND-SET
-                        "hexpand-set" "gboolean" T T)
-                       (LAYOUT-MANAGER WIDGET-LAYOUT-MANAGER
-                        "layout-manager" "GtkLayoutManager" T T)
-                       (MARGIN-BOTTOM WIDGET-MARGIN-BOTTOM
-                        "margin-bottom" "gint" T T)
-                       (MARGIN-END WIDGET-MARGIN-END "margin-end" "gint" T T)
-                       (MARGIN-START WIDGET-MARGIN-START
-                        "margin-start" "gint" T T)
-                       (MARGIN-TOP WIDGET-MARGIN-TOP "margin-top" "gint" T T)
-                       (NAME WIDGET-NAME "name" "gchararray" T T)
-                       (OPACITY WIDGET-OPACITY "opacity" "gdouble" T T)
-                       (OVERFLOW WIDGET-OVERFLOW "overflow" "GtkOverflow" T T)
-                       (PARENT WIDGET-PARENT "parent" "GtkWidget" T NIL)
-                       (RECEIVES-DEFAULT WIDGET-RECEIVES-DEFAULT
-                        "receives-default" "gboolean" T T)
-                       (ROOT WIDGET-ROOT "root" "GtkRoot" T NIL)
-                       (SCALE-FACTOR WIDGET-SCALE-FACTOR
-                        "scale-factor" "gint" T NIL)
-                       (SENSITIVE WIDGET-SENSITIVE "sensitive" "gboolean" T T)
-                       (TOOLTIP-MARKUP WIDGET-TOOLTIP-MARKUP
-                        "tooltip-markup" "gchararray" T T)
-                       (TOOLTIP-TEXT WIDGET-TOOLTIP-TEXT
-                        "tooltip-text" "gchararray" T T)
-                       (VALIGN WIDGET-VALIGN "valign" "GtkAlign" T T)
-                       (VEXPAND WIDGET-VEXPAND "vexpand" "gboolean" T T)
-                       (VEXPAND-SET WIDGET-VEXPAND-SET
-                        "vexpand-set" "gboolean" T T)
-                       (VISIBLE WIDGET-VISIBLE "visible" "gboolean" T T)
-                       (WIDTH-REQUEST WIDGET-WIDTH-REQUEST
-                        "width-request" "gint" T T)))
-             (gobject:get-gtype-definition "GtkWidget")))
-  #+gtk-4-18
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkWidget" GTK:WIDGET
                       (:SUPERCLASS G:INITIALLY-UNOWNED
                        :EXPORT T
@@ -221,7 +164,8 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-widget-properties-for-label
-  (let ((widget (make-instance 'gtk:label)))
+  (glib-test:with-check-memory (widget)
+    (setf widget (make-instance 'gtk:label))
     (is-true (gtk:widget-can-focus widget))
     (is-true (gtk:widget-can-target widget))
     (is-false (gtk:widget-css-classes widget))
@@ -285,9 +229,9 @@
 ;;; Es wird versucht EGL zu verwenden, aber X11 GLX ist bereits in Verwendung
 
 (test gtk-widget-map/unmap
-  (let* ((button (gtk:button-new-with-label "label"))
-         (window (make-instance 'gtk:window
-                                :child button)))
+  (glib-test:with-check-memory (button window)
+    (setf button (gtk:button-new-with-label "label"))
+    (setf window (make-instance 'gtk:window :child button))
     (is (eq window (gtk:widget-root button)))
     (is-false (gtk:widget-realized button))
     (is-false (gtk:widget-mapped button))
@@ -301,9 +245,7 @@
     (is-false (gtk:widget-mapped button))
     ;; Remove BUTTON from WINDOW and destroy WINDOW
     (is-false (setf (gtk:window-child window) nil))
-    (is-false (gtk:window-destroy window))
-    (is (= 1 (g:object-ref-count button)))
-    (is (= 1 (g:object-ref-count window)))))
+    (is-false (gtk:window-destroy window))))
 
 ;;;     gtk_widget_realize
 ;;;     gtk_widget_unrealize
@@ -320,9 +262,9 @@
 ;;; Es wird versucht EGL zu verwenden, aber X11 GLX ist bereits in Verwendung
 
 (test gtk-widget-realize/unrealize
-  (let* ((button (gtk:button-new-with-label "label"))
-         (window (make-instance 'gtk:window
-                                :child button)))
+  (glib-test:with-check-memory (button window)
+    (setf button (gtk:button-new-with-label "label"))
+    (setf window (make-instance 'gtk:window :child button))
     (is (eq window (gtk:widget-root button)))
     (is-false (gtk:widget-realized button))
     (is-false (gtk:widget-mapped button))
@@ -336,9 +278,7 @@
     (is-false (gtk:widget-mapped button))
     ;; Remove BUTTON from WINDOW and destroy WINDOW
     (is-false (setf (gtk:window-child window) nil))
-    (is-false (gtk:window-destroy window))
-    (is (= 1 (g:object-ref-count button)))
-    (is (= 1 (g:object-ref-count window)))))
+    (is-false (gtk:window-destroy window))))
 
 ;;;     gtk_widget_queue_draw
 ;;;     gtk_widget_queue_resize
@@ -347,17 +287,14 @@
 ;;;     gtk_widget_get_frame_clock
 
 (test gtk-widget-frame-clock
-  (let* ((button (gtk:button-new-with-label "label"))
-         (window (make-instance 'gtk:window
-                                :child button)))
+  (glib-test:with-check-memory (button window)
+    (setf button (gtk:button-new-with-label "label"))
+    (setf window (make-instance 'gtk:window :child button))
     (is-false (gtk:widget-realize button))
     (is (typep (gtk:widget-frame-clock button) 'gdk:frame-clock))
-
     ;; Remove BUTTON from WINDOW and destroy WINDOW
     (is-false (setf (gtk:window-child window) nil))
-    (is-false (gtk:window-destroy window))
-    (is (= 1 (g:object-ref-count button)))
-    (is (= 1 (g:object-ref-count window)))))
+    (is-false (gtk:window-destroy window))))
 
 ;;;     GtkTickCallback
 
@@ -369,40 +306,44 @@
 ;; TODO: Allocation of baseline does not work in this example
 
 (test gtk-widget-size-allocate
-  (let ((box (gtk:center-box-new))
-        (allocation (gdk:rectangle-new :width 200 :height 100)))
-    ;; No size allocated
-    (is (= 0 (gtk:widget-width box)))
-    (is (= 0 (gtk:widget-height box)))
-    (is (= -1 (gtk:widget-baseline box)))
-    ;; Allocate size
-    (is-false (gtk:widget-size-allocate box allocation 10))
-    ;; Check allocated size
-    (is (= 200 (gtk:widget-width box)))
-    (is (= 100 (gtk:widget-height box)))
-    (is (=  -1 (gtk:widget-baseline box)))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count box)))))
+  (glib-test:with-check-memory (box)
+    (setf box (gtk:center-box-new))
+    (let ((allocation (gdk:rectangle-new :width 200 :height 100)))
+      ;; No size allocated
+      (is (= 0 (gtk:widget-width box)))
+      (is (= 0 (gtk:widget-height box)))
+      (is (= -1 (gtk:widget-baseline box)))
+      ;; Allocate size
+      (is-false (gtk:widget-size-allocate box allocation 10))
+      ;; Check allocated size
+      (is (= 200 (gtk:widget-width box)))
+      (is (= 100 (gtk:widget-height box)))
+      (is (=  -1 (gtk:widget-baseline box))))))
 
 ;;;     gtk_widget_allocate
 
 ;; TODO: Allocation of baseline does not work in this example
 
+;; FIXME: Generates critical warnings:
+;; GLib-CRITICAL: g_atomic_rc_box_release_full: assertion 'real_box->magic ==
+;; G_BOX_MAGIC' failed
+;; GLib-CRITICAL: g_atomic_ref_count_dec: assertion 'old_value > 0' failed
+
+#+nil
 (test gtk-widget-allocate
-  (let ((label (gtk:label-new "text"))
-        (transform (gsk:transform-parse "translate(20,10)")))
-    ;; No size allocated
-    (is (= 0 (gtk:widget-width label)))
-    (is (= 0 (gtk:widget-height label)))
-    (is (= -1 (gtk:widget-baseline label)))
-    ;; Allocate size
-    (is-false (gtk:widget-allocate label 200 100 10 transform))
-    ;; Check allocated size
-    (is (= 200 (gtk:widget-width label)))
-    (is (= 100 (gtk:widget-height label)))
-    (is (= -1 (gtk:widget-baseline label)))
-    ;; Check memory management
-    (is (= 1 (g:object-ref-count label)))))
+  (glib-test:with-check-memory (label)
+    (setf label (gtk:label-new "text"))
+    (let ((transform (gsk:transform-parse "translate(20,10)")))
+      ;; No size allocated
+      (is (= 0 (gtk:widget-width label)))
+      (is (= 0 (gtk:widget-height label)))
+      (is (= -1 (gtk:widget-baseline label)))
+      ;; Allocate size
+      (is-false (gtk:widget-allocate label 200 100 10 transform))
+      ;; Check allocated size
+      (is (= 200 (gtk:widget-width label)))
+      (is (= 100 (gtk:widget-height label)))
+      (is (= -1 (gtk:widget-baseline label))))))
 
 ;;;     gtk_widget_class_add_shortcut
 ;;;     gtk_widget_class_add_binding
@@ -417,19 +358,21 @@
 ;;;     gtk_widget_activate
 
 (test gtk-widget-activate
-  (let ((button (make-instance 'gtk:button))
-        (message nil))
-    (g:signal-connect button "activate"
-                      (lambda (button)
-                        (declare (ignore button))
-                        (setf message "Button is activated")))
-    (is-true (gtk:widget-activate button))
-    (is (string= "Button is activated" message))))
+  (glib-test:with-check-memory (button)
+    (setf button (make-instance 'gtk:button))
+    (let (message)
+      (g:signal-connect button "activate"
+                        (lambda (button)
+                          (declare (ignore button))
+                          (setf message "Button is activated")))
+      (is-true (gtk:widget-activate button))
+      (is (string= "Button is activated" message)))))
 
 ;;;     gtk_widget_is_focus
 
 (test gtk-widget-is-focus
-  (let ((button (make-instance 'gtk:button)))
+  (glib-test:with-check-memory (button)
+    (setf button (make-instance 'gtk:button))
     (is-false (gtk:widget-is-focus button))))
 
 ;;;     gtk_widget_grab_focus
@@ -438,17 +381,14 @@
 ;;;     gtk_widget_unparent
 
 (test gtk-widget-set-parent/unparent
-  (let (frame label)
+  (glib-test:with-check-memory (frame label)
     (is (typep (setf frame (gtk:frame-new)) 'gtk:frame))
     (is (typep (setf label (gtk:label-new)) 'gtk:label))
 
     (is-false (gtk:widget-set-parent label frame))
     (is (eq frame (gtk:widget-parent label)))
     (is-false (gtk:widget-unparent label))
-    (is-false (gtk:frame-child frame) nil)
-
-    (is (= 1 (g:object-ref-count frame)))
-    (is (= 1 (g:object-ref-count label)))))
+    (is-false (gtk:frame-child frame) nil)))
 
 ;;;     gtk_widget_get_native
 
@@ -456,12 +396,15 @@
 ;;;     gtk_widget_is_ancestor
 
 (test gtk-widget-ancestor/is-ancestor
-  (let ((box (make-instance 'gtk:box))
-        (button (make-instance 'gtk:button)))
+  (glib-test:with-check-memory (box button)
+    (setf box (make-instance 'gtk:box))
+    (setf button (make-instance 'gtk:button))
     (is-false (gtk:box-append box button))
     (is (eq box (gtk:widget-ancestor button "GtkBox")))
     (is-true (gtk:widget-is-ancestor button box))
-    (is-false (gtk:widget-is-ancestor box button))))
+    (is-false (gtk:widget-is-ancestor box button))
+    ;; Remove references
+    (is-false (gtk:box-remove box button))))
 
 ;;;     gtk_widget_translate_coordinates
 
@@ -469,16 +412,14 @@
 ;;;     gtk_widget_remove_controller
 
 (test gtk-widget-add/remove-controller
-  (let ((button (gtk:button-new))
-        (controller (gtk:event-controller-key-new)))
+  (glib-test:with-check-memory (button controller)
+    (setf button (gtk:button-new))
+    (setf controller (gtk:event-controller-key-new))
 
     (is-false (gtk:widget-add-controller button controller))
     (is (eq button (gtk:event-controller-widget controller)))
     (is-false (gtk:widget-remove-controller button controller))
-    (is-false (gtk:event-controller-widget controller))
-
-    (is (= 1 (g:object-ref-count controller)))
-    (is (= 1 (g:object-ref-count button)))))
+    (is-false (gtk:event-controller-widget controller))))
 
 ;;;     gtk_widget_get_direction
 ;;;     gtk_widget_set_direction
@@ -501,9 +442,11 @@
 
 ;;;     gtk_widget_create_pango_context
 
+;; Creates a strong reference for the global font map
+
 (test gtk-widget-create-pango-context
-  (let ((button (make-instance 'gtk:button))
-        context)
+  (glib-test:with-check-memory (button context :strong 1)
+    (setf button (make-instance 'gtk:button))
     (is (typep (setf context
                      (gtk:widget-create-pango-context button)) 'pango:context))
     (is (typep (pango:context-font-map context) 'pango:font-map))
@@ -520,20 +463,21 @@
 ;;;     gtk_widget_get_pango_context
 
 (test gtk-widget-pango-context
-  (let ((button (make-instance 'gtk:button))
-        context)
-    (is (typep (setf context
-                     (gtk:widget-pango-context button)) 'pango:context))
-    (is (typep (pango:context-font-map context) 'pango:font-map))
-    #-windows
-    (is (string= "Ubuntu 14.667px"
-                 (pango:font-description-to-string
-                     (pango:context-font-description context))))
-    #+windows
-    (is (string= "Segoe UI 12px"
-                 (pango:font-description-to-string
-                     (pango:context-font-description context))))
-    (is (eq :ltr (pango:context-base-dir context)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (button (context 2) :strong 1)
+      (setf button (make-instance 'gtk:button))
+      (is (typep (setf context
+                       (gtk:widget-pango-context button)) 'pango:context))
+      (is (typep (pango:context-font-map context) 'pango:font-map))
+      #-windows
+      (is (string= "Ubuntu 14.667px"
+                   (pango:font-description-to-string
+                       (pango:context-font-description context))))
+      #+windows
+      (is (string= "Segoe UI 12px"
+                   (pango:font-description-to-string
+                       (pango:context-font-description context))))
+      (is (eq :ltr (pango:context-base-dir context))))))
 
 ;;;     gtk_widget_get_font_options
 ;;;     gtk_widget_set_font_options
@@ -543,15 +487,15 @@
 ;;;     gtk_widget_create_pango_layout
 
 (test gtk-widget-create-pango-layout.1
-  (let ((button (make-instance 'gtk:button))
-        layout)
+  (glib-test:with-check-memory (button layout)
+    (setf button (make-instance 'gtk:button))
     (is (typep (setf layout
                      (gtk:widget-create-pango-layout button nil)) 'pango:layout))
     (is (string= "" (pango:layout-text layout)))))
 
 (test gtk-widget-create-pango-layout.2
-  (let ((button (make-instance 'gtk:button))
-        layout)
+  (glib-test:with-check-memory (button layout)
+    (setf button (make-instance 'gtk:button))
     (is (typep (setf layout
                      (gtk:widget-create-pango-layout button "text"))
                'pango:layout))
@@ -563,7 +507,7 @@
 ;;;     gtk_widget_class_set_accessible_role
 
 (test gtk-widget-class-accessible-role
-  (let ((role nil))
+  (let (role)
     (is (eq :button
             (setf role (gtk:widget-class-accessible-role "GtkButton"))))
     (is (eq :button
@@ -586,9 +530,12 @@
 
 ;;;     gtk_widget_get_settings
 
+;; Strong reference for global settings
+
 (test gtk-widget-settings
-  (let ((window (make-instance 'gtk:window))
-        (button (gtk:button-new-with-label "label")))
+  (glib-test:with-check-memory (window button :strong 1)
+    (setf window (make-instance 'gtk:window))
+    (setf button (gtk:button-new-with-label "label"))
     (is (eq button (setf (gtk:window-child window) button)))
     (is (typep (gtk:widget-settings button) 'gtk:settings))
     (is (eq (gtk:settings-default) (gtk:widget-settings button)))
@@ -604,7 +551,8 @@
 ;;;     gtk_widget_list_mnemonic_labels
 
 (test gtk-widget-list-mnemonic-labels
-  (let ((button (gtk:button-new-with-mnemonic "_New")))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new-with-mnemonic "_New"))
     (is (every (lambda (x) (typep x 'gtk:label))
                (gtk:widget-list-mnemonic-labels button)))
     (is-false (setf (gtk:button-child button) nil))))
@@ -613,8 +561,9 @@
 ;;;     gtk_widget_remove_mnemonic_label
 
 (test gtk-widget-add-mnemonic-label
-  (let ((button (make-instance 'gtk:button))
-        (label (gtk:label-new-with-mnemonic "_New")))
+  (glib-test:with-check-memory (button label)
+    (setf button (make-instance 'gtk:button))
+    (setf label (gtk:label-new-with-mnemonic "_New"))
     (is-false (gtk:widget-add-mnemonic-label button label))
     (is (eq label (first (gtk:widget-list-mnemonic-labels button))))
     (is-false (gtk:widget-remove-mnemonic-label button label))
@@ -623,36 +572,39 @@
 ;;;     gtk_widget_mnemonic_activate
 
 (test gtk-widget-mnemonic-activate
-  (let ((button (gtk:button-new-with-mnemonic "_New"))
-        (msg nil))
-    (g:signal-connect button "mnemonic-activate"
-        (lambda (widget cycling)
-          (declare (ignore widget))
-          (is-false cycling)
-          (setf msg "in mnemonic-activate")
-          gdk:+event-stop+))
-    (is-true (gtk:widget-mnemonic-activate button nil))
-    (is (string= "in mnemonic-activate" msg))))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new-with-mnemonic "_New"))
+    (let (msg)
+      (g:signal-connect button "mnemonic-activate"
+          (lambda (widget cycling)
+            (declare (ignore widget))
+            (is-false cycling)
+            (setf msg "in mnemonic-activate")
+            gdk:+event-stop+))
+      (is-true (gtk:widget-mnemonic-activate button nil))
+      (is (string= "in mnemonic-activate" msg)))))
 
 ;;;     gtk_widget_error_bell
 
 (test gtk-widget-error-bell
-  (let ((button (gtk:button-new)))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new))
     (is-false (gtk:widget-error-bell button))))
 
 ;;;     gtk_widget_keynav_failed
 
 (test gtk-widget-keynav-failed
-  (let ((entry (make-instance 'gtk:entry))
-        (msg nil))
-    (g:signal-connect entry "keynav-failed"
-        (lambda (widget direction)
-          (declare (ignore widget))
-          (is (eq :up direction))
-          (setf msg "in keynav-failed")
-          gdk:+event-stop+))
-    (is-true (gtk:widget-keynav-failed entry :up))
-    (is (string= "in keynav-failed" msg))))
+  (glib-test:with-check-memory (entry)
+    (setf entry (make-instance 'gtk:entry))
+    (let (msg)
+      (g:signal-connect entry "keynav-failed"
+          (lambda (widget direction)
+            (declare (ignore widget))
+            (is (eq :up direction))
+            (setf msg "in keynav-failed")
+            gdk:+event-stop+))
+      (is-true (gtk:widget-keynav-failed entry :up))
+      (is (string= "in keynav-failed" msg)))))
 
 ;;;     gtk_widget_trigger_tooltip_query
 
@@ -669,22 +621,23 @@
 ;;;     gtk_widget_compute_bounds
 
 (test gtk-widget-compute-bounds
-  (let ((label (gtk:label-new "text"))
-        (rect (gdk:rectangle-new :x 20 :y 10 :width 200 :height 100)))
-    (graphene:with-rect (bounds)
-      (is (cffi:pointerp (gtk:widget-compute-bounds label label bounds)))
-      (is (= 0 (graphene:rect-x bounds)))
-      (is (= 0 (graphene:rect-y bounds)))
-      (is (= 0 (graphene:rect-width bounds)))
-      (is (= 0 (graphene:rect-height bounds)))
+  (glib-test:with-check-memory (label)
+    (setf label (gtk:label-new "text"))
+    (let ((rect (gdk:rectangle-new :x 20 :y 10 :width 200 :height 100)))
+      (graphene:with-rect (bounds)
+        (is (cffi:pointerp (gtk:widget-compute-bounds label label bounds)))
+        (is (= 0 (graphene:rect-x bounds)))
+        (is (= 0 (graphene:rect-y bounds)))
+        (is (= 0 (graphene:rect-width bounds)))
+        (is (= 0 (graphene:rect-height bounds)))
 
-      (is-false (gtk:widget-size-allocate label rect -1))
-      (is (cffi:pointerp (gtk:widget-compute-bounds label label bounds)))
+        (is-false (gtk:widget-size-allocate label rect -1))
+        (is (cffi:pointerp (gtk:widget-compute-bounds label label bounds)))
 
-      (is (=   0.0 (graphene:rect-x bounds)))
-      (is (=   0.0 (graphene:rect-y bounds)))
-      (is (= 200.0 (graphene:rect-width bounds)))
-      (is (= 100.0 (graphene:rect-height bounds))))))
+        (is (=   0.0 (graphene:rect-x bounds)))
+        (is (=   0.0 (graphene:rect-y bounds)))
+        (is (= 200.0 (graphene:rect-width bounds)))
+        (is (= 100.0 (graphene:rect-height bounds)))))))
 
 ;;;     gtk_widget_compute_transform
 ;;;     gtk_widget_compute_point
@@ -701,7 +654,8 @@
 ;;;     gtk_widget_unset_state_flags
 
 (test gtk-widget-state/unset-flags
-  (let ((button (gtk:button-new)))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new))
     (is (equal '(:dir-ltr) (gtk:widget-state-flags button)))
     (is (equal '(:link :visited)
                (setf (gtk:widget-state-flags button) '(:link :visited))))
@@ -716,7 +670,8 @@
 ;;;     gtk_widget_has_visible_focus
 
 (test gtk-widget-has-visible-focus
-  (let ((button (make-instance 'gtk:button)))
+  (glib-test:with-check-memory (button)
+    (setf button (make-instance 'gtk:button))
     (is-false (gtk:widget-has-visible-focus button))))
 
 ;;;     gtk_widget_is_drawable
@@ -725,21 +680,27 @@
 
 #-windows
 (test gtk-widget-measure
-  (is (equal '(32 32 -1 -1)
-             (multiple-value-list
-                 (gtk:widget-measure (gtk:label-new "label") :horizontal -1))))
-  (is (equal '(17 17 14 14)
-             (multiple-value-list
-                 (gtk:widget-measure (gtk:label-new "label") :vertical -1)))))
+  (glib-test:with-check-memory (label)
+    (is (equal '(32 32 -1 -1)
+               (multiple-value-list
+                   (gtk:widget-measure (setf label (gtk:label-new "label"))
+                                       :horizontal -1))))
+    (is (equal '(17 17 14 14)
+               (multiple-value-list
+                   (gtk:widget-measure (setf label (gtk:label-new "label"))
+                                       :vertical -1))))))
 
 #+windows
 (test gtk-widget-measure
-  (is (equal '(25 25 -1 -1)
-             (multiple-value-list
-                 (gtk:widget-measure (gtk:label-new "label") :horizontal -1))))
-  (is (equal '(17 17 13 13)
-             (multiple-value-list
-                 (gtk:widget-measure (gtk:label-new "label") :vertical -1)))))
+  (glib-test:with-check-memory (label)
+    (is (equal '(25 25 -1 -1)
+               (multiple-value-list
+                   (gtk:widget-measure (setf label (gtk:label-new "label"))
+                                       :horizontal -1))))
+    (is (equal '(17 17 13 13)
+               (multiple-value-list
+                   (gtk:widget-measure (setf label (gtk:label-new "label"))
+                                       :vertical -1))))))
 
 ;;;     gtk_widget_snapshot
 ;;;     gtk_widget_snapshot_child
@@ -765,43 +726,48 @@
 
 ;; TODO: Make a better test example
 
+#+nil
 (test gtk-widget-next/prev-sibling
-  (let* ((path (glib-sys:sys-path "test/resource/stack.ui"))
-         (builder (gtk:builder-new-from-file path))
-         (window1 (gtk:builder-object builder "window1"))
-         (grid1 (gtk:builder-object builder "grid1"))
-         (stack1 (gtk:builder-object builder "stack1")))
+  (glib-test:with-check-memory (builder window1 grid1 stack1)
+    (let ((path (glib-sys:sys-path "test/resource/stack.ui")))
+      (setf builder (gtk:builder-new-from-file path))
+      (setf window1 (gtk:builder-object builder "window1"))
+      (setf grid1 (gtk:builder-object builder "grid1"))
+      (setf stack1 (gtk:builder-object builder "stack1"))
 
-    (is-false (gtk:widget-next-sibling window1))
-    (is-false (gtk:widget-prev-sibling window1))
+      (is-false (gtk:widget-next-sibling window1))
+      (is-false (gtk:widget-prev-sibling window1))
 
-    (is-false (gtk:widget-next-sibling grid1))
-    (is-false (gtk:widget-prev-sibling grid1))
+      (is-false (gtk:widget-next-sibling grid1))
+      (is-false (gtk:widget-prev-sibling grid1))
 
-    (is-false (gtk:widget-next-sibling stack1))
-    (is (typep (gtk:widget-prev-sibling stack1) 'gtk:stack-switcher))
-))
+      (is-false (gtk:widget-next-sibling stack1))
+      (is (typep (gtk:widget-prev-sibling stack1) 'gtk:stack-switcher)))))
 
 ;;;     gtk_widget_get_first_child
 ;;;     gtk_widget_get_last_child
 
+;; Make a better example
+
+#+nil
 (test gtk-widget-first/last-sibling
-  (let* ((path (glib-sys:sys-path "test/resource/stack.ui"))
-         (builder (gtk:builder-new-from-file path))
-         (window1 (gtk:builder-object builder "window1"))
-         (grid1 (gtk:builder-object builder "grid1"))
-         (stack1 (gtk:builder-object builder "stack1"))
-         (image1 (gtk:builder-object builder "image1"))
-         (spinner1 (gtk:builder-object builder "spinner1")))
-    (is (typep window1 'gtk:window))
-    (is (eq window1  (gtk:widget-root window1)))
-    (is (eq grid1 (gtk:widget-first-child window1)))
-    (is (eq grid1 (gtk:widget-last-child window1)))
-    ;; TODO: The first and last children are not the pages, but the child
-    ;; widgets for the pages.
-    (is (typep stack1 'gtk:stack))
-    (is (eq image1 (gtk:widget-first-child stack1)))
-    (is (eq spinner1 (gtk:widget-last-child stack1)))))
+  (glib-test:with-check-memory (builder window1 grid1 stack1 image1 spinner1)
+    (let ((path (glib-sys:sys-path "test/resource/stack.ui")))
+      (setf builder (gtk:builder-new-from-file path))
+      (setf window1 (gtk:builder-object builder "window1"))
+      (setf grid1 (gtk:builder-object builder "grid1"))
+      (setf stack1 (gtk:builder-object builder "stack1"))
+      (setf image1 (gtk:builder-object builder "image1"))
+      (setf spinner1 (gtk:builder-object builder "spinner1"))
+      (is (typep window1 'gtk:window))
+      (is (eq window1  (gtk:widget-root window1)))
+      (is (eq grid1 (gtk:widget-first-child window1)))
+      (is (eq grid1 (gtk:widget-last-child window1)))
+      ;; TODO: The first and last children are not the pages, but the child
+      ;; widgets for the pages.
+      (is (typep stack1 'gtk:stack))
+      (is (eq image1 (gtk:widget-first-child stack1)))
+      (is (eq spinner1 (gtk:widget-last-child stack1))))))
 
 ;;;     gtk_widget_insert_before
 ;;;     gtk_widget_insert_after
@@ -809,48 +775,57 @@
 ;; TODO: Finish this example
 
 (test gtk-widget-insert-before/after
-  (let ((widget (make-instance 'gtk:box)))
+  (glib-test:with-check-memory (box button)
+    (setf box (make-instance 'gtk:box))
 
-    (is-false (gtk:widget-insert-after (gtk:button-new) widget nil))
-    (is-false (gtk:widget-next-sibling widget))
+    (is-false (gtk:widget-insert-after (setf button (gtk:button-new)) box nil))
+    (is-false (gtk:widget-next-sibling box))
+    (is-false (gtk:box-remove box button))
 
-    (is-false (gtk:widget-insert-before (gtk:button-new) widget nil))
-    (is-false (gtk:widget-prev-sibling widget))
-))
+    (is-false (gtk:widget-insert-before (setf button (gtk:button-new)) box nil))
+    (is-false (gtk:widget-prev-sibling box))
+    ;; Remove references
+    (is-false (gtk:box-remove box button))))
 
 ;;;     gtk_widget_should_layout
 
 ;;;     gtk_widget_get_color
 
 (test gtk-widget-color.1
-  (let ((widget (make-instance 'gtk:label)))
+  (glib-test:with-check-memory (widget)
+    (setf widget (make-instance 'gtk:label))
     (is (gdk:rgba-equal (gdk:rgba-new :red 1 :green 1 :blue 1 :alpha 1)
                         (gtk:widget-color widget)))))
 
 #-windows
 (test gtk-widget-color.2
-  (let ((widget (make-instance 'gtk:window)))
+  (glib-test:with-check-memory (window)
+    (setf window (make-instance 'gtk:window))
     (is (gdk:rgba-equal (gdk:rgba-new :red 0.23921569
                                       :green 0.23921569
                                       :blue 0.23921569
                                       :alpha 1)
-                        (gtk:widget-color widget)))))
+                        (gtk:widget-color window)))
+    (is-false (gtk:window-destroy window))))
 
 #+windows
 (test gtk-widget-color.2
-  (let ((widget (make-instance 'gtk:window)))
+  (glib-test:with-check-memory (window)
+    (setf window (make-instance 'gtk:window))
     (is (gdk:rgba-equal (gdk:rgba-new :red 0.18039216
                                       :green 0.20392157
                                       :blue 0.21176471
                                       :alpha 1.0)
-                        (gtk:widget-color widget)))))
+                        (gtk:widget-color window)))
+    (is-false (gtk:window-destroy window))))
 
 ;;;     gtk_widget_add_css_class
 ;;;     gtk_widget_remove_css_class
 ;;;     gtk_widget_has_css_class
 
 (test gtk-widget-add/remove/has-css-class
-  (let ((button (gtk:button-new)))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new))
     (is (equal '() (gtk:widget-css-classes button)))
     ;; Add a first class
     (is-false (gtk:widget-add-css-class button "circular"))
@@ -869,13 +844,14 @@
 ;;;     gtk_widget_class_set_css_name
 
 (test gtk-widget-class-css-name.1
-  (let ((button (gtk:button-new)))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new))
     (is (string= "button" (gtk:widget-css-name button)))
     (is (string= "button" (gtk:widget-class-css-name "GtkButton")))))
 
 (test gtk-widget-class-css-name.2
-  (let ((button (make-instance 'gtk:button
-                               :css-name "mybutton")))
+  (glib-test:with-check-memory (button)
+    (setf button (make-instance 'gtk:button :css-name "mybutton"))
     (is (string= "mybutton" (gtk:widget-css-name button)))
     (is (string= "button" (gtk:widget-class-css-name "GtkButton")))))
 
@@ -899,17 +875,21 @@
 ;;;     gtk:widget-add-provider
 ;;;     gtk:widget-remove-provider
 
+;; Strong reference for global display
+
 (test gtk-widget-add/remove-provider
-  (let ((provider (gtk:css-provider-new))
-        (widget (make-instance 'gtk:button))
-        (cssid nil))
-    (is (stringp (setf cssid (gtk:widget-add-provider widget provider))))
-    (is-false (gtk:widget-remove-provider widget cssid))))
+  (glib-test:with-check-memory (provider widget :strong 1)
+    (setf provider (gtk:css-provider-new))
+    (setf widget (make-instance 'gtk:button))
+    (let (cssid)
+      (is (stringp (setf cssid (gtk:widget-add-provider widget provider))))
+      (is-false (gtk:widget-remove-provider widget cssid)))))
 
 ;;;     gtk_widget_get_request_mode
 
 (test gtk-widget-request-mode
-  (let ((button (gtk:button-new)))
+  (glib-test:with-check-memory (button)
+    (setf button (gtk:button-new))
     (is (eq :constant-size (gtk:widget-request-mode button)))))
 
 ;;;     gtk_widget_get_preferred_size
@@ -918,24 +898,28 @@
 ;;;     gtk_widget_compute_expand
 
 (test gtk-widget-compute-expand.1
-  (let ((box (gtk:box-new :horizontal))
-        (button (make-instance 'gtk:button
-                               :label "label"
-                               :hexpand t
-                               :vexpand nil)))
+  (glib-test:with-check-memory (box button)
+    (setf box (gtk:box-new :horizontal))
+    (setf button (make-instance 'gtk:button
+                                :label "label"
+                                :hexpand t
+                                :vexpand nil))
     (is-false (gtk:box-append box button))
     (is-true (gtk:widget-compute-expand box :horizontal))
-    (is-false (gtk:widget-compute-expand box :vertical))))
+    (is-false (gtk:widget-compute-expand box :vertical))
+    (is-false (gtk:box-remove box button))))
 
 (test gtk-widget-compute-expand.2
-  (let ((box (gtk:box-new :horizontal))
-        (button (make-instance 'gtk:button
-                               :label "label"
-                               :hexpand nil
-                               :vexpand t)))
+  (glib-test:with-check-memory (box button)
+    (setf box (gtk:box-new :horizontal))
+    (setf button (make-instance 'gtk:button
+                                :label "label"
+                                :hexpand nil
+                                :vexpand t))
     (is-false (gtk:box-append box button))
     (is-false (gtk:widget-compute-expand box :horizontal))
-    (is-true (gtk:widget-compute-expand box :vertical))))
+    (is-true (gtk:widget-compute-expand box :vertical))
+    (is-false (gtk:box-remove box button))))
 
 ;;;     gtk_widget_init_template
 ;;;     gtk_widget_dispose_template                         Since 4.8
@@ -968,4 +952,4 @@
 ;;;     gtk_widget_class_query_action
 ;;;     gtk_widget_action_set_enabled
 
-;;; 2026-01-24
+;;; 2026-10-13

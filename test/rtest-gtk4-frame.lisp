@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gtk-frame :in gtk-ornaments)
+(def-suite gtk-frame :in gtk-miscellaneous)
 (in-suite gtk-frame)
 
 ;;; --- Types and Values -------------------------------------------------------

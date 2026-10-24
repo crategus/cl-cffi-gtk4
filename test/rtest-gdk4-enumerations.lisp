@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-enumerations :in gdk-suite)
+(def-suite gdk-enumerations :in gdk-general)
 (in-suite gdk-enumerations)
 
 ;;;     GdkGravity
@@ -130,4 +130,4 @@
                                     (:ALPHA 3))
              (gobject:get-gtype-definition "GdkColorChannel"))))
 
-;;; 2026-09-04
+;;; 2026-10-18

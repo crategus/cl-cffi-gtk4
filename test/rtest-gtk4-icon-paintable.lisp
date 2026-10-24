@@ -85,15 +85,16 @@
 ;;;     gtk_icon_paintable_new_for_file
 
 (test gtk-icon-paintable-new-for-file
-  (glib-test:with-check-memory (paintable :strong 1)
-    (let ((path (glib-sys:sys-path "gtk-logo-24.png")))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (paintable :strong 1)
+      (let ((path (glib-sys:sys-path "gtk-logo-24.png")))
 
-    (is (typep (setf paintable
-                     (gtk:icon-paintable-new-for-file path 24 1))
-               'gtk:icon-paintable))
-    (is (string= "gtk-logo-24.png"
-                 (g:file-basename (gtk:icon-paintable-file paintable))))
-    (is-false (gtk:icon-paintable-icon-name paintable))
-    (is-false (gtk:icon-paintable-is-symbolic paintable)))))
+      (is (typep (setf paintable
+                       (gtk:icon-paintable-new-for-file path 24 1))
+                 'gtk:icon-paintable))
+      (is (string= "gtk-logo-24.png"
+                   (g:file-basename (gtk:icon-paintable-file paintable))))
+      (is-false (gtk:icon-paintable-icon-name paintable))
+      (is-false (gtk:icon-paintable-is-symbolic paintable))))))
 
-;;; 2026-01-31
+;;; 2026-10-14

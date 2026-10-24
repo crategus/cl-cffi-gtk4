@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-rgba :in gdk-suite)
+(def-suite gdk-rgba :in gdk-general)
 (in-suite gdk-rgba)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -77,6 +77,7 @@
 ;;;     gdk_rgba_to_string
 
 (test gdk-rgba-to-string
+  (is-false (gdk:rgba-to-string nil))
   (is (string= "rgb(255,0,0)" (gdk:rgba-to-string (gdk:rgba-parse "red")))))
 
-;;; 2024-07-27
+;;; 2026-10-18

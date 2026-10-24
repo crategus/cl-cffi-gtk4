@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-dmabuf-texture :in gdk-suite)
+(def-suite gdk-dmabuf-texture :in gdk-paintables)
 (in-suite gdk-dmabuf-texture)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -110,7 +110,7 @@
 ;;;     width
 
 (test gdk-dmabuf-texture-builder-properties
-  (glib-test:with-check-memory (builder)
+  (glib-test:with-check-memory (builder :strong 2)
     (setf builder (make-instance 'gdk:dmabuf-texture-builder))
     (is-false (gdk:dmabuf-texture-builder-color-state builder))
     (is (eq (gdk:display-default)
@@ -165,4 +165,4 @@
 
     (is (typep (gdk:dmabuf-texture-builder-build builder) 'gdk:dmabuf-texture))))
 
-;;; 2026-08-08
+;;; 2026-10-18

@@ -34,14 +34,14 @@
              (glib-test:list-signals "GtkColorDialogButton")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkColorDialogButton" GTK:COLOR-DIALOG-BUTTON
-                       (:SUPERCLASS GTK:WIDGET
-                        :EXPORT T
-                        :INTERFACES
-                        ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                        :TYPE-INITIALIZER "gtk_color_dialog_button_get_type")
-                       ((DIALOG COLOR-DIALOG-BUTTON-DIALOG
-                         "dialog" "GtkColorDialog" T T)
-                        (RGBA COLOR-DIALOG-BUTTON-RGBA "rgba" "GdkRGBA" T T)))
+                      (:SUPERCLASS GTK:WIDGET
+                       :EXPORT T
+                       :INTERFACES
+                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
+                       :TYPE-INITIALIZER "gtk_color_dialog_button_get_type")
+                      ((DIALOG COLOR-DIALOG-BUTTON-DIALOG
+                        "dialog" "GtkColorDialog" T T)
+                       (RGBA COLOR-DIALOG-BUTTON-RGBA "rgba" "GdkRGBA" T T)))
              (gobject:get-gtype-definition "GtkColorDialogButton"))))
 
 ;;; --- Signals ----------------------------------------------------------------
@@ -70,7 +70,8 @@
 ;;;     rgba
 
 (test gtk-color-dialog-button-properties
-  (let ((button (make-instance 'gtk:color-dialog-button)))
+  (glib-test:with-check-memory (button)
+    (setf button (make-instance 'gtk:color-dialog-button))
     (is-false (gtk:color-dialog-button-dialog button))
     (is (typep (gtk:color-dialog-button-rgba button) 'gdk:rgba))))
 
@@ -79,8 +80,13 @@
 ;;;     gtk_color_dialog_button_new
 
 (test gtk-color-dialog-button-new
-  (is (typep (gtk:color-dialog-button-new) 'gtk:color-dialog-button))
-  (let ((dialog (make-instance 'gtk:color-dialog)))
-    (is (typep (gtk:color-dialog-button-new dialog) 'gtk:color-dialog-button))))
+  (glib-test:with-check-memory (dialog button)
+    (is (typep (setf button
+                     (gtk:color-dialog-button-new)) 'gtk:color-dialog-button))
+    (setf dialog (make-instance 'gtk:color-dialog))
+    (is (typep (setf button
+                     (gtk:color-dialog-button-new dialog))
+               'gtk:color-dialog-button))
+    (is-false (setf (gtk:color-dialog-button-dialog button) nil))))
 
-;;; 2026-07-24
+;;; 2026-10-11

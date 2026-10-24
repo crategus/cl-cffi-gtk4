@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-content-formats-builder :in gdk-suite)
+(def-suite gdk-content-formats-builder :in gdk-drag-and-drop)
 (in-suite gdk-content-formats-builder)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -90,4 +90,4 @@
 
 ;;;     gdk_content_formats_builder_to_formats
 
-;;; 2026-03-31
+;;; 2026-10-18

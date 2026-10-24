@@ -73,34 +73,35 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-at-context-properties
-  (glib-test:with-check-memory (context)
-    (let ((display (gdk:display-default))
-          (button (gtk:button-new)))
-      ;; Create AT context
-      (setf context (gtk:at-context-create :button button display))
-      ;; Property ACCESSIBLE
-      (is (equal '(:CONSTRUCT-ONLY :READABLE :WRITABLE)
-                 (glib-test:list-param-flags "GtkATContext" "accessible")))
-      (is (eq button (gtk:at-context-accessible context)))
-      (signals (error) (setf (gtk:at-context-accessible context) (gtk:button-new)))
-      ;; Property ACCESSIBLE-ROLE
-      (is (equal '(:CONSTRUCT :READABLE :WRITABLE)
-                 (glib-test:list-param-flags "GtkATContext" "accessible-role")))
-      (is (eq :button (gtk:at-context-accessible-role context)))
-      (is (eq :none (setf (gtk:at-context-accessible-role context) :none)))
-      ;; Property DISPLAY
-      (is (equal '(:READABLE :WRITABLE)
-                 (glib-test:list-param-flags "GtkATContext" "display")))
-      (is (eq display (gtk:at-context-display context)))
-      (is (eq display (setf (gtk:at-context-display context) display)))
-      ;; Property REALIZED since 4.22
-      #+gtk-4-22
-      (is (equal '(:READABLE)
-                 (glib-test:list-param-flags "GtkATContext" "realized")))
-      #+(and gtk-4-22 (not windows))
-      (is-false (gtk:at-context-realized context))
-      #+(and gtk-4-22 (not windows))
-      (signals (error) (setf (gtk:at-context-realized context) t)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (context :strong 2)
+      (let ((display (gdk:display-default))
+            (button (gtk:button-new)))
+        ;; Create AT context
+        (setf context (gtk:at-context-create :button button display))
+        ;; Property ACCESSIBLE
+        (is (equal '(:CONSTRUCT-ONLY :READABLE :WRITABLE)
+                   (glib-test:list-param-flags "GtkATContext" "accessible")))
+        (is (eq button (gtk:at-context-accessible context)))
+        (signals (error) (setf (gtk:at-context-accessible context) (gtk:button-new)))
+        ;; Property ACCESSIBLE-ROLE
+        (is (equal '(:CONSTRUCT :READABLE :WRITABLE)
+                   (glib-test:list-param-flags "GtkATContext" "accessible-role")))
+        (is (eq :button (gtk:at-context-accessible-role context)))
+        (is (eq :none (setf (gtk:at-context-accessible-role context) :none)))
+        ;; Property DISPLAY
+        (is (equal '(:READABLE :WRITABLE)
+                   (glib-test:list-param-flags "GtkATContext" "display")))
+        (is (eq display (gtk:at-context-display context)))
+        (is (eq display (setf (gtk:at-context-display context) display)))
+        ;; Property REALIZED since 4.22
+        #+gtk-4-22
+        (is (equal '(:READABLE)
+                   (glib-test:list-param-flags "GtkATContext" "realized")))
+        #+(and gtk-4-22 (not windows))
+        (is-false (gtk:at-context-realized context))
+        #+(and gtk-4-22 (not windows))
+        (signals (error) (setf (gtk:at-context-realized context) t))))))
 
 ;;; --- Functions --------------------------------------------------------------
 

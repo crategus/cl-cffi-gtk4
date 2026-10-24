@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gtk-separator :in gtk-ornaments)
+(def-suite gtk-separator :in gtk-miscellaneous)
 (in-suite gtk-separator)
 
 ;;; --- Types and Values -------------------------------------------------------

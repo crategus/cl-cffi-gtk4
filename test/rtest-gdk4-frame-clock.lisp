@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-frame-clock :in gdk-suite)
+(def-suite gdk-frame-clock :in gdk-miscellaneous)
 (in-suite gdk-frame-clock)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -228,4 +228,4 @@
 ;;;     gdk_frame_clock_get_refresh_info
 ;;;     gdk_frame_clock_get_fps
 
-;;; 2025-01-03
+;;; 2026-10-18

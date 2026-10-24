@@ -23,11 +23,6 @@
   (is (equal '()
              (glib-test:list-children "GtkScrollbar")))
   ;; Check interfaces
-  #-windows
-  (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
-               "GtkOrientable" "GtkAccessibleRange")
-             (glib-test:list-interfaces "GtkScrollbar")))
-  #+windows
   (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
                "GtkOrientable" "GtkAccessibleRange")
              (glib-test:list-interfaces "GtkScrollbar")))
@@ -43,18 +38,6 @@
   ;; Check accessible role
   (is (eq :scrollbar (gtk:widget-class-accessible-role "GtkScrollbar")))
   ;; Check class definition
-  #-windows
-  (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkScrollbar" GTK:SCROLLBAR
-                      (:SUPERCLASS GTK:WIDGET
-                       :EXPORT T
-                       :INTERFACES
-                       ("GtkAccessible" "GtkAccessibleRange" "GtkBuildable"
-                        "GtkConstraintTarget" "GtkOrientable")
-                       :TYPE-INITIALIZER "gtk_scrollbar_get_type")
-                      ((ADJUSTMENT SCROLLBAR-ADJUSTMENT
-                        "adjustment" "GtkAdjustment" T T)))
-             (gobject:get-gtype-definition "GtkScrollbar")))
-  #+windows
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkScrollbar" GTK:SCROLLBAR
                       (:SUPERCLASS GTK:WIDGET
                        :EXPORT T
@@ -89,4 +72,4 @@
                'gtk:scrollbar))
     (is-false (setf (gtk:scrollbar-adjustment scrollbar) nil))))
 
-;;; 2025-05-06
+;;; 2026-10-11

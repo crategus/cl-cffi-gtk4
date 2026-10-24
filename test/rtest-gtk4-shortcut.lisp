@@ -71,15 +71,16 @@
 ;;;     gtk_shortcut_new
 
 (test gtk-shortcut-new
-  (glib-test:with-check-memory (shortcut (trigger 2) (action 2) :strong 2)
-    (is (typep (setf trigger
-                     (gtk:keyval-trigger-new 113 :control-mask)) 'gtk:keyval-trigger))
-    (is (typep (setf action (gtk:named-action-new "quit")) 'gtk:named-action))
-    (is (typep (setf shortcut
-                     (gtk:shortcut-new trigger action)) 'gtk:shortcut))
-    (is (eq trigger (gtk:shortcut-trigger shortcut)))
-    (is (eq action (gtk:shortcut-action shortcut)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (shortcut (trigger 2) (action 2) :strong 2)
+      (is (typep (setf trigger
+                       (gtk:keyval-trigger-new 113 :control-mask)) 'gtk:keyval-trigger))
+      (is (typep (setf action (gtk:named-action-new "quit")) 'gtk:named-action))
+      (is (typep (setf shortcut
+                       (gtk:shortcut-new trigger action)) 'gtk:shortcut))
+      (is (eq trigger (gtk:shortcut-trigger shortcut)))
+      (is (eq action (gtk:shortcut-action shortcut))))))
 
 ;;;     gtk_shortcut_new_with_arguments
 
-;;; 2025-10-26
+;;; 2026-10-13

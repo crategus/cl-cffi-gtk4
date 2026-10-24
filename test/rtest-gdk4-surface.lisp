@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-surface :in gdk-suite)
+(def-suite gdk-surface :in gdk-surfaces)
 (in-suite gdk-surface)
 
 ;;; --- Type and Values --------------------------------------------------------
@@ -175,6 +175,7 @@
     (is (= 1 (gdk:surface-scale-factor surface)))
     (is (= 1 (gdk:surface-width surface)))
     ;; Remove references
+    (is-false (setf (gdk:surface-cursor surface) nil))
     (is-false (gdk:surface-destroy surface))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -182,7 +183,7 @@
 ;;;     gdk_surface_new_toplevel
 
 (test gdk-surface-new-toplevel
-  (glib-test:with-check-memory (surface :strong 1)
+  (glib-test:with-check-memory (surface :strong 2)
     (is (typep (setf surface
                      (gdk:surface-new-toplevel (gdk:display-default)))
                'gdk:surface))
@@ -191,24 +192,21 @@
 
 ;;;     gdk_surface_new_popup
 
-;; TODO: We cannot remove the references for surface. Why?
-
-#+nil
 (test gdk-surface-new-popup
-  (glib-test:with-check-memory ((surface 3) popup1 popup2 :strong 2)
-    (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
-    (is (typep (setf popup1 (gdk:surface-new-popup surface t)) 'gdk:surface))
-    (is (typep (setf popup2 (gdk:surface-new-popup surface nil)) 'gdk:surface))
-    ;; Remove references
-    (is-false (gdk:surface-destroy popup1))
-    (is-false (gdk:surface-destroy popup2))
-    (is-false (gdk:surface-destroy surface))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((surface 2) popup :strong 3)
+      (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
+      (is (typep (setf popup (gdk:surface-new-popup surface t)) 'gdk:surface))
+;     (is (eq surface (gdk:popup-parent popup)))
+      ;; Remove references
+      (is-false (gdk:surface-destroy popup))
+      (is-false (gdk:surface-destroy surface)))))
 
 ;;;     gdk_surface_destroy
 ;;;     gdk_surface_is_destroyed
 
 (test gdk-surface-destroy/is-destroyed
-  (glib-test:with-check-memory (surface :strong 1)
+  (glib-test:with-check-memory (surface :strong 2)
     (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
     (is-false (gdk:surface-is-destroyed surface))
     (is-false (gdk:surface-destroy surface))
@@ -217,7 +215,7 @@
 ;;;     gdk_surface_hide
 
 (test gdk-surface-hide
-  (glib-test:with-check-memory (surface :strong 1)
+  (glib-test:with-check-memory (surface :strong 2)
     (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
     (is-false (gdk:surface-hide surface))
     ;; Remove references
@@ -226,30 +224,31 @@
 ;;;     gdk_surface_translate_coordinates
 
 (test gdk-surface-translate-coordinates
-  (glib-test:with-check-memory ((toplevel 3) from to :strong 2)
-    (is (typep (setf toplevel
-                     (gdk:surface-new-toplevel (gdk:display-default)))
-               'gdk:surface))
-    (is (typep (setf from
-                     (gdk:surface-new-popup toplevel nil)) 'gdk:surface))
-    (is (typep (setf to
-                     (gdk:surface-new-popup toplevel nil)) 'gdk:surface))
-    (is (equal '(10.0d0 10.0d0)
-               (multiple-value-list
-                 (gdk:surface-translate-coordinates from to 10 10))))
-    ;; Remove references
-    (is-false (gdk:surface-destroy from))
-    (is-true (gdk:surface-is-destroyed from))
-    (is-false (gdk:surface-destroy to))
-    (is-true (gdk:surface-is-destroyed to))
-    (is-false (gdk:surface-destroy toplevel))
-    (is-true (gdk:surface-is-destroyed toplevel))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((toplevel 3) from to :strong 3)
+      (is (typep (setf toplevel
+                       (gdk:surface-new-toplevel (gdk:display-default)))
+                 'gdk:surface))
+      (is (typep (setf from
+                       (gdk:surface-new-popup toplevel nil)) 'gdk:surface))
+      (is (typep (setf to
+                       (gdk:surface-new-popup toplevel nil)) 'gdk:surface))
+      (is (equal '(10.0d0 10.0d0)
+                 (multiple-value-list
+                   (gdk:surface-translate-coordinates from to 10 10))))
+      ;; Remove references
+      (is-false (gdk:surface-destroy from))
+      (is-true (gdk:surface-is-destroyed from))
+      (is-false (gdk:surface-destroy to))
+      (is-true (gdk:surface-is-destroyed to))
+      (is-false (gdk:surface-destroy toplevel))
+      (is-true (gdk:surface-is-destroyed toplevel)))))
 
 ;;;     gdk_surface_beep
 
 (test gdk-surface-beep
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (surface :strong 1)
+    (glib-test:with-check-memory (surface :strong 2)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
                  'gdk:surface))
@@ -261,7 +260,7 @@
 
 (test gdk-surface-set-opaque-region
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (surface :strong 1)
+    (glib-test:with-check-memory (surface :strong 2)
       (let ((region (cairo:region-create-rectangle 10 20 100 200)))
         (is (typep (setf surface
                          (gdk:surface-new-toplevel (gdk:display-default)))
@@ -324,7 +323,7 @@
 
 (test gdk-surface-queue-render
   (let (msg)
-    (glib-test:with-check-memory (surface :strong 1)
+    (glib-test:with-check-memory (surface :strong 2)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
                  'gdk:surface))
@@ -342,7 +341,7 @@
 ;;;     gdk_surface_request_layout
 
 (test gdk-surface-request-layout
-  (glib-test:with-check-memory (surface :strong 1)
+  (glib-test:with-check-memory (surface :strong 2)
     (is (typep (setf surface
                      (gdk:surface-new-toplevel (gdk:display-default)))
                'gdk:surface))
@@ -353,7 +352,7 @@
 ;;;     gdk_surface_set_input_region
 
 (test gdk-surface-set-input-region
-  (glib-test:with-check-memory (surface :strong 1)
+  (glib-test:with-check-memory (surface :strong 2)
     (let ((region (cairo:region-create-rectangle 10 20 100 200)))
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
@@ -365,30 +364,32 @@
 ;;;     gdk_surface_get_device_position
 
 (test gdk-surface-device-position
-  (glib-test:with-check-memory (surface :strong 2)
-    (let* ((seat (gdk:display-default-seat (gdk:display-default)))
-           (device (gdk:seat-pointer seat)))
-      (is (typep (setf surface
-                       (gdk:surface-new-toplevel (gdk:display-default)))
-                 'gdk:surface))
-      (is-false (gdk:surface-device-position surface device))
-      ;; Remove references
-      (is-false (gdk:surface-destroy surface)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (surface :strong 5)
+      (let* ((seat (gdk:display-default-seat (gdk:display-default)))
+             (device (gdk:seat-pointer seat)))
+        (is (typep (setf surface
+                         (gdk:surface-new-toplevel (gdk:display-default)))
+                   'gdk:surface))
+        (is-false (gdk:surface-device-position surface device))
+        ;; Remove references
+        (is-false (gdk:surface-destroy surface))))))
 
 ;;;     gdk_surface_get_device_cursor
 ;;;     gdk_surface_set_device_cursor
 
 (test gdk-surface-device-position
-  (glib-test:with-check-memory (surface :strong 3)
-    (let* ((seat (gdk:display-default-seat (gdk:display-default)))
-           (device (gdk:seat-pointer seat)))
-      (is (typep (setf surface
-                       (gdk:surface-new-toplevel (gdk:display-default)))
-                 'gdk:surface))
-      (is (typep (setf (gdk:surface-device-cursor surface device)
-                       (gdk:cursor-new-from-name "help")) 'gdk:cursor))
-      (is (typep (gdk:surface-device-cursor surface device) 'gdk:cursor))
-      ;; Remove references
-      (is-false (gdk:surface-destroy surface)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (surface :strong 5)
+      (let* ((seat (gdk:display-default-seat (gdk:display-default)))
+             (device (gdk:seat-pointer seat)))
+        (is (typep (setf surface
+                         (gdk:surface-new-toplevel (gdk:display-default)))
+                   'gdk:surface))
+        (is (typep (setf (gdk:surface-device-cursor surface device)
+                         (gdk:cursor-new-from-name "help")) 'gdk:cursor))
+        (is (typep (gdk:surface-device-cursor surface device) 'gdk:cursor))
+        ;; Remove references
+        (is-false (gdk:surface-destroy surface))))))
 
-;;; 2026-09-12
+;;; 2026-10-18

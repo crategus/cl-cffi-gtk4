@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-rectangle :in gdk-suite)
+(def-suite gdk-rectangle :in gdk-general)
 (in-suite gdk-rectangle)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -94,4 +94,4 @@
     (is (gdk:rectangle-equal (gdk:rectangle-new :x 10 :y 10 :width 10 :height 10)
                              (gdk:rectangle-union rect1 rect3)))))
 
-;;; 2026-07-30
+;;; 2026-10-18

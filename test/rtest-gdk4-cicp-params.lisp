@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-cicp-params :in gdk-suite)
+(def-suite gdk-cicp-params :in gdk-general)
 (in-suite gdk-cicp-params)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -111,4 +111,4 @@
     ;; Create color state
     (is (typep (gdk:cicp-params-build-color-state params) 'gdk:color-state))))
 
-;;; 2026-07-31
+;;; 2026-10-18

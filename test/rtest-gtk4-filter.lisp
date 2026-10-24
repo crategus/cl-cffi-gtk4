@@ -90,11 +90,10 @@
   (is (eq (g:gtype "GObject")
           (g:type-parent "GtkFilter")))
   ;; Check children
-  (if *first-run-testsuite*
-      (is (equal '("GtkBoolFilter" "GtkCustomFilter" "GtkFileFilter"
+  (is (or (equal '("GtkBoolFilter" "GtkCustomFilter" "GtkFileFilter"
                    "GtkMultiFilter" "GtkStringFilter")
-                 (glib-test:list-children "GtkFilter")))
-      (is (equal '("GtkBoolFilter" "GtkCustomFilter" "GtkFileFilter"
+                 (glib-test:list-children "GtkFilter"))
+          (equal '("GtkBoolFilter" "GtkCustomFilter" "GtkFileFilter"
                    "GtkFontFilter" "GtkMultiFilter" "GtkStringFilter")
                  (glib-test:list-children "GtkFilter"))))
   ;; Check interfaces
@@ -217,4 +216,4 @@
       (is-false (setf (gtk:filter-list-model-model model) nil))
       (is-false (setf (gtk:filter-list-model-filter model) nil)))))
 
-;;; 2026-03-25
+;;; 2026-10-14

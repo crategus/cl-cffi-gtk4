@@ -159,11 +159,12 @@
 ;;;     gtk_range_set_value
 
 (test gtk-range-value
-  (let ((range (make-instance 'gtk:range
-                              :adjustment
-                              (make-instance 'gtk:adjustment
-                                             :lower 10.0
-                                             :upper 20.00))))
+  (glib-test:with-check-memory (range)
+    (setf range (make-instance 'gtk:range
+                               :adjustment
+                               (make-instance 'gtk:adjustment
+                                              :lower 10.0
+                                              :upper 20.00)))
     ;; Default value
     (is (=  0.0 (gtk:range-value range)))
     (is (=  0.0 (gtk:adjustment-value (gtk:range-adjustment range))))
@@ -250,4 +251,4 @@
     (is-true (setf (gtk:range-slider-size-fixed range) t))
     (is-true (gtk:range-slider-size-fixed range))))
 
-;;; 2026-01-10
+;;; 2026-10-12

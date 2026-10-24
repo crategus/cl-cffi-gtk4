@@ -51,10 +51,10 @@
   (is (eq (g:gtype "GtkWidget")
           (g:type-parent "GtkEntry")))
   ;; Check children
-  ;; In the second run, we get the undocumented child GtkFileChooserEntry
-  (when *first-run-testsuite*
-    (is (equal '()
-               (glib-test:list-children "GtkEntry"))))
+  (is (or (equal '()
+                 (glib-test:list-children "GtkEntry"))
+          (equal '("GtkFileChooserEntry")
+                 (glib-test:list-children "GtkEntry"))))
   ;; Check interfaces
   (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
                "GtkEditable" "GtkCellEditable")
@@ -479,7 +479,19 @@
 
 ;;;     gtk_entry_set_icon_drag_source
 ;;;     gtk_entry_get_current_icon_drag_source
+
 ;;;     gtk_entry_get_icon_area
+
+(test gtk-entry-icon-area
+  (glib-test:with-check-memory (entry)
+    (setf entry (make-instance 'gtk:entry
+                               :primary-icon-name "edit-clear-symbolic"
+                               :primary-icon-activatable t))
+    (is (gdk:rectangle-equal (gdk:rectangle-new)
+                             (gtk:entry-icon-area entry :primary)))
+    (is (gdk:rectangle-equal (gdk:rectangle-new)
+                             (gtk:entry-icon-area entry :secondary)))))
+
 ;;;     gtk_entry_grab_focus_without_selecting
 
 ;;;     gtk_entry_get_menu_entry_icon_text                  Since 4.20
@@ -499,4 +511,4 @@
     (is (string= "text" (gtk:entry-menu-entry-icon-text entry :secondary)))
     (is-false (setf (gtk:entry-menu-entry-icon-text entry :secondary) nil))))
 
-;;; 2026-08-18
+;;; 2026-10-24

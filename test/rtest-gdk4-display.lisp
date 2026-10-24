@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-display :in gdk-suite)
+(def-suite gdk-display :in gdk-hardware)
 (in-suite gdk-display)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -177,26 +177,12 @@
 
 ;;;     gdk_display_device_is_grabbed
 
-#-windows
 (test gdk-display-device-is-grabbed
-    (glib-test:with-check-memory ((seat 3) :strong 3)
+    (glib-test:with-check-memory ((seat 3) :strong 5)
       (let ((display (gdk:display-default)))
         (setf seat (gdk:display-default-seat display))
         (is-false (gdk:display-device-is-grabbed display (gdk:seat-keyboard seat)))
         (is-false (gdk:display-device-is-grabbed display (gdk:seat-pointer seat))))))
-
-#+windows
-(test gdk-display-device-is-grabbed
-  (when *first-run-testsuite*
-    (glib-test:with-check-memory ((seat 2) (keyboard 5) (pointer 5) :strong 4)
-       (let ((display (gdk:display-default)))
-         (setf seat (gdk:display-default-seat display))
-         (is-false (gdk:display-device-is-grabbed display
-                                                  (setf keyboard
-                                                        (gdk:seat-keyboard seat))))
-         (is-false (gdk:display-device-is-grabbed display
-                                                  (setf pointer
-                                                        (gdk:seat-pointer seat))))))))
 
 ;;;     gdk_display_beep
 
@@ -371,4 +357,4 @@
 ;;;     gdk_display_prepare_gl                              Since 4.4
 ;;;     gdk_display_create_gl_context                       Since 4.6
 
-;;; 2026-07-28
+;;; 2026-10-23

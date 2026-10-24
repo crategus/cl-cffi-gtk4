@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-toplevel-layout :in gdk-suite)
+(def-suite gdk-toplevel-layout :in gdk-surfaces)
 (in-suite gdk-toplevel-layout)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -68,4 +68,4 @@
     (is-false (setf (gdk:toplevel-layout-resizable layout) nil))
     (is-false (gdk:toplevel-layout-resizable layout))))
 
-;;; 2026-04-21
+;;; 2026-10-18

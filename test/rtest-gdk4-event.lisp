@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-event :in gdk-suite)
+(def-suite gdk-event :in gdk-miscellaneous)
 (in-suite gdk-event)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -435,4 +435,4 @@
 ;;;     gdk_events_get_center
 ;;;     gdk_events_get_distance
 
-;;; 2026-08-09
+;;; 2026-10-18

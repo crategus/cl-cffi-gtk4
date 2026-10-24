@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-keyval :in gdk-suite)
+(def-suite gdk-keyval :in gdk-general)
 (in-suite gdk-keyval)
 
 ;;; --- Functions --------------------------------------------------------------
@@ -69,4 +69,4 @@
   (is (= 65 (gdk:unicode-to-keyval 65)))
   (is (= 32 (gdk:unicode-to-keyval 32))))
 
-;;; 2026-07-31
+;;; 2026-10-18

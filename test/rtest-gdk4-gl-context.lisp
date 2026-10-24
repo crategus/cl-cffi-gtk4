@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-gl-context :in gdk-suite)
+(def-suite gdk-gl-context :in gdk-draw-contexts)
 (in-suite gdk-gl-context)
 
 ;; Creating a GLContext is expensive. Therefore, we create one global
@@ -203,4 +203,4 @@
     (is-false (gdk:gl-context-clear-current))
     (is-false (gdk:gl-context-current))))
 
-;;; 2026-00-12
+;;; 2026-10-18

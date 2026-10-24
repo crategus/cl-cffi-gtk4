@@ -82,7 +82,7 @@
 
 ;;;     gtk_viewport_scroll_to                              Since 4.12
 
-(test gtk-view-port-scroll-to
+(test gtk-viewport-scroll-to
   (glib-test:with-check-memory (viewport area)
     (is (typep (setf viewport (gtk:viewport-new)) 'gtk:viewport))
     (is (typep (setf area (gtk:drawing-area-new)) 'gtk:drawing-area))

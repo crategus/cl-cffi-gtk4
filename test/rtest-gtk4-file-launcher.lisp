@@ -33,15 +33,15 @@
              (glib-test:list-signals "GtkFileLauncher")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkFileLauncher" GTK:FILE-LAUNCHER
-                       (:SUPERCLASS G:OBJECT
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_file_launcher_get_type")
-                       ((ALWAYS-ASK FILE-LAUNCHER-ALWAYS-ASK
-                         "always-ask" "gboolean" T T)
-                        (FILE FILE-LAUNCHER-FILE "file" "GFile" T T)
-                        (WRITABLE FILE-LAUNCHER-WRITABLE
-                         "writable" "gboolean" T T)))
+                      (:SUPERCLASS G:OBJECT
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_file_launcher_get_type")
+                      ((ALWAYS-ASK FILE-LAUNCHER-ALWAYS-ASK
+                        "always-ask" "gboolean" T T)
+                       (FILE FILE-LAUNCHER-FILE "file" "GFile" T T)
+                       (WRITABLE FILE-LAUNCHER-WRITABLE
+                        "writable" "gboolean" T T)))
              (gobject:get-gtype-definition "GtkFileLauncher"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -61,4 +61,4 @@
 ;;;     gtk_file_launcher_open_containing_folder
 ;;;     gtk_file_launcher_open_containing_folder_finish
 
-;;; 2024-9-20
+;;; 2026-10-11

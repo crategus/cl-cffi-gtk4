@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-texture-downloader :in gdk-suite)
+(def-suite gdk-texture-downloader :in gdk-paintables)
 (in-suite gdk-texture-downloader)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -93,4 +93,4 @@
         (is (eq texture (setf (gdk:texture-downloader-texture downloader) texture)))
         (is (eq texture (gdk:texture-downloader-texture downloader)))))))
 
-;;; 2026-08-11
+;;; 2026-10-18

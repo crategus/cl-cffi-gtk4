@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-frame-timings :in gdk-suite)
+(def-suite gdk-frame-timings :in gdk-miscellaneous)
 (in-suite gdk-frame-timings)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -38,4 +38,4 @@
       ;; Destroy window
       (is-false (gtk:window-destroy window)))))
 
-;;; 2025-03-01
+;;; 2026-10-18

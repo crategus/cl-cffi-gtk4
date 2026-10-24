@@ -259,26 +259,28 @@
 ;;;     gtk_accessible_set_accessible_parent                Since 4.10
 
 (test gtk-accessible-accessible-parent
-  (glib-test:with-check-memory ((button 2) toggle :strong 1)
-    (setf button (gtk:button-new))
-    (setf toggle (gtk:toggle-button-new))
-    (is-false (gtk:accessible-accessible-parent button))
-    (is-false (gtk:accessible-accessible-parent toggle))
-    (is (eq button
-            (setf (gtk:accessible-accessible-parent toggle) button)))
-    (is (eq button (gtk:accessible-accessible-parent toggle)))
-    ;; Remove reference
-    (is-false (setf (gtk:accessible-accessible-parent toggle) nil))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((button 2) toggle :strong 1)
+      (setf button (gtk:button-new))
+      (setf toggle (gtk:toggle-button-new))
+      (is-false (gtk:accessible-accessible-parent button))
+      (is-false (gtk:accessible-accessible-parent toggle))
+      (is (eq button
+              (setf (gtk:accessible-accessible-parent toggle) button)))
+      (is (eq button (gtk:accessible-accessible-parent toggle)))
+      ;; Remove reference
+      (is-false (setf (gtk:accessible-accessible-parent toggle) nil)))))
 
 ;;;     gtk_accessible_get_at_context                       Since 4.10
 
 ;; TODO: We get a strong reference for CONTEXT. Why?
 
 (test gtk-accessible-at-context
-  (glib-test:with-check-memory ((context 2) button :strong 1)
-    (is (typep (setf button (gtk:button-new)) 'gtk:button))
-    (is (typep (setf context
-                     (gtk:accessible-at-context button)) 'gtk:at-context))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((context 2) button :strong 1)
+      (is (typep (setf button (gtk:button-new)) 'gtk:button))
+      (is (typep (setf context
+                       (gtk:accessible-at-context button)) 'gtk:at-context)))))
 
 ;;;     gtk_accessible_get_bounds                           Since 4.10
 
@@ -291,10 +293,11 @@
 ;;;     gtk_accessible_get_next_accessible_sibling          Since 4.10
 
 (test gtk-accessible-first/next-accessible
-  (glib-test:with-check-memory (button :strong 1)
-    (setf button (gtk:button-new-with-label "label"))
-    (is (typep (gtk:accessible-first-accessible-child button) 'gtk:label))
-    (is-false (gtk:accessible-next-accessible-sibling button))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (button :strong 1)
+      (setf button (gtk:button-new-with-label "label"))
+      (is (typep (gtk:accessible-first-accessible-child button) 'gtk:label))
+      (is-false (gtk:accessible-next-accessible-sibling button)))))
 
 ;;;     gtk_accessible_get_accessible_id                    Since 4.22
 
@@ -310,4 +313,4 @@
     (setf button (gtk:button-new))
     (is-false (gtk:accessible-announce button "message" :medium))))
 
-;;; 2026-08-25
+;;; 2026-10-10

@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-app-launch-context :in gdk-suite)
+(def-suite gdk-app-launch-context :in gdk-miscellaneous)
 (in-suite gdk-app-launch-context)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -55,13 +55,12 @@
 ;;;     display
 
 (test gdk-app-launch-context-properties
-  (when *first-run-testsuite*
-    (glib-test:with-check-memory (context :strong 1)
-      (let ((display (gdk:display-default)))
-        (is (typep (setf context
-                         (gdk:display-app-launch-context display))
-                   'gdk:app-launch-context))
-        (is (eq display (gdk:app-launch-context-display context)))))))
+  (glib-test:with-check-memory (context :strong 2)
+    (let ((display (gdk:display-default)))
+      (is (typep (setf context
+                       (gdk:display-app-launch-context display))
+                 'gdk:app-launch-context))
+      (is (eq display (gdk:app-launch-context-display context))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -106,4 +105,4 @@
     (is-false (gdk:app-launch-context-set-icon-name context
                                                     (cffi:null-pointer)))))
 
-;;; 2026-08-08
+;;; 2026-10-18

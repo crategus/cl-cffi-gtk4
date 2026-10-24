@@ -3,11 +3,6 @@
 (def-suite gtk-notebook :in gtk-layout-widgets)
 (in-suite gtk-notebook)
 
-;; Ensure initialization of the GtkNotebookPage type.
-;; This should remove a warning from the testsuite, but it does not.
-(eval-when (:compile-toplevel :load-toplevel :execute)
-  (g:type-ensure "GtkNotebookPages"))
-
 ;;; --- Types and Values -------------------------------------------------------
 
 ;;;     GtkNotebookTab
@@ -32,10 +27,10 @@
              (glib-test:list-enum-item-nicks "GtkNotebookTab")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkNotebookTab" GTK:NOTEBOOK-TAB
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_notebook_tab_get_type")
-                       (:FIRST 0)
-                       (:LAST 1))
+                      (:EXPORT T
+                       :TYPE-INITIALIZER "gtk_notebook_tab_get_type")
+                      (:FIRST 0)
+                      (:LAST 1))
              (gobject:get-gtype-definition "GtkNotebookTab"))))
 
 ;;;     GtkNotebookPages
@@ -71,10 +66,10 @@
              (glib-test:list-signals "GtkNotebookPages")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkNotebookPages" GTK:NOTEBOOK-PAGES
-                       (:SUPERCLASS GOBJECT:OBJECT
-                        :EXPORT T
-                        :INTERFACES ("GListModel" "GtkSelectionModel"))
-                       NIL)
+                      (:SUPERCLASS GOBJECT:OBJECT
+                       :EXPORT T
+                       :INTERFACES ("GListModel" "GtkSelectionModel"))
+                      NIL)
              (gobject:get-gtype-definition "GtkNotebookPages"))))
 
 ;;;     GtkNotebookPage
@@ -135,7 +130,10 @@
     (glib-test:with-check-memory (page (box 2) :strong 1)
       (is (typep (setf box (make-instance 'gtk:box)) 'gtk:box))
       (is (typep (setf page
-                       (make-instance 'gtk:notebook-page :child box))
+                       (make-instance 'gtk:notebook-page
+                                      :child box
+                                      :menu-label "menu-label"
+                                      :tab-label "tab-label"))
                  'gtk:notebook-page))
       (is (eq box (gtk:notebook-page-child page)))
       ;; Property CHILD is not writable
@@ -144,13 +142,13 @@
       (is-false (gtk:notebook-page-menu page))
       ;; Property MENU is not writable
       (signals (error) (setf (gtk:notebook-page-menu page) nil))
-      (is-false (gtk:notebook-page-menu-label page))
+      (is (string= "menu-label" (gtk:notebook-page-menu-label page)))
       (is (= 0 (gtk:notebook-page-position page)))
       (is-false (gtk:notebook-page-reorderable page))
       (is-false (gtk:notebook-page-tab page))
       (is-false (gtk:notebook-page-tab-expand page))
       (is-true (gtk:notebook-page-tab-fill page))
-      (is-false (gtk:notebook-page-tab-label page)))))
+      (is (string= "tab-label" (gtk:notebook-page-tab-label page))))))
 
 ;;; --- Types and Values -------------------------------------------------------
 
@@ -802,4 +800,4 @@
 
     (is-false (setf (gtk:notebook-action-widget notebook :start) nil))))
 
-;;; 2026-10-04
+;;; 2026-10-19

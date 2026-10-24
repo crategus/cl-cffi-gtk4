@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-device :in gdk-suite)
+(def-suite gdk-device :in gdk-hardware)
 (in-suite gdk-device)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -312,4 +312,4 @@
            (device (gdk:seat-keyboard seat)))
       (is (= 0 (gdk:device-timestamp device))))))
 
-;;; 2026-07-30
+;;; 2026-10-18

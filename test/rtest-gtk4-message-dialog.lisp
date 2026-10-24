@@ -101,16 +101,17 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-message-dialog-properties
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (dialog :strong 1)
-      (setf dialog (make-instance 'gtk:message-dialog))
-      (is (typep  (gtk:message-dialog-message-area dialog) 'gtk:box))
-      (is (eq :info (gtk:message-dialog-message-type dialog)))
-      (is-false (gtk:message-dialog-secondary-text dialog))
-      (is-false (gtk:message-dialog-secondary-use-markup dialog))
-      (is (string= "" (gtk:message-dialog-text dialog)))
-      (is-false (gtk:message-dialog-use-markup dialog))
-      (is-false (gtk:window-destroy dialog)))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory (dialog :strong 1)
+        (setf dialog (make-instance 'gtk:message-dialog))
+        (is (typep  (gtk:message-dialog-message-area dialog) 'gtk:box))
+        (is (eq :info (gtk:message-dialog-message-type dialog)))
+        (is-false (gtk:message-dialog-secondary-text dialog))
+        (is-false (gtk:message-dialog-secondary-use-markup dialog))
+        (is (string= "" (gtk:message-dialog-text dialog)))
+        (is-false (gtk:message-dialog-use-markup dialog))
+        (is-false (gtk:window-destroy dialog))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -169,4 +170,4 @@
       (is-false (gtk:window-destroy dialog))
       (is-false (gtk:window-destroy parent)))))
 
-;;; 2026-08-20
+;;; 2026-10-14

@@ -110,7 +110,7 @@
 (test gtk-style-context-properties
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) dialog :strong 2)
+      (glib-test:with-check-memory ((context 2) dialog :strong 3)
         (let (display)
           (setf context
                 (gtk:widget-style-context (setf dialog
@@ -126,17 +126,18 @@
 ;;;     gtk_style_context_remove_provider
 
 (test gtk-style-context-add/remove-provider
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button provider :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      (is (typep (setf provider
-                       (gtk:css-provider-new)) 'gtk:css-provider))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button provider :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        (is (typep (setf provider
+                         (gtk:css-provider-new)) 'gtk:css-provider))
 
-      (is-false (gtk:style-context-add-provider context provider 800))
-      (is-false (gtk:style-context-remove-provider context provider)))))
+        (is-false (gtk:style-context-add-provider context provider 800))
+        (is-false (gtk:style-context-remove-provider context provider))))))
 
 ;;;     gtk_style_context_add_provider_for_display
 ;;;     gtk_style_context_remove_provider_for_display
@@ -155,31 +156,33 @@
 ;;;     gtk_style_context_set_state
 
 (test gtk-style-context-state
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
 
-      (is (equal '(:dir-ltr) (gtk:style-context-state context)))
-      (is (equal '(:dir-ltr :active)
-                 (setf (gtk:style-context-state context) '(:dir-ltr :active))))
-      (is (equal '(:ACTIVE :DIR-LTR) (gtk:style-context-state context))))))
+        (is (equal '(:dir-ltr) (gtk:style-context-state context)))
+        (is (equal '(:dir-ltr :active)
+                   (setf (gtk:style-context-state context) '(:dir-ltr :active))))
+        (is (equal '(:ACTIVE :DIR-LTR) (gtk:style-context-state context)))))))
 
 ;;;     gtk_style_context_set_scale
 ;;;     gtk_style_context_get_scale
 
 (test gtk-style-context-scale
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      (is (= 1 (gtk:style-context-scale context)))
-      (is (= 2 (setf (gtk:style-context-scale context) 2)))
-      (is (= 2 (gtk:style-context-scale context))))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        (is (= 1 (gtk:style-context-scale context)))
+        (is (= 2 (setf (gtk:style-context-scale context) 2)))
+        (is (= 2 (gtk:style-context-scale context)))))))
 
 ;;;     gtk_style_context_get_color
 
@@ -200,59 +203,63 @@
 ;;;     gtk_style_context_get_margin
 
 (test gtk-style-context-border
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      (is (typep (gtk:style-context-border context) 'gtk:border))
-      (is (typep (gtk:style-context-padding context) 'gtk:border))
-      (is (typep (gtk:style-context-margin context) 'gtk:border)))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        (is (typep (gtk:style-context-border context) 'gtk:border))
+        (is (typep (gtk:style-context-padding context) 'gtk:border))
+        (is (typep (gtk:style-context-margin context) 'gtk:border))))))
 
 ;;;     gtk_style_context_lookup_color
 
 (test gtk-style-context-lookup-color
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      ;; What is a valid color name in the color map?
-      (is-false (gtk:style-context-lookup-color context "white")))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        ;; What is a valid color name in the color map?
+        (is-false (gtk:style-context-lookup-color context "white"))))))
 
 ;;;     gtk_style_context_save
 ;;;     gtk_style_context_restore
 
 (test gtk-style-context-save/restore
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      (is-false (gtk:style-context-save context))
-      (is-false (gtk:style-context-add-class context "text-button"))
-      (is-true (gtk:style-context-has-class context "text-button"))
-      (is-false (gtk:style-context-restore context))
-      (is-false (gtk:style-context-has-class context "text-button")))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        (is-false (gtk:style-context-save context))
+        (is-false (gtk:style-context-add-class context "text-button"))
+        (is-true (gtk:style-context-has-class context "text-button"))
+        (is-false (gtk:style-context-restore context))
+        (is-false (gtk:style-context-has-class context "text-button"))))))
 
 ;;;     gtk_style_context_has_class
 ;;;     gtk_style_context_add_class
 ;;;     gtk_style_context_remove_class
 
 (test gtk-style-context-has/add/remove-class
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
-      (is (typep (setf context
-                       (gtk:widget-style-context (setf button
-                                                       (make-instance 'gtk:button))))
-                 'gtk:style-context))
-      (is-false (gtk:style-context-add-class context "text-button"))
-      (is-true (gtk:style-context-has-class context "text-button"))
-      (is-false (gtk:style-context-remove-class context "text-button"))
-      (is-false (gtk:style-context-has-class context "text-button")))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((context 2) button :strong 1)
+        (is (typep (setf context
+                         (gtk:widget-style-context (setf button
+                                                         (make-instance 'gtk:button))))
+                   'gtk:style-context))
+        (is-false (gtk:style-context-add-class context "text-button"))
+        (is-true (gtk:style-context-has-class context "text-button"))
+        (is-false (gtk:style-context-remove-class context "text-button"))
+        (is-false (gtk:style-context-has-class context "text-button"))))))
 
 ;;;     gtk_style_context_to_string
 
@@ -286,4 +293,4 @@
 ;;;     gtk_render_line
 ;;;     gtk_render_option
 
-;;; 2026-01-18
+;;; 2026-10-14

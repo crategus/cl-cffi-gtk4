@@ -12,8 +12,7 @@
   (is (g:type-is-enum "GtkListTabBehavior"))
   ;; Check type initializer
   (is (eq (g:gtype "GtkListTabBehavior")
-          (g:gtype (cffi:foreign-funcall "gtk_list_tab_behavior_get_type"
-                                         :size))))
+          (g:gtype (cffi:foreign-funcall "gtk_list_tab_behavior_get_type" :size))))
   ;; Check registered name
   (is (eq 'gtk:list-tab-behavior
           (glib:symbol-for-gtype "GtkListTabBehavior")))
@@ -28,11 +27,12 @@
              (glib-test:list-enum-item-nicks "GtkListTabBehavior")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkListTabBehavior" GTK:LIST-TAB-BEHAVIOR
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_list_tab_behavior_get_type")
-                       (:ALL 0)
-                       (:ITEM 1)
-                       (:CELL 2))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gtk_list_tab_behavior_get_type")
+                                    (:ALL 0)
+                                    (:ITEM 1)
+                                    (:CELL 2))
              (gobject:get-gtype-definition "GtkListTabBehavior"))))
 
 ;;;     GtkListScrollFlags
@@ -45,8 +45,7 @@
           (glib:symbol-for-gtype "GtkListScrollFlags")))
   ;; Check type initializer
   (is (eq (g:gtype "GtkListScrollFlags")
-          (g:gtype (cffi:foreign-funcall "gtk_list_scroll_flags_get_type"
-                                         :size))))
+          (g:gtype (cffi:foreign-funcall "gtk_list_scroll_flags_get_type" :size))))
   ;; Check names
   (is (equal '("GTK_LIST_SCROLL_NONE" "GTK_LIST_SCROLL_FOCUS"
                "GTK_LIST_SCROLL_SELECT")
@@ -59,12 +58,12 @@
              (glib-test:list-flags-item-nicks "GtkListScrollFlags")))
   ;; Check flags definition
   (is (equal '(GOBJECT:DEFINE-GFLAGS "GtkListScrollFlags" GTK:LIST-SCROLL-FLAGS
-                                      (:EXPORT T
-                                       :TYPE-INITIALIZER
-                                       "gtk_list_scroll_flags_get_type")
-                                      (:NONE 0)
-                                      (:FOCUS 1)
-                                      (:SELECT 2))
+                                     (:EXPORT T
+                                      :TYPE-INITIALIZER
+                                      "gtk_list_scroll_flags_get_type")
+                                     (:NONE 0)
+                                     (:FOCUS 1)
+                                     (:SELECT 2))
              (gobject:get-gtype-definition "GtkListScrollFlags"))))
 
 ;;;     GtkListBase
@@ -127,10 +126,9 @@
   (is (eq (g:gtype "GtkListBase")
           (g:type-parent "GtkListView")))
   ;; Check children
-  (if *first-run-testsuite*
-      (is (equal '()
-                 (glib-test:list-children "GtkListView")))
-      (is (equal '("GtkColumnListView")
+  (is (or (equal '("GtkColumnListView")
+                 (glib-test:list-children "GtkListView"))
+          (equal '()
                  (glib-test:list-children "GtkListView"))))
   ;; Check interfaces
   (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
@@ -192,7 +190,8 @@
 ;;; --- Properties (GtkListView) -----------------------------------------------
 
 (test gtk-list-view-properties.1
-  (let ((listview (make-instance 'gtk:list-view)))
+  (glib-test:with-check-memory (listview)
+    (setf listview (make-instance 'gtk:list-view))
     (is (eq :vertical (gtk:list-base-orientation listview)))
     (is-false (gtk:list-view-enable-rubberband listview))
     (is-false (gtk:list-view-factory listview))
@@ -203,40 +202,49 @@
     (is (eq :all (gtk:list-view-tab-behavior listview)))))
 
 (test gtk-list-view-properties.2
-  (let ((listview (create-list-view-for-testsuite)))
-    (is (eq :vertical (gtk:list-base-orientation listview)))
-    (is-false (gtk:list-view-enable-rubberband listview))
-    (is (typep (gtk:list-view-factory listview) 'gtk:signal-list-item-factory))
-    (is-false (gtk:list-view-header-factory listview))
-    (is (typep (gtk:list-view-model listview) 'gtk:single-selection))
-    (is-false (gtk:list-view-show-separators listview))
-    (is-false (gtk:list-view-single-click-activate listview))
-    (is (eq :all (gtk:list-view-tab-behavior listview)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (listview :strong 3)
+      (setf listview (create-list-view-for-testsuite))
+      (is (eq :vertical (gtk:list-base-orientation listview)))
+      (is-false (gtk:list-view-enable-rubberband listview))
+      (is (typep (gtk:list-view-factory listview) 'gtk:signal-list-item-factory))
+      (is-false (gtk:list-view-header-factory listview))
+      (is (typep (gtk:list-view-model listview) 'gtk:single-selection))
+      (is-false (gtk:list-view-show-separators listview))
+      (is-false (gtk:list-view-single-click-activate listview))
+      (is (eq :all (gtk:list-view-tab-behavior listview))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_list_view_new
 
 (test gtk-list-view-new
-  (is (typep (gtk:list-view-new nil nil) 'gtk:list-view))
-  (is (typep (gtk:list-view-new (gtk:no-selection-new nil) nil) 'gtk:list-view))
-  (is (typep (gtk:list-view-new nil
-                                (gtk:signal-list-item-factory-new))
-             'gtk:list-view))
-  (is (typep (gtk:list-view-new (gtk:no-selection-new nil)
-                                (gtk:signal-list-item-factory-new))
-             'gtk:list-view)))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (listview :strong 4)
+      (is (typep (setf listview (gtk:list-view-new nil nil)) 'gtk:list-view))
+      (is (typep (setf listview
+                       (gtk:list-view-new (gtk:no-selection-new nil) nil))
+                 'gtk:list-view))
+      (is (typep (setf listview
+                       (gtk:list-view-new nil
+                                          (gtk:signal-list-item-factory-new)))
+                 'gtk:list-view))
+      (is (typep (setf listview
+                       (gtk:list-view-new (gtk:no-selection-new nil)
+                                          (gtk:signal-list-item-factory-new)))
+                 'gtk:list-view)))))
 
 ;;;     gtk_list_view_scroll_to                             Since 4.12
 
 (test gtk-list-view-scroll-to
-  (let ((listview (create-list-view-for-testsuite)))
-    (g:signal-connect listview "activate"
-        (lambda (listview pos)
-          (format t "~&in ACTIVATE signal handler~%")
-          (format t "   listview : ~a~%" listview)
-          (format t "        pos : ~a~%" pos)))
-    (gtk:list-view-scroll-to listview 1 :select nil)
-))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (listview :strong 3)
+      (setf listview (create-list-view-for-testsuite))
+      (g:signal-connect listview "activate"
+          (lambda (listview pos)
+            (format t "~&in ACTIVATE signal handler~%")
+            (format t "   listview : ~a~%" listview)
+            (format t "        pos : ~a~%" pos)))
+      (gtk:list-view-scroll-to listview 1 :select nil))))
 
-;;; 2025-07-24
+;;; 2026-10-11

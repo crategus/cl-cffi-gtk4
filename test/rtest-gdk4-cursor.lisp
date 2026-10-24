@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-cursor :in gdk-suite)
+(def-suite gdk-cursor :in gdk-miscellaneous)
 (in-suite gdk-cursor)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -127,4 +127,4 @@
     (is (= 0 (gdk:cursor-hotspot-x cursor)))
     (is (= 0 (gdk:cursor-hotspot-y cursor)))))
 
-;;; 2026-08-08
+;;; 2026-10-18

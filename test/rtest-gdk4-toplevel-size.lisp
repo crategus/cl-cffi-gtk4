@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-toplevel-size :in gdk-suite)
+(def-suite gdk-toplevel-size :in gdk-surfaces)
 (in-suite gdk-toplevel-size)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -14,4 +14,4 @@
 ;;;     gdk_toplevel_size_set_min_size
 ;;;     gdk_toplevel_size_set_shadow_width
 
-;;; 2024-01-09
+;;; 2026-10-18

@@ -65,7 +65,8 @@
 ;;;     n-items                                            Since 4.8
 
 (test gtk-directory-list-properties
-  (let ((dirlist (make-instance 'gtk:directory-list)))
+  (glib-test:with-check-memory (dirlist)
+    (setf dirlist (make-instance 'gtk:directory-list))
     (is-false (gtk:directory-list-attributes dirlist))
     (is-false (gtk:directory-list-error dirlist))
     (is-false (gtk:directory-list-file dirlist))
@@ -83,13 +84,15 @@
 ;; TODO: The model is loading. But we do not have items in the model. Why?
 
 (test gtk-directory-list-new
-  (let* ((path (glib-sys:sys-path "test/"))
-         (model (gtk:directory-list-new "standard::*" path)))
-    (is-false (gtk:directory-list-error model))
-    (is (string= "standard::*" (gtk:directory-list-attributes model)))
-    (is-true (gtk:directory-list-is-loading model))
-    (is-true (gtk:directory-list-loading model))
-    ;; TODO: Directories are loaded, but we have no items in the  list. Why?
-    (is (= 0 (gtk:directory-list-n-items model)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (model :strong 1)
+      (let ((path (glib-sys:sys-path "test/")))
+        (setf model (gtk:directory-list-new "standard::*" path))
+        (is-false (gtk:directory-list-error model))
+        (is (string= "standard::*" (gtk:directory-list-attributes model)))
+        (is-true (gtk:directory-list-is-loading model))
+        (is-true (gtk:directory-list-loading model))
+        ;; TODO: Directories are loaded, but we have no items in the  list. Why?
+        (is (= 0 (gtk:directory-list-n-items model)))))))
 
-;;; 2025-08-05
+;;; 2026-10-10

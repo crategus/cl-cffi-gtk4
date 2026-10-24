@@ -55,7 +55,8 @@
 ;;;     scope
 
 (test gtk-builder-list-item-factory-properties
-  (let ((factory (make-instance 'gtk:builder-list-item-factory)))
+  (glib-test:with-check-memory (factory)
+    (setf factory (make-instance 'gtk:builder-list-item-factory))
     (is-false (gtk:builder-list-item-factory-bytes factory))
     (is-false (gtk:builder-list-item-factory-resource factory))
     (is-false (gtk:builder-list-item-factory-scope factory))))
@@ -82,20 +83,22 @@
 ;;;     gtk_builder_list_item_factory_new_from_bytes
 
 (test gtk-builder-list-item-factory-new-from-bytes
-  (multiple-value-bind (data len)
-      (cffi:foreign-string-alloc *ui-definition*)
-    (let (;; The length of the data is (1- len)
-          (bytes (g:bytes-new data (1- len))))
-      (is (typep (gtk:builder-list-item-factory-new-from-bytes nil bytes)
-                 'gtk:builder-list-item-factory)))))
+  (glib-test:with-check-memory (factory)
+    (multiple-value-bind (data len)
+        (cffi:foreign-string-alloc *ui-definition*)
+      (let (;; The length of the data is (1- len)
+            (bytes (g:bytes-new data (1- len))))
+        (is (typep (setf factory
+                         (gtk:builder-list-item-factory-new-from-bytes nil bytes))
+                   'gtk:builder-list-item-factory))))))
 
 ;;;     gtk_builder_list_item_factory_new_from_resource
 
 (test gtk-builder-list-item-factory-new-from-resource
-  (g:with-resource (resource (glib-sys:sys-path "test/rtest-resource.gresource"))
-    (let ((path "/com/crategus/test/gtk-builder-list-item-factory.ui")
-          (scope (make-instance 'gtk:builder-cl-scope)))
-      (is (typep (gtk:builder-list-item-factory-new-from-resource scope path)
+  (glib-test:with-check-memory (factory)
+    (let ((path "/com/crategus/test/gtk-builder-list-item-factory.ui"))
+      (is (typep (setf factory
+                       (gtk:builder-list-item-factory-new-from-resource nil path))
                  'gtk:builder-list-item-factory)))))
 
-;;; 2025-09-18
+;;; 2026-10-10

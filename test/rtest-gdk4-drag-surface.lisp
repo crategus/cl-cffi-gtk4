@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-drag-surface :in gdk-suite)
+(def-suite gdk-drag-surface :in gdk-drag-and-drop)
 (in-suite gdk-drag-surface)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -58,4 +58,4 @@
 ;;;     gdk_drag_surface_present
 ;;;     gdk_drag_surface_size_set_size
 
-;;; 2026-07-24
+;;; 2026-10-18

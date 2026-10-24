@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-drop :in gdk-suite)
+(def-suite gdk-drop :in gdk-drag-and-drop)
 (in-suite gdk-drop)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -63,4 +63,4 @@
 ;;;     gdk_drop_read_value_async
 ;;;     gdk_drop_read_value_finish
 
-;;; 2026-08-09
+;;; 2026-10-18

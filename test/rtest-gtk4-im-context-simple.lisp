@@ -40,10 +40,10 @@
              (glib-test:list-signals "GtkIMContextSimple")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkIMContextSimple" GTK:IM-CONTEXT-SIMPLE
-                       (:SUPERCLASS GTK:IM-CONTEXT
-                        :EXPORT T
-                        :INTERFACES NIL)
-                       NIL)
+                      (:SUPERCLASS GTK:IM-CONTEXT
+                       :EXPORT T
+                       :INTERFACES NIL)
+                      NIL)
              (gobject:get-gtype-definition "GtkIMContextSimple"))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -51,15 +51,18 @@
 ;;;     gtk_im_context_simple_new
 
 (test gtk-im-context-simple-new
-  (let ((method (gtk:im-context-simple-new)))
-    (is (typep method 'gtk:im-context-simple))
-    (is (equal '() (gtk:im-context-input-hints method)))
-    (is (eq :free-form (gtk:im-context-input-purpose method)))))
+  (glib-test:with-check-memory (context)
+    (is (typep (setf context (gtk:im-context-simple-new)) 'gtk:im-context-simple))
+    (is (equal '() (gtk:im-context-input-hints context)))
+    (is (eq :free-form (gtk:im-context-input-purpose context)))))
 
 ;;;     gtk_im_context_simple_add_table                     Deprecated 4.4
 
 ;;;     gtk_im_context_simple_add_compose_file
 
+;; On Windows we have no compose file
+
+#-windows
 (test gtk-im-context-simple-add-compose-file
   (glib-test:with-check-memory (context)
     (let ((file "/usr/share/X11/locale/am_ET.UTF-8/Compose"))
@@ -67,4 +70,4 @@
                        (gtk:im-context-simple-new)) 'gtk:im-context-simple))
       (is-false (gtk:im-context-simple-add-compose-file context file)))))
 
-;;; 2026-01-31
+;;; 2026-10-12

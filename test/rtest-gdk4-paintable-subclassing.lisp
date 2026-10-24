@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-paintable-subclassing :in gdk-suite)
+(def-suite gdk-paintable-subclassing :in gdk-paintables)
 (in-suite gdk-paintable-subclassing)
 
 ;;; ----------------------------------------------------------------------------
@@ -128,4 +128,4 @@
     (is-false (g:object-notify icon "rotation"))
     (is (string= "Signal notify::rotation" message))))
 
-;;; 2024-7-4
+;;; 2026-10-18

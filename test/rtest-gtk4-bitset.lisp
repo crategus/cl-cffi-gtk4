@@ -7,6 +7,16 @@
 
 ;;;     GtkBitsetIter
 
+(test gtk-bitset-iter-boxed
+  ;; Check type
+  (is (g:type-is-boxed "GtkBitsetIter"))
+  ;; Check type initializer
+  (is (eq (g:gtype "GtkBitsetIter")
+          (g:gtype (cffi:foreign-funcall "gtk_bitset_iter_get_type" :size))))
+  ;; Check registered name
+  (is (eq 'gtk:bitset-iter
+          (glib:symbol-for-gtype "GtkBitsetIter"))))
+
 ;;;     GtkBitset
 
 (test gtk-bitset-boxed
@@ -282,72 +292,68 @@
 
 (test gtk-bitset-iter-init-first
   (let ((bitset (gtk:bitset-new-empty))
-        (values '(1 3 5 7 9 11 13 15 16 17 18 19)))
-    (cffi:with-foreign-object (iter :pointer)
-      ;; Bitset is empty
-      (is-false (gtk:bitset-iter-init-first iter bitset))
-      ;; Some values for the bitset
-      (dolist (value values)
-        (format t " value : ~a~%" value)
-        (is-true (gtk:bitset-add bitset value)))
-      ;; First value in bitset
-      (is (= 1 (gtk:bitset-iter-init-first iter bitset))))))
+        (values '(1 3 5 7 9 11 13 15 16 17 18 19))
+        (iter (gtk:bitset-iter-new)))
+    ;; Bitset is empty
+    (is-false (gtk:bitset-iter-init-first iter bitset))
+    ;; Some values for the bitset
+    (dolist (value values)
+      (is-true (gtk:bitset-add bitset value)))
+    ;; First value in bitset
+    (is (= 1 (gtk:bitset-iter-init-first iter bitset)))))
 
 ;;;     gtk_bitset_iter_init_last
 
-#+nil
 (test gtk-bitset-iter-init-last
   (let ((bitset (gtk:bitset-new-empty))
-        (values '(1 3 5 7 9 11 13 15 16 17 18 19)))
-    (cffi:with-foreign-object (iter 'gtk:bitset-iter)
-      ;; Bitset is empty
-      (is-false (gtk:bitset-iter-init-last iter bitset))
-      ;; Fill in some values
-      (dolist (value values)
-        (is-true (gtk:bitset-add bitset value)))
-      ;; Last value in bitset
-      (is (= 19 (gtk:bitset-iter-init-last iter bitset))))))
+        (values '(1 3 5 7 9 11 13 15 16 17 18 19))
+        (iter (gtk:bitset-iter-new)))
+    ;; Bitset is empty
+    (is-false (gtk:bitset-iter-init-last iter bitset))
+    ;; Fill in some values
+    (dolist (value values)
+      (is-true (gtk:bitset-add bitset value)))
+    ;; Last value in bitset
+    (is (= 19 (gtk:bitset-iter-init-last iter bitset)))))
 
 ;;;     gtk_bitset_iter_init_at
 
-#+nil
 (test gtk-bitset-iter-init-at
   (let ((bitset (gtk:bitset-new-empty))
-        (values '(1 3 5 7 9 11 13 15 16 17 18 19)))
-    (cffi:with-foreign-object (iter 'gtk:bitset-iter)
-      ;; Bitset is empty
-      (is-false (gtk:bitset-iter-init-at iter bitset 0))
-      ;; Fill in some values
-      (dolist (value values)
-        (is-true (gtk:bitset-add bitset value)))
-      ;; Value at
-      (is (= 5 (gtk:bitset-iter-init-at iter bitset 5)))
-      (is (= 9 (gtk:bitset-iter-init-at iter bitset 8)))
-      (is-false (gtk:bitset-iter-init-at iter bitset 21)))))
+        (values '(1 3 5 7 9 11 13 15 16 17 18 19))
+        (iter (gtk:bitset-iter-new)))
+    ;; Bitset is empty
+    (is-false (gtk:bitset-iter-init-at iter bitset 0))
+    ;; Fill in some values
+    (dolist (value values)
+      (is-true (gtk:bitset-add bitset value)))
+    ;; Value at
+    (is (= 5 (gtk:bitset-iter-init-at iter bitset 5)))
+    (is (= 9 (gtk:bitset-iter-init-at iter bitset 8)))
+    (is-false (gtk:bitset-iter-init-at iter bitset 21))))
 
 ;;;     gtk_bitset_iter_next
 ;;;     gtk_bitset_iter_previous
 ;;;     gtk_bitset_iter_get_value
 ;;;     gtk_bitset_iter_is_valid
 
-#+nil
 (test gtk-bitset-next/previous
   (let ((bitset (gtk:bitset-new-empty))
-        (values '(1 3 5 7 9 11 13 15 16 17 18 19)))
+        (values '(1 3 5 7 9 11 13 15 16 17 18 19))
+        (iter (gtk:bitset-iter-new)))
     (dolist (value values)
       (is-true (gtk:bitset-add bitset value)))
-    (cffi:with-foreign-object (iter 'gtk:bitset-iter)
-      (is (= 1 (gtk:bitset-iter-init-first iter bitset)))
-      (is-true (gtk:bitset-iter-is-valid iter))
-      (is (= 3  (gtk:bitset-iter-next iter)))
-      (is (= 3 (gtk:bitset-iter-value iter)))
-      (is (= 5 (gtk:bitset-iter-next iter)))
-      (is (= 5 (gtk:bitset-iter-value iter)))
-      (is (= 3 (gtk:bitset-iter-previous iter)))
-      (is (= 3 (gtk:bitset-iter-value iter)))
-      (is (= 1 (gtk:bitset-iter-previous iter)))
-      (is (= 1 (gtk:bitset-iter-value iter)))
-      (is-false (gtk:bitset-iter-previous iter))
-      (is (= 0 (gtk:bitset-iter-value iter))))))
+    (is (= 1 (gtk:bitset-iter-init-first iter bitset)))
+    (is-true (gtk:bitset-iter-is-valid iter))
+    (is (= 3  (gtk:bitset-iter-next iter)))
+    (is (= 3 (gtk:bitset-iter-value iter)))
+    (is (= 5 (gtk:bitset-iter-next iter)))
+    (is (= 5 (gtk:bitset-iter-value iter)))
+    (is (= 3 (gtk:bitset-iter-previous iter)))
+    (is (= 3 (gtk:bitset-iter-value iter)))
+    (is (= 1 (gtk:bitset-iter-previous iter)))
+    (is (= 1 (gtk:bitset-iter-value iter)))
+    (is-false (gtk:bitset-iter-previous iter))
+    (is (= 0 (gtk:bitset-iter-value iter)))))
 
-;;; 2026-10-09
+;;; 2026-10-10

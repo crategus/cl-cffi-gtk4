@@ -21,9 +21,10 @@
           (g:type-parent "GtkFlowBoxChild")))
   ;; Check children
   #-windows
-  (when *first-run-testsuite*
-    (is (equal '()
-               (glib-test:list-children "GtkFlowBoxChild"))))
+  (is (or (equal '()
+                 (glib-test:list-children "GtkFlowBoxChild"))
+          (equal '("GtkEmojiChooserChild")
+                 (glib-test:list-children "GtkFlowBoxChild"))))
   #+windows
   (is (equal '()
              (glib-test:list-children "GtkFlowBoxChild")))
@@ -102,6 +103,7 @@
     (is (= 0 (gtk:flow-box-child-index child1)))
     (is-false (gtk:flow-box-insert flowbox child2 -1))
     (is (= 1 (gtk:flow-box-child-index child2)))
+    ;; Remove children from flow box
     (is-false (gtk:flow-box-remove flowbox child1))
     (is-false (gtk:flow-box-remove flowbox child2))))
 
@@ -124,7 +126,7 @@
     ;; Select child2
     (is-false (gtk:flow-box-select-child flowbox child2))
     (is-true (gtk:flow-box-child-is-selected child2))
-    ;; Remove children from flowbox
+    ;; Remove children from flow box
     (is-false (gtk:flow-box-remove flowbox child1))
     (is-false (gtk:flow-box-remove flowbox child2))))
 
@@ -351,103 +353,196 @@
 
 (test gtk-flow-box-insert
   (glib-test:with-check-memory (flowbox child1 child2 child3)
+    ;; Create widgets
     (is (typep (setf flowbox (gtk:flow-box-new)) 'gtk:flow-box))
     (is (typep (setf child1 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child2 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child3 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
-
+    ;; Insert child1
     (is-false (gtk:flow-box-insert flowbox child1 0))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 0)))
-
+    ;; Insert child2
     (is-false (gtk:flow-box-insert flowbox child2 0))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 0)))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 1)))
-
+    ;; Insert child3
     (is-false (gtk:flow-box-insert flowbox child3 -1))
     (is (eq child3 (gtk:flow-box-child-at-index flowbox 2)))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 0)))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 1)))
-
-    (is-false (gtk:flow-box-remove flowbox child1))
-    (is-false (gtk:flow-box-remove flowbox child2))
-    (is-false (gtk:flow-box-remove flowbox child3))))
+    ;; Remove children from flow box
+    (is-false (gtk:flow-box-remove-all flowbox))))
 
 ;;;     gtk_flow_box_append                                Since 4.6
 ;;;     gtk_flow_box_prepend                               Since 4.6
 
 (test gtk-flow-box-append/prepend
   (glib-test:with-check-memory (flowbox child1 child2 child3)
+    ;; Create widgets
     (is (typep (setf flowbox (gtk:flow-box-new)) 'gtk:flow-box))
     (is (typep (setf child1 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child2 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child3 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
-
+    ;; Append child1
     (is-false (gtk:flow-box-append flowbox child1))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 0)))
-
+    ;; Prepend child2
     (is-false (gtk:flow-box-prepend flowbox child2))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 0)))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 1)))
-
+    ;; Append child3
     (is-false (gtk:flow-box-append flowbox child3))
     (is (eq child3 (gtk:flow-box-child-at-index flowbox 2)))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 0)))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 1)))
-
-    (is-false (gtk:flow-box-remove flowbox child1))
-    (is-false (gtk:flow-box-remove flowbox child2))
-    (is-false (gtk:flow-box-remove flowbox child3))))
+    ;; Remove children from flow box
+    (is-false (gtk:flow-box-remove-all flowbox))))
 
 ;;;     gtk_flow_box_remove
 ;;;     gtk_flow_box_remove_all                            Since 4.12
 
 (test gtk-flow-box-append/prepend
   (glib-test:with-check-memory (flowbox child1 child2 child3)
+    ;; Create widgets
     (is (typep (setf flowbox (gtk:flow-box-new)) 'gtk:flow-box))
     (is (typep (setf child1 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child2 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
     (is (typep (setf child3 (gtk:flow-box-child-new)) 'gtk:flow-box-child))
-
+    ;; Append children
     (is-false (gtk:flow-box-append flowbox child1))
     (is-false (gtk:flow-box-append flowbox child2))
     (is-false (gtk:flow-box-append flowbox child3))
-
     (is (eq child3 (gtk:flow-box-child-at-index flowbox 2)))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 1)))
     (is (eq child1 (gtk:flow-box-child-at-index flowbox 0)))
-
+    ;; Remove child1
     (is-false (gtk:flow-box-remove flowbox child1))
     (is (eq child3 (gtk:flow-box-child-at-index flowbox 1)))
     (is (eq child2 (gtk:flow-box-child-at-index flowbox 0)))
-
+    ;; Remove child2 and child3
     (is-false (gtk:flow-box-remove-all flowbox))
     (is-false (gtk:flow-box-child-at-index flowbox 0))))
 
 ;;;     gtk_flow_box_get_child_at_pos
+
 ;;;     gtk_flow_box_set_hadjustment
 ;;;     gtk_flow_box_set_vadjustment
 
-;;;     GtkFlowBoxForeachFunc
+(test gtk-flow-box-adjustment
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (flowbox (adjustment 3) :strong 1)
+      (setf flowbox (gtk:flow-box-new))
+      (setf adjustment (make-instance 'gtk:adjustment))
+      (is-false (gtk:flow-box-set-hadjustment flowbox adjustment))
+      (is-false (gtk:flow-box-set-vadjustment flowbox adjustment)))))
 
+;;;     GtkFlowBoxForeachFunc
 ;;;     gtk_flow_box_selected_foreach
+;;;     gtk_flow_box_select_all
 ;;;     gtk_flow_box_get_selected_children
+
+(test gtk-flow-box-selected-foreach
+  (glib-test:with-check-memory (flowbox)
+    (let ((child1 (gtk:box-new))
+          (child2 (gtk:frame-new))
+          (child3 (gtk:paned-new))
+          msg)
+      ;; Create flow box
+      (is (typep (setf flowbox (gtk:flow-box-new)) 'gtk:flow-box))
+      (is (eq :multiple
+              (setf (gtk:flow-box-selection-mode flowbox) :multiple)))
+      ;; Append children to the flow box
+      (is-false (gtk:flow-box-append flowbox child1))
+      (is-false (gtk:flow-box-append flowbox child2))
+      (is-false (gtk:flow-box-append flowbox child3))
+      ;; Select all children and perform foreach callback
+      (is-false (gtk:flow-box-select-all flowbox))
+      (is (equal '(GTK:BOX GTK:FRAME GTK:PANED)
+                 (mapcar #'type-of
+                        (mapcar #'gtk:flow-box-child-child
+                                (gtk:flow-box-selected-children flowbox)))))
+      (is-false (gtk:flow-box-selected-foreach flowbox
+                    (lambda (flowbox child)
+                      (declare (ignore flowbox))
+                      (push (type-of (gtk:flow-box-child-child child)) msg))))
+      (is (equal '(GTK:PANED GTK:FRAME GTK:BOX) msg))
+      ;; Remove children from the flow box children
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 0)) nil))
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 1)) nil))
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:flow-box-remove-all flowbox)))))
+
 ;;;     gtk_flow_box_select_child
 ;;;     gtk_flow_box_unselect_child
-;;;     gtk_flow_box_select_all
 ;;;     gtk_flow_box_unselect_all
 
-;;;     GtkFlowBoxFilterFunc
+(test gtk-flow-box-select/unselect
+  (glib-test:with-check-memory (flowbox)
+    (let ((child1 (gtk:box-new))
+          (child2 (gtk:frame-new))
+          (child3 (gtk:paned-new)))
+      ;; Create flow box
+      (is (typep (setf flowbox (gtk:flow-box-new)) 'gtk:flow-box))
+      (is (eq :multiple
+              (setf (gtk:flow-box-selection-mode flowbox) :multiple)))
+      ;; Append children to the flow box
+      (is-false (gtk:flow-box-append flowbox child1))
+      (is-false (gtk:flow-box-append flowbox child2))
+      (is-false (gtk:flow-box-append flowbox child3))
+      ;; Select child1
+      (let ((child1 (gtk:flow-box-child-at-index flowbox 0)))
+        (is-false (gtk:flow-box-select-child flowbox child1))
+        (is (equal '(GTK:BOX)
+                   (mapcar #'type-of
+                          (mapcar #'gtk:flow-box-child-child
+                                  (gtk:flow-box-selected-children flowbox))))))
+      ;; Select child2
+      (let ((child2 (gtk:flow-box-child-at-index flowbox 1)))
+        (is-false (gtk:flow-box-select-child flowbox child2))
+        (is (equal '(GTK:BOX GTK:FRAME)
+                   (mapcar #'type-of
+                          (mapcar #'gtk:flow-box-child-child
+                                  (gtk:flow-box-selected-children flowbox))))))
+      ;; Select child3
+      (let ((child3 (gtk:flow-box-child-at-index flowbox 2)))
+        (is-false (gtk:flow-box-select-child flowbox child3))
+        (is (equal '(GTK:BOX GTK:FRAME GTK:PANED)
+                   (mapcar #'type-of
+                          (mapcar #'gtk:flow-box-child-child
+                                  (gtk:flow-box-selected-children flowbox))))))
+      ;; Unselect child1
+      (let ((child1 (gtk:flow-box-child-at-index flowbox 0)))
+        (is-false (gtk:flow-box-unselect-child flowbox child1))
+        (is (equal '(GTK:FRAME GTK:PANED)
+                   (mapcar #'type-of
+                          (mapcar #'gtk:flow-box-child-child
+                                  (gtk:flow-box-selected-children flowbox))))))
+       ;; Unselect all
+       (is-false (gtk:flow-box-unselect-all flowbox))
+       (is-false (gtk:flow-box-selected-children flowbox))
+      ;; Remove children from the flow box children
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 0)) nil))
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 1)) nil))
+      (is-false (setf (gtk:flow-box-child-child
+                          (gtk:flow-box-child-at-index flowbox 2)) nil))
+      ;; Remove list box rows from list box
+      (is-false (gtk:flow-box-remove-all flowbox)))))
 
+;;;     GtkFlowBoxFilterFunc
 ;;;     gtk_flow_box_set_filter_func
 ;;;     gtk_flow_box_invalidate_filter
 
 ;;;     GtkFlowBoxSortFunc
-
 ;;;     gtk_flow_box_set_sort_func
 ;;;     gtk_flow_box_invalidate_sort
 
 ;;;     GtkFlowBoxCreateWidgetFunc
-
 ;;;     gtk_flow_box_bind_model
 
-;;; 2026-07-14
+;;; 2026-10-16

@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-seat :in gdk-suite)
+(def-suite gdk-seat :in gdk-hardware)
 (in-suite gdk-seat)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -218,4 +218,4 @@
     (let ((seat (gdk:display-default-seat (gdk:display-default))))
       (is-false (gdk:seat-tools seat)))))
 
-;;; 2026-07-31
+;;; 2026-10-18

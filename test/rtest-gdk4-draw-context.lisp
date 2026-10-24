@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-draw-context :in gdk-suite)
+(def-suite gdk-draw-context :in gdk-draw-contexts)
 (in-suite gdk-draw-context)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -47,17 +47,18 @@
 ;;;     surface
 
 (test gdk-draw-context-properties
-  (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (context (surface 2) :strong 1)
-      ;; Create a Cairo context for a Cario surface to check the properties
-      (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
-      (setf context (gdk:surface-create-cairo-context surface))
-      ;; Property DISPLAY
-      (is (eq (gdk:display-default) (gdk:draw-context-display context)))
-      ;; Property SURFACE
-      (is (eq surface (gdk:draw-context-surface context)))
-      ;; Destroy surface
-      (is-false (gdk:surface-destroy surface)))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory (context (surface 2) :strong 3)
+        ;; Create a Cairo context for a Cairo surface to check the properties
+        (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
+        (setf context (gdk:surface-create-cairo-context surface))
+        ;; Property DISPLAY
+        (is (eq (gdk:display-default) (gdk:draw-context-display context)))
+        ;; Property SURFACE
+        (is (eq surface (gdk:draw-context-surface context)))
+        ;; Destroy surface
+        (is-false (gdk:surface-destroy surface))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -66,4 +67,4 @@
 ;;;     gdk_draw_context_is_in_frame                        Deprecated 4.16
 ;;;     gdk_draw_context_get_frame_region                   Deprecated 4.16
 
-;;; 2026-08-09
+;;; 2026-10-18

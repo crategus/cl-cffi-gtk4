@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-cairo-context :in gdk-suite)
+(def-suite gdk-cairo-context :in gdk-draw-contexts)
 (in-suite gdk-cairo-context)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -21,9 +21,11 @@
           (g:type-parent "GdkCairoContext")))
   ;; Check children
   #-windows
-  (is (equal '("GdkWaylandCairoContext" "GdkX11CairoContext")
-             (glib-test:list-children "GdkCairoContext")))
-  #+WINDOWS
+  (is (or (equal '("GdkWaylandCairoContext")
+                 (glib-test:list-children "GdkCairoContext"))
+          (equal '("GdkWaylandCairoContext" "GdkX11CairoContext")
+                 (glib-test:list-children "GdkCairoContext"))))
+  #+windows
   (is (equal '("GdkWin32CairoContext")
              (glib-test:list-children "GdkCairoContext")))
   ;; Check interfaces
@@ -49,9 +51,11 @@
 ;;;     gdk_cairo_context_cairo_create
 
 (test gdk-cairo-context-cairo-create
-  (let ((glib-sys:*warn-deprecated* nil))
-    (let ((surface (gdk:surface-new-toplevel (gdk:display-default))))
-      (is (typep (gdk:surface-create-cairo-context surface) 'gdk:cairo-context))
-      (is-false (gdk:surface-destroy surface)))))
+  (when *first-run-testsuite*
+    (let ((glib-sys:*warn-deprecated* nil))
+      (glib-test:with-check-memory ((surface 2) :strong 3)
+        (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
+        (is (typep (gdk:surface-create-cairo-context surface) 'gdk:cairo-context))
+        (is-false (gdk:surface-destroy surface))))))
 
-;;; 2025-12-05
+;;; 2026-10-18

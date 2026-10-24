@@ -283,16 +283,17 @@
 ;;;     gtk_settings_get_default
 
 (test gtk-settings-default
-  (glib-test:with-check-memory ((settings 3))
+  (glib-test:with-check-memory ((settings 3) :strong 1)
     (is (typep (setf settings (gtk:settings-default)) 'gtk:settings))))
 
 ;;;     gtk_settings_get_for_display
 
 (test gtk-settings-for-display
-  (glib-test:with-check-memory ((settings 3))
-    (is (typep (setf settings
-                     (gtk:settings-for-display (gdk:display-default)))
-               'gtk:settings))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((settings 3) :strong 2)
+      (is (typep (setf settings
+                       (gtk:settings-for-display (gdk:display-default)))
+                 'gtk:settings)))))
 
 ;;;     gtk_settings_reset_property
 
@@ -335,4 +336,4 @@
                                        "GtkSettings"))
                            #'string<))))))
 
-;;; 2026-05-15
+;;; 2026-10-14

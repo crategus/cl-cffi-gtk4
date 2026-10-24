@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-display-manager :in gdk-suite)
+(def-suite gdk-display-manager :in gdk-hardware)
 (in-suite gdk-display-manager)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -66,7 +66,7 @@
 ;;;     default-display
 
 (test gdk-display-manager-properties
-  (glib-test:with-check-memory ((manager 2))
+  (glib-test:with-check-memory ((manager 2) :strong 2)
     (let (display)
       ;; Get singleton display manager
       (is (typep (setf manager
@@ -142,4 +142,4 @@
 
 ;;;     gdk_set_allowed_backends
 
-;;; 2026-07-26
+;;; 2026-10-18

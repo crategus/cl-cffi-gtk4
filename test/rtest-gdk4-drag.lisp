@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-drag :in gdk-suite)
+(def-suite gdk-drag :in gdk-drag-and-drop)
 (in-suite gdk-drag)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -190,30 +190,29 @@
 ;; TODO: Does not work for Windows?!
 #-windows
 (test gdk-drag-begin
-  (glib-test:with-check-memory (drag :strong 5)
-    (g:with-value (gvalue "gchararray" "string")
-      (let* ((surface (gdk:surface-new-toplevel (gdk:display-default)))
-             (seat (gdk:display-default-seat (gdk:display-default)))
-             (device (gdk:seat-pointer seat))
-             (content (gdk:content-provider-new-for-value gvalue)))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (drag :strong 7)
+      (g:with-value (gvalue "gchararray" "string")
+        (let* ((surface (gdk:surface-new-toplevel (gdk:display-default)))
+               (seat (gdk:display-default-seat (gdk:display-default)))
+               (device (gdk:seat-pointer seat))
+               (content (gdk:content-provider-new-for-value gvalue)))
+          (is (typep (setf drag
+                           (gdk:drag-begin surface device content :move 0 0))
+                     'gdk:drag))
+          (is (equal '(:move) (gdk:drag-actions drag)))
+          (is (eq content (gdk:drag-content drag)))
+          (is (eq device (gdk:drag-device drag)))
+          (is (eq (gdk:display-default) (gdk:drag-display drag)))
+          (is (typep (gdk:drag-formats drag) 'gdk:content-formats))
+          (is-false (gdk:drag-selected-action drag))
+          (is (eq surface (gdk:drag-surface drag)))
 
-        (is (typep (setf drag
-                         (gdk:drag-begin surface device content :move 0 0))
-                   'gdk:drag))
+          (is (typep (gdk:drag-drag-surface drag) 'gdk:surface))
+          (is-false (gdk:drag-set-hotspot drag 5 15))
 
-        (is (equal '(:move) (gdk:drag-actions drag)))
-        (is (eq content (gdk:drag-content drag)))
-        (is (eq device (gdk:drag-device drag)))
-        (is (eq (gdk:display-default) (gdk:drag-display drag)))
-        (is (typep (gdk:drag-formats drag) 'gdk:content-formats))
-        (is-false (gdk:drag-selected-action drag))
-        (is (eq surface (gdk:drag-surface drag)))
-
-        (is (typep (gdk:drag-drag-surface drag) 'gdk:surface))
-        (is-false (gdk:drag-set-hotspot drag 5 15))
-
-        (is-false (gdk:drag-drop-done drag t))
-        (is-false (gdk:surface-destroy surface))))))
+          (is-false (gdk:drag-drop-done drag t))
+          (is-false (gdk:surface-destroy surface)))))))
 
 ;;;     gdk_drag_action_is_unique
 
@@ -221,4 +220,4 @@
   (is-true (gdk:drag-action-is-unique :move))
   (is-false (gdk:drag-action-is-unique '(:move :copy))))
 
-;;; 2026-08-08
+;;; 2026-10-23

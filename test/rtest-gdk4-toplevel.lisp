@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-toplevel :in gdk-suite)
+(def-suite gdk-toplevel :in gdk-surfaces)
 (in-suite gdk-toplevel)
 
 (in-package :gdk)
@@ -279,7 +279,7 @@
 
 ;;; ----------------------------------------------------------------------------
 
-#+windows
+#+nil ;#+windows
 (gobject:define-gobject "GdkWin32Toplevel" win32-toplevel
   (:superclass g:object
    :export t
@@ -287,7 +287,7 @@
    :type-initializer "gdk_display_get_type")
   nil)
 
-#+windows
+#+nil ;#+windows
 (test gdk-win32-toplevel-class
   ;; Check type
   (is (g:type-is-object "GdkWin32Toplevel"))
@@ -396,4 +396,4 @@
 ;;;     gdk_toplevel_begin_move
 ;;;     gdk_toplevel_titlebar_gesture                      Since 4.4
 
-;;; 2026-01-19
+;;; 2026-10-18

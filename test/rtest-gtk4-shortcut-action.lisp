@@ -64,11 +64,11 @@
              (glib-test:list-signals "GtkShortcutAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkShortcutAction" GTK:SHORTCUT-ACTION
-                       (:SUPERCLASS G:OBJECT
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_shortcut_action_get_type")
-                       NIL)
+                      (:SUPERCLASS G:OBJECT
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_shortcut_action_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkShortcutAction"))))
 
 ;;;     GtkNothingAction
@@ -99,11 +99,11 @@
              (glib-test:list-signals "GtkNothingAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkNothingAction" GTK:NOTHING-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_nothing_action_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_nothing_action_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkNothingAction"))))
 
 ;;;     GtkCallbackAction
@@ -134,11 +134,11 @@
              (glib-test:list-signals "GtkCallbackAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkCallbackAction" GTK:CALLBACK-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_callback_action_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_callback_action_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkCallbackAction"))))
 
 ;;;     GtkMnemonicAction
@@ -169,11 +169,11 @@
              (glib-test:list-signals "GtkMnemonicAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkMnemonicAction" GTK:MNEMONIC-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_mnemonic_action_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_mnemonic_action_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkMnemonicAction"))))
 
 ;;;     GtkActivateAction
@@ -204,11 +204,11 @@
              (glib-test:list-signals "GtkActivateAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkActivateAction" GTK:ACTIVATE-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_activate_action_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_activate_action_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkActivateAction"))))
 
 ;;;     GtkSignalAction
@@ -239,18 +239,19 @@
              (glib-test:list-signals "GtkSignalAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkSignalAction" GTK:SIGNAL-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_signal_action_get_type")
-                       ((SIGNAL-NAME SIGNAL-ACTION-SIGNAL-NAME
-                         "signal-name" "gchararray" T NIL)))
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_signal_action_get_type")
+                      ((SIGNAL-NAME SIGNAL-ACTION-SIGNAL-NAME
+                        "signal-name" "gchararray" T NIL)))
              (gobject:get-gtype-definition "GtkSignalAction"))))
 
 ;;;     gtk-signal-action-signal-name
 
 (test gtk-signal-action-signal-name
-  (let ((action (gtk:signal-action-new "name")))
+  (glib-test:with-check-memory (action)
+    (setf action (gtk:signal-action-new "name"))
     (is (string= "name" (gtk:signal-action-signal-name action)))))
 
 ;;;     GtkNamedAction
@@ -281,18 +282,19 @@
              (glib-test:list-signals "GtkNamedAction")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkNamedAction" GTK:NAMED-ACTION
-                       (:SUPERCLASS GTK:SHORTCUT-ACTION
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_named_action_get_type")
-                       ((ACTION-NAME NAMED-ACTION-ACTION-NAME
-                         "action-name" "gchararray" T NIL)))
+                      (:SUPERCLASS GTK:SHORTCUT-ACTION
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_named_action_get_type")
+                      ((ACTION-NAME NAMED-ACTION-ACTION-NAME
+                        "action-name" "gchararray" T NIL)))
              (gobject:get-gtype-definition "GtkNamedAction"))))
 
 ;;;     gtk-named-action-action-name
 
 (test gtk-named-action-action-name
-  (let ((action (gtk:named-action-new "name")))
+  (glib-test:with-check-memory (action)
+    (setf action (gtk:named-action-new "name"))
     (is (string= "name" (gtk:named-action-action-name action)))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -301,57 +303,69 @@
 ;;;     gtk_shortcut_action_print
 
 (test gtk-shortcut-action-to-string
-  (is (string= "signal(signal)"
-               (gtk:shortcut-action-to-string (gtk:signal-action-new "signal"))))
-  (is (string= "action(named)"
-               (gtk:shortcut-action-to-string (gtk:named-action-new "named")))))
+  (glib-test:with-check-memory (action)
+    (is (string= "signal(signal)"
+                 (gtk:shortcut-action-to-string
+                     (setf action (gtk:signal-action-new "signal")))))
+    (is (string= "action(named)"
+                 (gtk:shortcut-action-to-string
+                     (setf action (gtk:named-action-new "named")))))))
 
 ;;;     gtk_shortcut_action_parse_string
 
 (test gtk-shortcut-action-parse-string
-  (is (typep (gtk:shortcut-action-parse-string "nothing")
-             'gtk:nothing-action))
-  (is (typep (gtk:shortcut-action-parse-string "activate")
-             'gtk:activate-action))
-  (is (typep (gtk:shortcut-action-parse-string "mnemonic-activate")
-             'gtk:mnemonic-action))
-  (is (typep (gtk:shortcut-action-parse-string "action(name)")
-             'gtk:named-action))
-  (is (typep (gtk:shortcut-action-parse-string "signal(name)")
-             'gtk:signal-action)))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 3)
+      (is (typep (gtk:shortcut-action-parse-string "nothing")
+                 'gtk:nothing-action))
+      (is (typep (gtk:shortcut-action-parse-string "activate")
+                 'gtk:activate-action))
+      (is (typep (gtk:shortcut-action-parse-string "mnemonic-activate")
+                 'gtk:mnemonic-action))
+      (is (typep (gtk:shortcut-action-parse-string "action(name)")
+                 'gtk:named-action))
+      (is (typep (gtk:shortcut-action-parse-string "signal(name)")
+                 'gtk:signal-action)))))
 
 ;;;     gtk_shortcut_action_activate
 
 ;;;     gtk_nothing_action_get
 
 (test gtk-nothing-action-get
-  (is (typep (gtk:nothing-action-get) 'gtk:nothing-action)))
+  (glib-test:with-check-memory ()
+    (is (typep (gtk:nothing-action-get) 'gtk:nothing-action))))
 
 ;;;     GtkShortcutFunc
 ;;;     gtk_callback_action_new
 
 (test gtk-callback-action-new
-  (is (typep (gtk:callback-action-new #'(lambda () (+ 1 1)))
-             'gtk:callback-action)))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 1)
+      (is (typep (gtk:callback-action-new #'(lambda () (+ 1 1)))
+                 'gtk:callback-action)))))
 
 ;;;     gtk_mnemonic_action_get
 
 (test gtk-mnemonic-action-get
-  (is (typep (gtk:mnemonic-action-get) 'gtk:mnemonic-action)))
+  (glib-test:with-check-memory ()
+    (is (typep (gtk:mnemonic-action-get) 'gtk:mnemonic-action))))
 
 ;;;     gtk_activate_action_get
 
 (test gtk-activate-action-get
-  (is (typep (gtk:activate-action-get) 'gtk:activate-action)))
+  (glib-test:with-check-memory ()
+    (is (typep (gtk:activate-action-get) 'gtk:activate-action))))
 
 ;;;     gtk_signal_action_new
 
 (test gtk-signal-action-new
-  (is (typep (gtk:signal-action-new "signal") 'gtk:signal-action)))
+  (glib-test:with-check-memory ()
+    (is (typep (gtk:signal-action-new "signal") 'gtk:signal-action))))
 
 ;;;     gtk_named_action_new
 
 (test gtk-named-action-new
-  (is (typep (gtk:named-action-new "named") 'gtk:named-action)))
+  (glib-test:with-check-memory ()
+    (is (typep (gtk:named-action-new "named") 'gtk:named-action))))
 
-;;; 2024-11-1
+;;; 2026-10-13

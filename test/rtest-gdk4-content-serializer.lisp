@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-content-serializer :in gdk-suite)
+(def-suite gdk-content-serializer :in gdk-drag-and-drop)
 (in-suite gdk-content-serializer)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -61,4 +61,4 @@
 ;;;     gdk_content_serialize_async
 ;;;     gdk_content_serialize_finish
 
-;;; 2024-11-29
+;;; 2026-10-18

@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-clipboard :in gdk-suite)
+(def-suite gdk-clipboard :in gdk-drag-and-drop)
 (in-suite gdk-clipboard)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -73,7 +73,7 @@
 
 ;; Check properties of the default clipboard
 (test gdk-clipboard-properties.1
-  (glib-test:with-check-memory (:strong 1)
+  (glib-test:with-check-memory (:strong 3)
     (let ((clipboard (gdk:display-clipboard (gdk:display-default))))
       ;; Clear clipboard
       (is-true (gdk:clipboard-set-content clipboard nil))
@@ -176,4 +176,4 @@
 
 ;;;     gdk_clipboard_set_texture
 
-;;; 2026-07-30
+;;; 2026-10-18

@@ -75,7 +75,7 @@
 (test gtk-video-new-for-file
   (when *first-run-testsuite*
     (glib-test:with-check-memory (file video)
-      (setf file (g:file-new-for-path (glib-sys:sys-path "test/gtk-logo.webm")))
+      (setf file (g:file-new-for-path (glib-sys:sys-path "test/resource/gtk-logo.webm")))
       (setf video (gtk:video-new-for-file file))
       (is (typep video 'gtk:video))
       (is (string= "gtk-logo.webm" (g:file-basename (gtk:video-file video))))
@@ -86,7 +86,7 @@
 (test gtk-video-new-for-filename
   (when *first-run-testsuite*
     (glib-test:with-check-memory (video)
-      (let ((filename (glib-sys:sys-path "test/gtk-logo.webm")))
+      (let ((filename (glib-sys:sys-path "test/resource/gtk-logo.webm")))
         (setf video (gtk:video-new-for-filename filename))
         (is (typep video 'gtk:video))
         (is (string= "gtk-logo.webm" (g:file-basename (gtk:video-file video))))
@@ -94,10 +94,15 @@
 
 ;;;     gtk_video_new_for_media_stream
 
+;; FIXME: On Windows we get a warning:
+;; GStreamer-Play-WARNING : GstPlay: scaletempo element not available. Audio
+;; pitch will not be preserved during trick modes
+
+#-windows
 (test gtk-video-new-for-media-stream
   (when *first-run-testsuite*
     (glib-test:with-check-memory (stream video)
-      (let ((filename (glib-sys:sys-path "test/gtk-logo.webm")))
+      (let ((filename (glib-sys:sys-path "test/resource/gtk-logo.webm")))
         (setf stream (gtk:media-file-new-for-filename filename))
         (setf video (gtk:video-new-for-media-stream stream))
         (is (typep video 'gtk:video))
@@ -121,7 +126,7 @@
 (test gtk-video-set-filename
   (when *first-run-testsuite*
     (glib-test:with-check-memory (video)
-      (let ((filename (glib-sys:sys-path "test/gtk-logo.webm")))
+      (let ((filename (glib-sys:sys-path "test/resource/gtk-logo.webm")))
         (setf video (gtk:video-new))
         (is-false (gtk:video-set-filename video filename))
         (is (string= "gtk-logo.webm" (g:file-basename (gtk:video-file video))))
@@ -138,4 +143,4 @@
         (is (string= "gtk-logo.webm" (g:file-basename (gtk:video-file video))))
          (is-false (setf (gtk:video-file video) nil))))))
 
-;;; 2024-12-23
+;;; 2026-10-11

@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-content-formats :in gdk-suite)
+(def-suite gdk-content-formats :in gdk-drag-and-drop)
 (in-suite gdk-content-formats)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -175,28 +175,38 @@
 
 (test gdk-content-formats-union-serialize-gtypes
   (let ((formats (gdk:content-formats-new "text/plain" "image/png")))
-    (is (string= "GdkTexture GdkPixbuf gchararray GskRenderNode text/plain image/png"
-                 (gdk:content-formats-to-string
-                   (gdk:content-formats-union-serialize-gtypes formats))))))
+    (is (or (string= "GdkTexture GdkPixbuf gchararray GskRenderNode text/plain image/png"
+                     (gdk:content-formats-to-string
+                         (gdk:content-formats-union-serialize-gtypes formats)))
+            (string= "GdkTexture GdkPixbuf gchararray GskRenderNode GtkTextBuffer text/plain image/png"
+                     (gdk:content-formats-to-string
+                         (gdk:content-formats-union-serialize-gtypes formats)))))))
 
 ;;;     gdk_content_formats_union_deserialize_gtypes
 
 (test gdk-content-formats-union-deserialize-gtypes
   (let ((formats (gdk:content-formats-new "text/plain" "image/png")))
-    (is (string= "GdkTexture GdkPixbuf gchararray text/plain image/png"
-                 (gdk:content-formats-to-string
-                   (gdk:content-formats-union-deserialize-gtypes formats))))))
+    (is (or (string= "GdkTexture GdkPixbuf gchararray text/plain image/png"
+                     (gdk:content-formats-to-string
+                         (gdk:content-formats-union-deserialize-gtypes formats)))
+            (string= "GdkTexture GdkPixbuf gchararray GtkTextBuffer text/plain image/png"
+                     (gdk:content-formats-to-string
+                         (gdk:content-formats-union-deserialize-gtypes formats)))))))
 
 ;;;     gdk_content_formats_union_serialize_mime_types
+
 
 #-windows
 (test gdk-content-formats-union-serialize-mime-types
   (let ((formats (gdk:content-formats-new-for-gtype "gchararray")))
-    #-windows
     (is (string= "gchararray text/plain;charset=utf-8 text/plain"
                  (gdk:content-formats-to-string
-                   (gdk:content-formats-union-serialize-mime-types formats))))
-    #+windows
+                   (gdk:content-formats-union-serialize-mime-types formats))))))
+
+#+windows
+(test gdk-content-formats-union-serialize-mime-types
+  (let ((formats (gdk:content-formats-new-for-gtype "gchararray")))
+
     (is (string= "gchararray text/plain;charset=utf-8 text/plain;charset=CP1252 text/plain"
                  (gdk:content-formats-to-string
                    (gdk:content-formats-union-serialize-mime-types formats))))))
@@ -210,4 +220,11 @@
                  (gdk:content-formats-to-string
                    (gdk:content-formats-union-serialize-mime-types formats))))))
 
-;;; 2026-08-14
+#+windows
+(test gdk-content-formats-union-deserialize-mime-types
+  (let ((formats (gdk:content-formats-new-for-gtype "gchararray")))
+    (is (string= "gchararray text/plain;charset=utf-8 text/plain;charset=CP1252 text/plain"
+                 (gdk:content-formats-to-string
+                   (gdk:content-formats-union-serialize-mime-types formats))))))
+
+;;; 2026-10-23

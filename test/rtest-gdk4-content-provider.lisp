@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-content-provider :in gdk-suite)
+(def-suite gdk-content-provider :in gdk-drag-and-drop)
 (in-suite gdk-content-provider)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -134,4 +134,4 @@
 ;;;     gdk_content_provider_write_mime_type_finish
 ;;;     gdk_content_provider_get_value
 
-;;; 2026-08-14
+;;; 2026-10-18

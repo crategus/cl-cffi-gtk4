@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-device-pad :in gdk-suite)
+(def-suite gdk-device-pad :in gdk-hardware)
 (in-suite gdk-device-pad)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -70,4 +70,4 @@
 ;;;     gdk_device_pad_get_n_features
 ;;;     gdk_device_pad_get_feature_group
 
-;;; 2025-07-31
+;;; 2025-10-18

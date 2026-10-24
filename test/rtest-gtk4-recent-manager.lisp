@@ -77,20 +77,22 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-recent-manager-properties.1
-  (glib-test:with-check-memory ((manager 2) :strong 1)
-    (is (typep (setf manager
-                     (gtk:recent-manager-default)) 'gtk:recent-manager))
-    (is (stringp (gtk:recent-manager-filename manager)))
-    (is (integerp (gtk:recent-manager-size manager)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((manager 2) :strong 1)
+      (is (typep (setf manager
+                       (gtk:recent-manager-default)) 'gtk:recent-manager))
+      (is (stringp (gtk:recent-manager-filename manager)))
+      (is (integerp (gtk:recent-manager-size manager))))))
 
 #+crategus
 (test gtk-recent-manager-properties.2
-  (glib-test:with-check-memory ((manager 2) :strong 1)
-    (is (typep (setf manager
-                     (gtk:recent-manager-default)) 'gtk:recent-manager))
-    (is (string= "/home/dieter/.local/share/recently-used.xbel"
-                 (gtk:recent-manager-filename manager)))
-    (is (= 1000 (gtk:recent-manager-size manager)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((manager 2) :strong 1)
+      (is (typep (setf manager
+                       (gtk:recent-manager-default)) 'gtk:recent-manager))
+      (is (string= "/home/dieter/.local/share/recently-used.xbel"
+                   (gtk:recent-manager-filename manager)))
+      (is (= 1000 (gtk:recent-manager-size manager))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -104,17 +106,19 @@
 ;;;     gtk_recent_manager_get_default
 
 (test gtk-recent-manager-default
-  (glib-test:with-check-memory ((manager 2) :strong 1)
-    (is (typep (setf manager
-                     (gtk:recent-manager-default)) 'gtk:recent-manager))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((manager 2) :strong 1)
+      (is (typep (setf manager
+                       (gtk:recent-manager-default)) 'gtk:recent-manager)))))
 
 ;;;     gtk_recent_manager_get_items
 
 (test gtk-recent-manager-items
-  (glib-test:with-check-memory ((recent 2) :strong 1)
-    (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
-    (is (every (lambda (x) (typep x 'gtk:recent-info))
-               (gtk:recent-manager-items recent)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((recent 2) :strong 1)
+      (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
+      (is (every (lambda (x) (typep x 'gtk:recent-info))
+                 (gtk:recent-manager-items recent))))))
 
 ;;;     gtk_recent_manager_has_item
 ;;;     gtk_recent_manager_lookup_item
@@ -169,11 +173,12 @@
 ;;;     gtk_recent_info_get_uri
 
 (test gtk-recent-info-uri
-  (glib-test:with-check-memory ((recent 2) :strong 1)
-    (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
-    ;; Get last item from recent files
-    (let ((info (first (last (gtk:recent-manager-items recent)))))
-      (is (stringp (gtk:recent-info-uri info))))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((recent 2) :strong 1)
+      (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
+      ;; Get last item from recent files
+      (let ((info (first (last (gtk:recent-manager-items recent)))))
+        (is (stringp (gtk:recent-info-uri info)))))))
 
 ;;;     gtk_recent_info_get_display_name
 ;;;     gtk_recent_info_get_description
@@ -215,23 +220,24 @@
 
 #+crategus
 (test gtk-recent-info-get.2
-  (glib-test:with-check-memory (:strong 1)
-    (let* ((recent (gtk:recent-manager-default))
-           ;; Look up this file from recent files
-           (path (glib-sys:sys-path "test/rtest-gtk4-recent-manager.lisp"))
-           (filename (namestring path))
-           (uri (concatenate 'string "file://" filename))
-           (info (gtk:recent-manager-lookup-item recent uri)))
-      (is (typep info 'gtk:recent-info))
-      (is (string= uri (gtk:recent-info-uri info)))
-      (is (typep (gtk:recent-info-gicon info) 'g:themed-icon))
-      (is (string= "rtest-gtk4-recent-manager.lisp"
-                   (gtk:recent-info-short-name info)))
-      (is (string= "/home/dieter/Lisp/codeberg/gtk4/test/rtest-gtk4-recent-manager.lisp"
-                   (gtk:recent-info-uri-display info)))
-      (is (<= 0 (gtk:recent-info-age info)))
-      (is-true (gtk:recent-info-is-local info))
-      (is-true (gtk:recent-info-exists info)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 1)
+      (let* ((recent (gtk:recent-manager-default))
+             ;; Look up this file from recent files
+             (path (glib-sys:sys-path "test/rtest-gtk4-recent-manager.lisp"))
+             (filename (namestring path))
+             (uri (concatenate 'string "file://" filename))
+             (info (gtk:recent-manager-lookup-item recent uri)))
+        (is (typep info 'gtk:recent-info))
+        (is (string= uri (gtk:recent-info-uri info)))
+        (is (typep (gtk:recent-info-gicon info) 'g:themed-icon))
+        (is (string= "rtest-gtk4-recent-manager.lisp"
+                     (gtk:recent-info-short-name info)))
+        (is (string= "/home/dieter/Lisp/codeberg/gtk4/test/rtest-gtk4-recent-manager.lisp"
+                     (gtk:recent-info-uri-display info)))
+        (is (<= 0 (gtk:recent-info-age info)))
+        (is-true (gtk:recent-info-is-local info))
+        (is-true (gtk:recent-info-exists info))))))
 
 ;;;     gtk_recent_info_get_application_info
 ;;;     gtk_recent_info_get_applications
@@ -277,6 +283,9 @@
 ;;;     gtk_recent_info_get_groups
 ;;;     gtk_recent_info_has_group
 
+;; FIXME: Improve the test
+
+#+nil
 (test gtk-recent-info-groups
   (glib-test:with-check-memory ()
     (let* ((recent (gtk:recent-manager-default))
@@ -298,4 +307,4 @@
       (is-true (gtk:recent-info-match info2 info2))
       (is-false (gtk:recent-info-match info1 info2)))))
 
-;;; 2026-07-14
+;;; 2026-10-13

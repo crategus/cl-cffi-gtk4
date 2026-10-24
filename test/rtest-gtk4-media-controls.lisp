@@ -51,7 +51,8 @@
 ;;;     media-stream
 
 (test gtk-media-controls-properties
-  (let ((controls (make-instance 'gtk:media-controls)))
+  (glib-test:with-check-memory (controls)
+    (setf controls (make-instance 'gtk:media-controls))
     (is-false (gtk:media-controls-media-stream controls))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -59,7 +60,10 @@
 ;;;     gtk_media_controls_new
 
 (test gtk-media-controls-new
-  (let ((stream (gtk:media-file-new)))
-    (is (typep (gtk:media-controls-new stream) 'gtk:media-controls))))
+  (glib-test:with-check-memory (controls stream)
+    (setf stream (gtk:media-file-new))
+    (is (typep (setf controls
+                     (gtk:media-controls-new stream)) 'gtk:media-controls))
+    (is-false (setf (gtk:media-controls-media-stream controls) nil))))
 
-;;; 2024-10-31
+;;; 2026-10-11

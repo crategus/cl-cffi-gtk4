@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-texture :in gdk-suite)
+(def-suite gdk-texture :in gdk-paintables)
 (in-suite gdk-texture)
 
 ;; TODO: Check the memory management more closely. Is the memory for the
@@ -438,4 +438,4 @@
 ;;;     gdk_gl_texture_new
 ;;;     gdk_gl_texture_release
 
-;;; 2026-08-14
+;;; 2026-10-18

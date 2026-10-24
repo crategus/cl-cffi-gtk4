@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-color-state :in gdk-suite)
+(def-suite gdk-color-state :in gdk-general)
 (in-suite gdk-color-state)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -85,4 +85,4 @@
   (is-false (gdk:color-state-equivalent (gdk:color-state-srgb)
                                         (gdk:color-state-srgb-linear))))
 
-;;; 2026-08-01
+;;; 2026-10-18

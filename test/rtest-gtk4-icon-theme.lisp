@@ -105,13 +105,14 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-icon-theme-properties
-  (glib-test:with-check-memory (:strong 2)
-    (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
-      (is (typep (gtk:icon-theme-display theme) 'gdk:display))
-      (is (every #'stringp (gtk:icon-theme-icon-names theme)))
-      (is (every #'stringp (gtk:icon-theme-resource-path theme)))
-      (is (every #'stringp (gtk:icon-theme-search-path theme)))
-      (is (stringp (gtk:icon-theme-theme-name theme))))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 3)
+      (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
+        (is (typep (gtk:icon-theme-display theme) 'gdk:display))
+        (is (every #'stringp (gtk:icon-theme-icon-names theme)))
+        (is (every #'stringp (gtk:icon-theme-resource-path theme)))
+        (is (every #'stringp (gtk:icon-theme-search-path theme)))
+        (is (stringp (gtk:icon-theme-theme-name theme)))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -129,29 +130,32 @@
 ;;;     gtk_icon_theme_add_search_path
 
 (test gtk-icon-theme-add-search-path
-  (glib-test:with-check-memory (:strong 2)
-    (let ((path (namestring (glib-sys:sys-path "test/")))
-          (theme (gtk:icon-theme-for-display (gdk:display-default))))
-      (is-false (gtk:icon-theme-add-search-path theme path))
-      (is (member path (gtk:icon-theme-search-path theme) :test #'string=)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 2)
+      (let ((path (namestring (glib-sys:sys-path "test/")))
+            (theme (gtk:icon-theme-for-display (gdk:display-default))))
+        (is-false (gtk:icon-theme-add-search-path theme path))
+        (is (member path (gtk:icon-theme-search-path theme) :test #'string=))))))
 
 ;;;     gtk_icon_theme_add_resource_path
 
 (test gtk-icon-theme-add-resource-path
-  (glib-test:with-check-memory (:strong 2)
-    (let ((path "com/crategus/test/")
-          (theme (gtk:icon-theme-for-display (gdk:display-default))))
-      (is-false (gtk:icon-theme-add-resource-path theme path))
-      (is (member path (gtk:icon-theme-resource-path theme) :test #'string=)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 2)
+      (let ((path "com/crategus/test/")
+            (theme (gtk:icon-theme-for-display (gdk:display-default))))
+        (is-false (gtk:icon-theme-add-resource-path theme path))
+        (is (member path (gtk:icon-theme-resource-path theme) :test #'string=))))))
 
 ;;;     gtk_icon_theme_has_icon
 
 #+crategus
 (test gtk-icon-theme-has-icon
-  (glib-test:with-check-memory (:strong 2)
-    (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
-      (is-true (gtk:icon-theme-has-icon theme "gtk-ok"))
-      (is-false (gtk:icon-theme-has-icon theme "unkown")))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (:strong 2)
+      (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
+        (is-true (gtk:icon-theme-has-icon theme "gtk-ok"))
+        (is-false (gtk:icon-theme-has-icon theme "unkown"))))))
 
 ;;;     gtk_icon_theme_has_gicon
 
@@ -160,18 +164,19 @@
 ;; TODO: PAINTABLE holds two references. Why?
 
 (test gtk-icon-theme-lookup-icon
-  (glib-test:with-check-memory ((paintable 2) :strong 1)
-    (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
-      (setf paintable
-            (gtk:icon-theme-lookup-icon theme
-                                        "gtk-ok"
-                                        nil
-                                        48 1
-                                        :ltr
-                                        :none))
-      (is (typep paintable 'gtk:icon-paintable)))))
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((paintable 2) :strong 1)
+      (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
+        (setf paintable
+              (gtk:icon-theme-lookup-icon theme
+                                          "gtk-ok"
+                                          nil
+                                          48 1
+                                          :ltr
+                                          :none))
+        (is (typep paintable 'gtk:icon-paintable))))))
 
 ;;;     gtk_icon_theme_lookup_by_gicon
 ;;;     gtk_icon_theme_get_icon_sizes
 
-;;; 2026-07-24
+;;; 2026-10-14

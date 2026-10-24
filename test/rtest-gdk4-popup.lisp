@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gdk-popup :in gdk-suite)
+(def-suite gdk-popup :in gdk-surfaces)
 (in-suite gdk-popup)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -46,4 +46,4 @@
 ;;;     gdk_popup_get_position_x
 ;;;     gdk_popup_get_position_y
 
-;;; 2026-08-09
+;;; 2026-10-18

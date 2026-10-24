@@ -373,6 +373,7 @@
       (is-false (gtk:print-settings-foreach settings
           (lambda (key value)
             (push (list key value) values))))
+      #-windows
       (is (equal '(("paper-height" "")
                    ("scale" "100")
                    ("number-up" "1")
@@ -386,6 +387,18 @@
                    ("collate" "false")
                    ("output-file-format" "pdf")
                    ("paper-width" "210.0"))
+               (reverse values)))
+      #+windows
+      (is (equal '(("scale" "100")
+                   ("number-up" "1")
+                   ("n-copies" "1")
+                   ("page-ranges" "0-11")
+                   ("page-set" "all")
+                   ("printer" "In Datei drucken")
+                   ("print-pages" "ranges")
+                   ("reverse" "false")
+                   ("collate" "false")
+                   ("output-file-format" "pdf"))
                (reverse values))))))
 
 ;;;     gtk_print_settings_get_bool
@@ -406,6 +419,7 @@
   (glib-test:with-check-memory (settings)
     (let ((path (glib-sys:sys-path "test/out/print-settings.ini")))
       (setf settings (gtk:print-settings-new-from-file path))
+      #-windows
       (is (= 210.0d0 (gtk:print-settings-double settings "paper-width")))
       (is (= 100.0d0 (setf (gtk:print-settings-double settings "paper-width") 100)))
       (is (= 100.0d0 (gtk:print-settings-double settings "paper-width"))))))
@@ -466,6 +480,7 @@
   (glib-test:with-check-memory (settings)
     (let ((path (glib-sys:sys-path "test/out/print-settings.ini")))
       (setf settings (gtk:print-settings-new-from-file path))
+      #-windows
       (is (eq :landscape (gtk:print-settings-orientation settings)))
       (is (eq :portrait (setf (gtk:print-settings-orientation settings) :portrait)))
       (is (eq :portrait (gtk:print-settings-orientation settings))))))
@@ -490,6 +505,7 @@
   (glib-test:with-check-memory (settings)
     (let ((path (glib-sys:sys-path "test/out/print-settings.ini")))
       (setf settings (gtk:print-settings-new-from-file path))
+      #-windows
       (is (= 210.0d0 (gtk:print-settings-paper-width settings :mm)))
       (is (= 100.0d0 (setf (gtk:print-settings-paper-width settings :mm) 100)))
       (is (= 100.0d0 (gtk:print-settings-paper-width settings :mm))))))
@@ -765,4 +781,4 @@
                    (setf (gtk:print-settings-output-bin settings) "bin")))
       (is (string= "bin" (gtk:print-settings-output-bin settings))))))
 
-;;; 2026-05-03
+;;; 2026-10-15
