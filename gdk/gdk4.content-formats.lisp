@@ -48,7 +48,7 @@
 ;;;
 ;;;     gdk_content_formats_new
 ;;;     gdk_content_formats_new_for_gtype
-;;;     gdk_content_formats_ref                             not needed
+;;;     gdk_content_formats_ref                             not exported
 ;;;     gdk_content_formats_unref                           not needed
 ;;;     gdk_content_formats_print                           not needed
 ;;;     gdk_content_formats_to_string
@@ -274,8 +274,12 @@
 (export 'content-formats-parse)
 
 ;;; ----------------------------------------------------------------------------
-;;; gdk_content_formats_ref                                 not needed
+;;; gdk_content_formats_ref                                 not exported
 ;;; ----------------------------------------------------------------------------
+
+(cffi:defcfun ("gdk_content_formats_ref" content-formats-ref)
+    (g:boxed content-formats)
+  (formats (g:boxed content-formats)))
 
 ;;; ----------------------------------------------------------------------------
 ;;; gdk_content_formats_unref                               not needed
@@ -520,19 +524,22 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gdk_content_formats_union_serialize_gtypes"
-               content-formats-union-serialize-gtypes)
+               %content-formats-union-serialize-gtypes)
     (g:boxed content-formats :return)
+  (formats (g:boxed content-formats)))
+
+(defun content-formats-union-serialize-gtypes (formats)
  #+liber-documentation
- "@version{2026-04-02}
+ "@version{2026-10-23}
   @argument[formats]{a @class{gdk:content-formats} instance}
   @return{The new @class{gdk:content-formats} instance.}
   @begin{short}
-    Add @class{g:type-t} type IDs for the MIME types in formats for which
+    Add @class{g:type-t} type IDs for the MIME types in @arg{formats} for which
     serializers are registered.
   @end{short}
   @see-class{gdk:content-formats}
   @see-class{g:type-t}"
-  (formats (g:boxed content-formats)))
+  (%content-formats-union-serialize-gtypes (content-formats-ref formats)))
 
 (export 'content-formats-union-serialize-gtypes)
 
@@ -541,19 +548,22 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gdk_content_formats_union_deserialize_gtypes"
-               content-formats-union-deserialize-gtypes)
+               %content-formats-union-deserialize-gtypes)
     (g:boxed content-formats :return)
+  (formats (g:boxed content-formats)))
+
+(defun content-formats-union-deserialize-gtypes (formats)
  #+liber-documentation
- "@version{2026-04-02}
+ "@version{2026-10-23}
   @argument[formats]{a @class{gdk:content-formats} instance}
   @return{The new @class{gdk:content-formats} instance.}
   @begin{short}
-    Add @class{g:type-t} type IDs for the MIME types in formats for which
+    Add @class{g:type-t} type IDs for the MIME types in @arg{formats} for which
     deserializers are registered.
   @end{short}
   @see-class{gdk:content-formats}
   @see-class{g:type-t}"
-  (formats (g:boxed content-formats)))
+  (%content-formats-union-deserialize-gtypes (content-formats-ref formats)))
 
 (export 'content-formats-union-deserialize-gtypes)
 
@@ -562,19 +572,22 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gdk_content_formats_union_serialize_mime_types"
-               content-formats-union-serialize-mime-types)
+               %content-formats-union-serialize-mime-types)
     (g:boxed content-formats :return)
+  (formats (g:boxed content-formats)))
+
+(defun content-formats-union-serialize-mime-types (formats)
  #+liber-documentation
- "@version{2026-04-02}
+ "@version{2026-10-23}
   @argument[formats]{a @class{gdk:content-formats} instance}
   @return{The new @class{gdk:content-formats} instance.}
   @begin{short}
-    Add MIME types for @class{g:type-t} type IDs in formats for which
+    Add MIME types for @class{g:type-t} type IDs in @arg{formats} for which
     serializers are registered.
   @end{short}
   @see-class{gdk:content-formats}
   @see-class{g:type-t}"
-  (formats (g:boxed content-formats)))
+  (%content-formats-union-serialize-mime-types (content-formats-ref formats)))
 
 (export 'content-formats-union-serialize-mime-types)
 
@@ -583,10 +596,13 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gdk_content_formats_union_deserialize_mime_types"
-               content-formats-union-deserialize-mime-types)
+               %content-formats-union-deserialize-mime-types)
     (g:boxed content-formats :return)
+  (formats (g:boxed content-formats)))
+
+(defun content-formats-union-deserialize-mime-types (formats)
  #+liber-documentation
- "@version{2026-04-02}
+ "@version{2026-10-23}
   @argument[formats]{a @class{gdk:content-formats} instance}
   @return{The new @class{gdk:content-formats} instance.}
   @begin{short}
@@ -595,7 +611,7 @@
   @end{short}
   @see-class{gdk:content-formats}
   @see-class{g:type-t}"
-  (formats (g:boxed content-formats)))
+  (%content-formats-union-deserialize-mime-types (content-formats-ref formats)))
 
 (export 'content-formats-union-deserialize-mime-types)
 
