@@ -456,8 +456,8 @@
      ;; Miscellaneous
      (:file "gtk4.adjustment")
      (:file "gtk4.size-group")
-     (:file "gtk4.frame")
      (:file "gtk4.separator")
+     (:file "gtk4.frame")
      (:file "gtk4.snapshot")
      (:file "gtk4.tooltip")
      (:file "gtk4.widget-paintable")

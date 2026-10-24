@@ -3529,6 +3529,10 @@ GtkCellRenderer         GtkWidget
       @about-function{size-group-remove-widget}
       @about-function{size-group-widgets}
     @end{subsection}
+    @begin[GtkSeparator]{subsection}
+      @about-class{separator}
+      @about-function{separator-new}
+    @end{subsection}
     @begin[GtkFrame]{subsection}
       @about-class{frame}
       @about-generic{frame-child}
@@ -3537,10 +3541,6 @@ GtkCellRenderer         GtkWidget
       @about-generic{frame-label-xalign}
       @about-function{frame-new}
       @about-function{frame-label-align}
-    @end{subsection}
-    @begin[GtkSeparator]{subsection}
-      @about-class{separator}
-      @about-function{separator-new}
     @end{subsection}
     @begin[GtkSnapshot]{subsection}
       @about-class{snapshot}
