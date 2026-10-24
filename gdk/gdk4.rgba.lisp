@@ -371,11 +371,15 @@
 ;;; gdk_rgba_to_string
 ;;; ----------------------------------------------------------------------------
 
-(cffi:defcfun ("gdk_rgba_to_string" rgba-to-string) :string
+(cffi:defcfun ("gdk_rgba_to_string" %rgba-to-string) :string
+  (color (g:boxed rgba)))
+
+(defun rgba-to-string (color)
  #+liber-documentation
- "@version{2026-08-01}
+ "@version{2026-10-17}
   @argument[color]{a @struct{gdk:rgba} instance}
-  @return{The string for the textual specification of @arg{color}.}
+  @return{The string for the textual specification of @arg{color}, or @code{nil}
+    if @arg{color} is @code{nil}.}
   @begin{short}
     Returns a textual specification of @arg{color} in the form @code{rgb(r,g,b)}
     or @code{rgba(r,g,b,a)}, where @code{r}, @code{g}, @code{b} and @code{a}
@@ -401,7 +405,8 @@
   @end{dictionary}
   @see-struct{gdk:rgba}
   @see-function{gdk:rgba-parse}"
-  (color (g:boxed rgba)))
+  (when color
+    (%rgba-to-string color)))
 
 (export 'rgba-to-string)
 
