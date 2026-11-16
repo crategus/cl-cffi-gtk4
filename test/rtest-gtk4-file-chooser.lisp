@@ -152,7 +152,7 @@
 
 (test gtk-file-chooser-files
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (chooser (model 2) :strong 1)
+    (glib-test:with-check-memory (chooser (model :ref 2) :strong 1)
       (is (typep (setf chooser
                        (make-instance 'gtk:file-chooser-widget))
                  'gtk:file-chooser))
@@ -179,7 +179,7 @@
 
 (test gtk-file-chooser-add/remove-filter
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (chooser filter (model 5) :strong 1)
+    (glib-test:with-check-memory (chooser filter (model :ref 5) :strong 1)
       (is (typep (setf chooser
                        (make-instance 'gtk:file-chooser-widget))
                  'gtk:file-chooser))

@@ -430,7 +430,7 @@
 
 (test gtk-flow-box-adjustment
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (flowbox (adjustment 3) :strong 1)
+    (glib-test:with-check-memory (flowbox (adjustment :ref 3) :strong 1)
       (setf flowbox (gtk:flow-box-new))
       (setf adjustment (make-instance 'gtk:adjustment))
       (is-false (gtk:flow-box-set-hadjustment flowbox adjustment))

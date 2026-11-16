@@ -23,7 +23,7 @@
 
 (test gdk-texture-downloader-new
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((texture 2) :strong 1)
+    (glib-test:with-check-memory ((texture :ref 2) :strong 1)
       (let ((path (glib-sys:sys-path "test/resource/ducky.png")))
         (is (typep (setf texture (gdk:texture-new-from-filename path)) 'gdk:texture))
         (is (typep (gdk:texture-downloader-new texture) 'gdk:texture-downloader))))))
@@ -38,7 +38,7 @@
 
 (test gdk-texture-downloader-color-state
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((texture 2) :strong 1)
+    (glib-test:with-check-memory ((texture :ref 2) :strong 1)
       (let ((path (glib-sys:sys-path "test/resource/ducky.png"))
             downloader)
         (setf texture (gdk:texture-new-from-filename path))
@@ -66,7 +66,7 @@
 
 (test gdk-texture-downloader-format
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((texture 2) :strong 2)
+    (glib-test:with-check-memory ((texture :ref 2) :strong 2)
       (let ((path (glib-sys:sys-path "test/resource/ducky.png"))
             downloader)
         (setf texture (gdk:texture-new-from-filename path))
@@ -82,7 +82,7 @@
 
 (test gdk-texture-downloader-texture
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((texture 2) :strong 2)
+    (glib-test:with-check-memory ((texture :ref 2) :strong 2)
       (let ((path (glib-sys:sys-path "test/resource/ducky.png"))
             downloader)
         (setf texture (gdk:texture-new-from-filename path))

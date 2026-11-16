@@ -202,7 +202,7 @@
 (test gtk-cell-area-create-context
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((area 2) context :strong 1)
+      (glib-test:with-check-memory ((area :ref 2) context :strong 1)
         (setf area (gtk:cell-area-box-new))
         (is (typep (setf context
                          (gtk:cell-area-create-context area))
@@ -213,7 +213,7 @@
 (test gtk-cell-area-copy-context
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((area 3) context :strong 1)
+      (glib-test:with-check-memory ((area :ref 3) context :strong 1)
         (setf area (gtk:cell-area-box-new))
         (setf context (gtk:cell-area-create-context area))
         (is (typep (gtk:cell-area-copy-context area context)

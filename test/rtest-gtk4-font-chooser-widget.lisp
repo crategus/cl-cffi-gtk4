@@ -59,7 +59,7 @@
 #-windows
 (test gtk-font-chooser-widget-properties
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((widget 2) :strong 2)
+    (glib-test:with-check-memory ((widget :ref 2) :strong 2)
       (is (typep (setf widget
                        (make-instance 'gtk:font-chooser-widget))
                  'gtk:font-chooser-widget))
@@ -86,7 +86,7 @@
 #-windows
 (test gtk-font-chooser-widget-new
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((widget 2) :strong 1)
+    (glib-test:with-check-memory ((widget :ref 2) :strong 1)
       (is (typep (setf widget
                        (gtk:font-chooser-widget-new)) 'gtk:font-chooser-widget)))))
 #+windows

@@ -89,7 +89,7 @@
 (test gtk-combo-box-text-active-text
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (combo (entry 2) :strong 1)
+      (glib-test:with-check-memory (combo (entry :ref 2) :strong 1)
         (setf combo (gtk:combo-box-text-new-with-entry))
         (setf entry (gtk:combo-box-child combo))
         (is (string= "text" (setf (gtk:editable-text entry) "text")))

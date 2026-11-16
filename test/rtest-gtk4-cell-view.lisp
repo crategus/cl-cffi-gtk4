@@ -84,7 +84,7 @@
 (test gtk-cell-view-new-with-context
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((area 2) (context 2) view :strong 2)
+      (glib-test:with-check-memory ((area :ref 2) (context :ref 2) view :strong 2)
         (setf area (make-instance 'gtk:cell-area-box))
         (setf context (make-instance 'gtk:cell-area-context))
         (is (typep (setf view
@@ -112,7 +112,7 @@
 (test gtk-cell-view-new-with-texture
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((texture 2) view :strong 1)
+      (glib-test:with-check-memory ((texture :ref 2) view :strong 1)
         (let ((path (glib-sys:sys-path "test/resource/ducky.png")))
           (setf texture (gdk:texture-new-from-filename path))
           (is (typep (setf view

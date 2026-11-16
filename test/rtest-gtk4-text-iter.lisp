@@ -331,7 +331,7 @@ dann benutzen Sie es immer noch.")
 (test gtk-text-iter-paintable
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (buffer (pixbuf 2) paintable :strong 1)
+      (glib-test:with-check-memory (buffer (pixbuf :ref 2) paintable :strong 1)
         (let (iter)
           (setf buffer (make-instance 'gtk:text-buffer
                                       :text
@@ -368,7 +368,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-toggled-tags
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -410,7 +410,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-starts/ends-tag
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -436,7 +436,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-toggles-tag
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -459,7 +459,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-has-tag
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -484,7 +484,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-tags
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -506,7 +506,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-editable
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -532,7 +532,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-can-insert
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text
@@ -756,7 +756,7 @@ dann benutzen Sie es immer noch.")
 
 (test gtk-text-iter-forward/backward-to-tag-toggle
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (table 3) tag :strong 1)
+    (glib-test:with-check-memory (buffer (table :ref 3) tag :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text

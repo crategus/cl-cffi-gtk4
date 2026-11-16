@@ -60,7 +60,7 @@
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
       (let ((glib-sys:*warn-deprecated* nil))
-        (glib-test:with-check-memory ((model 2) sortmodel :strong 1)
+        (glib-test:with-check-memory ((model :ref 2) sortmodel :strong 1)
           (setf model (create-list-store-for-package))
           (is (typep (setf sortmodel
                            (gtk:tree-model-sort-new-with-model model))
@@ -72,7 +72,7 @@
 (test gtk-tree-model-sort-convert-child-path-to-path
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (glib-test:with-check-memory ((store 2) model :strong 1)
+      (glib-test:with-check-memory ((store :ref 2) model :strong 1)
         (let* ((column 1)
                (path1 (gtk:tree-path-new-first))
                (path2 (gtk:tree-path-new-first))
@@ -105,7 +105,7 @@
 (test gtk-tree-model-sort-convert-child-iter-to-iter
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (glib-test:with-check-memory ((store 2) model :strong 1)
+      (glib-test:with-check-memory ((store :ref 2) model :strong 1)
         (let* ((column 1)
                iter1 iter2
                value1 value2 value3)
@@ -135,7 +135,7 @@
 (test gtk-tree-model-sort-convert-path-to-child-path
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (glib-test:with-check-memory ((store 2) model :strong 1)
+      (glib-test:with-check-memory ((store :ref 2) model :strong 1)
         (let* ((column 1)
                (path1 (gtk:tree-path-new-first))
                (path2 (gtk:tree-path-new-first))
@@ -168,7 +168,7 @@
 (test gtk-tree-model-sort-convert-iter-to-child-iter
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (glib-test:with-check-memory ((store 2) model :strong 1)
+      (glib-test:with-check-memory ((store :ref 2) model :strong 1)
         (let* ((column 1)
                iter1 iter2
                value1 value2 value3)

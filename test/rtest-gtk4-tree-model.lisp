@@ -281,7 +281,7 @@
 (test gtk-tree-row-reference-new
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((model 3) :strong 1)
+      (glib-test:with-check-memory ((model :ref 3) :strong 1)
         (let ((path (gtk:tree-path-new-from-string "2"))
               row)
           (setf model (create-and-fill-list-store))

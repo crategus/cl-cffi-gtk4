@@ -69,7 +69,7 @@
 
 (test gtk-app-chooser-dialog-new
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory (dialog (file 2) :strong 1)
+    (glib-test:with-check-memory (dialog (file :ref 2) :strong 1)
       (let ((path (glib-sys:sys-path "test/rtest-gtk4-app-chooser-dialog.lisp")))
         (is (typep (setf file (g:file-new-for-path path)) 'g:object))
         (is (typep (setf dialog

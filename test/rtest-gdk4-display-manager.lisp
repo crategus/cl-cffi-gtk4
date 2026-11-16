@@ -66,7 +66,7 @@
 ;;;     default-display
 
 (test gdk-display-manager-properties
-  (glib-test:with-check-memory ((manager 2) :strong 2)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 2)
     (let (display)
       ;; Get singleton display manager
       (is (typep (setf manager
@@ -85,7 +85,7 @@
 ;;;     gdk_display_manager_get
 
 (test gdk-display-manager-get
-  (glib-test:with-check-memory ((manager 2) :strong 2)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 2)
     ;; Get singleton default manager
     (is (typep (setf manager (gdk:display-manager-get)) 'gdk:display-manager))
     ;; Get default display
@@ -95,7 +95,7 @@
 ;;;     gdk_display_manager_list_displays
 
 (test gdk-display-manager-list-displays.1
-  (glib-test:with-check-memory ((manager 2) :strong 2)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 2)
     ;; Get singleton display manager
     (setf manager (gdk:display-manager-get))
     ;; Get list of displays
@@ -104,7 +104,7 @@
 
 #+crategus
 (test gdk-display-manager-list-displays.2
-  (glib-test:with-check-memory ((manager 2) :strong 2)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 2)
     ;; Get singleton display manager
     (setf manager (gdk:display-manager-get))
     ;; Get list of names for the displays
@@ -121,7 +121,7 @@
 (test gdk-display-manager-open-display
   (unless *first-run-gdk-display-manager-open-display*
     (setf *first-run-gdk-display-manager-open-display* t)
-    (glib-test:with-check-memory ((manager 2) (display 2) :strong 2)
+    (glib-test:with-check-memory ((manager :ref 2) (display :ref 2) :strong 2)
       (let ((name (uiop:getenv "DISPLAY")) msg handler)
         ;; Get singleton display manager
         (setf manager (gdk:display-manager-get))

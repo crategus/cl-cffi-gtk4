@@ -72,7 +72,7 @@
 (test gtk-print-job-properties
   (let ((printer (get-default-printer)))
     (when printer
-      (glib-test:with-check-memory (settings (setup 2) job :strong 3)
+      (glib-test:with-check-memory (settings (setup :ref 2) job :strong 3)
         (setf settings (gtk:print-settings-new))
         (setf setup (gtk:page-setup-new))
         (setf job (gtk:print-job-new "printjob" printer settings setup))
@@ -90,7 +90,7 @@
 (test gtk-print-job-new
   (let ((printer (get-default-printer)))
     (when printer
-      (glib-test:with-check-memory (settings (setup 2) job :strong 2)
+      (glib-test:with-check-memory (settings (setup :ref 2) job :strong 2)
         (setf settings (gtk:print-settings-new))
         (setf setup (gtk:page-setup-new))
         (is (typep (setf job
@@ -102,7 +102,7 @@
 (test gtk-print-job-status
   (let ((printer (get-default-printer)))
     (when printer
-      (glib-test:with-check-memory (settings (setup 2) job :strong 1)
+      (glib-test:with-check-memory (settings (setup :ref 2) job :strong 1)
         (setf settings (gtk:print-settings-new))
         (setf setup (gtk:page-setup-new))
         (setf job (gtk:print-job-new "printjob" printer settings setup))
@@ -114,7 +114,7 @@
   (let ((printer (get-default-printer)))
     (when printer
       (let ((path (glib-sys:sys-path "test/resource/application-simple.pdf")))
-        (glib-test:with-check-memory (settings (setup 2) job :strong 1)
+        (glib-test:with-check-memory (settings (setup :ref 2) job :strong 1)
           (setf settings (gtk:print-settings-new))
           (setf setup (gtk:page-setup-new))
           (setf job (gtk:print-job-new "printjob" printer settings setup))

@@ -169,7 +169,7 @@
 (test gtk-entry-completion-new-with-area
   (let ((glib-sys:*warn-deprecated* nil))
     (when *first-run-testsuite*
-      (glib-test:with-check-memory ((area 4) completion :strong 1)
+      (glib-test:with-check-memory ((area :ref 4) completion :strong 1)
         (is (typep (setf area (gtk:cell-area-box-new)) 'gtk:cell-area-box))
         (is (typep (setf completion
                          (gtk:entry-completion-new-with-area area))

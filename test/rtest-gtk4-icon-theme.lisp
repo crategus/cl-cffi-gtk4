@@ -165,7 +165,7 @@
 
 (test gtk-icon-theme-lookup-icon
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((paintable 2) :strong 1)
+    (glib-test:with-check-memory ((paintable :ref 2) :strong 1)
       (let ((theme (gtk:icon-theme-for-display (gdk:display-default))))
         (setf paintable
               (gtk:icon-theme-lookup-icon theme

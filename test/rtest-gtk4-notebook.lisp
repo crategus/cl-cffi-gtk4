@@ -127,7 +127,7 @@
 
 (test gtk-notebook-page-properties
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (page (box 2) :strong 1)
+    (glib-test:with-check-memory (page (box :ref 2) :strong 1)
       (is (typep (setf box (make-instance 'gtk:box)) 'gtk:box))
       (is (typep (setf page
                        (make-instance 'gtk:notebook-page
@@ -413,7 +413,7 @@
 
 (test gtk-notebook-pages
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page1 2) (page2 2) (page3 2) :strong 4)
+    (glib-test:with-check-memory (notebook (page1 :ref 2) (page2 :ref 2) (page3 :ref 2) :strong 4)
       (is (typep (setf notebook (make-instance 'gtk:notebook)) 'gtk:notebook))
       (is (typep (setf page1 (gtk:box-new)) 'gtk:box))
       (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
@@ -489,7 +489,7 @@
 
 (test gtk-notebook-page-num
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+    (glib-test:with-check-memory (notebook page1 page2 (label :ref 2) :strong 1)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
       (is (typep (setf page2 (gtk:frame-new)) 'gtk:frame))
@@ -568,7 +568,7 @@
 (test gtk-notebook-add-page
   (when *first-run-testsuite*
     (glib-test:with-check-memory (notebook page1 page2 page3
-                                  (label1 2) (label2 2) (label3 2) :strong 3)
+                                  (label1 :ref 2) (label2 :ref 2) (label3 :ref 2) :strong 3)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
       (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
@@ -591,7 +591,7 @@
 
 (test gtk-notebook-remove-page
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+    (glib-test:with-check-memory (notebook page1 page2 (label :ref 2) :strong 1)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
       (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
@@ -629,7 +629,7 @@
 
 (test gtk-notebook-reorder-child
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook page1 page2 (label 2) :strong 1)
+    (glib-test:with-check-memory (notebook page1 page2 (label :ref 2) :strong 1)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page1 (gtk:frame-new)) 'gtk:frame))
       (is (typep (setf page2 (gtk:box-new)) 'gtk:box))
@@ -663,7 +663,7 @@
 
 (test gtk-notebook-tab-detachable
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+    (glib-test:with-check-memory (notebook (page :ref 2) :strong 2)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (let (pages)
@@ -683,7 +683,7 @@
 
 (test gtk-notebook-tab-reorderable
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+    (glib-test:with-check-memory (notebook (page :ref 2) :strong 2)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (let (pages)
@@ -703,7 +703,7 @@
 
 (test gtk-notebook-menu-label
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
+    (glib-test:with-check-memory (notebook (page :ref 2) (label :ref 2) :strong 3)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
@@ -720,7 +720,7 @@
 
 (test gtk-notebook-menu-label-text
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) label :strong 3)
+    (glib-test:with-check-memory (notebook (page :ref 2) label :strong 3)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (is (typep (setf label (gtk:label-new "menu")) 'gtk:label))
@@ -737,7 +737,7 @@
 
 (test gtk-notebook-menu-label-text.2
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+    (glib-test:with-check-memory (notebook (page :ref 2) :strong 2)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (let (pages)
@@ -755,7 +755,7 @@
 
 (test gtk-notebook-tab-label
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) (label 2) :strong 3)
+    (glib-test:with-check-memory (notebook (page :ref 2) (label :ref 2) :strong 3)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (is (typep (setf label (gtk:label-new "tab")) 'gtk:label))
@@ -772,7 +772,7 @@
 
 (test gtk-notebook-tab-label-text
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (notebook (page 2) :strong 2)
+    (glib-test:with-check-memory (notebook (page :ref 2) :strong 2)
       (is (typep (setf notebook (gtk:notebook-new)) 'gtk:notebook))
       (is (typep (setf page (gtk:box-new)) 'gtk:box))
       (let (pages)

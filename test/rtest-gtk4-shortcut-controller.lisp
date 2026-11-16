@@ -110,7 +110,7 @@
 
 (test gtk-shortcut-controller-new-for-model
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((model 2) controller :strong 5)
+    (glib-test:with-check-memory ((model :ref 2) controller :strong 5)
       (is (typep (setf model
                        (g:list-store-new "GtkShortcut")) 'g:list-model))
       (is (typep (setf controller

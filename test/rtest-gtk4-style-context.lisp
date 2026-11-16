@@ -110,7 +110,7 @@
 (test gtk-style-context-properties
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) dialog :strong 3)
+      (glib-test:with-check-memory ((context :ref 2) dialog :strong 3)
         (let (display)
           (setf context
                 (gtk:widget-style-context (setf dialog
@@ -128,7 +128,7 @@
 (test gtk-style-context-add/remove-provider
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button provider :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button provider :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -158,7 +158,7 @@
 (test gtk-style-context-state
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -175,7 +175,7 @@
 (test gtk-style-context-scale
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -189,7 +189,7 @@
 #+nil
 (test gtk-style-context-color
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((context 2) button :strong 1)
+    (glib-test:with-check-memory ((context :ref 2) button :strong 1)
       (is (typep (setf context
                        (gtk:widget-style-context (setf button
                                                        (make-instance 'gtk:button))))
@@ -205,7 +205,7 @@
 (test gtk-style-context-border
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -219,7 +219,7 @@
 (test gtk-style-context-lookup-color
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -233,7 +233,7 @@
 (test gtk-style-context-save/restore
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -251,7 +251,7 @@
 (test gtk-style-context-has/add/remove-class
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((context 2) button :strong 1)
+      (glib-test:with-check-memory ((context :ref 2) button :strong 1)
         (is (typep (setf context
                          (gtk:widget-style-context (setf button
                                                          (make-instance 'gtk:button))))
@@ -266,7 +266,7 @@
 (test gtk-style-context-to-string
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (dialog (context 2) :strong 1)
+      (glib-test:with-check-memory (dialog (context :ref 2) :strong 1)
         (setf context
               (gtk:widget-style-context (setf dialog
                                               (make-instance 'gtk:dialog))))

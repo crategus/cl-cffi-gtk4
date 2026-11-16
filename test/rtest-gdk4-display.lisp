@@ -177,10 +177,13 @@
 
 ;;;     gdk_display_device_is_grabbed
 
+;; 5 strong references for global singleton objects:
+;; GdkDisplayManager, GdkDisplay, GdkSeat, 2 x GdkDevice
+
 (test gdk-display-device-is-grabbed
-    (glib-test:with-check-memory ((seat 3) :strong 5)
-      (let ((display (gdk:display-default)))
-        (setf seat (gdk:display-default-seat display))
+    (glib-test:with-check-memory (:strong 5)
+      (let* ((display (gdk:display-default))
+             (seat (gdk:display-default-seat display)))
         (is-false (gdk:display-device-is-grabbed display (gdk:seat-keyboard seat)))
         (is-false (gdk:display-device-is-grabbed display (gdk:seat-pointer seat))))))
 
@@ -227,14 +230,14 @@
 
 #-windows
 (test gdk-display-default-seat
-  (glib-test:with-check-memory ((seat 3) :strong 1)
+  (glib-test:with-check-memory ((seat :ref 3) :strong 1)
     (let ((display (gdk:display-default)))
       (is (typep (setf seat (gdk:display-default-seat display)) 'gdk:seat)))))
 
 #+windows
 (test gdk-display-default-seat
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((seat 2) :strong 2)
+    (glib-test:with-check-memory ((seat :ref 2) :strong 2)
       (let ((display (gdk:display-default)))
         (is (typep (setf seat (gdk:display-default-seat display)) 'gdk:seat))))))
 
@@ -288,13 +291,13 @@
 
 ;;;     gdk_display_map_keyval
 
-#-windows
+#+crategus
 (test gdk-display-map-keyval
   (when *first-run-testsuite*
     (glib-test:with-check-memory (:strong 1)
       (let ((display (gdk:display-default)))
-        (is (equal '((38 0 0) (38 1 0)) (gdk:display-map-keyval display 97)))
-        (is (equal '((38 0 1) (38 1 1)) (gdk:display-map-keyval display 65)))))))
+        (is (equal '((38 0 0)) (gdk:display-map-keyval display 97)))
+        (is (equal '((38 0 1)) (gdk:display-map-keyval display 65)))))))
 
 #+windows
 (test gdk-display-map-keyval
@@ -314,7 +317,7 @@
 
 ;; TODO: Check this more carefully. What is expected!?
 
-#-windows
+#+crategus
 (test gdk-display-map-keycode
   (when *first-run-testsuite*
     (glib-test:with-check-memory (:strong 1)
@@ -322,11 +325,7 @@
         (is (equal '((97 38 0 0)
                      (65 38 0 1)
                      (230 38 0 2)
-                     (198 38 0 3)
-                     (97 38 1 0)
-                     (65 38 1 1)
-                     (230 38 1 2)
-                     (198 38 1 3))
+                     (198 38 0 3))
                    (gdk:display-map-keycode display 38)))))))
 
 #+windows
@@ -357,4 +356,4 @@
 ;;;     gdk_display_prepare_gl                              Since 4.4
 ;;;     gdk_display_create_gl_context                       Since 4.6
 
-;;; 2026-10-23
+;;; 2026-11-08

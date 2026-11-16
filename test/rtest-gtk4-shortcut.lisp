@@ -72,7 +72,7 @@
 
 (test gtk-shortcut-new
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (shortcut (trigger 2) (action 2) :strong 2)
+    (glib-test:with-check-memory (shortcut (trigger :ref 2) (action :ref 2) :strong 2)
       (is (typep (setf trigger
                        (gtk:keyval-trigger-new 113 :control-mask)) 'gtk:keyval-trigger))
       (is (typep (setf action (gtk:named-action-new "quit")) 'gtk:named-action))

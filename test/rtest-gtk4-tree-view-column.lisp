@@ -154,7 +154,7 @@
 (test gtk-tree-view-column-new-with-area
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((box 3) :strong 1)
+      (glib-test:with-check-memory ((box :ref 3) :strong 1)
         (setf box (gtk:cell-area-box-new))
         (is (typep (gtk:tree-view-column-new-with-area box)
                    'gtk:tree-view-column))))))
@@ -164,7 +164,7 @@
 (test gtk-tree-view-column-new-with-attributes
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((renderer 2) :strong 1)
+      (glib-test:with-check-memory ((renderer :ref 2) :strong 1)
         (setf renderer (gtk:cell-renderer-text-new))
         (is (typep (gtk:tree-view-column-new-with-attributes "Example"
                                                              renderer

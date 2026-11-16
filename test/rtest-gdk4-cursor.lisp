@@ -57,7 +57,7 @@
 
 (test gdk-cursor-properties.2
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (cursor (fallback 2) :strong 1)
+    (glib-test:with-check-memory (cursor (fallback :ref 2) :strong 1)
       (setf fallback (gdk:cursor-new-from-name "default"))
       (setf cursor (gdk:cursor-new-from-name "help" fallback))
       (is (eq fallback (gdk:cursor-fallback cursor)))
@@ -68,7 +68,7 @@
 
 (test gdk-cursor-properties.3
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (cursor (fallback 2) (texture 2) :strong 2)
+    (glib-test:with-check-memory (cursor (fallback :ref 2) (texture :ref 2) :strong 2)
       (let ((path (glib-sys:sys-path "test/resource/gtk-logo-24.png")))
         (setf texture (gdk:texture-new-from-filename path))
         (setf fallback (gdk:cursor-new-from-name "default"))
@@ -85,7 +85,7 @@
 
 (test gdk-cursor-new-from-texture
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((fallback 2) (texture 4) :strong 2)
+    (glib-test:with-check-memory ((fallback :ref 2) (texture :ref 4) :strong 2)
       (let ((path (glib-sys:sys-path "test/resource/gtk-logo-24.png")))
         (setf texture (gdk:texture-new-from-filename path))
         (setf fallback (gdk:cursor-new-from-name "default"))
@@ -97,7 +97,7 @@
 
 (test gdk-cursor-new-from-name
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((fallback 2) :strong 1)
+    (glib-test:with-check-memory ((fallback :ref 2) :strong 1)
       (setf fallback (gdk:cursor-new-from-name "default"))
       (is (typep (gdk:cursor-new-from-name "help") 'gdk:cursor))
       (is (typep (gdk:cursor-new-from-name "help" nil) 'gdk:cursor))

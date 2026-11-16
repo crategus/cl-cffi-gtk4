@@ -53,7 +53,7 @@
 (test gdk-cairo-context-cairo-create
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((surface 2) :strong 3)
+      (glib-test:with-check-memory ((surface :ref 2) :strong 3)
         (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
         (is (typep (gdk:surface-create-cairo-context surface) 'gdk:cairo-context))
         (is-false (gdk:surface-destroy surface))))))

@@ -464,7 +464,7 @@
 
 (test gtk-widget-pango-context
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (button (context 2) :strong 1)
+    (glib-test:with-check-memory (button (context :ref 2) :strong 1)
       (setf button (make-instance 'gtk:button))
       (is (typep (setf context
                        (gtk:widget-pango-context button)) 'pango:context))

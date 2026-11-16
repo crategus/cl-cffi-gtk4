@@ -117,7 +117,7 @@
 (test gtk-combo-box-new-with-model
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (combo (model 2) :strong 1)
+      (glib-test:with-check-memory (combo (model :ref 2) :strong 1)
         (is (typep (setf model
                          (gtk:list-store-new "gchararray")) 'gtk:list-store))
         (is (= 1 (g:object-ref-count model)))
@@ -131,7 +131,7 @@
 (test gtk-combo-box-new-with-model-and-entry
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (combo (model 2) :strong 1)
+      (glib-test:with-check-memory (combo (model :ref 2) :strong 1)
         (is (typep (setf model
                          (gtk:list-store-new "gchararray")) 'gtk:list-store))
         (is (= 1 (g:object-ref-count model)))

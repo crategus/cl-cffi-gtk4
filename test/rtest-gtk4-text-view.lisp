@@ -173,7 +173,7 @@
 
 (test gtk-text-child-anchor-widgets
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((buffer 3) anchor view child :strong 1)
+    (glib-test:with-check-memory ((buffer :ref 3) anchor view child :strong 1)
       (let (iter)
         (setf buffer (make-instance 'gtk:text-buffer :text "Some text."))
         (setf iter (gtk:text-buffer-start-iter buffer))
@@ -337,7 +337,7 @@
 ;;;     gtk_text_view_new_with_buffer
 
 (test gtk-text-view-new-with-buffer
-  (glib-test:with-check-memory (view (buffer 3) :strong 1)
+  (glib-test:with-check-memory (view (buffer :ref 3) :strong 1)
     (setf buffer (gtk:text-buffer-new))
     (is (typep (setf view
                      (gtk:text-view-new-with-buffer buffer)) 'gtk:text-view))

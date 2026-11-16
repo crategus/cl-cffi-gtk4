@@ -261,7 +261,7 @@
 (test gtk-tree-view-new-with-model
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((model 2) view :strong 1)
+      (glib-test:with-check-memory ((model :ref 2) view :strong 1)
         (setf model (gtk:list-store-new "gint" "gchararray" "GdkPixbuf"))
         (is (typep (setf view
                          (gtk:tree-view-new-with-model model))
@@ -322,7 +322,7 @@
 (test gtk-tree-view-insert-column-with-attributes
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((model 2) view :strong 4)
+      (glib-test:with-check-memory ((model :ref 2) view :strong 4)
         (setf model (create-and-fill-model-simple))
         (setf view (gtk:tree-view-new-with-model model))
         (let ((renderer (gtk:cell-renderer-text-new)))
@@ -363,7 +363,7 @@
 (test gtk-tree-view-insert-column-with-data-func
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (view (model 2) (renderer 2) :strong 2)
+      (glib-test:with-check-memory (view (model :ref 2) (renderer :ref 2) :strong 2)
         (setf model (create-and-fill-model-simple))
         (setf view (gtk:tree-view-new-with-model model))
         (setf renderer (gtk:cell-renderer-text-new))

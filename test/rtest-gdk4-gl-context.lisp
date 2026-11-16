@@ -94,7 +94,7 @@
 ;;;     shared-context                                     Deprecated 4.4
 
 (test gdk-gl-context-properties
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is (equal '(:GL :GLES) (gdk:gl-context-allowed-apis context)))
     #-windows
@@ -112,7 +112,7 @@
 
 #-windows
 (test gdk-gl-context-display/surface/version
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is-true (gdk:gl-context-realize context))
     (is (eq (gdk:display-default) (gdk:gl-context-display context)))
@@ -124,7 +124,7 @@
 
 #-windows
 (test gdk-gl-context-required-version
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     #+nil
     (is (equal '(2 1)
@@ -138,7 +138,7 @@
 ;;;     gdk_gl_context_get_debug_enabled
 
 (test gdk-gl-context-debug-enabled
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     #+nil
     (is-true (setf (gdk:gl-context-debug-enabled context) t))
@@ -148,7 +148,7 @@
 ;;;     gdk_gl_context_get_forward_compatible
 
 (test gdk-gl-context-forward-compatible
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     #+nil
     (is-true (setf (gdk:gl-context-forward-compatible context) t))
@@ -159,14 +159,14 @@
 
 #-windows
 (test gdk-gl-context-use-es.1
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is-true (gdk:gl-context-realize context))
     (is-true (gdk:gl-context-use-es context))))
 
 #-windows
 (test gdk-gl-context-use-es.2
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     #+nil
     (is (= 0 (setf (gdk:gl-context-use-es context) 0)))
@@ -176,7 +176,7 @@
 ;;;     gdk_gl_context_is_legacy
 
 (test gdk-gl-context-is-legacy
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is-true (gdk:gl-context-realize context))
     (is-false (gdk:gl-context-is-legacy context))))
@@ -184,7 +184,7 @@
 ;;;     gdk_gl_context_is_shared                           Since 4.4
 
 (test gdk-gl-context-is-shared
-  (glib-test:with-check-memory ((context 2) :strong 2)
+  (glib-test:with-check-memory ((context :ref 2) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is-true (gdk:gl-context-realize context))
     (is-true (gdk:gl-context-is-shared context context))))
@@ -194,7 +194,7 @@
 ;;;     gdk_gl_context_clear_current
 
 (test gdk-gl-context-make/get/clear-current
-  (glib-test:with-check-memory ((context 1) :strong 2)
+  (glib-test:with-check-memory ((context :ref 1) :strong 2)
     (is (typep (setf context (create-gl-context)) 'gdk:gl-context))
     (is-false (gdk:gl-context-clear-current))
     (is-false (gdk:gl-context-current))

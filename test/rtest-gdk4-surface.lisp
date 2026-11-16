@@ -194,7 +194,7 @@
 
 (test gdk-surface-new-popup
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((surface 2) popup :strong 3)
+    (glib-test:with-check-memory ((surface :ref 2) popup :strong 3)
       (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
       (is (typep (setf popup (gdk:surface-new-popup surface t)) 'gdk:surface))
 ;     (is (eq surface (gdk:popup-parent popup)))
@@ -225,7 +225,7 @@
 
 (test gdk-surface-translate-coordinates
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((toplevel 3) from to :strong 3)
+    (glib-test:with-check-memory ((toplevel :ref 3) from to :strong 3)
       (is (typep (setf toplevel
                        (gdk:surface-new-toplevel (gdk:display-default)))
                  'gdk:surface))
@@ -277,7 +277,7 @@
 
 #+nil
 (test gdk-surface-create-gl-context
-  (glib-test:with-check-memory ((surface 2) context :strong 1)
+  (glib-test:with-check-memory ((surface :ref 2) context :strong 1)
     (is (typep (setf surface
                      (gdk:surface-new-toplevel (gdk:display-default)))
                'gdk:surface))
@@ -293,7 +293,7 @@
 #+nil
 (test gdk-surface-create-cairo-context
   (let ((glib-sys:*warn-deprecated* nil))
-    (glib-test:with-check-memory ((surface 2) context :strong 1)
+    (glib-test:with-check-memory ((surface :ref 2) context :strong 1)
       (is (typep (setf surface
                        (gdk:surface-new-toplevel (gdk:display-default)))
                  'gdk:surface))

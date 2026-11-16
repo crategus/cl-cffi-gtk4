@@ -62,7 +62,7 @@
 (test gtk-tree-model-filter-new
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory ((child 2) model :strong 1)
+      (glib-test:with-check-memory ((child :ref 2) model :strong 1)
         (is (typep (setf child
                          (create-list-store-for-package)) 'gtk:tree-model))
         (is (= 1 (g:object-ref-count child)))

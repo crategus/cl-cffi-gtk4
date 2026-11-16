@@ -166,7 +166,7 @@
 
 #+nil
 (test gtk-image-new-from-pixbuf
-  (glib-test:with-check-memory ((pixbuf 2) image :strong 1)
+  (glib-test:with-check-memory ((pixbuf :ref 2) image :strong 1)
     (let* ((glib-sys:*warn-deprecated* nil)
            (path (glib-sys:sys-path "test/resource/gtk-logo-24.png")))
       (is (typep (setf pixbuf (gdk:pixbuf-new-from-file path)) 'gdk:pixbuf))
@@ -299,7 +299,7 @@
 
 #+nil
 (test gtk-image-set-from-pixbuf
-  (glib-test:with-check-memory ((pixbuf 2) image :strong 1)
+  (glib-test:with-check-memory ((pixbuf :ref 2) image :strong 1)
     (let ((glib-sys:*warn-deprecated* nil)
           (path (glib-sys:sys-path "test/resource/gtk-logo-24.png")))
       (is (typep (setf pixbuf (gdk:pixbuf-new-from-file path)) 'gdk:pixbuf))

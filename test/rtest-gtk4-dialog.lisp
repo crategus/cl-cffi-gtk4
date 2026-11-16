@@ -190,7 +190,7 @@
 (test gtk-dialog-add-buttons
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (dialog (button1 2) (button2 2) (button3 2) :strong 3)
+      (glib-test:with-check-memory (dialog (button1 :ref 2) (button2 :ref 2) (button3 :ref 2) :strong 3)
         (setf dialog (gtk:dialog-new))
         (setf button3 (gtk:button-new))
         (is-false (gtk:dialog-add-buttons dialog "_OK" :accept "_Cancel" :reject))

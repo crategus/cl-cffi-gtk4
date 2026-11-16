@@ -91,7 +91,7 @@
 
 (test gtk-pad-controller-new
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((group 3) controller :strong 1)
+    (glib-test:with-check-memory ((group :ref 3) controller :strong 1)
       ;; Create group
       (setf group (g:simple-action-group-new))
       ;; Constructor
@@ -110,7 +110,7 @@
 
 (test gtk-pad-controller-set-action-entries
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((group 2) controller :strong 1)
+    (glib-test:with-check-memory ((group :ref 2) controller :strong 1)
       (let ((entries '((:button 0 -1 "Action 1" "action1")
                        (:ring 0 -1 "Action 2" "action2")
                        (:strip 0 -1 "Action 3" "action3"))))
@@ -128,7 +128,7 @@
 
 (test gtk-pad-controller-set-action
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((group 2) controller :strong 1)
+    (glib-test:with-check-memory ((group :ref 2) controller :strong 1)
       ;; Create group and controller
       (setf group (make-instance 'g:simple-action-group))
       (setf controller (gtk:pad-controller-new group))

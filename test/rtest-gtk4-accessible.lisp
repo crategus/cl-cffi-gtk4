@@ -219,7 +219,7 @@
 
 #+nil
 (test gtk-accessible-update-next-accessible-sibling
-  (glib-test:with-check-memory ((button 3) child (box 2) :strong 2)
+  (glib-test:with-check-memory ((button :ref 3) child (box :ref 2) :strong 2)
     (setf button (gtk:button-new-with-label "text"))
     (setf child (gtk:button-child button))
     (setf box (gtk:box-new))
@@ -260,7 +260,7 @@
 
 (test gtk-accessible-accessible-parent
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((button 2) toggle :strong 1)
+    (glib-test:with-check-memory ((button :ref 2) toggle :strong 1)
       (setf button (gtk:button-new))
       (setf toggle (gtk:toggle-button-new))
       (is-false (gtk:accessible-accessible-parent button))
@@ -277,7 +277,7 @@
 
 (test gtk-accessible-at-context
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((context 2) button :strong 1)
+    (glib-test:with-check-memory ((context :ref 2) button :strong 1)
       (is (typep (setf button (gtk:button-new)) 'gtk:button))
       (is (typep (setf context
                        (gtk:accessible-at-context button)) 'gtk:at-context)))))

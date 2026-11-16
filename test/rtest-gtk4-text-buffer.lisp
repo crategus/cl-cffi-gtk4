@@ -114,8 +114,7 @@
 
 (test gtk-text-buffer-properties
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer :strong 1)
-      (setf buffer (make-instance 'gtk:text-buffer))
+    (glib-test:with-check-memory ((buffer (make-instance 'gtk:text-buffer)) :strong 1)
       (is-false (gtk:text-buffer-can-redo buffer))
       (is-false (gtk:text-buffer-can-undo buffer))
       (is (= 0 (gtk:text-buffer-cursor-position buffer)))
@@ -130,8 +129,8 @@
 
 (test gtk-text-buffer-new
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer :strong 1)
-      (is (typep (setf buffer (gtk:text-buffer-new)) 'gtk:text-buffer))
+    (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)) :strong 1)
+      (is (typep buffer 'gtk:text-buffer))
       (is (typep (setf buffer
                        (gtk:text-buffer-new (gtk:text-tag-table-new)))
                  'gtk:text-buffer)))))
@@ -140,8 +139,7 @@
 ;;;     gtk_text_buffer_get_char_count
 
 (test gtk-text-buffer-line/char-count
-  (glib-test:with-check-memory (buffer)
-    (setf buffer (gtk:text-buffer-new))
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (setf (gtk:text-buffer-text buffer) *lorem-ipsum-long*)
     (is (= 5 (gtk:text-buffer-line-count buffer)))
     (is (= 1794 (gtk:text-buffer-char-count buffer)))))
@@ -149,16 +147,14 @@
 ;;;     gtk_text_buffer_insert
 
 (test gtk-text-buffer-insert.1
-  (glib-test:with-check-memory (buffer)
-    (setf buffer (gtk:text-buffer-new))
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (is-true (gtk:text-buffer-insert buffer :cursor "First"))
     (is (string= "First" (gtk:text-buffer-text buffer)))
     (is-true (gtk:text-buffer-insert buffer :cursor " Second"))
     (is (string= "First Second" (gtk:text-buffer-text buffer)))))
 
 (test gtk-text-buffer-insert.2
-  (glib-test:with-check-memory (buffer)
-    (setf buffer (gtk:text-buffer-new))
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (is-true (gtk:text-buffer-insert buffer :cursor "First Third"))
     (is (string= "First Third" (gtk:text-buffer-text buffer)))
     (is-false (gtk:text-buffer-insert buffer
@@ -176,9 +172,8 @@
 ;;;     gtk_text_buffer_insert_range
 
 (test gtk-text-buffer-insert-range
-  (glib-test:with-check-memory (buffer)
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (let (iter iter1 iter2)
-      (setf buffer (gtk:text-buffer-new))
       (is (string= "First second third"
                    (setf (gtk:text-buffer-text buffer)
                          "First second third")))
@@ -196,9 +191,8 @@
 ;;;     gtk_text_buffer_insert_markup
 
 (test gtk-text-buffer-insert-markup
-  (glib-test:with-check-memory (buffer)
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (let (iter)
-      (setf buffer (gtk:text-buffer-new))
       (is (string= "First second third"
                    (setf (gtk:text-buffer-text buffer)
                          "First second third")))
@@ -214,12 +208,14 @@
 ;;;     gtk_text_buffer_delete
 ;;;     gtk_text_buffer_delete_interactive
 
+;; Replacement with with-check-memory* does not work. Improve the macro!
+
 (test gtk-text-buffer-delete
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer tag (table 3) :strong 1)
-      (setf buffer (gtk:text-buffer-new (gtk:text-tag-table-new)))
-      (setf tag (gtk:text-tag-new "editable" :editable nil))
-      (setf table (gtk:text-buffer-tag-table buffer))
+    (glib-test:with-check-memory ((buffer (gtk:text-buffer-new (gtk:text-tag-table-new)))
+                                  (tag (gtk:text-tag-new "editable" :editable nil))
+                                  (table (gtk:text-buffer-tag-table buffer) :ref 3)
+                                  :strong 1)
       (is-true (gtk:text-tag-table-add table tag))
       (is-true (setf (gtk:text-buffer-text buffer) "First second third"))
       ;; Make the text not editable
@@ -261,9 +257,8 @@
 ;;;     gtk_text_buffer_backspace
 
 (test gtk-text-buffer-backspace
-  (glib-test:with-check-memory (buffer)
+  (glib-test:with-check-memory ((buffer (gtk:text-buffer-new)))
     (let (iter)
-      (setf buffer (gtk:text-buffer-new))
       (is (string= "First second third"
                    (setf (gtk:text-buffer-text buffer)
                          "First second third")))
@@ -279,29 +274,28 @@
 ;; TODO: The INCLUDE argument does not make a difference!?
 
 (test gtk-text-buffer-get-slice
-  (glib-test:with-check-memory (buffer paintable)
-    (let ((path (glib-sys:sys-path "test/resource/ducky.png"))
-           iter)
-      (setf paintable (gdk:texture-new-from-filename path))
-      (setf buffer (gtk:text-buffer-new))
-      (is (string= "First second third"
-                   (setf (gtk:text-buffer-text buffer)
-                         "First second third")))
-      (is (typep (setf iter (gtk:text-buffer-iter-at-offset buffer 12))
-                 'gtk:text-iter))
-      (is-false (gtk:text-buffer-insert-paintable buffer iter paintable))
-      (is (string= "First second￼ third"
-                   (gtk:text-buffer-get-slice buffer
-                                              (gtk:text-buffer-start-iter buffer)
-                                              (gtk:text-buffer-end-iter buffer)
-                                              t)))
-      (is (string= "First second￼ third"
-                   (gtk:text-buffer-get-slice buffer
-                                              (gtk:text-buffer-start-iter buffer)
-                                              (gtk:text-buffer-end-iter buffer)
-                                              nil)))
-      ;; Check memory management
-      (is (string= "" (setf (gtk:text-buffer-text buffer) ""))))))
+  (let ((path (glib-sys:sys-path "test/resource/ducky.png")))
+    (glib-test:with-check-memory ((buffer (gtk:text-buffer-new))
+                                  (paintable (gdk:texture-new-from-filename path)))
+      (let (iter)
+        (is (string= "First second third"
+                     (setf (gtk:text-buffer-text buffer)
+                           "First second third")))
+        (is (typep (setf iter (gtk:text-buffer-iter-at-offset buffer 12))
+                   'gtk:text-iter))
+        (is-false (gtk:text-buffer-insert-paintable buffer iter paintable))
+        (is (string= "First second￼ third"
+                     (gtk:text-buffer-get-slice buffer
+                                                (gtk:text-buffer-start-iter buffer)
+                                                (gtk:text-buffer-end-iter buffer)
+                                                t)))
+        (is (string= "First second￼ third"
+                     (gtk:text-buffer-get-slice buffer
+                                                (gtk:text-buffer-start-iter buffer)
+                                                (gtk:text-buffer-end-iter buffer)
+                                                nil)))
+        ;; Check memory management
+        (is (string= "" (setf (gtk:text-buffer-text buffer) "")))))))
 
 ;;;     gtk_text_buffer_create_child_anchor
 ;;;     gtk_text_buffer_get_iter_at_child_anchor
@@ -403,7 +397,7 @@
 
 (test gtk-text-buffer-insert/selection-bound
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (insert 3) (selection 3) :strong 2)
+    (glib-test:with-check-memory (buffer (insert :ref 3) (selection :ref 3) :strong 2)
       (let (iter)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text "Some text for the text buffer."))
@@ -427,7 +421,7 @@
 
 (test gtk-text-buffer-select-range
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((buffer 2) :strong 1)
+    (glib-test:with-check-memory ((buffer :ref 2) :strong 1)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text "Some text for the buffer."))
@@ -450,7 +444,7 @@
 
 (test gtk-text-buffer-apply/remove-tag
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (tag1 3) (tag2 3) :strong 3)
+    (glib-test:with-check-memory (buffer (tag1 :ref 3) (tag2 :ref 3) :strong 3)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text "Some text for the buffer."))
@@ -480,7 +474,7 @@
 
 (test gtk-text-buffer-remove-all-tags
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (buffer (tag1 3) (tag2 3) :strong 3)
+    (glib-test:with-check-memory (buffer (tag1 :ref 3) (tag2 :ref 3) :strong 3)
       (let (start end)
         (setf buffer (make-instance 'gtk:text-buffer
                                     :text "Some text for the buffer."))

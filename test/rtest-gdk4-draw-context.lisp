@@ -49,7 +49,7 @@
 (test gdk-draw-context-properties
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (context (surface 2) :strong 3)
+      (glib-test:with-check-memory (context (surface :ref 2) :strong 3)
         ;; Create a Cairo context for a Cairo surface to check the properties
         (setf surface (gdk:surface-new-toplevel (gdk:display-default)))
         (setf context (gdk:surface-create-cairo-context surface))

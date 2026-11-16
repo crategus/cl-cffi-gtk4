@@ -147,7 +147,7 @@
 
 (test gtk-scale-button-get
   (when *first-run-testsuite*
-    (glib-test:with-check-memory (button (button1 3) (button2 3) (popup 3) :strong 3)
+    (glib-test:with-check-memory (button (button1 :ref 3) (button2 :ref 3) (popup :ref 3) :strong 3)
       (is (typep (setf button (gtk:scale-button-new 1 10 0.5 nil)) 'gtk:scale-button))
       (is (typep (setf popup (gtk:scale-button-popup button)) 'gtk:popover))
       (is (typep (setf button1 (gtk:scale-button-plus-button button)) 'gtk:button))

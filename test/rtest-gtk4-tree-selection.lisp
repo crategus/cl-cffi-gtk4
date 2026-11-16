@@ -83,7 +83,7 @@
 (test gtk-tree-selection-tree-view
   (when *first-run-testsuite*
     (let ((glib-sys:*warn-deprecated* nil))
-      (glib-test:with-check-memory (view (selection 2) :strong 1)
+      (glib-test:with-check-memory (view (selection :ref 2) :strong 1)
         (setf view (gtk:tree-view-new))
         (setf selection (gtk:tree-view-selection view))
         (is (eq view (gtk:tree-selection-tree-view selection)))))))
