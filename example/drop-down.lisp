@@ -198,6 +198,14 @@
       (let ((button (drop-down-new-from-strings times nil nil)))
         (gtk:box-append box button))
 
+      ;; Dropdown using a GtkEnumList
+      (let ((button (gtk:drop-down-new
+                        (gtk:enum-list-new "GtkLicense")
+                        (gtk:property-expression-new "GtkEnumListItem"
+                                                     nil
+                                                     "nick"))))
+        (gtk:box-append box button))
+
       ;; Dropdown using an expression to obtain strings
       (let* ((minutes (gtk:string-list-new minutes))
              (hours (gtk:string-list-new hours))
