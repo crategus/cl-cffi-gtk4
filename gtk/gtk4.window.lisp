@@ -2,7 +2,7 @@
 ;;; gtk4.window.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -349,7 +349,7 @@
 
 #+liber-documentation
 (setf (documentation 'window 'type)
- "@version{2026-06-13}
+ "@version{2026-10-25}
   @begin{short}
     The @class{gtk:window} widget is a toplevel window which can contain other
     widgets.
@@ -361,8 +361,8 @@
   system and allow the user to manipulate the window, for example, to resize it,
   move it, or close it.
   @begin[GtkWindow as GtkBuildable]{dictionary}
-    The @class{gtk:window} implementation of the @class{gtk:buildable} interface
-    supports setting a child widget as the titlebar by specifying
+    The @class{gtk:window} implementation of the @class{gtk:buildable}
+    interface supports setting a child widget as the titlebar by specifying
     @code{titlebar} as the @code{type} attribute of a @code{<child>} element.
   @end{dictionary}
   @begin[Shortcuts and Gestures]{dictionary}
@@ -408,9 +408,9 @@ window.background [.csd / .solid-csd / .ssd] [.maximized / .fullscreen / .tiled]
     Generally, some CSS properties do not make sense on the toplevel window
     node, such as margins or padding. When client-side decorations without
     invisible borders are in use, that is, the @code{.solid-csd} style class is
-    added to the main window node, the CSS border of the toplevel window is used
-    for resize drags. In the @code{.csd} case, the shadow area outside of the
-    window can be used to resize it.
+    added to the main window node, the CSS border of the toplevel window is
+    used for resize drags. In the @code{.csd} case, the shadow area outside of
+    the window can be used to resize it.
 
     The @class{gtk:window} implementation adds the @code{.titlebar} and
     @code{.default-decoration} style classes to the widget that is added as a
@@ -471,6 +471,17 @@ lambda (window toggle)    :action
       @em{false}, the debugger will be pointed at the widget under the pointer.
       The default bindings for this signal are the @kbd{Ctrl-Shift-I} and
       @kbd{Ctrl-Shift-D} keys.
+    @end{signal}
+    @begin[window::force-close]{signal}
+      @begin{pre}
+lambda (window)    :run-last
+      @end{pre}
+      @begin[code]{simple-table}
+        @entry[window]{The @class{gtk:window} widget that received the signal.}
+      @end{simple-table}
+      The signal gets emitted when the compositor has decided to eleminate a
+      window. @arg{window} has to be in a hidden state after this signal was
+      handled. Since 4.24
     @end{signal}
     @begin[window::keys-changed]{signal}
       @begin{pre}

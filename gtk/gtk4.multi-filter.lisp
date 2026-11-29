@@ -2,7 +2,7 @@
 ;;; gtk4.multi-filter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -88,7 +88,7 @@
 
 #+liber-documentation
 (setf (documentation 'multi-filter 'type)
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:multi-filter} class is the base type that implements support
     for handling multiple filters.
@@ -112,7 +112,7 @@
 (setf (liber:alias-for-function 'multi-filter-item-type)
       "Accessor"
       (documentation 'multi-filter-item-type 'function)
- "@version{2026-08-17}
+ "@version{2026-11-26}
   @syntax{(gtk:multi-filter-item-type object) => gtype}
   @argument[object]{a @class{gtk:multi-filter} object}
   @argument[gtype]{a @class{g:type-t} type ID}
@@ -143,7 +143,7 @@
 (setf (liber:alias-for-function 'multi-filter-n-items)
       "Accessor"
       (documentation 'multi-filter-n-items 'function)
- "@version{2026-08-17}
+ "@version{2026-11-26}
   @syntax{(gtk:multi-filter-n-items object) => n-items}
   @argument[object]{a @class{gtk:multi-filter} object}
   @argument[n-items]{an unsigned integer for the number of items contained in
@@ -172,7 +172,7 @@
 
 (defun multi-filter-append (object filter)
  #+liber-documentation
- "@version{2024-10-01}
+ "@version{2026-11-26}
   @argument[object]{a @class{gtk:multi-filter} object}
   @argument[filter]{a @class{gtk:filter} object to use}
   @begin{short}
@@ -190,7 +190,7 @@
 
 (cffi:defcfun ("gtk_multi_filter_remove" multi-filter-remove) :void
  #+liber-documentation
- "@version{2025-03-13}
+ "@version{2026-11-26}
   @argument[object]{a @class{gtk:multi-filter} object}
   @argument[pos]{an unsigned integer for the position of the filter to remove}
   @begin{short}
@@ -219,7 +219,7 @@
 
 #+liber-documentation
 (setf (documentation 'any-filter 'type)
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:any-filter} class is a subclass of the
     @class{gtk:multi-filter} class that matches an item when at least one of
@@ -235,7 +235,7 @@
 (declaim (inline any-filter-new))
 
 (defun any-filter-new ()
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @return{The new @class{gtk:any-filter} object.}
   @begin{short}
     Creates a new empty \"any\" filter.
@@ -264,7 +264,7 @@
 
 #+liber-documentation
 (setf (documentation 'every-filter 'type)
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:every-filter} class is a subclass of the
     @class{gtk:multi-filter} class that matches an item when each of its
@@ -278,7 +278,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (defun every-filter-new ()
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @return{The new @class{gtk:every-filter} object.}
   @begin{short}
     Creates a new empty \"every\" filter.

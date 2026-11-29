@@ -2,7 +2,7 @@
 ;;; gtk4.filter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -75,7 +75,7 @@
 (setf (liber:alias-for-symbol 'filter-match)
       "GEnum"
       (liber:symbol-documentation 'filter-match)
- "@version{2025-07-22}
+ "@version{2026-11-26}
   @begin{declaration}
 (gobject:define-genum \"GtkFilterMatch\" filter-match
   (:export t
@@ -97,9 +97,9 @@
   @begin{short}
     Describes the known strictness of a filter.
   @end{short}
-  Note that for filters where the strictness is not known, the @code{:some}
-  value is always an acceptable value, even if a filter does match all or no
-  items.
+  Note that for filters where the strictness is not known, the
+  @val[gtk:filter-match]{:some} value is always an acceptable value, even if a
+  filter does match all or no items.
   @see-class{gtk:filter}
   @see-function{gtk:filter-match}")
 
@@ -124,14 +124,17 @@
 (setf (liber:alias-for-symbol 'filter-change)
       "GEnum"
       (liber:symbol-documentation 'filter-change)
- "@version{2025-11-02}
+ "@version{2026-11-26}
   @begin{declaration}
 (gobject:define-genum \"GtkFilterChange\" filter-change
   (:export t
    :type-initializer \"gtk_filter_change_get_type\")
   :different
   :less-strict
-  :more-strict)
+  :more-strict
+  :different-rewatch
+  :less-strict-rewatch
+  :more-strict-rewatch)
   @end{declaration}
   @begin{values}
     @begin[code]{simple-table}
@@ -178,7 +181,7 @@
 
 #+liber-documentation
 (setf (documentation 'filter 'type)
- "@version{2025-07-25}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:filter} object describes the filtering to be performed by a
     @class{gtk:filter-list-model} object.
@@ -221,7 +224,7 @@ lambda (filter change)    :run-last
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_filter_match" filter-match) :boolean
- "@version{2025-06-06}
+ "@version{2026-11-26}
   @argument[filter]{a @class{gtk:filter} object}
   @argument[item]{a @class{g:object} instance for the item to check}
   @begin{return}
@@ -243,7 +246,7 @@ lambda (filter change)    :run-last
 
 (cffi:defcfun ("gtk_filter_get_strictness" filter-strictness) filter-match
  #+liber-documentation
- "@version{2025-07-24}
+ "@version{2026-11-26}
   @argument[filter]{a @class{gtk:filter} object}
   @begin{return}
     The @sym{gtk:filter-match} value for the strictness of @arg{filter}.
@@ -269,7 +272,7 @@ lambda (filter change)    :run-last
 
 (cffi:defcfun ("gtk_filter_changed" filter-changed) :void
  #+liber-documentation
- "@version{2025-07-24}
+ "@version{2026-11-26}
   @argument[filter]{a @class{gtk:filter} object}
   @argument[change]{a @sym{gtk:filter-change} value}
   @begin{short}

@@ -2,7 +2,7 @@
 ;;; gtk4.adjustment.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -106,7 +106,7 @@
 
 #+liber-documentation
 (setf (documentation 'adjustment 'type)
- "@version{2025-12-07}
+ "@version{2026-11-21}
   @begin{short}
     The @class{gtk:adjustment} object represents a value which has an associated
     lower and upper bound, together with step and page increments, and a page
@@ -115,15 +115,15 @@
   Adjustments are used within several widgets, including the
   @class{gtk:spin-button}, @class{gtk:viewport} and @class{gtk:scale} widget.
 
-  The @class{gtk:adjustment} object does not update the value itself. Instead it
-  is left up to the owner of the object to control the value.
+  The @class{gtk:adjustment} object does not update the value itself. Instead
+  it is left up to the owner of the object to control the value.
   @begin[Signal Details]{dictionary}
     @begin[adjustment::changed]{signal}
       @begin{pre}
 lambda (adjustment)    :no-recurse
       @end{pre}
       @begin[code]{simple-table}
-        @entry[adjustment]{The @class{gtk:adjustment} object which received the
+        @entry[adjustment]{The @class{gtk:adjustment} object that received the
           signal.}
       @end{simple-table}
       Emitted when one or more of the adjustment properties have been changed,
@@ -134,7 +134,7 @@ lambda (adjustment)    :no-recurse
 lambda (adjustment)    :no-recurse
       @end{pre}
       @begin[code]{simple-table}
-        @entry[adjustment]{The @class{gtk:adjustment} object which received the
+        @entry[adjustment]{The @class{gtk:adjustment} object that received the
           signal.}
       @end{simple-table}
       Emitted when the @slot[gtk:adjustment]{value} property of the adjustment
@@ -148,9 +148,7 @@ lambda (adjustment)    :no-recurse
   @see-slot{gtk:adjustment-step-increment}
   @see-slot{gtk:adjustment-upper}
   @see-slot{gtk:adjustment-value}
-  @see-class{gtk:range}
-  @see-class{gtk:viewport}
-  @see-class{gtk:spin-button}")
+  @see-class{gtk:range}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -168,7 +166,7 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-lower)
       "Accessor"
       (documentation 'adjustment-lower 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-lower object) => lower}
   @syntax{(setf (gtk:adjustment-lower object) lower)}
   @argument[object]{a @class{gtk:adjustment} object}
@@ -179,15 +177,14 @@ lambda (adjustment)    :no-recurse
   @end{short}
 
   When setting multiple adjustment properties via their individual setters,
-  multiple @sig[gtk:adjustment]{changed} signals will be emitted. However, since
-  the emission of the @sig[gtk:adjustment]{changed} signal is tied to the
+  multiple @sig[gtk:adjustment]{changed} signals will be emitted. However,
+  since the emission of the @sig[gtk:adjustment]{changed} signal is tied to the
   emission of the @sig[g:object]{notify} signals of the changed properties, it
   is possible to compress the @sig[gtk:adjustment]{changed} signals into one by
   calling the @fun{g:object-freeze-notify} and @fun{g:object-thaw-notify}
-  functions around the calls to the individual setters.
-
-  Alternatively, using the @fun{gtk:adjustment-configure} function has the same
-  effect of compressing @sig[gtk:adjustment]{changed} emissions.
+  functions around the calls to the individual setters. Alternatively, using
+  the @fun{gtk:adjustment-configure} function has the same effect of compressing
+  @sig[gtk:adjustment]{changed} emissions.
   @see-class{gtk:adjustment}
   @see-function{g:object-freeze-notify}
   @see-function{g:object-thaw-notify}
@@ -205,17 +202,16 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-page-increment)
       "Accessor"
       (documentation 'adjustment-page-increment 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-page-increment object) => increment}
   @syntax{(setf (gtk:adjustment-page-increment object) increment)}
   @argument[object]{a @class{gtk:adjustment} object}
   @argument[increment]{a number coerced to a double float for the page
     increment}
   @begin{short}
-    The accessor for the @slot[gtk:adjustment]{page-increment} slot gets or sets
-    the page increment of the adjustment.
+    The accessor for the @slot[gtk:adjustment]{page-increment} slot gets or
+    sets the page increment of the adjustment.
   @end{short}
-
   See the @fun{gtk:adjustment-lower} function about how to compress multiple
   emissions of the @sig[gtk:adjustment]{changed} signal when setting multiple
   adjustment properties.
@@ -236,7 +232,7 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-page-size)
       "Accessor"
       (documentation 'adjustment-page-size 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-page-size object) => size}
   @syntax{(setf (gtk:adjustment-page-size object) size)}
   @argument[object]{a @class{gtk:adjustment} object}
@@ -245,7 +241,6 @@ lambda (adjustment)    :no-recurse
     The accessor for the @slot[gtk:adjustment]{page-size} slot gets or sets the
     page size of the adjustment.
   @end{short}
-
   See the @fun{gtk:adjustment-lower} function about how to compress multiple
   emissions of the @sig[gtk:adjustment]{changed} signal when setting multiple
   adjustment properties.
@@ -264,17 +259,16 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-step-increment)
       "Accessor"
       (documentation 'adjustment-step-increment 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-step-increment object) => increment}
   @syntax{(setf (gtk:adjustment-step-increment object) increment)}
   @argument[object]{a @class{gtk:adjustment} object}
   @argument[increment]{a number coerced to a double float for the step
     increment}
   @begin{short}
-    The accessor for the @slot[gtk:adjustment]{step-increment} slot gets or sets
-    the step increment of the adjustment.
+    The accessor for the @slot[gtk:adjustment]{step-increment} slot gets or
+    sets the step increment of the adjustment.
   @end{short}
-
   See the @fun{gtk:adjustment-lower} function about how to compress multiple
   emissions of the @sig[gtk:adjustment]{changed} signal when setting multiple
   adjustment properties.
@@ -295,7 +289,7 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-upper)
       "Accessor"
       (documentation 'adjustment-upper 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-upper object) => upper}
   @syntax{(setf (gtk:adjustment-upper object) upper)}
   @argument[object]{a @class{gtk:adjustment} object}
@@ -306,11 +300,10 @@ lambda (adjustment)    :no-recurse
   @end{short}
   Note that values will be restricted by the (@slot[gtk:adjustment]{upper} -
   @slot[gtk:adjustment]{page-size}) value if the
-  @slot[gtk:adjustment]{page-size} value is nonzero.
-
-  See the @fun{gtk:adjustment-lower} function about how to compress multiple
-  emissions of the @sig[gtk:adjustment]{changed} signal when setting multiple
-  adjustment properties.
+  @slot[gtk:adjustment]{page-size} value is nonzero. See the
+  @fun{gtk:adjustment-lower} function about how to compress multiple emissions
+  of the @sig[gtk:adjustment]{changed} signal when setting multiple adjustment
+  properties.
   @see-class{gtk:adjustment}
   @see-function{gtk:adjustment-lower}
   @see-function{gtk:adjustment-upper}
@@ -328,7 +321,7 @@ lambda (adjustment)    :no-recurse
 (setf (liber:alias-for-function 'adjustment-value)
       "Accessor"
       (documentation 'adjustment-value 'function)
- "@version{2026-07-28}
+ "@version{2026-11-21}
   @syntax{(gtk:adjustment-value object) => value}
   @syntax{(setf (gtk:adjustment-value object) value)}
   @argument[object]{a @class{gtk:adjustment} object}
@@ -337,7 +330,6 @@ lambda (adjustment)    :no-recurse
     The accessor for the @slot[gtk:adjustment]{value} slot gets or sets the
     value of the adjustment.
   @end{short}
-
   Note that for adjustments which are used in a @class{gtk:scrollbar} widget,
   the effective range of allowed values goes from the
   @slot[gtk:adjustment]{lower} to (@slot[gtk:adjustment]{upper} -
@@ -355,7 +347,7 @@ lambda (adjustment)    :no-recurse
 (defun adjustment-new (value lower upper
                        step-increment page-increment page-size)
  #+liber-documentation
- "@version{2025-10-25}
+ "@version{2026-11-21}
   @argument[value]{a number for the initial value}
   @argument[lower]{a number for the minimum value}
   @argument[upper]{a number for the maximum value}
@@ -387,7 +379,7 @@ lambda (adjustment)    :no-recurse
 
 (defun adjustment-clamp-page (adjustment lower upper)
  #+liber-documentation
- "@version{2025-10-25}
+ "@version{2026-11-21}
   @argument[adjustment]{a @class{gtk:adjustment} object}
   @argument[lower]{a number coerced to a double float for the lower value}
   @argument[upper]{a number coerced to a double float for the upper value}
@@ -396,8 +388,8 @@ lambda (adjustment)    :no-recurse
     and @code{upper} is in the current page.
   @end{short}
   If the range is larger than the page size, then only the start of it will be
-  in the current page. A @sig[gtk:adjustment]{changed} signal will be emitted if
-  the value is changed.
+  in the current page. A @sig[gtk:adjustment]{changed} signal will be emitted
+  if the value is changed.
   @see-class{gtk:adjustment}"
   (cffi:foreign-funcall "gtk_adjustment_clamp_page"
                         (g:object adjustment) adjustment
@@ -423,7 +415,7 @@ lambda (adjustment)    :no-recurse
 (defun adjustment-configure
        (adjustment value lower upper step-increment page-increment page-size)
  #+liber-documentation
- "@version{2025-10-25}
+ "@version{2026-11-21}
   @argument[adjustment]{a @class{gtk:adjustment} object}
   @argument[value]{a number for the new value}
   @argument[lower]{a number for the new minimum value}
@@ -462,7 +454,7 @@ lambda (adjustment)    :no-recurse
 
 (defun adjustment-minimum-increment (adjustment)
  #+liber-documentation
- "@version{2025-10-25}
+ "@version{2026-11-21}
   @argument[adjustment]{a @class{gtk:adjustment} object}
   @return{The double float for the minimum increment of the adjustment.}
   @short{Gets the smaller of step increment and page increment.}

@@ -2,7 +2,7 @@
 ;;; gtk4.application-window.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -99,7 +99,7 @@
 
 #+liber-documentation
 (setf (documentation 'application-window 'type)
- "@version{2025-07-11}
+ "@version{2026-11-27}
   @begin{short}
     The @class{gtk:application-window} class is a @class{gtk:window} subclass
     that offers some extra functionality for better integration with
@@ -194,7 +194,7 @@
 (setf (liber:alias-for-function 'application-window-show-menubar)
       "Accessor"
       (documentation 'application-window-show-menubar 'function)
- "@version{2026-07-11}
+ "@version{2026-11-27}
   @syntax{(gtk:application-window-show-menubar object) => show}
   @syntax{(setf (gtk:application-window-show-menubar object) show)}
   @argument[window]{a @class{gtk:application-window} widget}
@@ -212,7 +212,7 @@
 
 (defun application-window-new (&optional application)
  #+liber-documentation
- "@version{2025-07-11}
+ "@version{2026-11-27}
   @argument[application]{an optional @class{gtk:application} instance}
   @return{The newly created @class{gtk:application-window} widget.}
   @short{Creates a new application window.}
@@ -233,7 +233,7 @@
 
 (cffi:defcfun ("gtk_application_window_get_id" application-window-id) :uint
  #+liber-documentation
- "@version{2025-07-11}
+ "@version{2026-11-27}
   @argument[window]{a @class{gtk:application-window} widget}
   @begin{return}
     The unsigned integer for the unique ID of @arg{window}, or 0 if @arg{window}
@@ -275,7 +275,7 @@
 
 (defun application-window-help-overlay (window)
  #+liber-documentation
- "@version{2025-08-03}
+ "@version{2026-11-27}
   @syntax{(gtk:application-window-help-overlay window) => overlay}
   @syntax{(setf (gtk:application-window-help-overlay window) overlay)}
   @argument[window]{a @class{gtk:application-window} widget}

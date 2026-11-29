@@ -2,7 +2,7 @@
 ;;; gtk4.shortcut.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -44,7 +44,7 @@
 ;;;     gtk_shortcut_get_trigger
 ;;;     gtk_shortcut_set_trigger
 ;;;
-;;; Functions
+;;; Constructors
 ;;;
 ;;;     gtk_shortcut_new
 ;;;     gtk_shortcut_new_with_arguments
@@ -84,7 +84,7 @@
 
 #+liber-documentation
 (setf (documentation 'shortcut 'type)
- "@version{2026-09-12}
+ "@version{2026-11-20}
   @begin{short}
     The @class{gtk:shortcut} object is the low level object used for managing
     keyboard shortcuts.
@@ -127,7 +127,7 @@
 (setf (liber:alias-for-function 'shortcut-action)
       "Accessor"
       (documentation 'shortcut-action 'function)
- "@version{2026-08-30}
+ "@version{2026-11-20}
   @syntax{(gtk:shortcut-action object) => action)}
   @syntax{(setf (gtk:shortcut-action object) action)}
   @argument[object]{a @class{gtk:shortcut} object}
@@ -152,7 +152,7 @@
 (setf (liber:alias-for-function 'shortcut-arguments)
       "Accessor"
       (documentation 'shortcut-arguments 'function)
- "@version{2026-08-30}
+ "@version{2026-11-20}
   @syntax{(gtk:shortcut-arguments object) => args)}
   @syntax{(setf (gtk:shortcut-arguments object) args)}
   @argument[object]{a @class{gtk:shortcut} object}
@@ -177,7 +177,7 @@
 (setf (liber:alias-for-function 'shortcut-trigger)
       "Accessor"
       (documentation 'shortcut-trigger 'function)
- "@version{2026-08-30}
+ "@version{2026-11-20}
   @syntax{(gtk:shortcut-trigger object) => trigger)}
   @syntax{(setf (gtk:shortcut-trigger object) trigger)}
   @argument[object]{a @class{gtk:shortcut} object}
@@ -198,7 +198,7 @@
 
 (defun shortcut-new (trigger action)
  #+liber-documentation
- "@version{2025-09-30}
+ "@version{2026-11-20}
   @argument[trigger]{a @class{gtk:shortcut-trigger} object that will trigger
     the shortcut}
   @argument[action]{a @class{gtk:shortcut-action} object that will be
@@ -218,31 +218,32 @@
 (export 'shortcut-new)
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_shortcut_new_with_arguments ()
-;;;
-;;; GtkShortcut *
-;;; gtk_shortcut_new_with_arguments (GtkShortcutTrigger *trigger,
-;;;                                  GtkShortcutAction *action,
-;;;                                  const char *format_string,
-;;;                                  ...);
-;;;
-;;; Creates a new GtkShortcut that is triggered by trigger and then activates
-;;; action with arguments given by format_string .
-;;;
-;;; trigger :
-;;;     The trigger that will trigger the shortcut.
-;;;
-;;; action :
-;;;     The action that will be activated upon triggering.
-;;;
-;;; format_string :
-;;;     GVariant format string for arguments or NULL for no arguments.
-;;;
-;;; ... :
-;;;     arguments, as given by format string.
-;;;
-;;; Returns :
-;;;     a new GtkShortcut
+;;; gtk_shortcut_new_with_arguments
 ;;; ----------------------------------------------------------------------------
+
+(defun shortcut-new-with-arguments (trigger action args)
+ "@version{2026-11-20}
+  @argument[trigger]{a @class{gtk:shortcut-trigger} object that will trigger
+    the shortcut}
+  @argument[action]{a @class{gtk:shortcut-action} object that will be
+    activated upon triggering}
+  @argument[args]{a @symbol{g:variant} paramter for the arguments passed to
+    activation}
+  @return{The new @class{gtk:shortcut} object.}
+  @begin{short}
+    Creates a new shortcut that is triggered by @arg{trigger} and then
+    activates @arg{action} with arguments given by @arg{args}.
+  @end{short}
+  @see-class{gtk:shortcut}
+  @see-class{gtk:shortcut-trigger}
+  @see-class{gtk:shortcut-action}
+  @see-symbol{g:variant}"
+  (let ((arguments (or args (cffi:null-pointer))))
+    (make-instance 'shortcut
+                   :trigger trigger
+                   :action  action
+                   :arguments arguments)))
+
+(export 'shortcut-new-with-arguments)
 
 ;;; --- End of file gtk4.shortcut.lisp -----------------------------------------

@@ -2,7 +2,7 @@
 ;;; gtk4.keyboard-accelerators.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -37,11 +37,12 @@
 ;;;     gtk_accelerator_parse
 ;;;     gtk_accelerator_name
 ;;;     gtk_accelerator_get_label
+;;;     gtk_accelerator_get_default_mod_mask
+;;;     gtk_accelerator_get_accessible_label               Since 4.22
+;;;
 ;;;     gtk_accelerator_parse_with_keycode                 not implemented
 ;;;     gtk_accelerator_name_with_keycode                  not implemented
 ;;;     gtk_accelerator_get_label_with_keycode             not implemented
-;;;     gtk_accelerator_get_default_mod_mask
-;;;     gtk_accelerator_get_accessible_label               Since 4.22
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gtk)
@@ -184,112 +185,6 @@
 (export 'accelerator-label)
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_accelerator_parse_with_keycode ()
-;;;
-;;; gboolean
-;;; gtk_accelerator_parse_with_keycode (const char *accelerator,
-;;;                                     GdkDisplay *display,
-;;;                                     guint *accelerator_key,
-;;;                                     guint **accelerator_codes,
-;;;                                     GdkModifierType *accelerator_mods);
-;;;
-;;; Parses a string representing an accelerator, similarly to
-;;; gtk_accelerator_parse() but handles keycodes as well. This is only useful
-;;; for system-level components, applications should use gtk_accelerator_parse()
-;;; instead.
-;;;
-;;; If accelerator_codes is given and the result stored in it is non-NULL, the
-;;; result must be freed with g_free().
-;;;
-;;; If a keycode is present in the accelerator and no accelerator_codes is
-;;; given, the parse will fail.
-;;;
-;;; If the parse fails, accelerator_key , accelerator_mods and accelerator_codes
-;;; will be set to 0 (zero).
-;;;
-;;; accelerator :
-;;;     string representing an accelerator
-;;;
-;;; display :
-;;;     the GdkDisplay to look up accelerator_codes in.
-;;;
-;;; accelerator_key :
-;;;     return location for accelerator keyval, or NULL.
-;;;
-;;; accelerator_codes :
-;;;     return location for accelerator keycodes, or NULL.
-;;;
-;;; accelerator_mods :
-;;;     return location for accelerator modifier mask, NULL.
-;;;
-;;; Returns :
-;;;     TRUE if parsing succeeded
-;;; ----------------------------------------------------------------------------
-
-;;; ----------------------------------------------------------------------------
-;;; gtk_accelerator_name_with_keycode ()
-;;;
-;;; char *
-;;; gtk_accelerator_name_with_keycode (GdkDisplay *display,
-;;;                                    guint accelerator_key,
-;;;                                    guint keycode,
-;;;                                    GdkModifierType accelerator_mods);
-;;;
-;;; Converts an accelerator keyval and modifier mask into a string parseable by
-;;; gtk_accelerator_parse_with_keycode(), similarly to gtk_accelerator_name()
-;;; but handling keycodes. This is only useful for system-level components,
-;;; applications should use gtk_accelerator_parse() instead.
-;;;
-;;; display :
-;;;     a GdkDisplay or NULL to use the default display.
-;;;
-;;; accelerator_key :
-;;;     accelerator keyval
-;;;
-;;; keycode :
-;;;     accelerator keycode
-;;;
-;;; accelerator_mods :
-;;;     accelerator modifier mask
-;;;
-;;; Returns :
-;;;     a newly allocated accelerator name.
-;;; ----------------------------------------------------------------------------
-
-;;; ----------------------------------------------------------------------------
-;;; gtk_accelerator_get_label_with_keycode ()
-;;;
-;;; char *
-;;; gtk_accelerator_get_label_with_keycode
-;;;                                (GdkDisplay *display,
-;;;                                 guint accelerator_key,
-;;;                                 guint keycode,
-;;;                                 GdkModifierType accelerator_mods);
-;;;
-;;; Converts an accelerator keyval and modifier mask into a (possibly
-;;; translated) string that can be displayed to a user, similarly to
-;;; gtk_accelerator_get_label(), but handling keycodes.
-;;;
-;;; This is only useful for system-level components, applications should use
-;;; gtk_accelerator_parse() instead.
-;;;
-;;; display :
-;;;     a GdkDisplay or NULL to use the default display.
-;;;
-;;; accelerator_key :
-;;;     accelerator keyval
-;;;
-;;; keycode :
-;;;     accelerator keycode
-;;;
-;;; accelerator_mods :
-;;;     accelerator modifier mask
-;;;
-;;; Returns :
-;;;     a newly-allocated string representing the accelerator.
-;;; ----------------------------------------------------------------------------
-
-;;; ----------------------------------------------------------------------------
 ;;; gtk_accelerator_get_default_mod_mask
 ;;; ----------------------------------------------------------------------------
 
@@ -313,7 +208,25 @@
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_accelerator_get_accessible_label"
-               accelerator_accessible_label) :string
+               accelerator-accessible-label) :string
+ "@version{2026-11-20}
+  @argument[key]{an unsigned integer for the accelerator modifier mask}
+  @argument[mods]{a @symbol{gdk:modifer-type} value for the accelerator
+    modifier mask}
+  @return{The string representing the accelerator.}
+  @begin{short}
+    Generates an accessible description of an accelerator.
+  @end{short}
+  This function is similar to the @fun{gtk:accelerator-label} function but it
+  is meant for accessibility layers labels rather than user-facing labels. The
+  output of this function is fit for keyboard shortcuts that an author has
+  implemented to activate or give focus to an element. For more information,
+  see the @url[https://www.w3.org/TR/wai-aria/#aria-keyshortcuts]{WAI-ARIA}
+  reference.
+
+  Since 4.22
+  @see-symbol{gdk:modifier-type}
+  @see-function{gtk:accelerator-label}"
   (key :uint)
   (mods gdk:modifier-type))
 

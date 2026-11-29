@@ -2,7 +2,7 @@
 ;;; gtk4.native-dialog.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -95,7 +95,7 @@
 
 #+liber-documentation
 (setf (documentation 'native-dialog 'type)
- "@version{2025-06-22}
+ "@version{2026-11-27}
   @begin{short}
     Native dialogs are platform dialogs that do not use the @class{gtk:dialog}
     or @class{gtk:window} classes.
@@ -152,7 +152,7 @@ lambda (dialog response)    :run-last
 (setf (liber:alias-for-function 'native-dialog-modal)
       "Accessor"
       (documentation 'native-dialog-modal 'function)
- "@version{2026-07-12}
+ "@version{2026-11-27}
   @syntax{(gtk:native-dialog-modal object) => modal}
   @syntax{(setf (gtk:native-dialog-modal object) modal)}
   @argument[object]{a @class{gtk:native-dialog} object}
@@ -181,7 +181,7 @@ lambda (dialog response)    :run-last
 (setf (liber:alias-for-function 'native-dialog-title)
       "Accessor"
       (documentation 'native-dialog-title 'function)
- "@version{2026-07-12}
+ "@version{2026-11-27}
   @syntax{(gtk:native-dialog-title object) => title}
   @syntax{(setf (gtk:native-dialog-title object) title)}
   @argument[object]{a @class{gtk:native-dialog} object}
@@ -206,19 +206,18 @@ lambda (dialog response)    :run-last
 (setf (liber:alias-for-function 'native-dialog-transient-for)
       "Accessor"
       (documentation 'native-dialog-transient-for 'function)
- "@version{2026-07-12}
+ "@version{2026-11-27}
   @syntax{(gtk:native-dialog-transient-for object) => parent}
   @syntax{(setf (gtk:native-dialog-transient-for object) parent)}
   @argument[object]{a @class{gtk:native-dialog} object}
   @argument[parent]{a @class{gtk:window} parent window}
   @begin{short}
     The accessor for the @slot[gtk:native-dialog]{transient-for} slot gets or
-    sets fetches the transient parent for the dialog.
+    sets the transient parent for the dialog.
   @end{short}
   Dialog windows should be set transient for the main application window they
   were spawned from. This allows window managers, for example, to keep the
   dialog on top of the main window, or center the dialog over the main window.
-
   Passing @code{nil} for parent unsets the current transient window.
   @see-class{gtk:native-dialog}
   @see-class{gtk:window}")
@@ -235,7 +234,7 @@ lambda (dialog response)    :run-last
 (setf (liber:alias-for-function 'native-dialog-visible)
       "Accessor"
       (documentation 'native-dialog-visible 'function)
- "@version{2026-07-12}
+ "@version{2026-11-27}
   @syntax{(gtk:native-dialog-visible object) => visible}
   @syntax{(setf (gtk:native-dialog-visible object) visible)}
   @argument[object]{a @class{gtk:native-dialog} object}
@@ -252,7 +251,7 @@ lambda (dialog response)    :run-last
 
 (cffi:defcfun ("gtk_native_dialog_show" native-dialog-show) :void
  #+liber-documentation
- "@version{2025-06-22}
+ "@version{2026-11-27}
   @argument[dialog]{a @class{gtk:native-dialog} object}
   @begin{short}
     Shows the dialog on the display, allowing the user to interact with it.
@@ -271,16 +270,14 @@ lambda (dialog response)    :run-last
 
 (cffi:defcfun ("gdk_native_dialog_hide" native-dialog-hide) :void
  #+liber-documentation
- "@version{#2025-06-22}
+ "@version{#2026-11-27}
   @argument[dialog]{a @class{gtk:native-dialog} object}
   @begin{short}
     Hides the dialog if it is visilbe, aborting any interaction.
   @end{short}
   Once this is called the @sig[gtk:native-dialog]{response} signal will not be
   emitted until after the next call to the @fun{gtk:native-dialog-show}
-  function.
-
-  If the dialog is not visible this does nothing.
+  function. If the dialog is not visible this does nothing.
   @see-class{gtk:native-dialog}
   @see-function{gtk:native-dialog-show}"
   (dialog (g:object native-dialog)))
@@ -293,7 +290,7 @@ lambda (dialog response)    :run-last
 
 (cffi:defcfun ("gtk_native_dialog_destroy" native-dialog-destroy) :void
  #+liber-documentation
- "@version{2025-03-24}
+ "@version{2026-11-27}
   @argument[dialog]{a @class{gtk:native-dialog} object}
   @begin{short}
     Destroys a dialog.

@@ -2,7 +2,7 @@
 ;;; gtk4.accessible-hyperlink.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -30,11 +30,19 @@
 ;;; Types and Values
 ;;;
 ;;;     GtkAccessibleHyperlink
+;;;     GtkAccessibleTextRange                              not exported
 ;;;
-;;; Functions
+;;; Constructors
 ;;;
 ;;;     gtk_accessible_hyperlink_new
+;;;
+;;; Methods
+;;;
 ;;;     gtk_accessible_hyperlink_set_platform_state
+;;;
+;;; Implemented Interfaces
+;;;
+;;;     GtkAccessible
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gtk)
@@ -52,7 +60,7 @@
 
 #+liber-documentation
 (setf (documentation 'accessible-hyperlink 'type)
- "@version{2026-05-23}
+ "@version{2026-11-18}
   @begin{short}
     The @class{gtk:accessible-hyperlink} class represents a link, that is
     an URI.
@@ -69,16 +77,45 @@
 ;;; gtk_accessible_hyperlink_new
 ;;; ----------------------------------------------------------------------------
 
-;; TODO: We need the implementation of GtkAccessibleTextRange for internal use
+;; Only for internal use.
+(cffi:defcstruct accessible-text-range
+  (start :size)
+  (length :size))
 
 (cffi:defcfun ("gtk_accessible_hyperlink_new" %accessible-hyperlink-new)
-    (g:object accessible-hyperlink)
+    (g:object accessible-hyperlink :return)
   (parent (g:object accessible-hypertext))
   (index :uint)
   (uri :string)
   (bounds :pointer))
 
-(export 'accessible-hyerlink-new)
+(defun accessible-hyperlink-new (parent index uri &key (start 0) (length 0))
+ "@version{2026-11-18}
+  @argument[parent]{a @class{gtk:accessible-hypertext} object for the parent}
+  @argument[index]{an unsigned integer for the index of this link in the parent}
+  @argument[uri]{a string for the URI}
+  @argument[start]{an integer for the start of the range, in characters, the
+    default value is 0}
+  @argument[end]{an integer for the length of the range, in characters, the
+    default value is 0}
+  @return{The new @class{gtk:accessible-hyperlink} object.}
+  @begin{short}
+    Creates an accessible object that represents a hyperlink.
+  @end{short}
+  This is meant to be used with an implementation of the
+  @class{gtk:accessible-hpertext} interface.
+
+  Since 4.22
+  @see-class{gtk:accessible-hyperlink}
+  @see-class{gtk:accessible-hypertext}"
+  (cffi:with-foreign-object (bounds '(:struct accessible-text-range))
+    (setf (cffi:foreign-slot-value bounds '(:struct accessible-text-range) 'start)
+          start
+          (cffi:foreign-slot-value bounds '(:struct accessible-text-range) 'length)
+          length)
+      (%accessible-hyperlink-new parent index uri bounds)))
+
+(export 'accessible-hyperlink-new)
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_accessible_hyperlink_set_platform_state
@@ -86,10 +123,22 @@
 
 (cffi:defcfun ("gtk_accessible_hyperlink_set_platform_state"
                accessible-hyperlink-set-platform-state) :void
-  (hyperlink (g:object accessible-hyperlink))
+ "@version{2026-11-18}
+  @argument[accessible]{a @class{gtk:accessible-hyperlink} object}
+  @argument[state]{a @symbol{gtk:accessible-platform-state} value for the
+    platform state to change}
+  @argument[enbabled]{a boolean for the value for the platform state}
+  @begin{short}
+    Sets a platform state on the accessible.
+  @end{short}
+
+  Since 4.22
+  @see-class{gtk:accessible-hyperlink}
+  @see-symbol{gtk:accessible-platform-state}"
+  (accessible (g:object accessible-hyperlink))
   (state accessible-platform-state)
   (enabled :boolean))
 
-(export 'accessible-hyperlink-set-platfom-state)
+(export 'accessible-hyperlink-set-platform-state)
 
 ;;; --- End of file gtk4.accessible-hyperlink.lisp -----------------------------

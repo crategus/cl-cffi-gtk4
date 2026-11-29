@@ -2,7 +2,7 @@
 ;;; gtk4.about-dialog.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -152,7 +152,7 @@
 (setf (liber:alias-for-symbol 'license)
       "GEnum"
       (liber:symbol-documentation 'license)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @begin{declaration}
 (gobject:define-genum \"GtkLicense\" license
   (:export t
@@ -274,7 +274,7 @@
 
 #+liber-documentation
 (setf (documentation 'about-dialog 'type)
- "@version{2026-02-26}
+ "@version{2026-11-17}
   @begin{short}
     The @class{gtk:about-dialog} widget offers a simple way to display
     information about a program like its logo, name, copyright, website and
@@ -299,18 +299,6 @@
   To make constructing an about dialog as convenient as possible, you can use
   the @fun{gtk:show-about-dialog} function which constructs and shows an about
   dialog and keeps it around so that it can be shown again.
-
-  Note that GTK sets a default title of @code{\"About @code{%s}\"} on the about
-  dialog window where @code{%s} is replaced by the name of the application, but
-  in order to ensure proper translation of the title, applications should set
-  the title property explicitly when constructing a @class{gtk:about-dialog}
-  widget, as shown in the following example:
-  @begin{pre}
-(gtk:show-about-dialog nil
-                       :program-name \"ExampleCode\"
-                       :logo example-logo
-                       :title \"About ExampleCode\")
-  @end{pre}
   @begin[Shortcuts and Gestures]{dictionary}
     The @class{gtk:about-dialog} implementation supports the following keyboard
     shortcuts:
@@ -375,7 +363,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-artists)
       "Accessor"
       (documentation 'about-dialog-artists 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-artists object) => artists}
   @syntax{(setf (gtk:about-dialog-artists object) artists)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -401,7 +389,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-authors)
       "Accessor"
       (documentation 'about-dialog-authors 'function)
- "@version{2025-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-authors object) => authors}
   @syntax{(setf (gtk:about-dialog-authors object) authors)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -439,7 +427,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-comments)
       "Accessor"
       (documentation 'about-dialog-comments 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-comments object) => comments}
   @syntax{(setf (gtk:about-dialog-comments object) comments)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -448,7 +436,6 @@ lambda (dialog uri)    :run-last
     The accessor for the @slot[gtk:about-dialog]{comments} slot gets or sets
     the comments to display in the about dialog.
   @end{short}
-
   The string is displayed in a label in the main dialog, thus it should be a
   short explanation of the main purpose of the program, not a detailed list of
   features.
@@ -466,7 +453,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-copyright)
       "Accessor"
       (documentation 'about-dialog-copyright 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-copyright object) => copyright}
   @syntax{(setf (gtk:about-dialog-copyright object) copyright)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -491,7 +478,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-documenters)
       "Accessor"
       (documentation 'about-dialog-documenters 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-documenters object) => documenters}
   @syntax{(setf (gtk:about-dialog-documenters object) documenters)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -523,7 +510,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-license)
       "Accessor"
       (documentation 'about-dialog-license 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-license object) => license}
   @syntax{(setf (gtk:about-dialog-license object) license)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -532,11 +519,10 @@ lambda (dialog uri)    :run-last
     The accessor for the @slot[gtk:about-dialog]{license} slot gets or sets the
     license information to be displayed in the secondary license dialog.
   @end{short}
-  If the @arg{license} argument is @code{nil}, the license page is hidden.
-
-  The text may contain links in this format @code{<http://www.some.place/>}
-  and email references in the form @code{<mail-to@@some.body>}, and these will
-  be converted into clickable links.
+  If the @arg{license} argument is @code{nil}, the license page is hidden. The
+  text may contain links in this format @code{<http://www.some.place/>} and
+  email references in the form @code{<mail-to@@some.body>}, and these will be
+  converted into clickable links.
   @see-class{gtk:about-dialog}")
 
 ;;; --- gtk:about-dialog-license-type ------------------------------------------
@@ -559,7 +545,7 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-license-type)
       "Accessor"
       (documentation 'about-dialog-license-type 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-license-type object) => license-type}
   @syntax{(setf (gtk:about-dialog-license-type object) license-type)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -587,14 +573,14 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-logo)
       "Accessor"
       (documentation 'about-dialog-logo 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-logo object) => logo}
   @syntax{(setf (gtk:about-dialog-logo object) logo)}
   @argument[object]{a @class{gtk:about-dialog} widget}
-  @argument[logo]{a @class{gdk:paintable} object for the logo of the about box}
+  @argument[logo]{a @class{gdk:paintable} object for the logo}
   @begin{short}
     The accessor for the @slot[gtk:about-dialog]{logo} slot gets or sets the
-    paintable displayed as logo in the about dialog.
+    paintable displayed as logo in the about page.
   @end{short}
   If it is @code{nil}, the default window icon set with the
   @fun{gtk:window-default-icon-name} function will be used.
@@ -608,7 +594,7 @@ lambda (dialog uri)    :run-last
 (setf (documentation (liber:slot-documentation "logo-icon-name"
                                                'about-dialog) t)
  "The @code{logo-icon-name} property of type @code{:string} (Read / Write) @br{}
-  The named icon to use as the logo for the about box. This property overrides
+  The named icon to use as the logo in the about page. This property overrides
   the @slot[gtk:about-dialog]{logo} property. @br{}
   Default value: @code{nil}")
 
@@ -616,17 +602,16 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-logo-icon-name)
       "Accessor"
       (documentation 'about-dialog-logo-icon-name 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-logo-icon-name object) => name}
   @syntax{(setf (gtk:about-dialog-logo-icon-name object) name)}
   @argument[object]{a @class{gtk:about-dialog} widget}
   @argument[name]{a string for a namend icon to use as the logo}
   @begin{short}
     The accessor for the @slot[gtk:about-dialog]{logo-icon-name} slot gets or
-    sets the icon name displayed as logo in the about dialog.
+    sets the icon name displayed as logo in the about page.
   @end{short}
-  @see-class{gtk:about-dialog}
-  @see-function{gtk:window-default-icon-name}")
+  @see-class{gtk:about-dialog}")
 
 ;;; --- gtk:about-dialog-program-name ------------------------------------------
 
@@ -641,14 +626,14 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-program-name)
       "Accessor"
       (documentation 'about-dialog-program-name 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-program-name object) => name}
   @syntax{(setf (gtk:about-dialog-program-name object) name)}
   @argument[object]{a @class{gtk:about-dialog} widget}
   @argument[name]{a string for the name of the program}
   @begin{short}
     The accessor for the @slot[gtk:about-dialog]{program-name} slot gets or
-    sets the program name displayed in the about dialog.
+    sets the program name displayed in the about page.
   @end{short}
   If this is not set, it defaults to the return value of the
   @fun{g:application-name} function.
@@ -675,36 +660,34 @@ lambda (dialog uri)    :run-last
 (setf (liber:alias-for-function 'about-dialog-system-information)
       "Accessor"
       (documentation 'about-dialog-system-information 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-system-information object) => information}
   @syntax{(setf (gtk:about-dialog-system-information object) information)}
   @argument[object]{a @class{gtk:about-dialog} widget}
   @argument[information]{a string for the system information}
   @begin{short}
     The accessor for the @slot[gtk:about-dialog]{system-information} slot gets
-    or sets the system information which is shown in the about dialog.
+    or sets the system information which is shown in a separate page in the
+    about dialog.
   @end{short}
   @see-class{gtk:about-dialog}")
 
 ;;; --- gtk:about-dialog-translator-credits ------------------------------------
-
-;; TODO: Implement translation support!?
 
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "translator-credits"
                                                'about-dialog) t)
  "The @code{translator-credits} property of type @code{:string} (Read / Write)
   @br{}
-  The credits to the translators. This string should be marked as translatable.
-  The string may contain email addresses and URLs, which will be displayed as
-  links. @br{}
+  The credits to the translators. The string may contain email addresses and
+  URLs, which will be displayed as links. @br{}
   Default value: @code{nil}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'about-dialog-translator-credits)
       "Accessor"
       (documentation 'about-dialog-translator-credits 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-translator-credits object) => credits}
   @syntax{(setf (gtk:about-dialog-translator-credits object) credits)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -714,18 +697,8 @@ lambda (dialog uri)    :run-last
     or sets the translator credits string which is displayed in the credits
     page.
   @end{short}
-
   The intended use for this string is to display the translator of the language
-  which is currently used in the user interface. Using GNU gettext, a simple way
-  to achieve that is to mark the string for translation:
-  @begin{pre}
-gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
-  @end{pre}
-  It is a good idea to use the customary \"translator-credits\" msgid for this
-  purpose, since translators will already know the purpose of that msgid, and
-  since the @class{gtk:about-dialog} widget will detect if the
-  @slot[gtk:about-dialog]{translator-credits} property is untranslated and hide
-  the tab.
+  which is currently used in the user interface.
   @see-class{gtk:about-dialog}")
 
 ;;; --- gtk:about-dialog-version -----------------------------------------------
@@ -740,14 +713,14 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (setf (liber:alias-for-function 'about-dialog-version)
       "Accessor"
       (documentation 'about-dialog-version 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-version object) => version}
   @syntax{(setf (gtk:about-dialog-version object) version)}
   @argument[object]{a @class{gtk:about-dialog} widget}
   @argument[version]{a string for the version of the program}
   @begin{short}
     The accessor for the @slot[gtk:about-dialog]{version} slot get or sets the
-    version string to display in the about dialog.
+    version string to display in the about page.
   @end{short}
   @see-class{gtk:about-dialog}")
 
@@ -764,7 +737,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (setf (liber:alias-for-function 'about-dialog-website)
       "Accessor"
       (documentation 'about-dialog-website 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-website object) => website}
   @syntax{(setf (gtk:about-dialog-website object) website)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -788,7 +761,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (setf (liber:alias-for-function 'about-dialog-website-label)
       "Accessor"
       (documentation 'about-dialog-website-label 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-website-label object) => label}
   @syntax{(setf (gtk:about-dialog-website-label object) label)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -812,7 +785,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (setf (liber:alias-for-function 'about-dialog-wrap-license)
       "Accessor"
       (documentation 'about-dialog-wrap-license 'function)
- "@version{2026-06-13}
+ "@version{2026-11-17}
   @syntax{(gtk:about-dialog-wrap-license object) => setting}
   @syntax{(setf (gtk:about-dialog-wrap-license object) setting)}
   @argument[object]{a @class{gtk:about-dialog} widget}
@@ -831,7 +804,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 
 (defun about-dialog-new ()
  #+liber-documentation
- "@version{2025-05-12}
+ "@version{2026-11-17}
   @return{The newly created @class{gtk:about-dialog} widget.}
   @short{Creates a new about dialog.}
   @see-class{gtk:about-dialog}"
@@ -846,7 +819,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (cffi:defcfun ("gtk_about_dialog_add_credit_section"
                about-dialog-add-credit-section) :void
  #+liber-documentation
- "@version{2026-03-02}
+ "@version{2026-11-17}
   @argument[about]{a @class{gtk:about-dialog} widget}
   @argument[section]{a string for the name of the section}
   @argument[people]{a list of strings for the people who belong to that section}
@@ -865,7 +838,7 @@ gtk_about_dialog_set_translator_credits (about, _(\"translator-credits\"));
 (let ((aboutdialog nil))
   (defun show-about-dialog (parent &rest args)
    #+liber-documentation
-   "@version{2025-05-12}
+   "@version{2026-11-17}
     @argument[parent]{a @class{gtk:window} transient parent, or @code{nil}
       for none}
     @argument[args]{pairs of property name and property value}

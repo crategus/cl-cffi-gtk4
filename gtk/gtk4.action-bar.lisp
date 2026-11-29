@@ -2,7 +2,7 @@
 ;;; gtk4.action-bar.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -40,9 +40,12 @@
 ;;;     gtk_action_bar_get_revealed
 ;;;     gtk_action_bar_set_revealed
 ;;;
-;;; Functions
+;;; Constructors
 ;;;
 ;;;     gtk_action_bar_new
+;;;
+;;; Instance Methods
+;;;
 ;;;     gtk_action_bar_pack_start
 ;;;     gtk_action_bar_pack_end
 ;;;     gtk_action_bar_remove
@@ -86,7 +89,7 @@
 
 #+liber-documentation
 (setf (documentation 'action-bar 'type)
- "@version{2025-04-24}
+ "@version{2026-11-18}
   @begin{short}
     The @class{gtk:action-bar} widget is designed to present contextual actions.
   @end{short}
@@ -120,7 +123,7 @@ actionbar
     The @class{gtk:action-bar} implementation has a single CSS node with name
     @code{actionbar}. It contains a revealer subnode, which contains a box
     subnode, which contains two box subnodes at the start and end of the action
-    bar, with @code{start} and @code{end} style classes respectively, as well
+    bar, with @code{.start} and @code{.end} style classes respectively, as well
     as a center node that represents the center child. Each of the boxes
     contains children packed for that side.
   @end{dictionary}

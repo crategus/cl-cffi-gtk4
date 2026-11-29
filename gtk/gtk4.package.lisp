@@ -2,7 +2,7 @@
 ;;; gtk4.package.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -907,9 +907,11 @@
     @begin[GtkEditable]{subsection}
       @about-symbol{editable-properties}
       @about-class{editable}
+      @about-generic{editable-complete-text}
       @about-generic{editable-cursor-position}
       @about-generic{editable-editable}
       @about-generic{editable-enable-undo}
+      @about-generic{editable-input-interceptor}
       @about-generic{editable-max-width-chars}
       @about-generic{editable-selection-bound}
       @about-generic{editable-text}
@@ -1655,6 +1657,8 @@
       @about-function{value-dup-expression}
       @about-symbol{param-spec-expression}
       @about-function{param-spec-expression}
+      @about-symbol{try-expression}
+      @about-function{try-expression-new}
     @end{subsection}
     @begin[GtkFilter]{subsection}
       @about-symbol{filter-match}
@@ -1666,8 +1670,8 @@
     @end{subsection}
     @begin[GtkCustomFilter]{subsection}
       @about-class{custom-filter}
-      @about-function{custom-filter-new}
       @about-symbol{custom-filter-func}
+      @about-function{custom-filter-new}
       @about-function{custom-filter-set-filter-func }
     @end{subsection}
     @begin[GtkMultiFilter]{subsection}
@@ -1705,6 +1709,7 @@
       @about-function{file-filter-new}
       @about-function{file-filter-new-from-gvariant}
       @about-function{file-filter-add-mime-type}
+      @about-function{file-filter-add-mime-types}
       @about-function{file-filter-add-pattern}
       @about-function{file-filter-add-pixbuf-formats}
       @about-function{file-filter-add-suffix}
@@ -1887,6 +1892,18 @@
       @about-function{string-list-splice}
       @about-function{string-list-string}
       @about-function{string-list-find}
+    @end{subsection}
+    @begin[GtkEnumList]{subsection}
+      @about-class{enum-list-item}
+      @about-generic{enum-list-item-name}
+      @about-generic{enum-list-item-nick}
+      @about-generic{enum-list-item-value}
+      @about-class{enum-list}
+      @about-generic{enum-list-enum-type}
+      @about-generic{enum-list-item-type}
+      @about-generic{enum-list-n-items}
+      @about-function{enum-list-new}
+      @about-function{enum-list-find}
     @end{subsection}
   @end{section}
   @begin[List-based Widgets]{section}
@@ -2527,6 +2544,40 @@ GtkCellRenderer         GtkWidget
       @about-function{media-file-input-stream}
     @end{subsection}
   @end{section}
+  @begin[SVG Support]{section}
+    @begin[GtkSvg]{subsection}
+      @about-symbol{svg-features}
+      @about-class{svg}
+      @about-generic{svg-features}
+      @about-generic{svg-overflow}
+      @about-generic{svg-playing}
+      @about-generic{svg-resource}
+      @about-generic{svg-state}
+      @about-generic{svg-stylesheet}
+      @about-generic{svg-weight}
+      @about-function{svg-new}
+      @about-function{svg-new-from-bytes}
+      @about-function{svg-new-from-resource}
+      @about-function{svg-state-names}
+      @about-function{svg-load-from-bytes}
+      @about-function{svg-load-from-resource}
+      @about-function{svg-pause}
+      @about-function{svg-play}
+      @about-function{svg-serialize}
+      @about-function{svg-set-frame-clock}
+      @about-function{svg-set-settings}
+      @about-function{svg-write-to-file}
+    @end{subsection}
+    @begin[GtkSvgWidget]{subsection}
+      @about-class{svg-widget}
+      @about-generic{svg-widget-resource}
+      @about-generic{svg-widget-state}
+      @about-generic{svg-widget-stylesheet}
+      @about-generic{svg-widget-svg}
+      @about-function{svg-widget-new}
+      @about-function{svg-widget-load-from-bytes}
+    @end{subsection}
+  @end{section}
   @begin[Popovers]{section}
     @begin[GtkPopover]{subsection}
       @about-class{popover}
@@ -2748,9 +2799,6 @@ GtkCellRenderer         GtkWidget
       @about-function{accelerator-parse}
       @about-function{accelerator-name}
       @about-function{accelerator-label}
-      @about-function{accelerator-parse-with-keycode}
-      @about-function{accelerator-name-with-keycode}
-      @about-function{accelerator-label-with-keycode}
       @about-function{accelerator-default-mod-mask}
       @about-function{accelerator-accessible-label}
     @end{subsection}
@@ -2787,6 +2835,7 @@ GtkCellRenderer         GtkWidget
       @about-generic{alternative-trigger-first}
       @about-generic{alternative-trigger-second}
       @about-function{alternative-trigger-new}
+      @about-function{alternative-trigger-newv}
       @about-class{never-trigger}
       @about-function{never-trigger-get}
     @end{subsection}
@@ -2796,21 +2845,21 @@ GtkCellRenderer         GtkWidget
       @about-function{shortcut-action-parse-string}
       @about-function{shortcut-action-to-string}
       @about-function{shortcut-action-activate}
-      @about-class{nothing-action}
-      @about-function{nothing-action-get}
+      @about-class{activate-action}
+      @about-function{activate-action-get}
       @about-class{callback-action}
       @about-symbol{shortcut-func}
       @about-function{callback-action-new}
       @about-class{mnemonic-action}
       @about-function{mnemonic-action-get}
-      @about-class{activate-action}
-      @about-function{activate-action-get}
-      @about-class{signal-action}
-      @about-generic{signal-action-signal-name}
-      @about-function{signal-action-new}
       @about-class{named-action}
       @about-generic{named-action-action-name}
       @about-function{named-action-new}
+      @about-class{nothing-action}
+      @about-function{nothing-action-get}
+      @about-class{signal-action}
+      @about-generic{signal-action-signal-name}
+      @about-function{signal-action-new}
     @end{subsection}
   @end{section}
   @begin[Interfaces]{section}
@@ -3684,6 +3733,7 @@ GtkCellRenderer         GtkWidget
       @about-symbol{system-setting}
       @about-symbol{font-rendering}
       @about-class{settings}
+      @about-generic{settings-gtk-accent-color}
       @about-generic{settings-gtk-alternative-button-order}
       @about-generic{settings-gtk-alternative-sort-arrows}
       @about-generic{settings-gtk-application-prefer-dark-theme}
@@ -3714,6 +3764,7 @@ GtkCellRenderer         GtkWidget
       @about-generic{settings-gtk-interface-color-scheme}
       @about-generic{settings-gtk-interface-contrast}
       @about-generic{settings-gtk-interface-reduced-motion}
+      @about-generic{settings-gtk-keyboard-focus-visible-timeout}
       @about-generic{settings-gtk-keynav-use-caret}
       @about-generic{settings-gtk-label-select-on-focus}
       @about-generic{settings-gtk-long-press-time}
@@ -4218,6 +4269,48 @@ GtkCellRenderer         GtkWidget
       @about-function{tree-create-row-drag-content}
       @about-function{tree-get-row-drag-data}
     @end{subsection}
+    @begin[GtkTreeSortable]{subsection}
+      @about-variable{+tree-sortable-default-sort-column-id+}
+      @about-variable{+tree-sortable-unsorted-sort-column-id+}
+      @about-class{tree-sortable}
+      @about-symbol{GtkTreeSortableIface}
+      @about-function{tree-sortable-sort-column-changed}
+      @about-function{tree-sortable-sort-column-id}
+      @about-symbol{tree-iter-compare-func}
+      @about-function{tree-sortable-set-sort-func}
+      @about-function{tree-sortable-set-default-sort-func}
+      @about-function{tree-sortable-has-default-sort-func}
+    @end{subsection}
+    @begin[GtkTreeModelSort]{subsection}
+      @about-class{tree-model-sort}
+      @about-generic{tree-model-sort-model}
+      @about-function{tree-model-sort-new-with-model}
+      @about-function{tree-model-sort-convert-child-path-to-path}
+      @about-function{tree-model-sort-convert-child-iter-to-iter}
+      @about-function{tree-model-sort-convert-path-to-child-path}
+      @about-function{tree-model-sort-convert-iter-to-child-iter}
+      @about-function{tree-model-sort-reset-default-sort-func}
+      @about-function{tree-model-sort-clear-cache}
+      @about-function{tree-model-sort-iter-is-valid}
+    @end{subsection}
+    @begin[GtkTreeModelFilter]{subsection}
+      @about-class{tree-model-filter}
+      @about-generic{tree-model-filter-child-model}
+      @about-generic{tree-model-filter-virtual-root}
+      @about-function{tree-model-filter-new}
+      @about-symbol{tree-model-filter-visible-func}
+      @about-function{tree-model-filter-set-visible-func}
+      @about-symbol{tree-model-filter-modify-func}
+      @about-function{tree-model-filter-set-modify-func}
+      @about-function{tree-model-filter-set-visible-column}
+      @about-function{tree-model-filter-model}
+      @about-function{tree-model-filter-convert-child-iter-to-iter}
+      @about-function{tree-model-filter-convert-iter-to-child-iter}
+      @about-function{tree-model-filter-convert-child-path-to-path}
+      @about-function{tree-model-filter-convert-path-to-child-path}
+      @about-function{tree-model-filter-refilter}
+      @about-function{tree-model-filter-clear-cache}
+    @end{subsection}
     @begin[GtkCellLayout]{subsection}
       @about-class{cell-layout}
       @about-function{cell-layout-pack-start}
@@ -4298,48 +4391,6 @@ GtkCellRenderer         GtkWidget
       @about-function{icon-view-get-drag-dest-item}
       @about-function{icon-view-dest-item-at-pos}
       @about-function{icon-view-create-drag-icon}
-    @end{subsection}
-    @begin[GtkTreeSortable]{subsection}
-      @about-variable{+tree-sortable-default-sort-column-id+}
-      @about-variable{+tree-sortable-unsorted-sort-column-id+}
-      @about-class{tree-sortable}
-      @about-symbol{GtkTreeSortableIface}
-      @about-function{tree-sortable-sort-column-changed}
-      @about-function{tree-sortable-sort-column-id}
-      @about-symbol{tree-iter-compare-func}
-      @about-function{tree-sortable-set-sort-func}
-      @about-function{tree-sortable-set-default-sort-func}
-      @about-function{tree-sortable-has-default-sort-func}
-    @end{subsection}
-    @begin[GtkTreeModelSort]{subsection}
-      @about-class{tree-model-sort}
-      @about-generic{tree-model-sort-model}
-      @about-function{tree-model-sort-new-with-model}
-      @about-function{tree-model-sort-convert-child-path-to-path}
-      @about-function{tree-model-sort-convert-child-iter-to-iter}
-      @about-function{tree-model-sort-convert-path-to-child-path}
-      @about-function{tree-model-sort-convert-iter-to-child-iter}
-      @about-function{tree-model-sort-reset-default-sort-func}
-      @about-function{tree-model-sort-clear-cache}
-      @about-function{tree-model-sort-iter-is-valid}
-    @end{subsection}
-    @begin[GtkTreeModelFilter]{subsection}
-      @about-class{tree-model-filter}
-      @about-generic{tree-model-filter-child-model}
-      @about-generic{tree-model-filter-virtual-root}
-      @about-function{tree-model-filter-new}
-      @about-symbol{tree-model-filter-visible-func}
-      @about-function{tree-model-filter-set-visible-func}
-      @about-symbol{tree-model-filter-modify-func}
-      @about-function{tree-model-filter-set-modify-func}
-      @about-function{tree-model-filter-set-visible-column}
-      @about-function{tree-model-filter-model}
-      @about-function{tree-model-filter-convert-child-iter-to-iter}
-      @about-function{tree-model-filter-convert-iter-to-child-iter}
-      @about-function{tree-model-filter-convert-child-path-to-path}
-      @about-function{tree-model-filter-convert-path-to-child-path}
-      @about-function{tree-model-filter-refilter}
-      @about-function{tree-model-filter-clear-cache}
     @end{subsection}
     @begin[GtkCellArea]{subsection}
       @about-class{cell-area}

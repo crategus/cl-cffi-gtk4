@@ -2,7 +2,7 @@
 ;;; gtk4.custom-filter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -63,13 +63,42 @@
 
 #+liber-documentation
 (setf (documentation 'custom-filter 'type)
- "@version{2025-06-16}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:custom-filter} object is a @class{gtk:filter} implementation
     that uses a callback to determine whether to include an item or not.
   @end{short}
   @see-constructor{gtk:custom-filter-new}
   @see-class{gtk:filter}")
+
+;;; ----------------------------------------------------------------------------
+;;; GtkCustomFilterFunc
+;;; ----------------------------------------------------------------------------
+
+(cffi:defcallback custom-filter-func :boolean
+    ((item :pointer)
+     (data :pointer))
+  (let ((func (glib:get-stable-pointer-value data))
+        (object (cffi:convert-from-foreign item 'g:object)))
+    (declare (type function func))
+    (funcall func object)))
+
+#+liber-documentation
+(setf (liber:alias-for-symbol 'custom-filter-func)
+      "Callback"
+      (liber:symbol-documentation 'custom-filter-func)
+ "@version{2026-11-26}
+  @syntax{lambda (item) => result}
+  @argument[item]{a @class{g:object} instance for the item to be matched}
+  @argument[result]{@em{true} to keep the item around}
+  @begin{short}
+    User function that is called to determine if the item should be matched.
+  @end{short}
+  If the filter matches the item, this function must return @em{true}. If the
+  item should be filtered out, @em{false} must be returned.
+  @see-class{gtk:custom-filter}")
+
+(export 'custom-filter-func)
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_custom_filter_new
@@ -83,7 +112,7 @@
 
 (defun custom-filter-new (&optional func)
  #+liber-documentation
- "@version{2025-07-25}
+ "@version{2026-11-26}
   @argument[func]{an optional @sym{gtk:custom-filter-func} callback function to
     filter items, the default value is @code{nil}}
   @return{The new @class{gtk:custom-filter} object.}
@@ -106,35 +135,6 @@
 (export 'custom-filter-new)
 
 ;;; ----------------------------------------------------------------------------
-;;; GtkCustomFilterFunc
-;;; ----------------------------------------------------------------------------
-
-(cffi:defcallback custom-filter-func :boolean
-    ((item :pointer)
-     (data :pointer))
-  (let ((func (glib:get-stable-pointer-value data))
-        (object (cffi:convert-from-foreign item 'g:object)))
-    (declare (type function func))
-    (funcall func object)))
-
-#+liber-documentation
-(setf (liber:alias-for-symbol 'custom-filter-func)
-      "Callback"
-      (liber:symbol-documentation 'custom-filter-func)
- "@version{2026-07-12}
-  @syntax{lambda (item) => result}
-  @argument[item]{a @class{g:object} instance for the item to be matched}
-  @argument[result]{@em{true} to keep the item around}
-  @begin{short}
-    User function that is called to determine if the item should be matched.
-  @end{short}
-  If the filter matches the item, this function must return @em{true}. If the
-  item should be filtered out, @em{false} must be returned.
-  @see-class{gtk:custom-filter}")
-
-(export 'custom-filter-func)
-
-;;; ----------------------------------------------------------------------------
 ;;; gtk_custom_filter_set_filter_func
 ;;; ----------------------------------------------------------------------------
 
@@ -147,7 +147,7 @@
 
 (defun custom-filter-set-filter-func (filter &optional func)
  #+liber-documentation
- "@version{2025-07-25}
+ "@version{2026-11-26}
   @argument[filter]{a @class{gtk:custom-filter} object}
   @argument[func]{an optional @sym{gtk:custom-filter-func} callback function to
     filter items, or the default value @code{nil} to unset the function}

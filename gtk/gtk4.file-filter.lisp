@@ -2,7 +2,7 @@
 ;;; gtk4.file-filter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -99,7 +99,7 @@
 
 #+liber-documentation
 (setf (documentation 'file-filter 'type)
- "@version{2025-06-06}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:file-filter} object can be used to restrict the files being
     shown in a file chooser.
@@ -181,7 +181,7 @@
 (setf (liber:alias-for-function 'file-filter-name)
       "Accessor"
       (documentation 'file-filter-name 'function)
- "@version{2026-08-30}
+ "@version{2026-11-26}
   @syntax{(gtk:file-filter-name object) => name}
   @syntax{(setf (gtk:file-filter-name object) name)}
   @argument[object]{a @class{gtk:file-filter} object}
@@ -225,7 +225,7 @@
 
 (defun file-filter-new ()
  #+liber-documentation
- "@version{2025-03-13}
+ "@version{2026-11-26}
   @return{The new @class{gtk:file-filter} object.}
   @begin{short}
     Creates a new file filter with no rules added to it.
@@ -258,7 +258,7 @@
                file-filter-new-from-gvariant)
     (g:object file-filter :return)
  #+liber-documentation
- "@version{2025-07-25}
+ "@version{2026-11-26}
   @argument[variant]{a @sym{g:variant} parameter of @code{a{sv@}} type}
   @return{The new @class{gtk:file-filter} object.}
   @begin{short}
@@ -278,7 +278,7 @@
 
 (cffi:defcfun ("gtk_file_filter_add_mime_type" file-filter-add-mime-type) :void
  #+liber-documentation
- "@version{2025-06-06}
+ "@version{2026-11-26}
   @argument[filter]{a @class{gtk:file-filter} object}
   @argument[mime]{a string for the name of the MIME type}
   @short{Adds a rule allowing a given MIME type to the file filter.}
@@ -291,6 +291,24 @@
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_file_filter_add_mime_types                          Since 4.22
 ;;; ----------------------------------------------------------------------------
+
+(defun file-filter-add-mime-types (filter &rest args)
+ "@version{2026-11-26}
+  @argument[filter]{a @class{gtk:file-filter} object}
+  @argument[args]{strings for the names of the MIMI types}
+  @begin{short}
+    Adds a rule allowing a given a list of MIMIE types.
+  @end{short}
+  This is equivalent to calling the @fun{gtk:file-filter-add-mime-type} function
+  for all the supported MIME types.
+
+  Since 4.22
+  @see-class{gtk:file-filter}
+  @see-function{gtk:file-filter-add-mime-type}"
+  (dolist (arg args)
+    (file-filter-add-mime-type filter arg)))
+
+(export 'file-filter-add-mime-types)
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_file_filter_add_pattern

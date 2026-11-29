@@ -182,6 +182,7 @@
      (:file "gtk4.bookmark-list")
      (:file "gtk4.directory-list")
      (:file "gtk4.string-list")
+     (:file "gtk4.enum-list"                      :if-feature :gtk-4-24)
 
      ;; Layout Managers
      (:file "gtk4.layout-manager")
@@ -262,6 +263,8 @@
      (:file "gtk4.media-controls")
      (:file "gtk4.media-stream")
      (:file "gtk4.media-file")
+     (:file "gtk4.svg"                            :if-feature :gtk-4-22)
+     (:file "gtk4.svg-widget"                     :if-feature :gtk-4-24)
 
      ;; Buttons and Toggles
      (:file "gtk4.button")
@@ -650,6 +653,7 @@
      (:file "rtest-gtk4-bookmark-list")
      (:file "rtest-gtk4-directory-list")
      (:file "rtest-gtk4-string-list")
+     (:file "rtest-gtk4-enum-list"                :if-feature :gtk-4-24)
 
      ;; Layout Managers
      (:file "rtest-gtk4-layout-manager")
@@ -728,6 +732,8 @@
      (:file "rtest-gtk4-media-controls")
      (:file "rtest-gtk4-media-stream")
      (:file "rtest-gtk4-media-file")
+     (:file "rtest-gtk4-svg"                      :if-feature :gtk-4-22)
+     (:file "rtest-gtk4-svg-widget"               :if-feature :gtk-4-24)
 
      ;; Buttons and Toggles
      (:file "rtest-gtk4-button")

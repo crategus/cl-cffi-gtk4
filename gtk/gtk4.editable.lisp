@@ -2,7 +2,7 @@
 ;;; gtk4.editable.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -49,6 +49,9 @@
 ;;;     gtk_editable_set_text
 ;;;     gtk_editable_get_width_chars
 ;;;     gtk_editable_set_width_chars
+;;;     gtk_editable_get_complete_text                      Since 4.24
+;;;     gtk_editable_get_input_interceptor                  Since 4.24
+;;;     gtk_editable_set_input_interceptor                  Since 4.24
 ;;;
 ;;; Functions
 ;;;
@@ -75,9 +78,11 @@
 ;;;
 ;;; Properties
 ;;;
+;;;     complete-text                                       Since 4.24
 ;;;     cursor-position
 ;;;     editable
 ;;;     enable-undo
+;;;     input-interceptor                                   Since 4.24
 ;;;     max-width-chars
 ;;;     selection-bound
 ;;;     text
@@ -88,6 +93,7 @@
 ;;;
 ;;;     changed
 ;;;     delete-text
+;;;     input-intercepted                                   Since 4.24
 ;;;     insert-text
 ;;;
 ;;; Object Hierarchy
@@ -141,7 +147,11 @@
 (gobject:define-ginterface "GtkEditable" editable
   (:export t
    :type-initializer "gtk_editable_get_type")
-  ((cursor-position
+  (#+gtk-4-24
+   (complete-text
+    editable-complete-text
+    "complete-text" "gchararray" t nil)
+   (cursor-position
     editable-cursor-position
     "cursor-position" "gint" t nil)
    (editable
@@ -150,6 +160,10 @@
    (enable-undo
     editable-enable-undo
     "enable-undo" "gboolean" t t)
+   #+gtk-4-24
+   (input-interceptor
+    editable-input-interceptor
+    "input-interceptor" "GtkWidget" t t)
    (max-width-chars
     editable-max-width-chars
     "max-width-chars" "gint" t t)
@@ -170,12 +184,14 @@
 (setf (liber:alias-for-class 'editable)
       "Interface"
       (documentation 'editable 'type)
- "@version{2025-07-16}
+ "@version{2026-10-25}
   @begin{short}
-    The @class{gtk:editable} interface is an interface which should be
-    implemented by text editing widgets, such as the @class{gtk:entry} and
-    @class{gtk:spin-button} widgets.
+    The @class{gtk:editable} interface is an interface for single-line text
+    editing widgets.
   @end{short}
+  Typical examples of editable widgets are the @class{gtk:entry} and
+  @class{gtk:spin-button} widgets
+
   It contains functions for generically manipulating an editable widget, a large
   number of action signals used for key bindings, and several signals that an
   application can connect to to modify the behavior of an editable widget.
@@ -230,6 +246,21 @@ lambda (editable start end)    :run-last
       entirely. The @arg{start} and @arg{end} parameters are interpreted as for
       the @fun{gtk:editable-delete-text} function.
     @end{signal}
+    @begin[editable::input-intercepted]{signal}
+      @begin{pre}
+lambda (editable)    :run-last
+      @end{pre}
+      @begin{simple-table}
+        @entry[editable]{The @class{gtk:editable} widget that received the
+          signal.}
+      @end{simple-table}
+      This signal is emitted whenever keyboard input has been handled through
+      the input interceptor widget set through the
+      @slot[gtk:editable]{input-interceptor} property. A typical reaction to
+      this event would be to show and focus @arg{editable}, so that input is
+      handled directly. In that case keyboard input will no longer be handled
+      through the input interceptor and this signal will stop being emitted.
+    @end{signal}
     @begin[editable::insert-text]{signal}
       @begin{pre}
 lambda (editable text length position)    :run-last
@@ -253,12 +284,47 @@ lambda (editable text length position)    :run-last
       to modify the inserted text, or prevent it from being inserted entirely.
     @end{signal}
   @end{dictionary}
+  @see-slot{gtk:editable-complete-text}
+  @see-slot{gtk:editable-cursor-position}
+  @see-slot{gtk:editable-editable}
+  @see-slot{gtk:editable-enable-undo}
+  @see-slot{gtk:editable-input-interceptor}
+  @see-slot{gtk:editable-max-width-chars}
+  @see-slot{gtk:editable-selection-bound}
+  @see-slot{gtk:editable-text}
+  @see-slot{gtk:editable-width-chars}
+  @see-slot{gtk:editable-xalign}
   @see-class{gtk:entry}
   @see-class{gtk:spin-button}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
 ;;; ----------------------------------------------------------------------------
+
+;;; --- gtk:editable-complete-text ---------------------------------------------
+
+#+(and gtk-4-24 liber-documentation)
+(setf (documentation (liber:slot-documentation "complete-text" 'editable) t)
+ "The @code{complete-text} property of type @code{:string} (Read) @br{}
+  The contents of the entry, including uncommited content such as the preedit.
+  Since 4.24")
+
+#+(and gtk-4-24 liber-documentation)
+(setf (liber:alias-for-function 'editable-complete-text)
+      "Accessor"
+      (documentation 'editable-complete-text 'function)
+ "@version{2026-10-25}
+  @syntax{(gtk:editable-complete-text object) => text}
+  @argument[object]{a @class{gtk:editable} widget}
+  @argument[text]{a string for the complete contents of @arg{object}}
+  @begin{short}
+    The accessor for the @slot[gtk:editable]{complete-text} slot retrieves the
+    contents of the editable, including pseudo-content such as the preedit
+    buffer.
+  @end{short}
+
+  Since 4.24
+  @see-class{gtk:editable}")
 
 ;;; --- gtk:editable-cursor-position -------------------------------------------
 
@@ -341,6 +407,42 @@ lambda (editable text length position)    :run-last
   @see-class{gtk:editable}
   @see-class{gtk:text}
   @see-function{gtk:text-visibility}")
+
+;;; --- gtk:editable-input-interceptor -----------------------------------------
+
+#+(and gtk-4-24 liber-documentation)
+(setf (documentation (liber:slot-documentation "input-interceptor" 'editable) t)
+ "The @code{input-interceptor} property of type @code{:string} (Read / Write)
+  @br{}
+  The widget used to intercept input for this editable. Since 4.24")
+
+#+(and gtk-4-24 liber-documentation)
+(setf (liber:alias-for-function 'editable-input-interceptor)
+      "Accessor"
+      (documentation 'editable-input-interceptor 'function)
+ "@version{2026-10-25}
+  @syntax{(gtk:editable-input-interceptor object) => interceptor}
+  @syntax{(setf (gtk:editable-input-interceptor object) interceptor)}
+  @argument[object]{a @class{gtk:editable} widget}
+  @argument[interceptor]{a @class{gtk:widget} for the interceptor widget,
+    or @code{nil}}
+  @begin{short}
+    The accessor for the @slot[gtk:editable]{input-interceptor} slot gets or
+    sets @arg{interceptor} as the widget that the editable will intercept key
+    events from.
+  @end{short}
+  A typical usecase for this is implementing auto-showing search entries, so
+  that textual input may be intercepted from another widget and handled first
+  hand by the given editable. The events will be handled in the bubble phase of
+  @arg{interceptor}, which means that editable child widgets of
+  @arg{interceptor} will receive the text input before it can be captured.
+
+  Only those events that would be handled by an input method will be handled,
+  this excludes combinations of @kbd{Ctrl/Alt/Mod}, and other shortcuts.
+
+  Since 4.24
+  @see-class{gtk:editable}
+  @see-class{gtk:widget}")
 
 ;;; --- gtk:editable-max-width-chars -------------------------------------------
 
@@ -703,6 +805,21 @@ lambda (editable text length position)    :run-last
   (editable-xalign editable))
 
 (export 'editable-alignment)
+
+;;; ----------------------------------------------------------------------------
+;;; gtk_editable_get_complete_text                          Since 4.24
+;;;
+;;; Retrieves the contents of editable, including pseudo-content such as the
+;;; preedit buffer.
+;;; ----------------------------------------------------------------------------
+
+;;; ----------------------------------------------------------------------------
+;;; gtk_editable_get_input_interceptor                      Since 4.24
+;;; gtk_editable_set_input_interceptor
+;;;
+;;; Retrieves the widget that was previously set up as input interceptor for
+;;; editable. See gtk_editable_set_input_interceptor().
+;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_editable_install_properties ()

@@ -2,7 +2,7 @@
 ;;; gtk4.bool-filter.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -78,7 +78,7 @@
 
 #+liber-documentation
 (setf (documentation 'bool-filter 'type)
- "@version{2025-03-13}
+ "@version{2026-11-26}
   @begin{short}
     The @class{gtk:bool-filter} object is a simple filter that takes a boolean
     @class{gtk:expression} instance to determine whether to include items.
@@ -104,7 +104,7 @@
 (setf (liber:alias-for-function 'bool-filter-expression)
       "Accessor"
       (documentation 'bool-filter-expression 'function)
- "@version{2026-08-30}
+ "@version{2026-11-26}
   @syntax{(gtk:bool-filter-expression object) => expression}
   @syntax{(setf (gtk:bool-filter-expression object) expression)}
   @argument[object]{a @class{gtk:bool-filter} object}
@@ -130,7 +130,7 @@
 (setf (liber:alias-for-function 'bool-filter-invert)
       "Accessor"
       (documentation 'bool-filter-invert 'function)
- "@version{2026-08-30}
+ "@version{2026-11-26}
   @syntax{(gtk:bool-filter-invert object) => invert}
   @syntax{(setf (gtk:bool-filter-invert object) invert)}
   @argument[object]{a @class{gtk:bool-filter} object}
@@ -153,7 +153,7 @@
 (declaim (inline bool-filter-new))
 
 (defun bool-filter-new (&optional expression)
- "@version{2024-09-28}
+ "@version{2026-11-26}
   @argument[expression]{a @class{gtk:expression} instance or @code{nil} for
     none}
   @return{The new @class{gtk:bool-filter} object.}

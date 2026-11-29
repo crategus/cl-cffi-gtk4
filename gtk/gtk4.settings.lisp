@@ -2,7 +2,7 @@
 ;;; gtk4.settings.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -47,6 +47,7 @@
 ;;;
 ;;; Properties
 ;;;
+;;;     gtk-accent-color                                    Since 4.24
 ;;;     gtk-alternative-button-order
 ;;;     gtk-alternative-sort-arrows
 ;;;     gtk-application-prefer-dark-theme                   Deprecated 4.20
@@ -227,7 +228,11 @@
    :export t
    :interfaces ("GtkStyleProvider")
    :type-initializer "gtk_settings_get_type")
-  ((gtk-alternative-button-order
+  (#+gtk-4-24
+   (gtk-accent-color
+    settings-gtk-accent-color
+    "gtk-accent-color" "GdkRGBA" t t)
+   (gtk-alternative-button-order
     settings-gtk-alternative-button-order
     "gtk-alternative-button-order" "gboolean" t t)
    (gtk-alternative-sort-arrows
@@ -325,6 +330,10 @@
    (gtk-interface-reduced-motion
     settings-gtk-interface-reduced-motion
     "gtk-interface-reduced-motion" "GtkReducedMotion" t t)
+   #+gtk-4-24
+   (gtk-keyboard-focus-visible-timeout
+    settings-gtk-keyboard-focus-visible-timeout
+    "gtk-keyboard-focus-visible-timeout" "gint" t t)
    (gtk-keynav-use-caret
     settings-gtk-keynav-use-caret
     "gtk-keynav-use-caret" "gboolean" t t)
@@ -401,7 +410,7 @@
 
 #+liber-documentation
 (setf (documentation 'settings 'type)
- "@version{2026-04-19}
+ "@version{2026-10-25}
   @begin{short}
     The @class{gtk:settings} object provides a mechanism to share global
     settings between applications.
@@ -428,6 +437,7 @@
   There is one @class{gtk:settings} instance per display. It can be obtained
   with the @fun{gtk:settings-for-display} function, but in many cases, it is
   more convenient to use the @fun{gtk:widget-settings} function.
+  @see-slot{gtk:settings-gtk-accent-color}
   @see-slot{gtk:settings-gtk-alternative-button-order}
   @see-slot{gtk:settings-gtk-alternative-sort-arrows}
   @see-slot{gtk:settings-gtk-application-prefer-dark-theme}
@@ -457,6 +467,8 @@
   @see-slot{gtk:settings-gtk-im-module}
   @see-slot{gtk:settings-gtk-interface-color-scheme}
   @see-slot{gtk:settings-gtk-interface-contrast}
+  @see-slot{gtk:settings-gtk-interface-reduced-motion}
+  @see-slot{gtk:settings-gtk-keyboard-focus-visible-timeout}
   @see-slot{gtk:settings-gtk-keynav-use-caret}
   @see-slot{gtk:settings-gtk-label-select-on-focus}
   @see-slot{gtk:settings-gtk-long-press-time}
@@ -487,6 +499,36 @@
 ;;; Property and Accessor Details
 ;;; ----------------------------------------------------------------------------
 
+;;; --- gtk:settings-gtk-accent-color ------------------------------------------
+
+#+(and gtk-4-24 liber-documentation)
+(setf (documentation (liber:slot-documentation "gtk-accent-color" 'settings) t)
+ "The @code{gtk-accent-color} property of type @class{gdk:rgba} (Read / Write)
+  @br{}
+  The desktop accent color (if available). GTK provides this value to the CSS
+  stylesheet as a named color under the name @code{\"accent_color\"}.
+  Since 4.24")
+
+#+(and gtk-4-24 liber-documentation)
+(setf (liber:alias-for-function 'settings-gtk-accent-color)
+      "Accessor"
+      (documentation 'settings-gtk-accent-color 'function)
+ "@version{2026-10-25}
+  @syntax{(gtk:settings-gtk-accent-color object) => color}
+  @syntax{(setf (gtk:settings-gtk-accent-color object) color)}
+  @argument[object]{a @class{gtk:settings} object}
+  @argument[color]{a @class{gdk:rgba} instance for the accent color}
+  @begin{short}
+    The accessor for the @slot[gtk:settings]{gtk-accent-color} slot gets or
+    sets the desktop accent color.
+  @end{short}
+  GTK provides this value to the CSS stylesheet as a named color under the name
+  @code{\"accent_color\"}.
+
+  Since 4.24
+  @see-class{gtk:settings}
+  @see-class{gdk:rgba}")
+
 ;;; --- gtk:settings-gtk-alternative-button-order ------------------------------
 
 #+liber-documentation
@@ -501,8 +543,8 @@
 (setf (liber:alias-for-function 'settings-gtk-alternative-button-order)
       "Accessor"
       (documentation 'settings-gtk-alternative-button-order 'function)
- "@version{2026-09-03}
-  @syntax{(gtk:settings-gtk:alternative-button-order object) => setting}
+ "@version{2026-10-25}
+  @syntax{(gtk:settings-gtk-alternative-button-order object) => setting}
   @syntax{(setf (gtk:settings-gtk-alternative-button-order object) setting)}
   @argument[object]{a @class{gtk:settings} object}
   @argument[setting]{a boolean whether buttons in dialogs should use the
@@ -1425,6 +1467,37 @@
   @see-class{gtk:settings}
   @see-symbol{gtk:interface-reduced-motion}
   @see-function{gtk:css-provider-prefers-reduced-motion}")
+
+;;; --- gtk:settings-gtk-keyboard-focus-visible-timeout ------------------------
+
+#+(and gtk-4-24 liber-documentation)
+(setf (documentation (liber:slot-documentation
+                         "gtk-keyboard-focus-visible-timeout" 'settings) t)
+ "The @code{gtk-keyboard-focus-visible-timeout} property of type @code{:int}
+  (Read / Write) @br{}
+  The time in seconds that the focus is visible when using keyboard navigation.
+  A zero value means \"forever\", and a negative value means \"toolkit default
+  timeout\". Since 4.24")
+
+#+(and gtk-4-24 liber-documentation)
+(setf (liber:alias-for-function 'settings-gtk-keyboard-focus-visible-timeout)
+      "Accessor"
+      (documentation 'settings-gtk-keyboard-focus-visible-timeout 'function)
+ "@version{2026-10-25}
+  @syntax{(gtk:settings-gtk-keyboard-focus-visible-timeout object) => timeout}
+  @syntax{(setf (gtk:settings-gtk-keyboard-focus-visible-timeout object) timeout)}
+  @argument[object]{a @class{gtk:settings} object}
+  @argument[timeout]{an integer for the time in seconds}
+  @begin{short}
+    The accessor for the @slot[gtk:settings]{gtk-keyboard-focus-visible-timeout}
+    slot gets or sets the time in seconds that the focus is visible when using
+    keyboard navigation.
+  @end{short}
+  A zero value means \"forever\", and a negative value means \"toolkit default
+  timeout\".
+
+  Since 4.24
+  @see-class{gtk:settings}")
 
 ;;; --- gtk:settings-gtk-keynav-use-caret --------------------------------------
 

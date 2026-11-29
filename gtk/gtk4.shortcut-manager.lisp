@@ -2,7 +2,7 @@
 ;;; gtk4.shortcut-manager.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -35,10 +35,10 @@
 ;;;
 ;;;     GtkShortcutManager
 ;;;
-;;; Functions
+;;; Virtual methods
 ;;;
-;;;     gtk_shortcut_manager_add_controller
-;;;     gtk_shortcut_manager_remove_controller
+;;;     gtk_shortcut_manager_add_controller                 not available
+;;;     gtk_shortcut_manager_remove_controller              not available
 ;;;
 ;;; Hierarchy
 ;;;
@@ -62,7 +62,7 @@
 (setf (liber:alias-for-class 'shortcut-manager)
       "Interface"
       (documentation 'shortcut-manager 'type)
- "@version{2025-07-26}
+ "@version{2026-11-20}
   @begin{short}
     The @class{gtk:shortcut-manager} interface is used to implement shortcut
     scopes.
@@ -77,16 +77,14 @@
 
   Examples for widgets implementing the @class{gtk:shortcut-manager} interface
   are the @class{gtk:window} and @class{gtk:popover} widgets.
-  @see-class{gtk:shortcut-scopes}
   @see-class{gtk:native}
-  @see-class{gtk:window}
-  @see-class{gtk:popover}
   @see-symbol{gtk:shortcut-scope}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_shortcut_manager_add_controller
 ;;; ----------------------------------------------------------------------------
 
+#+nil
 (cffi:defcfun ("gtk_shortcut_manager_add_controller"
                shortcut-manager-add-controller) :void
  #+liber-documentation
@@ -101,12 +99,11 @@
   (manager (g:object shortcut-manager))
   (controller (g:object shortcut-controller)))
 
-(export 'shortcut-manager-add-controller)
-
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_shortcut_manager_remove_controller
 ;;; ----------------------------------------------------------------------------
 
+#+nil
 (cffi:defcfun ("gtk_shortcut_manager_remove_controller"
                shortcut-manager-remove-controller) :void
  #+liber-documentation
@@ -121,7 +118,5 @@
   @see-class{gtk:shortcut-controller}"
   (manager (g:object shortcut-manager))
   (controller (g:object shortcut-controller)))
-
-(export 'shortcut-manager-remove-controller)
 
 ;;; --- End of file gtk4.shortcut-manager.lisp ---------------------------------

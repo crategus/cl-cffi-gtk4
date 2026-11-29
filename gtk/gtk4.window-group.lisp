@@ -2,7 +2,7 @@
 ;;; gtk4.window-group.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -63,7 +63,7 @@
 
 #+liber-documentation
 (setf (documentation 'window-group 'type)
- "@version{2025-05-15}
+ "@version{2026-11-27}
   @begin{short}
     The @class{gtk:window-group} object restricts the effect of grabs to windows
     in the same group, thereby making window groups almost behave like separate
@@ -89,7 +89,7 @@
 
 (defun window-group-new ()
  #+liber-documentation
- "@version{2025-05-15}
+ "@version{2026-11-27}
   @return{The new @class{gtk:window-group} object.}
   @begin{short}
     Creates a new window group.
@@ -106,7 +106,7 @@
 
 (cffi:defcfun (window-group-add-window "gtk_window_group_add_window") :void
  #+liber-documentation
- "@version{2025-05-15}
+ "@version{2026-11-27}
   @argument[group]{a @class{gtk:window-group} object}
   @argument[window]{a @class{gtk:window} widget to add}
   @short{Adds a window to a window group.}
@@ -124,7 +124,7 @@
 (cffi:defcfun ("gtk_window_group_remove_window" window-group-remove-window)
     :void
  #+liber-documentation
- "@version{2025-05-15}
+ "@version{2026-11-27}
   @argument[group]{a @class{gtk:window-group} object}
   @argument[window]{a @class{gtk:window} widget to remove}
   @short{Removes a window from a window group.}
@@ -142,7 +142,7 @@
 (cffi:defcfun ("gtk_window_group_list_windows" window-group-list-windows)
     (g:list-t (g:object window))
  #+liber-documentation
- "@version{2025-05-15}
+ "@version{2026-11-27}
   @argument[group]{a @class{gtk:window-group} object}
   @return{The list of @class{gtk:window} widgets inside the window group.}
   @short{Returns a list of windows that belong to the window group.}

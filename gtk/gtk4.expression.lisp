@@ -2,7 +2,7 @@
 ;;; gtk4.expression.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -982,5 +982,18 @@ this->item->name
 (defmethod gobject::param-spec-for-gtype
            ((gtype (eql (glib:gtype "GtkExpression"))) gname flags)
   (param-spec-expression gname gname gname flags))
+
+;;; ----------------------------------------------------------------------------
+;;; GtkTryExpression                                        Since 4.22
+;;;
+;;; A GtkExpression that tries to evaluate each of its expressions until it
+;;; succeeds.
+;;; ----------------------------------------------------------------------------
+
+;;; ----------------------------------------------------------------------------
+;;; gtk_try_expression_new                                  Since 4.22
+;;;
+;;; Creates a GtkExpression with an array of expressions.
+;;; ----------------------------------------------------------------------------
 
 ;;; --- End of file gtk4.expression.lisp ---------------------------------------
