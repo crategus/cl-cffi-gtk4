@@ -351,6 +351,22 @@
     @about-function{component-transfer-node-new}
     @about-function{component-transfer-node-child}
     @about-function{component-transfer-node-transfer}
+    @about-class{composite-node}
+    @about-function{composite-node-new}
+    @about-function{composite-node-child}
+    @about-function{composite-node-mask}
+    @about-function{composite-node-operator}
+    @about-class{copy-node}
+    @about-function{copy-node-new}
+    @about-function{copy-node-child}
+    @about-class{paste-node}
+    @about-function{paste-node-new}
+    @about-function{paste-node-depth}
+    @about-function{paste-node-snap}
+    @about-class{isolation-node}
+    @about-function{isolation-node-new}
+    @about-function{isolation-node-child}
+    @about-function{isolation-node-isolations}
   @end{section}
   @begin[GskRoundedRect]{section}
     @about-symbol{corner}

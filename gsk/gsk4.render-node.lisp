@@ -2,7 +2,7 @@
 ;;; gsk.render-node.lisp
 ;;;
 ;;; The documentation in this file is taken from the GSK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -75,6 +75,10 @@
 ;;;     GskStrokeNode                                       Since 4.14
 ;;;     GskSubsurfaceNode                                   Since 4.14
 ;;;     GskComponentTransferNode                            Since 4.20
+;;;     GskCompositeNode                                    Since 4.22
+;;;     GskCopyNode                                         Since 4.22
+;;;     GskIsolationNode                                    Since 4.22
+;;;     GskPasteNode                                        Since 4.22
 ;;;
 ;;; Functions
 ;;;
@@ -225,6 +229,18 @@
 ;;;     gsk_component_transfer_node_get_child               Since 4.20
 ;;;     gsk_component_transfer_node_get_transfer            Since 4.20
 ;;;
+;;;     gsk_composite_node_new                              Since 4.22
+;;;     gsk_composite_node_get_child                        Since 4.22
+;;;     gsk_composite_node_get_mask                         Since 4.22
+;;;     gsk_composite_node_get_operator                     Since 4.22
+;;;
+;;;     gsk_copy_node_new                                   Since 4.22
+;;;     gsk_copy_node_get_child                             Since 4.22
+;;;
+;;;     gsk_paste_node_new                                  Since 4.22
+;;;     gsk_paste_node_get_depth                            Since 4.22
+;;;     gsk_paste_node_get_snap                             Since 4.22
+;;;
 ;;; Object Hierarchy
 ;;;
 ;;;     GskRenderNode
@@ -288,7 +304,9 @@
   #+gtk-4-22
   :displacement-node
   #+gtk-4-22
-  :arithmetic-node)
+  :arithmetic-node
+  #+gtk-4-24
+  :turbulence-node)
 
 #+liber-documentation
 (setf (liber:alias-for-symbol 'render-node-type)
@@ -336,7 +354,8 @@
   :composite-node
   :isolation-node
   :displacement-node
-  :arithmetic-node)
+  :arithmetic-node
+  :turbulence-node)
   @end{declaration}
   @begin{values}
     @begin[code]{simple-table}
@@ -392,6 +411,8 @@
         some mask. Since 4.22}
       @entry[:arithmetic-node]{A node that combines two child nodes in an
         arithmetic way. Since 4.22}
+      @entry[:turbulence-node]{A node that generates a Perlin noise or fractal
+        Brownian motion pattern. Since 4.24}
     @end{simple-table}
   @end{values}
   @begin{short}
@@ -673,6 +694,10 @@
 ;;; GskRenderNode
 ;;; ----------------------------------------------------------------------------
 
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (glib-init:at-init ()
+    (cffi:foreign-funcall "gsk_render_node_get_type" :size)))
+
 (cffi:define-foreign-type render-node ()
   ()
   (:actual-type :pointer)
@@ -683,6 +708,14 @@
 
 (defmethod cffi:translate-from-foreign (native (type render-node))
   native)
+
+(defmethod gobject:get-gvalue-for-type
+           (gvalue (glib:gtype (eql (glib:gtype "GskRenderNode"))))
+  (value-render-node gvalue))
+
+(defmethod gobject:set-gvalue-for-type
+           (gvalue (glib:gtype (eql (glib:gtype "GskRenderNode"))) value)
+  (setf (value-render-node gvalue) value))
 
 #+liber-documentation
 (setf (liber:alias-for-class 'render-node)
@@ -934,17 +967,37 @@ color {
 ;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
-;;; gsk_value_get_render_node function                      Since 4.6
-;;;
-;;; Retrieves the `GskRenderNode` stored inside the given `value`.
+;;; gsk_value_get_render_node                               Since 4.6
+;;; gsk_value_set_render_node                               Since 4.6
 ;;; ----------------------------------------------------------------------------
 
-;;; ----------------------------------------------------------------------------
-;;; gsk_value_set_render_node                               Since 4.6
-;;;
-;;; Stores the given `GskRenderNode` inside `value`. The [struct@GObject.Value]
-;;; will acquire a reference to the `node`.
-;;; ----------------------------------------------------------------------------
+(defun (setf value-render-node) (value gvalue)
+  (cffi:foreign-funcall "gtk_value_set_render_node"
+                        (:pointer (:struct g:value)) gvalue
+                        render-node value
+                        :void)
+  value)
+
+(cffi:defcfun ("gtk_value_get_expression" value-render-node) render-node
+ #+liber-documentation
+ "@version{#2026-11-22}
+  @syntax{(gsk:value-render-node value) => node}
+  @syntax{(setf (gsk:value-render-node value) node)}
+  @argument[value]{a @sym{g:value} instance initialized for the
+    @class{gsk:render-node} type}
+  @argument[node]{a @class{gsk:render-node} instance}
+  @begin{short}
+    The @fun{gsk:value-render-node} function retrieves the
+    @class{gsk:render-node} instance stored inside the given @arg{value}.
+  @end{short}
+  The @setf{gsk:value-render-node} function stores the given
+  @class{gsk:render-node} instance inside @arg{value}. The @sym{g:value}
+  instance will acquire a reference to the render node.
+  @see-class{gsk:render-node}
+  @see-symbol{g:value}"
+  (value (:pointer (:struct g:value))))
+
+(export 'value-render-node)
 
 ;;; ----------------------------------------------------------------------------
 ;;; gsk_value_take_render_node function                     Since 4.6
@@ -4611,4 +4664,264 @@ k / (n - 1) <= C < (k + 1) / (n - 1)
 #+gtk-4-20
 (export 'component-transfer-node-transfer)
 
-;;; --- End of file gsk4.render-node.lis ---------------------------------------
+;;; ----------------------------------------------------------------------------
+;;; GskCompositeNode                                        Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:define-foreign-type composite-node (render-node)
+  ()
+  (:simple-parser composite-node))
+
+#+(and gtk-4-22 liber-documentation)
+(setf (liber:alias-for-class 'composite-node)
+      "GskRenderNode"
+      (documentation 'composite-node 'type)
+ "@version{#2026-10-31}
+  @begin{short}
+    A render node that uses Porter/Duff compositing operators to combine its
+    child with the background.
+  @end{short}
+
+  Since 4.22
+  @see-constructor{gsk:composite-node-new}
+  @see-class{gsk:render-node}")
+
+#+gtk-4-22
+(export 'composite-node)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_composite_node_new                                  Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_composite_node_new" composite-node-new) render-node
+ #+liber-documentation
+ "@version{#2026-10-31}
+  @argument[child]{a @class{gsk:render-node} instance for the child to
+    composite}
+  @argument[mask]{a @class{gsk:render-node} instance for the mask the
+    compositing will apply}
+  @argument[op]{a @symbol{gsk:porter-duff} value}
+  @return{The new @class{gsk:composite-node} instance.}
+  @begin{short}
+    Creates a @class{gsk:render-node} instance that will composite the child
+    onto the background with the given operator wherever the mask is set.
+  @end{short}
+  Note that various operations can modify the background outside of the child’s
+  bounds, so the mask may cause visual changes outside of the child.
+
+  Since 4.22
+  @see-class{gsk:composite-node}
+  @see-symbol{gsk:porter-duff}"
+  (child render-node)
+  (mask render-node)
+  (op porter-duff))
+
+#+gtk-4-22
+(export 'composite-node-new)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_composite_node_get_child                            Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_composite_node_get_child" composite-node-child) render-node
+  (node render-node))
+
+#+gtk-4-22
+(export 'composite-node-child)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_composite_node_get_mask                             Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_composite_node_get_mask" composite-node-mask) render-node
+  (node render-node))
+
+#+gtk-4-22
+(export 'composite-node-mask)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_composite_node_get_operator                         Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk4-22
+(cffi:defcfun ("gsk_composite_node_get_operator" composite-node-operator)
+    porter-duff
+  (node render-node))
+
+#+gtk-4-22
+(export 'composite-node-operator)
+
+;;; ----------------------------------------------------------------------------
+;;; GskCopyNode                                             Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:define-foreign-type copy-node (render-node)
+  ()
+  (:simple-parser copy-node))
+
+#+(and gtk-4-22 liber-documentation)
+(setf (liber:alias-for-class 'copy-node)
+      "GskRenderNode"
+      (documentation 'copy-node 'type)
+ "@version{#2026-10-31}
+  @begin{short}
+    A render node that copies the current state of the rendering canvas so a
+    @class{gsk:paste-node} instance can draw it.
+  @end{short}
+
+  Since 4.22
+  @see-constructor{gsk:copy-node-new}
+  @see-class{gsk:render-node}")
+
+#+gtk-4-22
+(export 'copy-node)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_copy_node_new                                       Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_copy_node_new" copy-node-new) render-node
+  (child render-node))
+
+#+gtk-4-22
+(export 'copy-node-new)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_copy_node_get_child                                 Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_copy_node_get_child" copy-node-child) render-node
+  (node render-node))
+
+#+gtk-4-22
+(export 'copy-node-child)
+
+;;; ----------------------------------------------------------------------------
+;;; GskPasteNode                                            Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:define-foreign-type paste-node (render-node)
+  ()
+  (:simple-parser paste-node))
+
+#+(and gtk-4-22 liber-documentation)
+(setf (liber:alias-for-class 'paste-node)
+      "GskRenderNode"
+      (documentation 'paste-node 'type)
+ "@version{#2026-10-31}
+  @begin{short}
+    A render node for a paste.
+  @end{short}
+
+  Since 4.22
+  @see-constructor{gsk:paste-node-new}
+  @see-class{gsk:render-node}")
+
+#+gtk-4-22
+(export 'paste-node)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_paste_node_new                                      Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_paste_node_new" paste-node-new) render-node
+  (bounds (:pointer (:struct graphene:rect-t)))
+  (depth :size))
+
+#+gtk-4-22
+(export 'paste-node-new)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_paste_node_get_depth                                Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_paste_node_get_depth" paste-node-depth) :size
+  (node render-node))
+
+#+gtk-4-22
+(export 'paste-node-depth)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_paste_node_get_snap                                 Since 4.22
+;;; ----------------------------------------------------------------------------
+
+;; TODO: Implementation of GskRectSnap is missing.
+
+#+nil
+(cffi:defcfun ("gsk_paste_node_get_snap" paste-node-snap) rect-snap
+  (node render-node))
+
+#+nil
+(export 'paste-node-snap)
+
+;;; ----------------------------------------------------------------------------
+;;; GskIsolationNode                                        Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:define-foreign-type isolation-node (render-node)
+  ()
+  (:simple-parser isolation-node))
+
+#+(and gtk-4-22 liber-documentation)
+(setf (liber:alias-for-class 'isolation-node)
+      "GskRenderNode"
+      (documentation 'isolation-node 'type)
+ "@version{#2026-10-31}
+  @begin{short}
+    A render node that isolates its child from surrounding rendernodes.
+  @end{short}
+
+  Since 4.22
+  @see-constructor{gsk:isolation-node-new}
+  @see-class{gsk:render-node}")
+
+#+gtk-4-22
+(export 'isolation-node)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_isolation_node_new                                  Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_isolation_node_new" isolation-node-new) render-node
+  (child render-node)
+  (isolations isolation))
+
+#+gtk-4-22
+(export 'isolation-node-new)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_isolation_node_get_child                            Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_isolation_node_get_child" isolation-node-child) render-node
+  (node render-node))
+
+#+gtk-4-22
+(export 'isolation-node-child)
+
+;;; ----------------------------------------------------------------------------
+;;; gsk_isolation_node_get_isolations                       Since 4.22
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-22
+(cffi:defcfun ("gsk_isolation_node_get_isolations" isolation-node-isolations)
+    isolation
+  (node render-node))
+
+#+gtk-4-22
+(export 'isolation-node-isolations)
+
+;;; --- End of file gsk4.render-node.lisp --------------------------------------
