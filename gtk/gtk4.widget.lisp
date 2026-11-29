@@ -5990,6 +5990,39 @@ lambda (widget)    :run-last
 ;;;     callback to use when the action is activated.
 ;;; ----------------------------------------------------------------------------
 
+;; TODO: Implement this for the case that CCLASS is a GType
+
+(let (activate)
+  (cffi:defcallback widget-action-activate-func :void
+      ((widget (g:object widget))
+       (name :string)
+       (param (:pointer (:struct glib:variant))))
+    (let ((func (glib:get-stable-pointer-value
+                    (car (cdr (assoc name activate :test #'equal))))))
+      (declare (type function func))
+      (format t "in WIDGET-ACTION-ACTIVATE-FUNC~%")
+      (format t "   widget : ~a~%" widget)
+      (format t "     name : ~a~%" name)
+      (format t "    param : ~a~%" param)
+      (funcall func widget name param)))
+
+  (cffi:defcfun ("gtk_widget_class_install_action" %widget-class-install-action)
+      :void
+    (cclass (:pointer (:struct widget-class)))
+    (name :string)
+    (ptype :string)
+    (activate :pointer))
+
+  (defun widget-class-install-action (cclass name ptype func)
+    (push (list name (glib:allocate-stable-pointer func)) activate)
+    (%widget-class-install-action cclass
+                                  name
+                                  (or ptype (cffi:null-pointer))
+                                  (cffi:callback widget-action-activate-func))))
+
+(export 'widget-action-activate-func)
+(export 'widget-class-install-action)
+
 ;;; ----------------------------------------------------------------------------
 ;;; gtk_widget_class_install_property_action ()
 ;;;
