@@ -382,41 +382,38 @@ lambda (display setting)    :run-last
 ;;; gdk_display_get_default
 ;;; ----------------------------------------------------------------------------
 
-#+nil
+;; The default display is a singleton object, which is initialised once.
+
 (let (display)
   (defun display-default ()
-
-    (unless display
-      (setf display (%display-default)))
-    display))
-
-(defun display-default ()
- #+liber-documentation
- "@version{2026-07-26}
-  @begin{return}
-    The @class{gdk:display} object, or @code{nil} if there is no default
-    display.
-  @end{return}
-  @begin{short}
-    Gets the default display.
-  @end{short}
-  This is a convenience function for the call:
-  @begin{pre}
-(gdk:display-manager-default-display (gdk:display-manager-get))
-  @end{pre}
-  @begin[Examples]{dictionary}
+   #+liber-documentation
+   "@version{2026-10-26}
+    @begin{return}
+      The @class{gdk:display} object, or @code{nil} if there is no default
+      display.
+    @end{return}
+    @begin{short}
+      Gets the default display.
+    @end{short}
+    This is a convenience function for the call:
     @begin{pre}
+(gdk:display-manager-default-display (gdk:display-manager-get))
+    @end{pre}
+    @begin[Examples]{dictionary}
+      @begin{pre}
 (gdk:display-default)
 => #<GDK:DISPLAY {1007501013@}>
 (eq (gdk:display-default)
     (gdk:display-manager-default-display (gdk:display-manager-get)))
 => T
-    @end{pre}
-  @end{dictionary}
-  @see-class{gdk:display}
-  @see-function{gdk:display-manager-get}
-  @see-function{gdk:display-manager-default-display}"
-  (display-manager-default-display (display-manager-get)))
+      @end{pre}
+    @end{dictionary}
+    @see-class{gdk:display}
+    @see-function{gdk:display-manager-get}
+    @see-function{gdk:display-manager-default-display}"
+    (unless display
+      (setf display (display-manager-default-display (display-manager-get))))
+    display))
 
 (export 'display-default)
 
@@ -694,20 +691,28 @@ lambda (display setting)    :run-last
 ;;; gdk_display_get_default_seat
 ;;; ----------------------------------------------------------------------------
 
+;; The default seat is a singleton object, which is initialised once.
+
 (cffi:defcfun ("gdk_display_get_default_seat"
-               display-default-seat) (g:object seat)
- #+liber-documentation
- "@version{2025-05-01}
-  @argument[display]{a @class{gdk:display} object}
-  @return{The default @class{gdk:seat} object.}
-  @begin{short}
-    Returns the default seat object for this display.
-  @end{short}
-  Note that a display may not have a seat. In this case, this function will
-  return @code{nil}.
-  @see-class{gdk:display}
-  @see-class{gdk:seat}"
+               %display-default-seat) (g:object seat)
   (display (g:object display)))
+
+(let (seat)
+  (defun display-default-seat (display)
+   #+liber-documentation
+   "@version{2025-05-01}
+    @argument[display]{a @class{gdk:display} object}
+    @return{The default @class{gdk:seat} object.}
+    @begin{short}
+      Returns the default seat object for this display.
+    @end{short}
+    Note that a display may not have a seat. In this case, this function will
+    return @code{nil}.
+    @see-class{gdk:display}
+    @see-class{gdk:seat}"
+    (unless seat
+      (setf seat (%display-default-seat display)))
+    seat))
 
 (export 'display-default-seat)
 
