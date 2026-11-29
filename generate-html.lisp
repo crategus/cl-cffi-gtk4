@@ -57,10 +57,6 @@
 (unexport 'glib:boxed :glib)
 (unexport 'glib:*warn-unknown-gtype* :glib)
 
-(unexport 'gobject:*debug-gc* :gobject)
-(unexport 'gobject:*debug-subclass* :gobject)
-(unexport 'gobject:*gobject-debug* :gobject)
-
 (unexport 'gobject:create-fn-ref :gobject)
 (unexport 'gobject:define-cb-methods :gobject)
 (unexport 'gobject:get-enum-items :gobject)
