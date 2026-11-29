@@ -7,7 +7,6 @@
 
 ;;;     GskRenderNodeType
 
-#+gtk-4-22
 (test gsk-render-node-type
   ;; Check type
   (is (g:type-is-enum "GskRenderNodeType"))
@@ -31,11 +30,12 @@
                "GSK_MASK_NODE" "GSK_FILL_NODE" "GSK_STROKE_NODE"
                "GSK_SUBSURFACE_NODE" "GSK_COMPONENT_TRANSFER_NODE"
                "GSK_COPY_NODE" "GSK_PASTE_NODE" "GSK_COMPOSITE_NODE"
-               "GSK_ISOLATION_NODE" "GSK_DISPLACEMENT_NODE" "GSK_ARITHMETIC_NODE")
+               "GSK_ISOLATION_NODE" "GSK_DISPLACEMENT_NODE"
+               "GSK_ARITHMETIC_NODE" "GSK_TURBULENCE_NODE")
              (glib-test:list-enum-item-names "GskRenderNodeType")))
   ;; Check values
   (is (equal '(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
-               25 26 27 28 29 30 31 32 33 34 35 36 37)
+               25 26 27 28 29 30 31 32 33 34 35 36 37 38)
              (glib-test:list-enum-item-values "GskRenderNodeType")))
   ;; Check nick names
   (is (equal '("not-a-render-node" "container-node" "cairo-node" "color-node"
@@ -49,7 +49,7 @@
                "texture-scale-node" "mask-node" "fill-node" "stroke-node"
                "subsurface-node" "component-transfer-node" "copy-node"
                "paste-node" "composite-node" "isolation-node"
-               "displacement-node" "arithmetic-node")
+               "displacement-node" "arithmetic-node" "turbulence-node")
              (glib-test:list-enum-item-nicks "GskRenderNodeType")))
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GskRenderNodeType" GSK:RENDER-NODE-TYPE
@@ -93,7 +93,8 @@
                                     (:COMPOSITE-NODE 34)
                                     (:ISOLATION-NODE 35)
                                     (:DISPLACEMENT-NODE 36)
-                                    (:ARITHMETIC-NODE 37))
+                                    (:ARITHMETIC-NODE 37)
+                                    (:TURBULENCE-NODE 38))
              (gobject:get-gtype-definition "GskRenderNodeType"))))
 
 ;;;     GskScalingFilter
@@ -1045,11 +1046,21 @@
 ;;;     gsk_gl_shader_node_get_shader
 
 ;;; --- GskTextureScaleNode ----------------------------------------------------
+
 ;;;     GskMaskNode                                         Since 4.10
+
 ;;;     GskFillNode                                         Since 4.14
 ;;;     GskStrokeNode                                       Since 4.14
 ;;;     GskSubsurfaceNode                                   Since 4.14
 ;;;     GskComponentTransferNode                            Since 4.20
 
+;;; --- GskCompositeNode -------------------------------------------------------
 
-;;; 2026-05-14
+
+;;;     GskCopyNode                                         Since 4.22
+;;;     GskIsolationNode                                    Since 4.22
+;;;     GskPasteNode                                        Since 4.22
+
+
+
+;;; 2026-10-26

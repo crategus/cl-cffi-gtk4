@@ -48,19 +48,21 @@
 
 ;;; --- Properties -------------------------------------------------------------
 
-;;;     filter
-;;;     font-map
-;;;     language
-;;;     modal
-;;;     title
-
 (test gtk-font-dialog-properties
   (glib-test:with-check-memory (dialog)
     (is (typep (setf dialog (make-instance 'gtk:font-dialog)) 'gtk:font-dialog))
+    ;; Property FILTER
     (is-false (gtk:font-dialog-filter dialog))
+    ;; Property FONT-MAP
     (is-false (gtk:font-dialog-font-map dialog))
+    ;; Property LANGUAGE
+    #+gtk-4-24 ; has changed to NIL!?
+    (is-false (gtk:font-dialog-language dialog))
+    #-gtk-4-24
     (is (typep (gtk:font-dialog-language dialog) 'pango:language))
+    ;; Property MODAL
     (is-true (gtk:font-dialog-modal dialog))
+    ;; Property TITLE
     (is-false (gtk:font-dialog-title dialog))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -80,4 +82,4 @@
 ;;;     gtk_font_dialog_choose_font_and_features
 ;;;     gtk_font_dialog_choose_font_and_features_finish
 
-;;; 2026-01-03
+;;; 2026-10-25

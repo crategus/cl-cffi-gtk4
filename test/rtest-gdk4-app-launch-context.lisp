@@ -29,7 +29,7 @@
                   (glib-test:list-children "GdkAppLaunchContext")
                   :test #'string=)))
   #+windows
-  (is (equal '()
+  (is (equal '("GdkWin32AppLaunchContext")
              (glib-test:list-children "GdkAppLaunchContext")))
   ;; Check interfaces
   (is (equal '()
@@ -52,14 +52,13 @@
 
 ;;; --- Properties -------------------------------------------------------------
 
-;;;     display
-
 (test gdk-app-launch-context-properties
   (glib-test:with-check-memory (context :strong 2)
     (let ((display (gdk:display-default)))
       (is (typep (setf context
                        (gdk:display-app-launch-context display))
                  'gdk:app-launch-context))
+      ;; Get property DISPLAY
       (is (eq display (gdk:app-launch-context-display context))))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -105,4 +104,4 @@
     (is-false (gdk:app-launch-context-set-icon-name context
                                                     (cffi:null-pointer)))))
 
-;;; 2026-10-18
+;;; 2026-10-26

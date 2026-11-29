@@ -33,16 +33,17 @@
   ;; Check flags definition
   (is (equal '(GOBJECT:DEFINE-GFLAGS "GdkSeatCapabilities"
                                      GDK:SEAT-CAPABILITIES
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gdk_seat_capabilities_get_type")
-                       (:NONE 0)
-                       (:POINTER 1)
-                       (:TOUCH 2)
-                       (:TABLET-STYLUS 4)
-                       (:KEYBOARD 8)
-                       (:TABLET-PAD 16)
-                       (:ALL-POINTING 7)
-                       (:ALL 15))
+                                     (:EXPORT T
+                                      :TYPE-INITIALIZER
+                                      "gdk_seat_capabilities_get_type")
+                                     (:NONE 0)
+                                     (:POINTER 1)
+                                     (:TOUCH 2)
+                                     (:TABLET-STYLUS 4)
+                                     (:KEYBOARD 8)
+                                     (:TABLET-PAD 16)
+                                     (:ALL-POINTING 7)
+                                     (:ALL 15))
              (gobject:get-gtype-definition "GdkSeatCapabilities"))))
 
 ;;;     GdkSeat
@@ -64,7 +65,7 @@
   (is (member "GdkWaylandSeat"
              (glib-test:list-children "GdkSeat") :test #'string=))
   #+windows
-  (is (equal '("GdkSeatDefault")
+  (is (equal '("GdkWin32Seat")
              (glib-test:list-children "GdkSeat")))
   ;; Check interfaces
   (is (equal '()
@@ -83,15 +84,6 @@
                        :TYPE-INITIALIZER "gdk_seat_get_type")
                       ((DISPLAY SEAT-DISPLAY "display" "GdkDisplay" T NIL)))
              (gobject:get-gtype-definition "GdkSeat"))))
-
-;;; --- Properties -------------------------------------------------------------
-
-;;;     display
-
-(test gdk-seat-properties
-  (glib-test:with-check-memory ()
-    (let ((seat (gdk:display-default-seat (gdk:display-default))))
-      (is (typep (gdk:seat-display seat) 'gdk:display)))))
 
 ;;; --- Signals ----------------------------------------------------------------
 
@@ -167,12 +159,26 @@
     (is (equal '("GdkDeviceTool")
                (mapcar #'g:type-name (g:signal-query-param-types query))))))
 
+;;; --- Properties -------------------------------------------------------------
+
+;; 3 strong references for singleton objects: GdkDisplayManager, GdkDisplay
+;; and GdkSeat
+
+(test gdk-seat-properties
+  (glib-test:with-check-memory (:strong 3)
+    (let ((seat (gdk:display-default-seat (gdk:display-default))))
+      ;; Get property DISPLAY
+      (is (typep (gdk:seat-display seat) 'gdk:display)))))
+
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gdk_seat_get_capabilities
 
+;; 3 strong references for singleton objects: GdkDisplayManager, GdkDisplay
+;; and GdkSeat
+
 (test gdk-seat-capabilities
-  (glib-test:with-check-memory (:strong 1)
+  (glib-test:with-check-memory (:strong 3)
     (let ((seat (gdk:display-default-seat (gdk:display-default))))
       (is (equal '(:POINTER :KEYBOARD)
                  (gdk:seat-capabilities seat))))))
@@ -218,4 +224,4 @@
     (let ((seat (gdk:display-default-seat (gdk:display-default))))
       (is-false (gdk:seat-tools seat)))))
 
-;;; 2026-10-18
+;;; 2026-10-26

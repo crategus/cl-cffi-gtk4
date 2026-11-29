@@ -33,11 +33,11 @@
              (glib-test:list-signals "GtkCustomFilter")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkCustomFilter" GTK:CUSTOM-FILTER
-                       (:SUPERCLASS GTK:FILTER
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_custom_filter_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:FILTER
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_custom_filter_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkCustomFilter"))))
 
 ;;; --- Functions  -------------------------------------------------------------
@@ -98,7 +98,7 @@
                   (lambda (item)
                     (search "button"
                             (gtk:string-object-string item) :test #'char-equal))))
-    (is (= 145 (gtk:filter-list-model-n-items model)))
+    (is (= 146 (gtk:filter-list-model-n-items model)))
     ;; Unset the custom filter
     (is-false (gtk:custom-filter-set-filter-func filter))
     (is (< 3000 (gtk:filter-list-model-n-items model)))
@@ -114,4 +114,4 @@
     (is-false (setf (gtk:filter-list-model-filter model) nil))
     (is-false (setf (gtk:filter-list-model-model model) nil))))
 
-;;; 2026-03-25
+;;; 2026-11-08

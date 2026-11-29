@@ -34,12 +34,42 @@
              (glib-test:list-signals "GtkShortcutTrigger")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkShortcutTrigger" GTK:SHORTCUT-TRIGGER
-                       (:SUPERCLASS G:OBJECT
-                        :EXPORT T
-                        :INTERFACES NIL
-                        :TYPE-INITIALIZER "gtk_shortcut_trigger_get_type")
-                       NIL)
+                      (:SUPERCLASS G:OBJECT
+                       :EXPORT T
+                       :INTERFACES NIL
+                       :TYPE-INITIALIZER "gtk_shortcut_trigger_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkShortcutTrigger"))))
+
+;;;     gtk_shortcut_trigger_parse_string
+;;;     gtk_shortcut_trigger_to_string
+
+(test gtk-shortcut-trigger-parse-string
+  (glib-test:with-check-memory (trigger)
+    (setf trigger (gtk:shortcut-trigger-parse-string "<Control>c"))
+    (is (string= "<Control>c" (gtk:shortcut-trigger-to-string trigger)))))
+
+;;;     gtk_shortcut_trigger_trigger
+
+;;;     gtk_shortcut_trigger_hash
+;;;     gtk_shortcut_trigger_equal
+;;;     gtk_shortcut_trigger_compare
+
+;;;     gtk_shortcut_trigger_to_label
+
+;; TODO: Improve memory check for global default display
+
+(test gtk-shortcut-trigger-to-label
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (trigger :strong 2)
+      (let ((display (gdk:display-default)))
+        (setf trigger (gtk:shortcut-trigger-parse-string "<Control>c"))
+        #-windows
+        (is (string= "Ctrl+C" (gtk:shortcut-trigger-to-label trigger display)))
+        #+windows
+        (is (string= "Strg+C" (gtk:shortcut-trigger-to-label trigger display)))))))
+
+;;; ----------------------------------------------------------------------------
 
 ;;;     GtkKeyvalTrigger
 
@@ -78,6 +108,19 @@
                          "modifiers" "GdkModifierType" T NIL)))
              (gobject:get-gtype-definition "GtkKeyvalTrigger"))))
 
+;;;     gtk_keyval_trigger_new
+;;;     gtk_keyval_trigger_get_modifiers
+;;;     gtk_keyval_trigger_get_keyval
+
+(test gtk-keyval-trigger-new
+  (glib-test:with-check-memory (trigger)
+    (setf trigger (gtk:keyval-trigger-new #\c :control-mask))
+    (is (string= "<Control>c" (gtk:shortcut-trigger-to-string trigger)))
+    (is (= 99 (gtk:keyval-trigger-keyval trigger)))
+    (is (equal '(:control-mask) (gtk:keyval-trigger-modifiers trigger)))))
+
+;;; ----------------------------------------------------------------------------
+
 ;;;     GtkMnemonicTrigger
 
 (test gtk-mnemonic-trigger-class
@@ -113,6 +156,17 @@
                        ((KEYVAL MNEMONIC-TRIGGER-KEYVAL "keyval" "guint" T NIL)))
              (gobject:get-gtype-definition "GtkMnemonicTrigger"))))
 
+;;;     gtk_mnemonic_trigger_new
+;;;     gtk_mnemonic_trigger_get_keyval
+
+(test gtk-mnemonic-trigger-new
+  (glib-test:with-check-memory (trigger)
+    (setf trigger (gtk:mnemonic-trigger-new #\L))
+    (is (= 108 (gtk:mnemonic-trigger-keyval trigger)))
+    (is (string= "<Mnemonic>l" (gtk:shortcut-trigger-to-string trigger)))))
+
+;;; ----------------------------------------------------------------------------
+
 ;;;     GtkAlternativeTrigger
 
 (test gtk-alternative-trigger-class
@@ -132,6 +186,10 @@
   (is (equal '()
              (glib-test:list-children "GtkAlternativeTrigger")))
   ;; Check interfaces
+  #+gtk-4-24
+  (is (equal '("GListModel")
+             (glib-test:list-interfaces "GtkAlternativeTrigger")))
+  #-gtk-4-24
   (is (equal '()
              (glib-test:list-interfaces "GtkAlternativeTrigger")))
   ;; Check class properties
@@ -141,6 +199,19 @@
   (is (equal '()
              (glib-test:list-signals "GtkAlternativeTrigger")))
   ;; Check class definition
+  #+gtk-4-24
+  (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkAlternativeTrigger"
+                                      GTK:ALTERNATIVE-TRIGGER
+                      (:SUPERCLASS GTK:SHORTCUT-TRIGGER
+                       :EXPORT T
+                       :INTERFACES ("GListModel")
+                       :TYPE-INITIALIZER "gtk_alternative_trigger_get_type")
+                      ((FIRST ALTERNATIVE-TRIGGER-FIRST "first"
+                        "GtkShortcutTrigger" T NIL)
+                       (SECOND ALTERNATIVE-TRIGGER-SECOND "second"
+                        "GtkShortcutTrigger" T NIL)))
+             (gobject:get-gtype-definition "GtkAlternativeTrigger")))
+  #-gtk-4-24
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkAlternativeTrigger"
                                       GTK:ALTERNATIVE-TRIGGER
                        (:SUPERCLASS GTK:SHORTCUT-TRIGGER
@@ -152,6 +223,32 @@
                         (SECOND ALTERNATIVE-TRIGGER-SECOND
                          "second" "GtkShortcutTrigger" T NIL)))
              (gobject:get-gtype-definition "GtkAlternativeTrigger"))))
+
+;;;     gtk_alternative_trigger_new
+;;;     gtk_alternative_trigger_get_first
+;;;     gtk_alternative_trigger_get_second
+
+(test gtk-alternative-trigger-new
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory ((first :ref 2) (second :ref 2) trigger :strong 2)
+      (setf first (gtk:shortcut-trigger-parse-string "<alt>F1"))
+      (setf second (gtk:shortcut-trigger-parse-string "<shift>a"))
+      (setf trigger (gtk:alternative-trigger-new first second))
+      (is (eq first (gtk:alternative-trigger-first trigger)))
+      (is (eq second (gtk:alternative-trigger-second trigger))))))
+
+#+gtk-4-24
+(test gtk-alternative-trigger-newv
+  (when *first-run-testsuite*
+    (glib-test:with-check-memory (trigger :strong 3)
+      (is (typep (setf trigger
+                       (gtk:alternative-trigger-newv
+                           (gtk:shortcut-trigger-parse-string "<alt>a")
+                           (gtk:shortcut-trigger-parse-string "<shift>a")
+                           (gtk:shortcut-trigger-parse-string "<ctrl>a")))
+                 'gtk:alternative-trigger)))))
+
+;;; ----------------------------------------------------------------------------
 
 ;;;     GtkNeverTrigger
 
@@ -188,73 +285,10 @@
                        NIL)
              (gobject:get-gtype-definition "GtkNeverTrigger"))))
 
-;;; --- Functions --------------------------------------------------------------
-
-;;;     gtk_shortcut_trigger_parse_string
-;;;     gtk_shortcut_trigger_to_string
-
-(test gtk-shortcut-trigger-parse-string
-  (glib-test:with-check-memory (trigger)
-    (setf trigger (gtk:shortcut-trigger-parse-string "<Control>c"))
-    (is (string= "<Control>c" (gtk:shortcut-trigger-to-string trigger)))))
-
-;;;     gtk_shortcut_trigger_trigger
-
-;;;     gtk_shortcut_trigger_hash
-;;;     gtk_shortcut_trigger_equal
-;;;     gtk_shortcut_trigger_compare
-
-;;;     gtk_shortcut_trigger_to_label
-
-;; TODO: Improve memory check for global default display
-
-(test gtk-shortcut-trigger-to-label
-  (when *first-run-testsuite*
-    (glib-test:with-check-memory (trigger :strong 2)
-      (let ((display (gdk:display-default)))
-        (setf trigger (gtk:shortcut-trigger-parse-string "<Control>c"))
-        #-windows
-        (is (string= "Ctrl+C" (gtk:shortcut-trigger-to-label trigger display)))
-        #+windows
-        (is (string= "Strg+C" (gtk:shortcut-trigger-to-label trigger display)))))))
-
-;;;     gtk_keyval_trigger_new
-;;;     gtk_keyval_trigger_get_modifiers
-;;;     gtk_keyval_trigger_get_keyval
-
-(test gtk-keyval-trigger-new
-  (glib-test:with-check-memory (trigger)
-    (setf trigger (gtk:keyval-trigger-new #\c :control-mask))
-    (is (string= "<Control>c" (gtk:shortcut-trigger-to-string trigger)))
-    (is (= 99 (gtk:keyval-trigger-keyval trigger)))
-    (is (equal '(:control-mask) (gtk:keyval-trigger-modifiers trigger)))))
-
-;;;     gtk_mnemonic_trigger_new
-;;;     gtk_mnemonic_trigger_get_keyval
-
-(test gtk-mnemonic-trigger-new
-  (glib-test:with-check-memory (trigger)
-    (setf trigger (gtk:mnemonic-trigger-new #\L))
-    (is (= 108 (gtk:mnemonic-trigger-keyval trigger)))
-    (is (string= "<Mnemonic>l" (gtk:shortcut-trigger-to-string trigger)))))
-
-;;;     gtk_alternative_trigger_new
-;;;     gtk_alternative_trigger_get_first
-;;;     gtk_alternative_trigger_get_second
-
-(test gtk-alternative-trigger-new
-  (when *first-run-testsuite*
-    (glib-test:with-check-memory ((first 2) (second 2) trigger :strong 2)
-      (setf first (gtk:shortcut-trigger-parse-string "<alt>F1"))
-      (setf second (gtk:shortcut-trigger-parse-string "<shift>a"))
-      (setf trigger (gtk:alternative-trigger-new first second))
-      (is (eq first (gtk:alternative-trigger-first trigger)))
-      (is (eq second (gtk:alternative-trigger-second trigger))))))
-
 ;;;     gtk_never_trigger_get
 
 (test gtk-never-trigger-get
   (glib-test:with-check-memory ()
     (is (typep (gtk:never-trigger-get) 'gtk:never-trigger))))
 
-;;; 2026-10-13
+;;; 2026-11-21

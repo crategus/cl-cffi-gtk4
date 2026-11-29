@@ -38,17 +38,17 @@
              (glib-test:list-signals "GtkFileFilter")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkFileFilter" GTK:FILE-FILTER
-                       (:SUPERCLASS GTK:FILTER
-                        :EXPORT T
-                        :INTERFACES ("GtkBuildable")
-                        :TYPE-INITIALIZER "gtk_file_filter_get_type")
-                       ((MIME-TYPES FILE-FILTER-MIME-TYPES
-                         "mime-types" "GStrv" NIL NIL)
-                        (NAME FILE-FILTER-NAME "name" "gchararray" T T)
-                        (PATTERNS FILE-FILTER-PATTERNS
-                         "patterns" "GStrv" NIL NIL)
-                        (SUFFIXES FILE-FILTER-SUFFIXES
-                         "suffixes" "GStrv" NIL NIL)))
+                      (:SUPERCLASS GTK:FILTER
+                       :EXPORT T
+                       :INTERFACES ("GtkBuildable")
+                       :TYPE-INITIALIZER "gtk_file_filter_get_type")
+                      ((MIME-TYPES FILE-FILTER-MIME-TYPES
+                        "mime-types" "GStrv" NIL NIL)
+                       (NAME FILE-FILTER-NAME "name" "gchararray" T T)
+                       (PATTERNS FILE-FILTER-PATTERNS
+                        "patterns" "GStrv" NIL NIL)
+                       (SUFFIXES FILE-FILTER-SUFFIXES
+                        "suffixes" "GStrv" NIL NIL)))
              (gobject:get-gtype-definition "GtkFileFilter"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -77,6 +77,15 @@
   (glib-test:with-check-memory (filter)
     (is (typep (setf filter (gtk:file-filter-new)) 'gtk:file-filter))
     (is-false (gtk:file-filter-add-mime-type filter "text/plain"))))
+
+;;;     gtk_file_filter_add_mime_types
+
+(test gtk-file-filter-add-mime-types
+  (glib-test:with-check-memory ((filter (gtk:file-filter-new)))
+    (is-false (gtk:file-filter-add-mime-types filter
+                                              "text/plain" "text/html" "text/css"))
+    ;; Check for no arguments
+    (is-false (gtk:file-filter-add-mime-types filter))))
 
 ;;;     gtk_file_filter_add_pattern
 
@@ -153,4 +162,4 @@
       (is (string= "('.txt-Dateityp', [(1, '*')])"
                    (g:variant-print variant))))))
 
-;;; 2026-10-09
+;;; 2026-11-26

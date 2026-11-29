@@ -62,12 +62,16 @@
                "GDK_MEMORY_X4G12_X4B12_X4R12_422"
                "GDK_MEMORY_X4G12_X4B12_X4R12_444" "GDK_MEMORY_G16_B16_R16_420"
                "GDK_MEMORY_G16_B16_R16_422" "GDK_MEMORY_G16_B16_R16_444"
+               "GDK_MEMORY_ARGB2101010_PREMULTIPLIED" "GDK_MEMORY_ARGB2101010"
+               "GDK_MEMORY_XRGB2101010" "GDK_MEMORY_ABGR2101010_PREMULTIPLIED"
+               "GDK_MEMORY_ABGR2101010" "GDK_MEMORY_XBGR2101010"
                "GDK_MEMORY_N_FORMATS")
              (glib-test:list-enum-item-names "GdkMemoryFormat")))
   ;; Check values
   (is (equal '(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
                24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44
-               45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65)
+               45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+               66 67 68 69 70 71)
              (glib-test:list-enum-item-values "GdkMemoryFormat")))
   ;; Check nick names
   (is (equal '("b8g8r8a8-premultiplied" "a8r8g8b8-premultiplied"
@@ -89,6 +93,8 @@
                "x6g10-x6b10-x6r10-444" "x4g12-x4b12-x4r12-420"
                "x4g12-x4b12-x4r12-422" "x4g12-x4b12-x4r12-444"
                "g16-b16-r16-420" "g16-b16-r16-422" "g16-b16-r16-444"
+               "argb2101010-premultiplied" "argb2101010" "xrgb2101010"
+               "abgr2101010-premultiplied" "abgr2101010" "xbgr2101010"
                "n-formats")
              (glib-test:list-enum-item-nicks "GdkMemoryFormat")))
   ;; Check enum definition
@@ -161,7 +167,13 @@
                                     (:G16-B16-R16-420 62)
                                     (:G16-B16-R16-422 63)
                                     (:G16-B16-R16-444 64)
-                                    (:N-FORMATS 65))
+                                    (:ARGB2101010-PREMULTIPLIED 65)
+                                    (:ARGB2101010 66)
+                                    (:XRGB2101010 67)
+                                    (:ABGR2101010-PREMULTIPLIED 68)
+                                    (:ABGR2101010 69)
+                                    (:XBGR2101010 70)
+                                    (:N-FORMATS 71))
              (gobject:get-gtype-definition "GdkMemoryFormat"))))
 
 ;;; ----------------------------------------------------------------------------
@@ -325,7 +337,7 @@
 #+nil
 (test gdk-texture-new-for-pixbuf
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((pixbuf 2) texture :strong 1)
+    (glib-test:with-check-memory ((pixbuf :ref 2) texture :strong 1)
       (let ((path (glib-sys:sys-path "test/resource/ducky.png")))
         (setf pixbuf (gdk:pixbuf-new-from-file path))
         (setf texture (gdk:texture-new-for-pixbuf pixbuf))
@@ -438,4 +450,4 @@
 ;;;     gdk_gl_texture_new
 ;;;     gdk_gl_texture_release
 
-;;; 2026-10-18
+;;; 2026-10-26

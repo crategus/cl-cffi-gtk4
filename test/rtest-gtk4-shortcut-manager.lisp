@@ -20,8 +20,7 @@
   (is (equal '()
              (glib-test:list-interface-properties "GtkShortcutManager")))
   ;; Check interface definition
-  (is (equal '(GOBJECT:DEFINE-GINTERFACE "GtkShortcutManager"
-                                         GTK:SHORTCUT-MANAGER
+  (is (equal '(GOBJECT:DEFINE-GINTERFACE "GtkShortcutManager" GTK:SHORTCUT-MANAGER
                       (:EXPORT T
                        :TYPE-INITIALIZER "gtk_shortcut_manager_get_type"))
              (gobject:get-gtype-definition "GtkShortcutManager"))))
@@ -31,4 +30,4 @@
 ;;;     gtk_shortcut_manager_add_controller
 ;;;     gtk_shortcut_manager_remove_controller
 
-;;; 2024-11-1
+;;; 2026-11-20

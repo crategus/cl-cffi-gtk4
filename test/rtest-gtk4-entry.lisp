@@ -60,6 +60,27 @@
                "GtkEditable" "GtkCellEditable")
              (glib-test:list-interfaces "GtkEntry")))
   ;; Check properties
+  #+gtk-4-24
+  (is (equal '("activates-default" "attributes" "buffer" "complete-text"
+               "completion" "cursor-position" "editable" "editing-canceled"
+               "enable-emoji-completion" "enable-undo" "extra-menu" "has-frame"
+               "im-module" "input-hints" "input-interceptor" "input-purpose"
+               "invisible-char" "invisible-char-set" "max-length"
+               "max-width-chars" "menu-entry-icon-primary-text"
+               "menu-entry-icon-secondary-text" "overwrite-mode"
+               "placeholder-text" "primary-icon-activatable"
+               "primary-icon-gicon" "primary-icon-name" "primary-icon-paintable"
+               "primary-icon-sensitive" "primary-icon-storage-type"
+               "primary-icon-tooltip-markup" "primary-icon-tooltip-text"
+               "progress-fraction" "progress-pulse-step" "scroll-offset"
+               "secondary-icon-activatable" "secondary-icon-gicon"
+               "secondary-icon-name" "secondary-icon-paintable"
+               "secondary-icon-sensitive" "secondary-icon-storage-type"
+               "secondary-icon-tooltip-markup" "secondary-icon-tooltip-text"
+               "selection-bound" "show-emoji-icon" "tabs" "text" "text-length"
+               "truncate-multiline" "visibility" "width-chars" "xalign")
+             (glib-test:list-properties "GtkEntry")))
+  #-gtk-4-24
   (is (equal '("activates-default" "attributes" "buffer" "completion"
                "cursor-position" "editable" "editing-canceled"
                "enable-emoji-completion" "enable-undo" "extra-menu" "has-frame"
@@ -511,4 +532,4 @@
     (is (string= "text" (gtk:entry-menu-entry-icon-text entry :secondary)))
     (is-false (setf (gtk:entry-menu-entry-icon-text entry :secondary) nil))))
 
-;;; 2026-10-24
+;;; 2026-10-25

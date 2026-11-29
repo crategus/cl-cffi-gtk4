@@ -44,6 +44,20 @@
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_accessible_hyperlink_new
+
+(test gtk-accessible-hyperlink-new
+  (glib-test:with-check-memory ((label (gtk:label-new "label")) accessible)
+    (is (typep (setf accessible
+                     (gtk:accessible-hyperlink-new label 0 "http://gtk.org"))
+               'gtk:accessible-hyperlink))))
+
 ;;;     gtk_accessible_hyperlink_set_platform_state
 
-;;; 2026-10-10
+(test gtk-accessible-hyperlink-set-platform-state
+  (glib-test:with-check-memory ((label (gtk:label-new "label"))
+                                (accessible (gtk:accessible-hyperlink-new label 0 "http://gtk.org")))
+    (is-false (gtk:accessible-platform-state accessible :focusable))
+    (is-false (gtk:accessible-hyperlink-set-platform-state accessible :focusable t))
+    (is-true (gtk:accessible-platform-state accessible :focusable))))
+
+;;; 2026-11-18

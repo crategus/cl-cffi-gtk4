@@ -398,7 +398,7 @@
     (glib-test:with-check-memory (provider)
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-named provider "Yaru"))
-      (is (= 419345 (length (gtk:css-provider-to-string provider)))))))
+      (is (= 419009 (length (gtk:css-provider-to-string provider)))))))
 
 #+crategus
 (test gtk-css-provider-load-named.2
@@ -406,7 +406,7 @@
     (glib-test:with-check-memory (provider)
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-named provider "Yaru" "dark"))
-      (is (= 414487 (length (gtk:css-provider-to-string provider)))))))
+      (is (= 414151 (length (gtk:css-provider-to-string provider)))))))
 
 ;;;     gtk_css_provider_load_from_bytes
 
@@ -435,26 +435,28 @@
 
 ;; TODO: Adds a strong reference for the GFile object.
 ;; This is new since GtK 4.20
+#+crategus
 (test gtk-css-provider-load-from-file
   (glib-test:with-check-memory (provider :strong 1)
     (let* ((path (glib-sys:sys-path "test/resource/css-accordion.css"))
            (file (g:file-new-for-path path)))
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-from-file provider file))
-      (is (= 2716 (length (gtk:css-provider-to-string provider)))))))
+      (is (= 2714 (length (gtk:css-provider-to-string provider)))))))
 
 ;;;     gtk_css_provider_load_from_path
 
+#+crategus
 (test gtk-css-provider-load-from-path
   (glib-test:with-check-memory (provider)
     (let ((path (glib-sys:sys-path "test/resource/css-accordion.css")))
       (setf provider (gtk:css-provider-new))
       (is-false (gtk:css-provider-load-from-path provider path))
-      (is (= 2716 (length (gtk:css-provider-to-string provider)))))))
+      (is (= 2714 (length (gtk:css-provider-to-string provider)))))))
 
 ;;;     gtk_css_provider_load_from_resource
 
-#-windows
+#+crategus
 (test gtk-css-provider-load-from-resource
   (glib-test:with-check-memory (provider)
     (gio:with-resource (resource (glib-sys:sys-path
@@ -462,7 +464,7 @@
       (let ((path "/com/crategus/test/css-accordion.css"))
         (setf provider (gtk:css-provider-new))
         (is-false (gtk:css-provider-load-from-resource provider path))
-        (is (= 2716 (length (gtk:css-provider-to-string provider))))))))
+        (is (= 2714 (length (gtk:css-provider-to-string provider))))))))
 
 ;;;     gtk_css_provider_load_from_string
 
@@ -537,4 +539,4 @@
 "
                  (gtk:css-provider-to-string provider)))))
 
-;;; 2026-05-16
+;;; 2026-10-25

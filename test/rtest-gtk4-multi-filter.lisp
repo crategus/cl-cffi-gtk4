@@ -33,13 +33,13 @@
              (glib-test:list-signals "GtkMultiFilter")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkMultiFilter" GTK:MULTI-FILTER
-                       (:SUPERCLASS GTK:FILTER
-                        :EXPORT T
-                        :INTERFACES ("GListModel" "GtkBuildable")
-                        :TYPE-INITIALIZER "gtk_multi_filter_get_type")
-                       ((ITEM-TYPE MULTI-FILTER-ITEM-TYPE
-                         "item-type" "GType" T NIL)
-                        (N-ITEMS MULTI-FILTER-N-ITEMS "n-items" "guint" T NIL)))
+                      (:SUPERCLASS GTK:FILTER
+                       :EXPORT T
+                       :INTERFACES ("GListModel" "GtkBuildable")
+                       :TYPE-INITIALIZER "gtk_multi_filter_get_type")
+                      ((ITEM-TYPE MULTI-FILTER-ITEM-TYPE
+                        "item-type" "GType" T NIL)
+                       (N-ITEMS MULTI-FILTER-N-ITEMS "n-items" "guint" T NIL)))
              (gobject:get-gtype-definition "GtkMultiFilter"))))
 
 ;;;     GtkAnyFilter
@@ -70,11 +70,11 @@
              (glib-test:list-signals "GtkAnyFilter")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkAnyFilter" GTK:ANY-FILTER
-                       (:SUPERCLASS GTK:MULTI-FILTER
-                        :EXPORT T
-                        :INTERFACES ("GListModel" "GtkBuildable")
-                        :TYPE-INITIALIZER "gtk_any_filter_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:MULTI-FILTER
+                       :EXPORT T
+                       :INTERFACES ("GListModel" "GtkBuildable")
+                       :TYPE-INITIALIZER "gtk_any_filter_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkAnyFilter"))))
 
 ;;;     GtkEveryFilter
@@ -105,11 +105,11 @@
              (glib-test:list-signals "GtkEveryFilter")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkEveryFilter" GTK:EVERY-FILTER
-                       (:SUPERCLASS GTK:MULTI-FILTER
-                        :EXPORT T
-                        :INTERFACES ("GListModel" "GtkBuildable")
-                        :TYPE-INITIALIZER "gtk_every_filter_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:MULTI-FILTER
+                       :EXPORT T
+                       :INTERFACES ("GListModel" "GtkBuildable")
+                       :TYPE-INITIALIZER "gtk_every_filter_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkEveryFilter"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -211,8 +211,8 @@
       (is (eq :substring (setf (gtk:string-filter-match-mode filter2) :substring)))
       (is (string= (setf (gtk:string-filter-search filter2) "list") "list"))
       (is-false (gtk:multi-filter-append filter filter2))
-      (is (= 2 (gtk:multi-filter-n-items filter)))
-      (is (= 9 (gtk:filter-list-model-n-items model)))
+      (is (=  2 (gtk:multi-filter-n-items filter)))
+      (is (= 10 (gtk:filter-list-model-n-items model)))
       ;; Remove filter2
       (is-false (gtk:multi-filter-remove filter 0))
       (is (= 1 (gtk:multi-filter-n-items filter)))
@@ -222,4 +222,4 @@
       (is-false (setf (gtk:filter-list-model-model model) nil))
       (is-false (setf (gtk:filter-list-model-filter model) nil)))))
 
-;;; 2026-03-25
+;;; 2026-11-08

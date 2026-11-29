@@ -136,9 +136,9 @@
       #+windows
       (is-false (gdk:monitor-connector monitor))
       #+crategus
-      (is (or (string= "Iiyama North America 24\""
+      (is (or (string= "iiyama Corporation 24\""
                        (gdk:monitor-description monitor))
-              (string= "Iiyama North America 27\""
+              (string= "iiyama Corporation 27\""
                        (gdk:monitor-description monitor))
               (string= "Eingebaute Anzeige"
                        (gdk:monitor-description monitor))))
@@ -165,4 +165,4 @@
     (let ((monitor (first (gdk:display-monitors (gdk:display-default)))))
       (is-true (gdk:monitor-is-valid monitor)))))
 
-;;; 2026-10-18
+;;; 2026-11-08

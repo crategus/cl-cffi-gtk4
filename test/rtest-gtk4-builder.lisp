@@ -259,8 +259,8 @@
 (test gtk-builder-objects
   (when *first-run-testsuite*
     (glib-test:with-check-memory (builder :strong 12)
-      (let ((path "test/resource/buildable.ui")
-            (menupath "test/resource/builder-menu.ui"))
+      (let ((path (glib-sys:sys-path "test/resource/buildable.ui"))
+            (menupath (glib-sys:sys-path "test/resource/builder-menu.ui")))
         (is (typep (setf builder (gtk:builder-new)) 'gtk:builder))
         (is (equal '() (gtk:builder-objects builder)))
         (is-true (gtk:builder-add-from-file builder menupath))

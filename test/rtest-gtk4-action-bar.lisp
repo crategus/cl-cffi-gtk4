@@ -49,8 +49,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-action-bar-revealed
-  (glib-test:with-check-memory (actionbar)
-    (is (typep (setf actionbar (make-instance 'gtk:action-bar)) 'gtk:action-bar))
+  (glib-test:with-check-memory ((actionbar (make-instance 'gtk:action-bar)))
     (is-true (gtk:action-bar-revealed actionbar))))
 
 ;;; --- Functions --------------------------------------------------------------
@@ -66,10 +65,9 @@
 ;;;     gtk_action_bar_remove
 
 (test gtk-action-bar-pack-start/end
-  (glib-test:with-check-memory (actionbar label button)
-    (is (typep (setf label (gtk:label-new "label")) 'gtk:label))
-    (is (typep (setf button (gtk:button-new)) 'gtk:button))
-    (is (typep (setf actionbar (gtk:action-bar-new)) 'gtk:action-bar))
+  (glib-test:with-check-memory ((actionbar (gtk:action-bar-new))
+                                (label (gtk:label-new "label"))
+                                (button (gtk:button-new)))
     (is-false (gtk:action-bar-pack-end actionbar label))
     (is-false (gtk:action-bar-pack-start actionbar button))
     (is-false (gtk:action-bar-remove actionbar label))
@@ -79,11 +77,10 @@
 ;;;     gtk_action_bar_set_center_widget
 
 (test gtk-action-bar-center-widget
-  (glib-test:with-check-memory (actionbar widget)
-    (is (typep (setf actionbar (gtk:action-bar-new)) 'gtk:action-bar))
-    (is (typep (setf widget (gtk:button-new)) 'gtk:button))
+  (glib-test:with-check-memory ((actionbar (gtk:action-bar-new))
+                                (widget (gtk:button-new)))
     (is (eq widget (setf (gtk:action-bar-center-widget actionbar) widget)))
     (is (eq widget (gtk:action-bar-center-widget actionbar)))
     (is-false (setf (gtk:action-bar-center-widget actionbar) nil))))
 
-;;; 2025-4-24
+;;; 2026-11-18

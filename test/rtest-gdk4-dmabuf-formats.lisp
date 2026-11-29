@@ -62,8 +62,8 @@
     (let* ((display (gdk:display-default))
            (formats (gdk:display-dmabuf-formats display)))
       #-windows
-      (is (= 327 (gdk:dmabuf-formats-n-formats formats)))
+      (is (= 353 (gdk:dmabuf-formats-n-formats formats)))
       #+windows
       (is (= 0 (gdk:dmabuf-formats-n-formats formats))))))
 
-;;; 2026-10-18
+;;; 2026-11-08

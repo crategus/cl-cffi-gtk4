@@ -27,6 +27,13 @@
                "GtkEditable")
              (glib-test:list-interfaces "GtkSearchEntry")))
   ;; Check properties
+  #+gtk-4-24
+  (is (equal '("activates-default" "complete-text" "cursor-position" "editable"
+               "enable-undo" "input-hints" "input-interceptor" "input-purpose"
+               "key-capture-widget" "max-width-chars" "placeholder-text"
+               "search-delay" "selection-bound" "text" "width-chars" "xalign")
+             (glib-test:list-properties "GtkSearchEntry")))
+  #-gtk-4-24
   (is (equal '("activates-default" "cursor-position" "editable" "enable-undo"
                "input-hints" "input-purpose" "key-capture-widget"
                "max-width-chars" "placeholder-text" "search-delay"
@@ -227,4 +234,4 @@
 ;;;     gtk_search_entry_set_key_capture_widget
 ;;;     gtk_search_entry_get_key_capture_widget
 
-;;; 2026-05-17
+;;; 2026-10-25

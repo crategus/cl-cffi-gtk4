@@ -94,6 +94,14 @@
                "GtkCellEditable")
              (glib-test:list-interfaces "GtkSpinButton")))
   ;; Check properties
+  #+gtk-4-24
+  (is (equal '("activates-default" "adjustment" "climb-rate" "complete-text"
+               "cursor-position" "digits" "editable" "editing-canceled"
+               "enable-undo" "input-interceptor" "max-width-chars" "numeric"
+               "orientation" "selection-bound" "snap-to-ticks" "text"
+               "update-policy" "value" "width-chars" "wrap" "xalign")
+             (glib-test:list-properties "GtkSpinButton")))
+  #-gtk-4-24
   (is (equal '("activates-default" "adjustment" "climb-rate" "cursor-position"
                "digits" "editable"
                "editing-canceled" "enable-undo" "max-width-chars" "numeric"

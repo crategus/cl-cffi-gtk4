@@ -91,15 +91,12 @@
              (glib-test:list-properties "GtkWindow")))
   ;; Check signals
   (is (equal '("activate-default" "activate-focus" "close-request"
-               "enable-debugging" "keys-changed")
+               "enable-debugging" "force-close" "keys-changed")
              (glib-test:list-signals "GtkWindow")))
   ;; Check CSS name
   (is (string= "window"
                (gtk:widget-class-css-name "GtkWindow")))
   ;; Check accessible role
-  #-gtk-4-18
-  (is (eq :application (gtk:widget-class-accessible-role "GtkWindow")))
-  #+gtk-4-18
   (is (eq :window (gtk:widget-class-accessible-role "GtkWindow")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkWindow" GTK:WINDOW
@@ -153,6 +150,93 @@
                         "transient-for" "GtkWindow" T T)))
              (gobject:get-gtype-definition "GtkWindow"))))
 
+;;; --- Signals ----------------------------------------------------------------
+
+;;;     activate-default
+
+(test gtk-window-activate-default-signal
+  (let* ((name "activate-default")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-LAST :ACTION)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;;     activate-focus
+
+(test gtk-window-activate-focus-signal
+  (let* ((name "activate-focus")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-LAST :ACTION)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;;     close-request
+
+(test gtk-window-close-request-signal
+  (let* ((name "close-request")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-LAST)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "gboolean") (g:signal-query-return-type query)))
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;;     enable-debugging
+
+(test gtk-window-enable-debugging-signal
+  (let* ((name "enable-debugging")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-LAST :ACTION)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "gboolean") (g:signal-query-return-type query)))
+    (is (equal '("gboolean")
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;;     force-close                                         Since 4.24
+
+#+gtk-4-22
+(test gtk-window-force-close-signal
+  (let* ((name "force-close")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-LAST)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;;     keys-changed
+
+(test gtk-window-keys-changed-signal
+  (let* ((name "keys-changed")
+         (gtype (g:gtype "GtkWindow"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    (is (equal '(:RUN-FIRST :DEPRECATED)
+               (g:signal-query-signal-flags query)))
+    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
 ;;; --- Properties -------------------------------------------------------------
 
 ;; Adds strong references for default GdkDisplay and GdkDisplayManager
@@ -202,78 +286,6 @@
       (is-false (setf (gtk:window-focus-widget window) nil))
       (is-false (setf (gtk:window-child window) nil))
       (is-false (gtk:window-destroy window)))))
-
-;;; --- Signals ----------------------------------------------------------------
-
-;;;     activate-default
-
-(test gtk-window-activate-default-signal
-  (let* ((name "activate-default")
-         (gtype (g:gtype "GtkWindow"))
-         (query (g:signal-query (g:signal-lookup name gtype))))
-    (is (string= name (g:signal-query-signal-name query)))
-    (is (eq gtype (g:signal-query-owner-type query)))
-    (is (equal '(:RUN-LAST :ACTION)
-               (g:signal-query-signal-flags query)))
-    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
-    (is (equal '()
-               (mapcar #'g:type-name (g:signal-query-param-types query))))))
-
-;;;     activate-focus
-
-(test gtk-window-activate-focus-signal
-  (let* ((name "activate-focus")
-         (gtype (g:gtype "GtkWindow"))
-         (query (g:signal-query (g:signal-lookup name gtype))))
-    (is (string= "activate-focus" (g:signal-query-signal-name query)))
-    (is (eq gtype (g:signal-query-owner-type query)))
-    (is (equal '(:RUN-LAST :ACTION)
-               (g:signal-query-signal-flags query)))
-    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
-    (is (equal '()
-               (mapcar #'g:type-name (g:signal-query-param-types query))))))
-
-;;;     close-request
-
-(test gtk-window-close-request-signal
-  (let* ((name "close-request")
-         (gtype (g:gtype "GtkWindow"))
-         (query (g:signal-query (g:signal-lookup name gtype))))
-    (is (string= "close-request" (g:signal-query-signal-name query)))
-    (is (eq gtype (g:signal-query-owner-type query)))
-    (is (equal '(:RUN-LAST)
-               (g:signal-query-signal-flags query)))
-    (is (eq (g:gtype "gboolean") (g:signal-query-return-type query)))
-    (is (equal '()
-               (mapcar #'g:type-name (g:signal-query-param-types query))))))
-
-;;;     enable-debugging
-
-(test gtk-window-enable-debugging-signal
-  (let* ((name "enable-debugging")
-         (gtype (g:gtype "GtkWindow"))
-         (query (g:signal-query (g:signal-lookup name gtype))))
-    (is (string= "enable-debugging" (g:signal-query-signal-name query)))
-    (is (eq gtype (g:signal-query-owner-type query)))
-    (is (equal '(:RUN-LAST :ACTION)
-               (g:signal-query-signal-flags query)))
-    (is (eq (g:gtype "gboolean") (g:signal-query-return-type query)))
-    (is (equal '("gboolean")
-               (mapcar #'g:type-name (g:signal-query-param-types query))))))
-
-;;;     keys-changed
-
-(test gtk-window-keys-changed-signal
-  (let* ((name "keys-changed")
-         (gtype (g:gtype "GtkWindow"))
-         (query (g:signal-query (g:signal-lookup name gtype))))
-    (is (string= "keys-changed" (g:signal-query-signal-name query)))
-    (is (eq gtype (g:signal-query-owner-type query)))
-    (is (equal '(:RUN-FIRST :DEPRECATED)
-               (g:signal-query-signal-flags query)))
-    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
-    (is (equal '()
-               (mapcar #'g:type-name (g:signal-query-param-types query))))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -491,4 +503,4 @@
     (is-false (gtk:window-is-suspended window))
     (is-false (gtk:window-destroy window))))
 
-;;; 2026-10-03
+;;; 2026-10-25

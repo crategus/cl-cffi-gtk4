@@ -27,6 +27,17 @@
                "GtkEditable" "GtkAccessibleText")
              (glib-test:list-interfaces "GtkText")))
   ;; Check class properties
+  #+gtk-4-24
+  (is (equal '("activates-default" "attributes" "buffer" "complete-text"
+               "cursor-position" "editable" "enable-emoji-completion"
+               "enable-undo" "extra-menu" "im-module" "input-hints"
+               "input-interceptor" "input-purpose" "invisible-char"
+               "invisible-char-set" "max-length" "max-width-chars"
+               "overwrite-mode" "placeholder-text" "propagate-text-width"
+               "scroll-offset" "selection-bound" "tabs" "text"
+               "truncate-multiline" "visibility" "width-chars" "xalign")
+             (glib-test:list-properties "GtkText")))
+  #-gtk-4-24
   (is (equal '("activates-default" "attributes" "buffer" "cursor-position"
                "editable" "enable-emoji-completion" "enable-undo" "extra-menu"
                "im-module" "input-hints" "input-purpose" "invisible-char"
@@ -445,4 +456,4 @@
       (is (= 17.0 (graphene:rect-height weak))))
     (is-false (setf (gtk:text-buffer text) nil))))
 
-;;; 2026-01-09
+;;; 2026-10-25

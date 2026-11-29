@@ -27,6 +27,12 @@
                "GtkEditable")
              (glib-test:list-interfaces "GtkEditableLabel")))
   ;; Check properties
+  #+gtk-4-24
+  (is (equal '("complete-text" "cursor-position" "editable" "editing"
+               "enable-undo" "input-interceptor" "max-width-chars"
+               "selection-bound" "text" "width-chars" "xalign")
+             (glib-test:list-properties "GtkEditableLabel")))
+  #-gtk-4-24
   (is (equal '("cursor-position" "editable" "editing" "enable-undo"
                "max-width-chars" "selection-bound" "text" "width-chars"
                "xalign")
@@ -73,4 +79,4 @@
 ;;;     gtk_editable_label_start_editing
 ;;;     gtk_editable_label_stop_editing
 
-;;; 2025-05-31
+;;; 2026-10-25

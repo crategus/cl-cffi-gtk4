@@ -71,6 +71,13 @@
                "GtkEditable")
              (glib-test:list-interfaces "GtkPasswordEntry")))
   ;; Check properties
+  #+gtk-4-24
+  (is (equal '("activates-default" "complete-text" "cursor-position" "editable"
+               "enable-undo" "extra-menu" "input-interceptor" "max-width-chars"
+               "placeholder-text" "selection-bound" "show-peek-icon" "text"
+               "width-chars" "xalign")
+             (glib-test:list-properties "GtkPasswordEntry")))
+  #-gtk-4-24
   (is (equal '("activates-default" "cursor-position" "editable" "enable-undo"
                "extra-menu" "max-width-chars" "placeholder-text"
                "selection-bound" "show-peek-icon" "text" "width-chars" "xalign")
@@ -127,4 +134,4 @@
     (is (typep (setf entry
                      (gtk:password-entry-new)) 'gtk:password-entry))))
 
-;;; 2026-08-18
+;;; 2026-10-25

@@ -13,5 +13,6 @@
     <file>css-accordion.css</file>
     <file>gtk-logo.webm</file>
     <file>gtk-builder-list-item-factory.ui</file>
+    <file>gtk-logo-interactive.svg</file>
   </gresource>
 </gresources>

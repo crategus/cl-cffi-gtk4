@@ -52,10 +52,6 @@
   #+windows
   (is (string= "Strg+-" (gtk:accelerator-label 45 :control-mask))))
 
-;;;     gtk_accelerator_parse_with_keycode
-;;;     gtk_accelerator_name_with_keycode
-;;;     gtk_accelerator_get_label_with_keycode
-
 ;;;     gtk_accelerator_get_default_mod_mask
 
 (test gtk-accelerator-default-mod-mask
@@ -63,4 +59,11 @@
                :META-MASK)
              (gtk:accelerator-default-mod-mask))))
 
-;;; 2025-09-18
+;;;     gtk_accelerator_get_accessible_label
+
+(test gtk-accelerator-accessible-label
+  (is (string= "Control+A" (gtk:accelerator-accessible-label 97 :control-mask)))
+  (is (string= "Shift+Alt+F1"
+               (gtk:accelerator-accessible-label 65470 '(:shift-mask :alt-mask)))))
+
+;;; 2026-11-20

@@ -49,9 +49,10 @@
     (graphene:with-point (point 0 0)
       (is-false (gsk:path-builder-add-circle builder point 10))
       (is (string= (format nil
-                           "M 10 0 o 0 10, -10 10, 0.707106769 o -10 0, -10 ~
-                           -10, 0.707106769 o 0 -10, 10 -10, 0.707106769 o 10 ~
-                           0, 10 10, 0.707106769 z")
+                           "M 10 0 o 0 10, -10 10, 0.70710676908493042 o -10 ~
+                           0, -10 -10, 0.70710676908493042 o 0 -10, 10 -10, ~
+                           0.70710676908493042 o 10 0, 10 10, ~
+                           0.70710676908493042 z")
                    (gsk:path-to-string (gsk:path-builder-to-path builder)))))))
 
 ;;;     gsk_path_builder_add_layout
@@ -79,10 +80,10 @@
       (setf layout (gtk:label-layout (setf label (gtk:label-new "-"))))
       (is (= 2 (g:object-ref-count layout)))
       (is-false (gsk:path-builder-add-layout builder layout))
-      (is (string= (format nil "M 4.04296875 10.0351562 ~
-                                L 0.84375 10.0351562 L 0.84375 9.28125 ~
-                                L 4.04296875 9.28125 ~
-                                Z")
+      (is (string= (format nil "M 4.04296875 10.03515625 ~
+                                L 0.84375 10.03515625 ~
+                                L 0.84375 9.28125 ~
+                                L 4.04296875 9.28125 Z")
                    (gsk:path-to-string (gsk:path-builder-to-path builder))))
       ;; Remove references
       (is (string= "" (setf (gtk:label-label label) ""))))))
@@ -93,7 +94,7 @@
   (let ((builder (gsk:path-builder-new))
         (path (gsk:path-parse "M 10 20 h 100 v 200 h -100 z")))
     (is-false (gsk:path-builder-add-path builder path))
-    (is (string= "M 10 20 h 100 v 200 h -100 z"
+    (is (string= "M 10 20 L 110 20 L 110 220 L 10 220 Z"
                  (gsk:path-to-string (gsk:path-builder-to-path builder))))))
 
 ;;;     gsk_path_builder_add_reverse_path
@@ -102,7 +103,7 @@
   (let ((builder (gsk:path-builder-new))
         (path (gsk:path-parse "M 10 20 h 100 v 200 h -100 z")))
     (is-false (gsk:path-builder-add-reverse-path builder path))
-    (is (string= "M 110 20 h -100 v 200 h 100 z"
+    (is (string= "M 10 20 L 10 220 L 110 220 L 110 20 L 10 20 Z"
                  (gsk:path-to-string (gsk:path-builder-to-path builder))))))
 
 ;;;     gsk_path_builder_add_rounded_rect
@@ -121,11 +122,15 @@
                                            bottom-left)
         (is-false (gsk:path-builder-add-rounded-rect builder rect))
         (is (string= (format nil
-                             "M 0.100000001 10 L 19.7999992 10 O 20 10, 20 ~
-                             10.1999998, 0.707106769 L 20 39.7000008 O 20 40, ~
-                             19.7000008 40, 0.707106769 L 0.400000006 40 O 0 ~
-                             40, 0 39.5999985, 0.707106769 L 0 10.1000004 O 0 ~
-                             10, 0.100000001 10, 0.707106769 Z")
+                             "M 0.10000000149011612 10 ~
+                              L 19.799999237060547 10 ~
+                              O 20 10, 20 10.199999809265137, 0.70710676908493042 ~
+                              L 20 39.700000762939453 ~
+                              O 20 40, 19.700000762939453 40, 0.70710676908493042 ~
+                              L 0.40000000596046448 40 ~
+                              O 0 40, 0 39.599998474121094, 0.70710676908493042 ~
+                              L 0 10.100000381469727 ~
+                              O 0 10, 0.10000000149011612 10, 0.70710676908493042 Z")
                      (gsk:path-to-string
                          (gsk:path-builder-to-path builder))))))))
 
@@ -175,4 +180,4 @@
 ;;;     gsk_path_builder_ref
 ;;;     gsk_path_builder_unref
 
-;;; 2026-01-09
+;;; 2026-10-26

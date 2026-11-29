@@ -20,15 +20,10 @@
   (is (eq (g:gtype "GtkRange")
           (g:type-parent "GtkScale")))
   ;; Check children
-  #-windows
   (is (or (equal '()
                  (glib-test:list-children "GtkScale"))
           (equal '("GtkColorScale")
-                 (glib-test:list-children "GtkScale"))))
-  #+windows
-  (if *first-run-testsuite*
-    (is (equal '()
-               (glib-test:list-children "GtkScale"))))
+		 (glib-test:list-children "GtkScale"))))
   ;; Check interfaces
   (is (equal '("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
                "GtkAccessibleRange" "GtkOrientable")
