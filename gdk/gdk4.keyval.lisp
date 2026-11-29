@@ -2,7 +2,7 @@
 ;;; gdk4.keyval.lisp
 ;;;
 ;;; The documentation in this file is taken from the GDK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GDK library,
+;;; version 4.24 and modified to document the Lisp binding to the GDK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -267,5 +267,39 @@
   (unicode :uint32))
 
 (export 'unicode-to-keyval)
+
+;;; ----------------------------------------------------------------------------
+;;; gdk_keyval_get_aliases                                  Since 4.24
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-24
+(cffi:defcfun ("gdk_keyval_get_aliases" %keyval-aliases) (:pointer :uint)
+  (keyval :uint)
+  (n-aliases (:pointer :uint)))
+
+#+gtk-4-24
+(defun keyval-aliases (keyval)
+ "@version{#2026-10-30}
+  @argument[keyval]{an unsigned integer for the keyval to get aliases for}
+  @begin{return}
+    The array of integer for the aliases, or @code{nil} if there are no aliases.
+  @end{return}
+  @begin{short}
+    Gets keyvals that are aliases for @arg{keyval}.
+  @end{short}
+  Aliases are meant to be functionally equivalent and should be treated the
+  same with respect to keyboard shortcuts, and so on. An example are keypad keys
+  that are aliases for their normal counterpart, such as @code{GDK_KEY_KP_Left}
+  and @code{GDK_KEY_Left}.
+
+  Since 4.24"
+  (cffi:with-foreign-object (n :uint)
+    (let ((ptr (%keyval-aliases keyval n)))
+      (unless (cffi:null-pointer-p ptr)
+        (cffi:foreign-array-to-lisp ptr
+                                    '(:array :uint
+                                             (cffi:mem-ref n :uint)))))))
+
+(export 'keyval-aliases)
 
 ;;; --- End of file gdk4.keyval.lisp -------------------------------------------

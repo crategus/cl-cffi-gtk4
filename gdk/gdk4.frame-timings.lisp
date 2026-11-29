@@ -2,7 +2,7 @@
 ;;; gdk4.frame-timings.lisp
 ;;;
 ;;; The documentation in this file is taken from the GDK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GDK library,
+;;; version 4.24 and modified to document the Lisp binding to the GDK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -34,6 +34,7 @@
 ;;; Types and Values
 ;;;
 ;;;     GdkFrameTimings
+;;;     GdkFrameResult                                      Since 4.24
 ;;;
 ;;; Functions
 ;;;
@@ -49,6 +50,80 @@
 ;;; ----------------------------------------------------------------------------
 
 (in-package :gdk)
+
+;;; ----------------------------------------------------------------------------
+;;; GdkFrameResult
+;;; ----------------------------------------------------------------------------
+
+#+gtk-4-24
+(gobject:define-genum "GdkFrameResult" frame-result
+  (:export t
+   :type-initializer "gdk_frame_result_get_type")
+  (:preparing 0)
+  (:skipped 1)
+  (:empty 2)
+  (:submitted 3)
+  (:outstanding 4)
+  (:discarded 5)
+  (:presented 6))
+
+#+(and gtk-4-24 liber-documentation)
+(setf (liber:alias-for-symbol 'frame-result)
+      "GEnum"
+      (liber:symbol-documentation 'frame-result)
+ "@version{2026-10-30}
+  @begin{declaration}
+(gobject:define-genum \"GdkFrameResult\" frame-result
+  (:export t
+   :type-initializer \"gdk_frame_result_get_type\")
+  (:preparing 0)
+  (:skipped 1)
+  (:empty 2)
+  (:submitted 3)
+  (:outstanding 4)
+  (:discarded 5)
+  (:presented 6))
+  @end{declaration}
+  @begin{values}
+    @begin[code]{simple-table}
+      @entry[:preparing]{The frame is currently being prepared and rendered by
+        GTK. This is the initial state.}
+      @entry[:skipped]{GTK has determined that nothing needs to be rendered
+        because there are no visual changes. No rendering will be submitted to
+        the display server and because of that no information will be
+        forthcoming from the display server. The frame is complete.}
+      @entry[:empty]{GTK has determined that nothing needs to be rendered
+        because there are no visual changes. This information has been submitted
+        to the display server. The presentation time has been updated to reflect
+        when this frame would have been displayed. The frame is complete.}
+      @entry[:submitted]{A frame has been drawn and submitted to the display
+        server, but the display server will not provide any further feedback
+        about when or how the frame is going to be displayed. The frame is
+        complete.}
+      @entry[:outstanding]{The frame has been drawn and submitted to the display
+        server, but the display server has not yet replied what is going to
+        happen with the rendered image.}
+      @entry[:discarded]{The frame has been drawn and submitted to the display
+        server, but the display server has not displayed it. No presentation
+        time will be available. The frame is complete.}
+      @entry[:presented]{The frame has been drawn and submitted to the display
+        server, and the display server has rendered it and displayed the result.
+        The presentation time is accurately reflecting when that happened. The
+        frame is complete.}
+    @end{simple-table}
+  @end{values}
+  @begin{short}
+    An enumeration describing the process of rendering a frame.
+  @end{short}
+  Rendering a frame starts with the frame clock cycle and then follows the
+  rendered frame (if there was one) through the display server until it appears
+  on screen.
+
+  It is relevant in particular for the @class{gdk:frame-timings} object which
+  may still be waiting for values to be filled in.
+
+  Since 4.24
+  @see-class{gdk:frame-timings}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GdkFrameTimings
@@ -242,5 +317,32 @@
 ;;; ----------------------------------------------------------------------------
 ;;; gdk_frame_timings_get_result                            Since 4.24
 ;;; ----------------------------------------------------------------------------
+
+#+gtk-4-24
+(cffi:defcfun ("gdk_frame_timings_get_result" frame-timings-result)
+     frame-result
+ "@version{#2026-10-29}
+  @argument[timings]{a @class{gdk:frame-timings} instance}
+  @begin{return}
+    The @class{gdk:frame-result} value for the result of the frame these
+    timings have been recorded for.
+  @end{return}
+  @begin{short}
+    Gets the result of the frame cycle that recorded these timings.
+  @end{short}
+  The timing information in a @class{gdk:frame-timings} object is filled in
+  incrementally as the frame as drawn and passed off to the window system for
+  processing and display to the user. This accessor functions can return 0 to
+  indicate an unavailable value for two reasons: either because the information
+  is not yet available, or because it is not available at all. Looking at the
+  result of the timings gives an explanation for why a value is not available.
+
+  Since 4.24
+  @see-class{gdk:frame-timings}
+  @see-symbol{gdk:frame-result}"
+  (timings (g:boxed frame-timings)))
+
+#+gtk-4-24
+(export 'frame-timings-result)
 
 ;;; --- End of file gdk4.frame-timings.lisp ------------------------------------

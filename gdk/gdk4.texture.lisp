@@ -2,7 +2,7 @@
 ;;; gdk4.texture.lisp
 ;;;
 ;;; The documentation in this file is taken from the GDK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GDK library,
+;;; version 4.24 and modified to document the Lisp binding to the GDK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -175,77 +175,89 @@
   :R8G8B8X8
   #+gtk-4-14
   :X8B8G8R8
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8R8-420 33)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8B8-420 34)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8R8-422 35)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8B8-422 36)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8R8-444 37)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8B8-444 38)
-  #+gtk-20
+  #+gtk-4-20
   (:G10X6-B10X6R10X6-420 39)
-  #+gtk-20
+  #+gtk-4-20
   (:G12X4-B12X4R12X4-420 40)
-  #+gtk-20
+  #+gtk-4-20
   (:G16-B16R16-420 41)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8-R8-410 42)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8-B8-410 43)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8-R8-411 44)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8-B8-411 45)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8-R8-420 46)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8-B8-420 47)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8-R8-422 48)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8-B8-422 49)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-B8-R8-444 50)
-  #+gtk-20
+  #+gtk-4-20
   (:G8-R8-B8-444 51)
-  #+gtk-20
+  #+gtk-4-20
   (:G8B8G8R8-422 52)
-  #+gtk-20
+  #+gtk-4-20
   (:G8R8G8B8-422 53)
-  #+gtk-20
+  #+gtk-4-20
   (:R8G8B8G8-422 54)
-  #+gtk-20
+  #+gtk-4-20
   (:B8G8R8G8-422 55)
-  #+gtk-20
+  #+gtk-4-20
   (:X6G10-X6B10-X6R10-420 56)
-  #+gtk-20
+  #+gtk-4-20
   (:X6G10-X6B10-X6R10-422 57)
-  #+gtk-20
+  #+gtk-4-20
   (:X6G10-X6B10-X6R10-444 58)
-  #+gtk-20
+  #+gtk-4-20
   (:X4G12-X4B12-X4R12-420 59)
-  #+gtk-20
+  #+gtk-4-20
   (:X4G12-X4B12-X4R12-422 60)
-  #+gtk-20
+  #+gtk-4-20
   (:X4G12-X4B12-X4R12-444 61)
-  #+gtk-20
+  #+gtk-4-20
   (:G16-B16-R16-420 62)
-  #+gtk-20
+  #+gtk-4-20
   (:G16-B16-R16-422 63)
-  #+gtk-20
+  #+gtk-4-20
   (:G16-B16-R16-444 64)
+  #+gtk-4-24
+  (:ARGB2101010-PREMULTIPLIED 65)
+  #+gtk-4-24
+  (:ARGB2101010 66)
+  #+gtk-4-24
+  (:XRGB2101010 67)
+  #+gtk-4-24
+  (:ABGR2101010_PREMULTIPLIED 68)
+  #+gtk-4-24
+  (:ABGR2101010 69)
+  #+gtk-4-24
+  (:XBGR2101010 70)
   :N-FORMATS)
 
 #+liber-documentation
 (setf (liber:alias-for-symbol 'memory-format)
       "GEnum"
       (liber:symbol-documentation 'memory-format)
- "@version{2025-11-02}
+ "@version{2026-10-26}
   @begin{declaration}
 (gobject:define-genum \"GdkMemoryFormat\" memory-format
   (:export t
@@ -315,6 +327,12 @@
   :G16-B16-R16-420
   :G16-B16-R16-422
   :G16-B16-R16-444
+  :ARGB2101010-PREMULTIPLIED
+  :ARGB2101010
+  :XRGB2101010
+  :ABGR2101010_PREMULTIPLIED
+  :ABGR2101010
+  :XBGR2101010
   :N-FORMATS)
   @end{declaration}
   @begin{values}
@@ -577,6 +595,24 @@
         first chroma chanel. It is mapped into the 3rd channel. The third plane
         usually contains the second chroma channel. It is mapped into the 1st
         channel. Commonly known by the fourcc S416. Since 4.20}
+      @entry[:ARGB2101010-PREMULTIPLIED]{4 bytes per pixel. Bits 31 ... 30
+        contain the alpha channel, 29 ... 20 red, 19 ... 10 green and 9 ... 0
+        blue. The color values are premultiplied with the alpha value. Since
+        4.24}
+      @entry[:ARGB2101010]{4 bytes per pixel. Bits 31 ... 30 contain the alpha
+        channel, 29 ... 20 red, 19 ... 10 green and 9 ... 0 blue. Since 4.24}
+      @entry[:XRGB2101010]{4 bytes per pixel. Bits 31 ... 30 are padding, bits
+        29 ... 20 contain red, 19 ... 10 green and 9 ... 0 blue. The format is
+        opaque. Since 4.24}
+      @entry[:ABGR2101010_PREMULTIPLIED]{4 bytes per pixel. Bits 31 ... 30
+        contain the alpha channel, 29 ... 20 blue, 19 ... 10 green and 9 ... 0
+        red. The color values are premultiplied with the alpha value. Since
+        4.24}
+      @entry[:ABGR2101010]{4 bytes per pixel. Bits 31 ... 30 contain the alpha
+        channel, 29 ... 20 blue, 19 ... 10 green and 9 ... 0 red. Since 4.24}
+      @entry[:XBGR2101010]{4 bytes per pixel. Bits 31 ... 30 are padding, bits
+        29 ... 20 contain blue, 19 ... 10 green and 9 ... 0 red. The format is
+        opaque. Since 4.24}
       @entry[:N-FORMATS]{The number of formats. This value will change as more
         formats get added, so do not rely on its concrete integer.}
     @end{simple-table}

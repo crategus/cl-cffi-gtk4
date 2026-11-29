@@ -244,6 +244,7 @@
       @about-function{keyval-name}
       @about-function{keyval-from-name}
       @about-function{keyval-convert-case}
+      @about-function{keyval-aliases}
       @about-function{keyval-to-upper}
       @about-function{keyval-to-lower}
       @about-function{keyval-is-upper}
@@ -870,6 +871,7 @@
       @about-function{cursor-new-from-callback}
     @end{subsection}
     @begin[GdkFrameTimings]{subsection}
+      @about-symbol{frame-result}
       @about-class{frame-timings}
       @about-function{frame-timings-ref}
       @about-function{frame-timings-unref}

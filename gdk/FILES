@@ -29,7 +29,7 @@ Content from the GDK 4.22 Reference Manual
  Paintables, Textures
 
   gdk4.paintable.lisp              GdkPaintable, GdkSnapshot         GDK 4.22 .
-  gdk4.texture.lisp                GdkTexture, GdkMemoryTexture, ... GDK 4.22 +
+  gdk4.texture.lisp                GdkTexture, GdkMemoryTexture, ... GDK 4.24 +
   gdk4.texture-downloader.lisp     GdkTextureDownloader              GDK 4.22 .
   gdk4.dmabuf-texture.lisp         GdkDmabufTexture, ...             GDK 4.22 .
 
