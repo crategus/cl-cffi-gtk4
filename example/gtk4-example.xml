@@ -69,4 +69,9 @@
   <gresource prefix="/listview-ucd-data">
     <file>ucdnames.data</file>
   </gresource>
+  <gresource prefix="/svg">
+    <file>gtk-logo.svg</file>
+    <file>gtk-logo-interactive.svg</file>
+    <file>org.gtk.gtk4.NodeEditor.Devel.svg</file>
+  </gresource>
 </gresources>

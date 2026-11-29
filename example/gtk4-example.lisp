@@ -70,10 +70,13 @@
            #:do-column-view-ucd
            #:do-grid-view-clocks
            #:do-grid-view-colors
+;          #:do-suggestion-entry
            #:do-drop-down
 
            ;; Media Support
            #:do-video-player
+           #:do-svg-paintable
+           #:do-svg-widget
 
            ;; Button and Toggle Widgets
            #:do-button-various

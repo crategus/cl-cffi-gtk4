@@ -75,10 +75,13 @@
                (:file "column-view-ucd")
                (:file "grid-view-clocks")
                (:file "grid-view-colors")
+;              (:file "suggestion-entry")
                (:file "drop-down")
 
                ;; Media Support
                (:file "video-player")
+               (:file "svg-paintable")
+               (:file "svg-widget")
 
                ;; Buttons and Toggle Widgets
                (:file "button-various")
