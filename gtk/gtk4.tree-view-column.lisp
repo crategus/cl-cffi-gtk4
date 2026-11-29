@@ -596,7 +596,6 @@ lambda (column)    :run-last
     The accessor for the @slot[gtk:tree-view-column]{resizable} slot gets or
     sets whether the column is user resizable.
   @end{short}
-
   If @code{resizable} is @em{true}, then the user can explicitly resize the
   tree view column by grabbing the outer edge of the column button. If
   @code{resizable} is @em{true} and the sizing mode of the tree view column is

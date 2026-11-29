@@ -800,7 +800,7 @@ lambda (view)    :action
 (setf (liber:alias-for-function 'tree-view-expander-column)
       "Accessor"
       (documentation 'tree-view-expander-column 'function)
- "@version{2026-08-28}
+ "@version{2026-11-28}
   @syntax{(gtk:tree-view-expander-column object) => column}
   @syntax{(setf (gtk:tree-view-expander-column object) column)}
   @argument[object]{a @class{gtk:tree-view} widget}
@@ -811,10 +811,9 @@ lambda (view)    :action
     sets the column that is the expander column.
   @end{short}
   It must be in the tree view. If the @arg{column} argument is @code{nil}, then
-  the expander arrow is always at the first visible column.
-
-  If you do not want expander arrow to appear in your tree, set the expander
-  column to a hidden column.
+  the expander arrow is always at the first visible column. If you do not want
+  expander arrow to appear in your tree, set the expander column to a hidden
+  column.
   @begin[Warning]{dictionary}
     The @class{gtk:tree-view} implementation is deprecated since 4.10. Please
     do not use it in newly written code.
@@ -839,7 +838,7 @@ lambda (view)    :action
 (setf (liber:alias-for-function 'tree-view-fixed-height-mode)
       "Accessor"
       (documentation 'tree-view-fixed-height-mode 'function)
- "@version{2026-08-28}
+ "@version{2026-11-28}
   @syntax{(gtk:tree-view-fixed-height-mode object) => enable}
   @syntax{(setf (gtk:tree-view-fixed-height-mode object) enable)}
   @argument[object]{a @class{gtk:tree-view} widget}
@@ -848,7 +847,6 @@ lambda (view)    :action
     The accessor for the @slot[gtk:tree-view]{fixed-height-mode} slot gets or
     sets whether fixed height mode is turned on for the tree view.
   @end{short}
-
   Fixed height mode speeds up the tree view by assuming that all rows have the
   same height. Only enable this option if all rows are the same height and all
   columns have the @val[gtk:tree-view-column-sizing]{:fixed} value of the
@@ -995,7 +993,7 @@ lambda (view)    :action
 (setf (liber:alias-for-function 'tree-view-level-indentation)
       "Accessor"
       (documentation 'tree-view-level-indentation 'function)
- "@version{2026-08-28}
+ "@version{2026-11-28}
   @syntax{(gtk:tree-view-level-indentation object) => indentation}
   @syntax{(setf (gtk:tree-view-level-indentation object) indentation)}
   @argument[object]{a @class{gtk:tree-view} widget}
@@ -1006,7 +1004,6 @@ lambda (view)    :action
     sets the amount, in pixels, of extra indentation for child levels in the
     tree view in addition to the default indentation.
   @end{short}
-
   The value should be specified in pixels, a value of 0 disables this feature
   and in this case only the default indentation will be used. This does not
   have any visible effects for lists.
@@ -1137,7 +1134,7 @@ lambda (view)    :action
 (setf (liber:alias-for-function 'tree-view-search-column)
       "Accessor"
       (documentation 'tree-view-search-column 'function)
- "@version{2026-08-28}
+ "@version{2026-11-28}
   @syntax{(gtk:tree-view-search-column object) => column}
   @syntax{(setf (gtk:tree-view-search-column object) column)}
   @argument[object]{a @class{gtk:tree-view} widget}
@@ -1147,7 +1144,6 @@ lambda (view)    :action
     The accessor for the @slot[gtk:tree-view]{search-column} slot gets or sets
     the column searched on by the interactive search code.
   @end{short}
-
   If the search column is set, users can use the \"start-interactive-search\"
   key binding to bring up search popup. The @slot[gtk:tree-view]{enable-search}
   property controls whether simply typing text will also start an interactive
@@ -1209,7 +1205,7 @@ lambda (view)    :action
 (setf (liber:alias-for-function 'tree-view-tooltip-column)
       "Accessor"
       (documentation 'tree-view-tooltip-column 'function)
- "@version{2026-08-28}
+ "@version{2026-11-28}
   @syntax{(gtk:tree-view-tooltip-column object) => column}
   @syntax{(setf (gtk:tree-view-tooltip-column object) column)}
   @argument[object]{a @class{gtk:tree-view} widget}
@@ -1220,7 +1216,6 @@ lambda (view)    :action
     the column of the tree view's model which is being used for displaying
     tooltips on the tree view's rows.
   @end{short}
-
   If you only plan to have simple (text-only) tooltips on full rows, you can
   use this function to have the @class{gtk:tree-view} widget handle these
   automatically for you. The @arg{column} argument should be set to the column
@@ -1229,9 +1224,7 @@ lambda (view)    :action
 
   When enabled, the @slot[gtk:widget]{has-tooltip} property will be set to
   @em{true} and the tree view will connect a @sig[gtk:widget]{query-tooltip}
-  signal handler.
-
-  Note that the signal handler sets the text with the
+  signal handler. Note that the signal handler sets the text with the
   @fun{gtk:tooltip-set-markup} function, so &, <, and so on, have to be escaped
   in the text.
   @begin[Warning]{dictionary}
@@ -1630,7 +1623,7 @@ lambda (view)    :action
 (setf (liber:alias-for-symbol 'tree-view-column-drop-func)
       "Callback"
       (liber:symbol-documentation 'tree-view-column-drop-func)
- "@version{#2026-07-12}
+ "@version{#2026-11-28}
   @syntax{lambda (view column prev next) => result}
   @argument[view]{a @class{gtk:tree-view} widget}
   @argument[column]{a @class{gtk:tree-view-column} object being dragged}
@@ -1640,7 +1633,7 @@ lambda (view)    :action
     @arg{column}}
   @argument[result]{@em{true}, if @arg{column} can be dropped in this spot}
   @begin{short}
-    The xallback function type for determining whether @arg{column} can be
+    The callback function type for determining whether @arg{column} can be
     dropped in a particular spot as determined by @arg{prev} and @arg{next}.
   @end{short}
   In left to right locales, @arg{prev} is on the left of the potential drop
@@ -3021,22 +3014,20 @@ lambda (view)    :action
 (cffi:defcfun ("gtk_tree_view_get_search_entry" tree-view-search-entry)
     (g:object entry)
  #+liber-documentation
- "@version{#2025-07-31}
+ "@version{#2026-11-28}
   @syntax{(gtk:tree-view-search-entry view) => entry}
   @syntax{(setf (gtk:tree-view-search-entry view) entry)}
   @argument[view]{a @class{gtk:tree-view} widget}
   @argument[entry]{a @class{gtk:entry} widget the interactive search code of
     the tree view should use or @code{nil}}
-
   @begin{short}
     Gets or sets the search entry that is currently in use as interactive
     search entry for the tree view.
   @end{short}
-  In case the built-in entry is being used, @code{nil} will be returned.
-
-  This is useful when you want to provide a search entry in your interface at
-  all time at a fixed position. Passing @code{nil} for @arg{entry} will make
-  the interactive search code use the built-in popup entry again.
+  In case the built-in entry is being used, @code{nil} will be returned. This
+  is useful when you want to provide a search entry in your interface at all
+  time at a fixed position. Passing @code{nil} for @arg{entry} will make the
+  interactive search code use the built-in popup entry again.
   @see-class{gtk:tree-view}
   @see-class{gtk:entry}"
   (view (g:object tree-view)))
@@ -3166,18 +3157,16 @@ lambda (view)    :action
 (cffi:defcfun ("gtk_tree_view_get_grid_lines" tree-view-grid-lines)
     tree-view-grid-lines
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-11-28}
   @syntax{(gtk:tree-view-grid-lines view) => setting}
   @syntax{(setf (gtk:tree-view-grid-lines view) setting)}
   @argument[view]{a @class{gtk:tree-view} widget}
   @argument[setting]{a @sym{gtk:tree-view-grid-lines} value indicating which
     grid lines to enable}
   @begin{short}
-    The @fun{gtk:tree-view-grid-lines} function returns which grid lines are
+    Gets or sets which grid lines to draw in the tree view.
     enabled in the tree view.
   @end{short}
-  The @setf{gtk:tree-view-grid-lines} function sets which grid lines to draw in
-  the tree view.
   @see-class{gtk:tree-view}
   @see-symbol{gtk:tree-view-grid-lines}"
   (view (g:object tree-view)))

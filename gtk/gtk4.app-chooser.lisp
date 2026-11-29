@@ -71,11 +71,11 @@
 (setf (liber:alias-for-class 'app-chooser)
       "Interface"
       (documentation 'app-chooser 'type)
- "@version{2024-04-26}
+ "@version{2026-11-27}
   @begin{short}
-    The @class{gtk:app-chooser} interface is an interface that can be
-    implemented by widgets which allow the user to choose an application,
-    typically for the purpose of opening a file.
+    The @class{gtk:app-chooser} interface can be implemented by widgets which
+    allow the user to choose an application, typically for the purpose of
+    opening a file.
   @end{short}
   The main objects that implement this interface are the
   @class{gtk:app-chooser-widget}, @class{gtk:app-chooser-dialog} and
@@ -123,7 +123,7 @@
 (setf (liber:alias-for-function 'app-chooser-content-type)
       "Accessor"
       (documentation 'app-chooser-content-type 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-content-type object) => content-type}
   @argument[object]{a @class{gtk:app-chooser} object}
   @argument[content-type]{a string for the content type}
@@ -143,7 +143,7 @@
 (cffi:defcfun ("gtk_app_chooser_get_app_info" app-chooser-app-info)
     (g:object g-app-info)
  #+liber-documentation
- "@version{2024-02-22}
+ "@version{2026-11-27}
   @argument[object]{a @class{gtk:app-chooser} object}
   @begin{return}
     The @class{g:app-info} object for the currently selected application, or
@@ -167,7 +167,7 @@
 
 (cffi:defcfun ("gtk_app_chooser_refresh" app-chooser-refresh) :void
  #+liber-documentation
- "@version{2024-02-22}
+ "@version{2026-11-27}
   @argument[object]{a @class{gtk:app-chooser} object}
   @short{Reloads the list of applications.}
   @begin[Warning]{dictionary}

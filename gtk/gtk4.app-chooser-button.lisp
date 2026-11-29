@@ -115,10 +115,10 @@
 
 #+liber-documentation
 (setf (documentation 'app-chooser-button 'type)
- "@version{2025-07-23}
+ "@version{2026-11-27}
   @begin{short}
-    The @class{gtk:app-chooser-button} widget is a widget that lets the user
-    select an application.
+    The @class{gtk:app-chooser-button} widget lets the user select an
+    application.
   @end{short}
   It implements the @class{gtk:app-chooser} interface.
 
@@ -161,8 +161,8 @@ lambda (button)    :run-first
         @entry[button]{The @class{gtk:app-chooser-button} widget that received
           the signal.}
       @end{simple-table}
-      Emitted to when the button is activated. The signal is an action signal
-      and emitting it causes the button to pop up its dialog.
+      Emitted when the button is activated. The signal is an action signal and
+      emitting it causes the button to pop up its dialog.
     @end{signal}
     @begin[app-chooser-button::changed]{signal}
       @begin{pre}
@@ -214,7 +214,7 @@ lambda (button item)    :has-details
 (setf (liber:alias-for-function 'app-chooser-button-heading)
       "Accessor"
       (documentation 'app-chooser-button-heading 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-button-heading object) => heading}
   @syntax{(setf (gtk:app-chooser-button-heading object) heading)}
   @argument[object]{a @class{gtk:app-chooser-button} widget}
@@ -223,7 +223,6 @@ lambda (button item)    :has-details
     The accessor for the @slot[gtk:app-chooser-button]{heading} slot gets or
     sets the text to display at the top of the dialog.
   @end{short}
-
   If the heading is not set, the dialog displays a default text.
   @begin[Warning]{dictionary}
     The @class{gtk:app-chooser-button} implementation is deprecated since 4.10.
@@ -242,7 +241,7 @@ lambda (button item)    :has-details
 (setf (liber:alias-for-function 'app-chooser-button-modal)
       "Accessor"
       (documentation 'app-chooser-button-modal 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-button-modal object) => setting}
   @syntax{(setf (gtk:app-chooser-button-modal object) setting)}
   @argument[object]{a @class{gtk:app-chooser-button} widget}
@@ -271,7 +270,7 @@ lambda (button item)    :has-details
 (setf (liber:alias-for-function 'app-chooser-button-show-default-item)
       "Accessor"
       (documentation 'app-chooser-button-show-default-item 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-button-show-default-item object) => setting}
   @syntax{(setf (gtk:app-chooser-button-show-default-item object) setting)}
   @argument[object]{a @class{gtk:app-chooser-button} widget}
@@ -282,11 +281,6 @@ lambda (button item)    :has-details
     gets or sets whether the dropdown menu of the button should show the default
     application.
   @end{short}
-  The @fun{gtk:app-chooser-button-show-default-item} function returns whether
-  the dropdown menu of the button should show the default application. The
-  @setf{gtk:app-chooser-button-show-default-item} function sets whether the
-  dropdown menu of the button should show the default application for the given
-  content type at top.
   @begin[Warning]{dictionary}
     The @class{gtk:app-chooser-button} implementation is deprecated since 4.10.
   @end{dictionary}
@@ -307,7 +301,7 @@ lambda (button item)    :has-details
 (setf (liber:alias-for-function 'app-chooser-button-show-dialog-item)
       "Accessor"
       (documentation 'app-chooser-button-show-dialog-item 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-button-show-dialog-item object) => setting}
   @syntax{(setf (gtk:app-chooser-button-show-dialog-item object) setting)}
   @argument[object]{a @class{gtk:app-chooser-button} widget}
@@ -329,7 +323,7 @@ lambda (button item)    :has-details
 
 (defun app-chooser-button-new (content-type)
  #+liber-documentation
- "@version{2025-07-17}
+ "@version{2026-11-27}
   @argument[content-type]{a string for the content type to show applications
     for}
   @return{The newly created @class{gtk:app-chooser-button} widget.}
@@ -353,7 +347,7 @@ lambda (button item)    :has-details
 (cffi:defcfun ("gtk_app_chooser_button_append_custom_item"
                app-chooser-button-append-custom-item) :void
  #+liber-documentation
- "@version{#2025-07-27}
+ "@version{#2026-11-27}
   @argument[widget]{a @class{gtk:app-chooser-button} widget}
   @argument[name]{a string for the name of the custom item}
   @argument[label]{a string for the label for the custom item}
@@ -386,7 +380,7 @@ lambda (button item)    :has-details
 (cffi:defcfun ("gtk_app_chooser_button_append_separator"
                app-chooser-button-append-separator) :void
  #+liber-documentation
- "@version{#2024-02-22}
+ "@version{#2026-11-27}
   @argument[widget]{a @class{gtk:app-chooser-button} widget}
   @begin{short}
     Appends a separator to the list of applications that is shown in the popup.
@@ -406,7 +400,7 @@ lambda (button item)    :has-details
 (cffi:defcfun ("gtk_app_chooser_button_set_active_custom_item"
                app-chooser-button-set-active-custom-item) :void
  #+liber-documentation
- "@version{#2025-07-17}
+ "@version{#2026-11-27}
   @argument[widget]{a @class{gtk:app-chooser-button} widget}
   @argument[name]{a string for the name of the custom item}
   @begin{short}

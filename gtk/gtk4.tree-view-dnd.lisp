@@ -255,7 +255,7 @@
 (cffi:defcfun ("gtk_tree_drag_dest_drag_data_received"
                tree-drag-dest-drag-data-received) :boolean
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-11-28}
   @argument[dest]{a @class{gtk:tree-drag-dest} object}
   @argument[path]{a @class{gtk:tree-path} instance for the row to drop in
     front of}
@@ -275,7 +275,7 @@
   @end{dictionary}
   @see-class{gtk:tree-drag-dest}
   @see-class{gtk:tree-path}
-  @see-symol{g:value}"
+  @see-symbol{g:value}"
   (dest (g:object tree-drag-dest))
   (path (g:boxed tree-path))
   (value (:pointer (:struct g:value))))

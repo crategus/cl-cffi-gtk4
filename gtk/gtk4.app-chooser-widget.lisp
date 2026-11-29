@@ -123,7 +123,7 @@
 
 #+liber-documentation
 (setf (documentation 'app-chooser-widget 'type)
- "@version{2025-07-23}
+ "@version{2026-11-27}
   @begin{short}
     The @class{gtk:app-chooser-widget} widget is a widget for selecting
     applications.
@@ -199,15 +199,15 @@ lambda (widget application)    :run-first
 (setf (documentation (liber:slot-documentation "default-text"
                                                'app-chooser-widget) t)
  "The @code{default-text} property of type @code{:string} (Read / Write) @br{}
-  Determines the text that appears in the widget when there are no applications
-  for the given content type. @br{}
+  The text that appears in the widget when there are no applications for the
+  given content type. @br{}
   Default value: @code{nil}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'app-chooser-widget-default-text)
       "Accessor"
       (documentation 'app-chooser-widget-default-text 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-default-text object) => text}
   @syntax{(setf (gtk:app-chooser-widget-default-text object) text)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
@@ -238,7 +238,7 @@ lambda (widget application)    :run-first
 (setf (liber:alias-for-function 'app-chooser-widget-show-all)
       "Accessor"
       (documentation 'app-chooser-widget-show-all 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-show-all object) => setting}
   @syntax{(setf (gtk:app-chooser-widget-show-all object) setting)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
@@ -261,8 +261,8 @@ lambda (widget application)    :run-first
                                                'app-chooser-widget) t)
  "The @code{show-default} property of type @code{:boolean}
   (Read / Write / Construct) @br{}
-  Determines whether the application chooser should show the default handler for
-  the content type in a separate section. If @em{false}, the default handler is
+  Whether the application chooser should show the default handler for the
+  content type in a separate section. If @em{false}, the default handler is
   listed among the recommended applications. @br{}
   Default value: @em{false}")
 
@@ -270,7 +270,7 @@ lambda (widget application)    :run-first
 (setf (liber:alias-for-function 'app-chooser-widget-show-default)
       "Accessor"
       (documentation 'app-chooser-widget-show-default 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-show-default object) => setting}
   @syntax{(setf (gtk:app-chooser-widget-show-default object) setting)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
@@ -278,8 +278,8 @@ lambda (widget application)    :run-first
     default handler}
   @begin{short}
     The accessor for the @slot[gtk:app-chooser-widget]{show-default} slot gets
-    or sets whether the application chooser should the default handler for the
-    content type in a separate section.
+    or sets whether the application chooser should show the default handler for
+    the content type in a separate section.
   @end{short}
   @begin[Warning]{dictionary}
     The @class{gtk:app-chooser-widget} implementation is deprecated since 4.10.
@@ -293,7 +293,7 @@ lambda (widget application)    :run-first
                                                'app-chooser-widget) t)
  "The @code{show-fallback} property of type @code{:boolean}
   (Read / Write / Construct) @br{}
-  Determines whether the application chooser should show a section for fallback
+  Whether the application chooser should show a section for fallback
   applications. If @em{false}, the fallback applications are listed among the
   other applications. @br{}
   Default value: @em{false}")
@@ -302,7 +302,7 @@ lambda (widget application)    :run-first
 (setf (liber:alias-for-function 'app-chooser-widget-show-fallback)
       "Accessor"
       (documentation 'app-chooser-widget-show-fallback 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-show-fallback object) => setting}
   @syntax{(setf (gtk:app-chooser-widget-show-fallback object) setting)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
@@ -327,15 +327,15 @@ lambda (widget application)    :run-first
                                                'app-chooser-widget) t)
  "The @code{show-other} property of type @code{:boolean}
   (Read / Write / Construct) @br{}
-  Determines whether the application chooser should show a section for other
-  applications. @br{}
+  Whether the application chooser should show a section for other applications.
+  @br{}
   Default value: @em{false}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'app-chooser-widget-show-other)
       "Accessor"
       (documentation 'app-chooser-widget-show-other 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-show-other object) => setting}
   @syntax{(setf (gtk:app-chooser-widget-show-other object) setting)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
@@ -358,25 +358,25 @@ lambda (widget application)    :run-first
                                                'app-chooser-widget) t)
  "The @code{show-recommended} property of type @code{:boolean}
   (Read / Write / Construct) @br{}
-  Determines whether the application chooser should show a section for
-  recommended applications. If @em{false}, the recommended applications are
-  listed among the other applications. @br{}
+  Whether the application chooser should show a section for recommended
+  applications. If @em{false}, the recommended applications are listed among
+  the other applications. @br{}
   Default value: @em{true}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'app-chooser-widget-show-recommended)
       "Accessor"
       (documentation 'app-chooser-widget-show-recommended 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-widget-show-recommended object) => setting}
   @syntax{(setf (gtk:app-chooser-widget-show-recommended object) setting)}
   @argument[object]{a @class{gtk:app-chooser-widget} widget}
-  @argument[setting]{a boolean whether the application chooser shuld show a
+  @argument[setting]{a boolean whether the application chooser should show a
     section for recommended applications}
   @begin{short}
     The accessor for the @slot[gtk:app-chooser-widget]{show-recommended} slot
-    gets or sets whether the application chooser should recommended
-    applications.
+    gets or sets whether the application chooser should show a section for
+    recommended applications.
   @end{short}
   If @em{false}, the recommended applications are listed among the other
   applications.

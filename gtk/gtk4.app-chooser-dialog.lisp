@@ -102,7 +102,7 @@
 
 #+liber-documentation
 (setf (documentation 'app-chooser-dialog 'type)
- "@version{2026-02-03}
+ "@version{2026-11-27}
   @begin{short}
     The @class{gtk:app-chooser-dialog} widget shows a
     @class{gtk:app-chooser-widget} widget inside a @class{gtk:dialog} widget.
@@ -112,7 +112,7 @@
 
   Note that the @class{gtk:app-chooser-dialog} widget does not have any
   interesting methods of its own. Instead, you should get the embedded
-  @class{gtk:app-chooser-widget} class using the
+  @class{gtk:app-chooser-widget} widget using the
   @fun{gtk:app-chooser-dialog-widget} function and call its methods if the
   @class{gtk:app-chooser} interface is not sufficient for your needs.
 
@@ -147,7 +147,7 @@
 (setf (liber:alias-for-function 'app-chooser-dialog-gfile)
       "Accessor"
       (documentation 'app-chooser-dialog-gfile 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-dialog-gfile object) => file}
   @syntax{(setf (gtk:app-chooser-dialog-gfile object) file)}
   @argument[object]{a @class{gtk:app-chooser-dialog} widget}
@@ -177,7 +177,7 @@
 (setf (liber:alias-for-function 'app-chooser-dialog-heading)
       "Accessor"
       (documentation 'app-chooser-dialog-heading 'function)
- "@version{2026-07-28}
+ "@version{2026-11-27}
   @syntax{(gtk:app-chooser-dialog-heading object) => heading}
   @syntax{(setf (gtk:app-chooser-dialog-heading object) heading)}
   @argument[object]{a @class{gtk:app-chooser-dialog} widget}
@@ -199,9 +199,9 @@
 (cffi:defcfun ("gtk_app_chooser_dialog_new" app-chooser-dialog-new)
     (g:object widget)
  #+liber-documentation
- "@version{2026-02-03}
+ "@version{2026-11-27}
   @argument[parent]{a @class{gtk:window}, or @code{nil}}
-  @argument[flags]{a @sym{gtk:dialog-flags} value for the flags for this dialog}
+  @argument[flags]{a @sym{gtk:dialog-flags} value for the flags of this dialog}
   @argument[file]{a @class{g:file} object}
   @return{The newly created @class{gtk:app-chooser-dialog} widget.}
   @begin{short}
@@ -228,10 +228,10 @@
 (cffi:defcfun ("gtk_app_chooser_dialog_new_for_content_type"
                app-chooser-dialog-new-for-content-type) (g:object widget)
  #+liber-documentation
- "@version{2026-03-03}
+ "@version{2026-11-27}
   @argument[parent]{a @class{gtk:window}, or @code{nil}}
   @argument[flags]{a @sym{gtk:dialog-flags} value for the flags for this dialog}
-  @argument[ctype]{a content type string}
+  @argument[content-type]{a content type string}
   @return{The newly created @class{gtk:app-chooser-dialog} widget.}
   @begin{short}
     Creates a new application chooser dialog for the provided content type, to
@@ -245,7 +245,7 @@
   @see-symbol{gtk:dialog-flags}"
   (parent (g:object gtk:window))
   (flags dialog-flags)
-  (ctype :string))
+  (content-type :string))
 
 (export 'app-chooser-dialog-new-for-content-type)
 
@@ -256,7 +256,7 @@
 (cffi:defcfun ("gtk_app_chooser_dialog_get_widget" app-chooser-dialog-widget)
     (g:object widget)
  #+liber-documentation
- "@version{2026-02-03}
+ "@version{2026-11-27}
   @argument[dialog]{a @class{gtk:app-chooser-dialog} widget}
   @return{The @class{gtk:app-chooser-widget} widget of @arg{dialog}.}
   @begin{short}

@@ -124,10 +124,10 @@
 (setf (liber:alias-for-class 'tree-sortable)
       "Interface"
       (documentation 'tree-sortable 'type)
- "@version{2024-05-09}
+ "@version{2026-11-28}
   @begin{short}
-    The @class{gtk:tree-sortable} interface is an interface to be implemented by
-    tree models which support sorting.
+    The @class{gtk:tree-sortable} interface is implemented by tree models which
+    support sorting.
   @end{short}
   The @class{gtk:tree-view} widget uses the methods provided by this interface
   to sort the model.
@@ -264,7 +264,7 @@
 
 (defun tree-sortable-sort-column-id (sortable)
  #+liber-documentation
- "@version{#2025-07-22}
+ "@version{#2026-11-28}
   @syntax{(gtk:tree-sortable-sort-column-id sortable) => column, order}
   @syntax{(setf (gtk:tree-sortable-sort-column-id sortable) column)}
   @syntax{(setf (gtk:tree-sortable-sort-column-id sortable) '(column order))}
@@ -272,17 +272,14 @@
   @argument[column]{an integer for the sort column ID}
   @argument[order]{a value of the @sym{gtk:sort-type} enumeration}
   @begin{short}
-    The @fun{gtk:tree-sortable-sort-column-id} function returns the current
-    sort column ID and the sort order.
+    Gets or sets the sort column ID and the sort order.
   @end{short}
-  The @setf{gtk:tree-sortable-sort-column-id} function sets the sort column ID
-  and the sort order. If no sort order is given, the sort order is set to the
-  default value @val[gtk:sort-type]{:ascending}.
-
-  The sortable will resort itself to reflect this change, after emitting a
-  @sig[gtk:tree-sortable]{sort-column-changed} signal. The @code{column}
-  argument may either be a regular column ID, or one of the following special
-  values: @var{gtk:+tree-sortable-default-sort-column-id+} or
+  If no sort order is given, the sort order is set to the default value
+  @val[gtk:sort-type]{:ascending}. The sortable will resort itself to reflect
+  this change, after emitting a @sig[gtk:tree-sortable]{sort-column-changed}
+  signal. The @code{column} argument may either be a regular column ID, or one
+  of the following special values:
+  @var{gtk:+tree-sortable-default-sort-column-id+} or
   @var{gtk:+tree-sortable-unsorted-sort-column-id+}.
   @begin[Warning]{dictionary}
     The @class{gtk:tree-sortable} implementation is deprecated since 4.10.
