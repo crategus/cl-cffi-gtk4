@@ -57,7 +57,7 @@
            (g:value-set value 0 "guint"))
           ((string= "crossfade" str)
            (g:value-set value 1 "guint"))
-          ((string" "slide-left-right")
+          ((string= "slide-left-right" str)
            (g:value-set value 2 "guint"))
           (t
            (error "TRANSITION-TO-POS: Unknown transition.")))
