@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Example
+Icon=exampleapp
+StartupNotify=true
+Exec=/home/dieter/Lisp/codeberg/gtk4/demo/gtk-getting-started/binary/application1
