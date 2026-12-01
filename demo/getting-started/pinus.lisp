@@ -31,9 +31,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'prefs))) cclass data)
   (let ((path "/com/crategus/pinus/prefs.ui"))
-    (gtk:widget-class-set-template-from-resource "PinusPrefs" path)
-    (gtk:widget-class-bind-template-child "PinusPrefs" "font")
-    (gtk:widget-class-bind-template-child "PinusPrefs" "transition")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "font")
+    (gtk:widget-class-bind-template-child cclass "transition")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'prefs))) instance data)
@@ -76,7 +76,7 @@
            (error "POS-TO-TRANSITION: Unknown position.")))))
 
 (defun prefs-new (win)
-  (let* ((glib-sys:*warn-deprecated* nil)
+  (let* ((glib-sys:*warn-deprecated* nil)    ; GtkDialog is deprecated
          (prefs (make-instance 'prefs
                                :transient-for win
                                :use-header-bar 1))
@@ -143,20 +143,20 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window.ui"))
-    (gtk:widget-class-set-template-from-resource "PinusWindow" path)
+    (gtk:widget-class-set-template-from-resource cclass path)
     ;; Set builder scope
-    (gtk:widget-class-set-template-scope "PinusWindow"
+    (gtk:widget-class-set-template-scope cclass
                                          (make-instance 'gtk:builder-cl-scope))
     ;; Bind objects from the template
-    (gtk:widget-class-bind-template-child "PinusWindow" "stack")
-    (gtk:widget-class-bind-template-child "PinusWindow" "gears")
-    (gtk:widget-class-bind-template-child "PinusWindow" "search")
-    (gtk:widget-class-bind-template-child "PinusWindow" "searchbar")
-    (gtk:widget-class-bind-template-child "PinusWindow" "searchentry")
-    (gtk:widget-class-bind-template-child "PinusWindow" "sidebar")
-    (gtk:widget-class-bind-template-child "PinusWindow" "words")
-    (gtk:widget-class-bind-template-child "PinusWindow" "lines")
-    (gtk:widget-class-bind-template-child "PinusWindow" "lines_label")))
+    (gtk:widget-class-bind-template-child cclass "stack")
+    (gtk:widget-class-bind-template-child cclass "gears")
+    (gtk:widget-class-bind-template-child cclass "search")
+    (gtk:widget-class-bind-template-child cclass "searchbar")
+    (gtk:widget-class-bind-template-child cclass "searchentry")
+    (gtk:widget-class-bind-template-child cclass "sidebar")
+    (gtk:widget-class-bind-template-child cclass "words")
+    (gtk:widget-class-bind-template-child cclass "lines")
+    (gtk:widget-class-bind-template-child cclass "lines_label")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -379,10 +379,9 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
 

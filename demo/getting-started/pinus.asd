@@ -1,6 +1,6 @@
 ;;; gtk4.getting-started.asd
 
-(asdf:defsystem :gtk4-getting-started
+(asdf:defsystem :pinus
   :author "Dieter Kaiser"
   :version "0.1.0"
   :license "MIT"
@@ -15,7 +15,7 @@
                (:file "pinus7")
                (:file "pinus8")))
 
-(asdf:defsystem :gtk4-getting-started/pinus
+(asdf:defsystem :pinus/binary
   :author "Dieter Kaiser"
   :version "0.1.0"
   :license "MIT"
@@ -23,6 +23,6 @@
   :build-operation "asdf:program-op"
   :build-pathname "binary/pinus"
   :serial t
-  :depends-on (:gtk4-getting-started))
+  :depends-on (:pinus))
 
-;;; 2025-12-26
+;;; 2016-12-01

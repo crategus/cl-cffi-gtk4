@@ -2,17 +2,14 @@
 <interface>
   <menu id="menu">
     <section>
-
       <item>
         <attribute name="label">_Words</attribute>
         <attribute name="action">win.show-words</attribute>
       </item>
-
       <item>
         <attribute name="label">_Lines</attribute>
         <attribute name="action">win.show-lines</attribute>
       </item>
-
       <item>
         <attribute name="label">_Preferences</attribute>
         <attribute name="action">app.preferences</attribute>

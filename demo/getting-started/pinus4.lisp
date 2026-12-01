@@ -1,7 +1,7 @@
 ;;; pinus4.lisp
 
 (defpackage :pinus4
-  (:use :iterate :common-lisp)
+  (:use :common-lisp)
   (:export #:pinus))
 
 (in-package :pinus4)
@@ -24,9 +24,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window4.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus4Window" path)
-    (gtk:widget-class-bind-template-child "Pinus4Window" "stack")
-    (gtk:widget-class-bind-template-child "Pinus4Window" "gears")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "stack")
+    (gtk:widget-class-bind-template-child cclass "gears")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -149,10 +149,9 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus 4"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus 4" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
 

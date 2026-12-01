@@ -27,9 +27,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'prefs))) cclass data)
   (let ((path "/com/crategus/pinus/prefs6.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus6Prefs" path)
-    (gtk:widget-class-bind-template-child "Pinus6Prefs" "font")
-    (gtk:widget-class-bind-template-child "Pinus6Prefs" "transition")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "font")
+    (gtk:widget-class-bind-template-child cclass "transition")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'prefs))) instance data)
@@ -116,9 +116,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window6.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus6Window" path)
-    (gtk:widget-class-bind-template-child "Pinus6Window" "stack")
-    (gtk:widget-class-bind-template-child "Pinus6Window" "gears")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "stack")
+    (gtk:widget-class-bind-template-child cclass "gears")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -256,9 +256,10 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus 6"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus 6" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
+
+;;; --- End of file pinus6.lisp ------------------------------------------------

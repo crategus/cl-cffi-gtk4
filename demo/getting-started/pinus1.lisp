@@ -93,8 +93,7 @@
 ;;; ----------------------------------------------------------------------------
 
 (defun pinus (&rest argv)
-  (let ((argv (cons "Pinus 1"
-                    (if argv argv (uiop:command-line-arguments))))
+  (let ((argv (cons "Pinus 1" (or argv (uiop:command-line-arguments))))
         (app (application-new)))
     (g:application-run app argv)))
 

@@ -31,9 +31,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'prefs))) cclass data)
   (let ((path "/com/crategus/pinus/prefs7.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus7Prefs" path)
-    (gtk:widget-class-bind-template-child "Pinus7Prefs" "font")
-    (gtk:widget-class-bind-template-child "Pinus7Prefs" "transition")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "font")
+    (gtk:widget-class-bind-template-child cclass "transition")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'prefs))) instance data)
@@ -126,15 +126,15 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window7.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus7Window" path)
+    (gtk:widget-class-set-template-from-resource cclass path)
     ;; Set builder scope
-    (gtk:widget-class-set-template-scope "Pinus7Window"
+    (gtk:widget-class-set-template-scope cclass
                                          (make-instance 'gtk:builder-cl-scope))
     ;; Bind objects from the template
-    (gtk:widget-class-bind-template-child "Pinus7Window" "stack")
-    (gtk:widget-class-bind-template-child "Pinus7Window" "gears")
-    (gtk:widget-class-bind-template-child "Pinus7Window" "search")
-    (gtk:widget-class-bind-template-child "Pinus7Window" "searchbar")))
+    (gtk:widget-class-bind-template-child cclass "stack")
+    (gtk:widget-class-bind-template-child cclass "gears")
+    (gtk:widget-class-bind-template-child cclass "search")
+    (gtk:widget-class-bind-template-child cclass "searchbar")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -301,10 +301,9 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus 7"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus 7" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
 

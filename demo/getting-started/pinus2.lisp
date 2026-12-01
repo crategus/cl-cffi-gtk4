@@ -21,8 +21,8 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window2.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus2Window" path)
-    (gtk:widget-class-bind-template-child "Pinus2Window" "stack")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "stack")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -103,10 +103,9 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus 2"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus 2" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
 

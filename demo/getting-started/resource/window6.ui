@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <template class="Pinus6Window" parent="GtkApplicationWindow">
-    <property name="title">Pinus (6)</property>
+    <property name="title">Pinus 6</property>
     <property name="default-width">800</property>
     <property name="default-height">600</property>
     <child type="titlebar">

@@ -1,2 +1,2 @@
 
-sbcl --eval "(asdf:operate :build-op :gtk4-getting-started/application1)"
+sbcl --eval "(asdf:operate :build-op :pinus/binary)"

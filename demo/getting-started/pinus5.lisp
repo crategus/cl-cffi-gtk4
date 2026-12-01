@@ -27,9 +27,9 @@
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window5.ui"))
-    (gtk:widget-class-set-template-from-resource "Pinus5Window" path)
-    (gtk:widget-class-bind-template-child "Pinus5Window" "stack")
-    (gtk:widget-class-bind-template-child "Pinus5Window" "gears")))
+    (gtk:widget-class-set-template-from-resource cclass path)
+    (gtk:widget-class-bind-template-child cclass "stack")
+    (gtk:widget-class-bind-template-child cclass "gears")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
@@ -165,10 +165,9 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "gtk4-getting-started"
+                                         :package "pinus"
                                          :verbose t)))
-    (let ((argv (cons "Pinus 5"
-                      (if argv argv (uiop:command-line-arguments))))
+    (let ((argv (cons "Pinus 5" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
       (g:application-run app argv))))
 
