@@ -1,4 +1,6 @@
 ;;; pinus4.lisp
+;;;
+;;; Adding a gear menu with actions
 
 (defpackage :pinus4
   (:use :common-lisp)
@@ -17,51 +19,49 @@
   ((stack
     window-stack
     "stack" "GObject" t t)
-   (gears
-    window-gears
-    "gears" "GObject" t t)))
+   (gearmenu
+    window-gearmenu
+    "gearmenu" "GObject" t t)))
 
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'window))) cclass data)
   (let ((path "/com/crategus/pinus/window4.ui"))
     (gtk:widget-class-set-template-from-resource cclass path)
     (gtk:widget-class-bind-template-child cclass "stack")
-    (gtk:widget-class-bind-template-child cclass "gears")))
+    (gtk:widget-class-bind-template-child cclass "gearmenu")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
   (gtk:widget-init-template instance))
 
 (defun window-new (app)
-  (let* ((path "/com/crategus/pinus/gears-menu.ui")
+  (let* ((path "/com/crategus/pinus/gearmenu.ui")
          (builder (gtk:builder-new-from-resource path))
          (menu (gtk:builder-object builder "menu"))
-         (window (make-instance 'window
-                                :application app))
+         (window (g:object-new "Pinus4Window" :application app))
          (stack (gtk:widget-template-child window "Pinus4Window" "stack"))
-         (gears (gtk:widget-template-child window "Pinus4Window" "gears")))
+         (gearmenu (gtk:widget-template-child window "Pinus4Window" "gearmenu")))
     ;; Store widgets from template
-    (setf (window-stack window) stack)
-    (setf (window-gears window) gears)
-    ;; Set gears menu
-    (setf (gtk:menu-button-menu-model gears) menu)
-    ;; Return initialized window
+    (setf (window-stack window) stack
+          (window-gearmenu window) gearmenu)
+    ;; Set gear menu model
+    (setf (gtk:menu-button-menu-model gearmenu) menu)
     window))
 
 (defun window-open (win filename)
-  (let* ((view (make-instance 'gtk:text-view
-                              :editable nil
-                              :cursor-visible nil))
-         (scrolled (make-instance 'gtk:scrolled-window
-                                  :child view
-                                  :hexpand t
-                                  :vexpand t))
+  (let* ((view (g:object-new "GtkTextView"
+                             :editable nil
+                             :cursor-visible nil))
+         (scrolled (g:object-new "GtkScrolledWindow"
+                                 :child view
+                                 :hexpand t
+                                 :vexpand t))
          (title (file-namestring filename)))
-    (gtk:stack-add-titled (window-stack win) scrolled title title)
-    ;; Load file into buffer
+    ;; Load file into BUFFER and add SCROLLED to STACK
     (when (and filename (probe-file filename))
       (let ((buffer (gtk:text-view-buffer view)))
-        (gtk:text-buffer-load-file buffer filename)))))
+        (gtk:text-buffer-load-file buffer filename)
+        (gtk:stack-add-titled (window-stack win) scrolled title title)))))
 
 ;;; ----------------------------------------------------------------------------
 
@@ -73,18 +73,6 @@
    :interfaces ())
   nil)
 
-(gobject:define-vtable ("Pinus4Application" application)
-  ;; Parent class
-  (:skip parent-instance (:struct gobject:object-class))
-  ;; Signals
-  (startup (:void (application (g:object application))) :chained :before)
-  (activate (:void (application (g:object application))))
-  (open (:void (app (g:object application))
-               (files :pointer)
-               (nfiles :int)
-               (hint :string)))
-  (:skip command-line :pointer))
-
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'application))) cclass data)
 )
@@ -94,12 +82,28 @@
 )
 
 (defun application-new ()
-  (make-instance 'application
-                 :application-id "com.crategus.pinus4"
-                 :flags :handles-open))
+  (g:object-new "Pinus4Application"
+                :application-id "com.crategus.pinus4"
+                :flags :handles-open))
+
+;; Override virtual functions for the APPLICATION subclass
+
+(gobject:define-vtable ("Pinus4Application" application)
+  ;; Parent class
+  (:skip parent-instance (:struct gobject:object-class))
+  ;; Virtual functions
+  (startup (:void (application (g:object application))) :chained :after)
+  (activate (:void (application (g:object application))) :chained :before)
+  (open (:void (app (g:object application))
+               (files :pointer)
+               (nfiles :int)
+               (hint :string)) :chained :before)
+  (:skip command-line :pointer))
 
 (defun application-activate (app)
-  (let ((window (window-new app)))
+  (let ((filename (glib-sys:sys-path "pinus4.lisp"))
+        (window (window-new app)))
+    (window-open window filename)
     (gtk:window-present window)))
 
 (defmethod application-activate-impl ((app application))
@@ -136,7 +140,7 @@
                        (list "quit"
                              (lambda (action parameter)
                                (quit-activated action parameter app))))))
-    ;; Add action entries for the application
+    ;; Add action entries and accelerators to the application
     (g:action-map-add-action-entries app entries)
     (setf (gtk:application-accels-for-action app "app.quit") "<Control>q")))
 

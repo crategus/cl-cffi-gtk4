@@ -2,19 +2,19 @@
 <interface>
   <template class="Pinus3Window" parent="GtkApplicationWindow">
     <property name="title">Pinus 3</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">600</property>
+    <property name="default-height">420</property>
     <child type="titlebar">
-      <object class="GtkHeaderBar" id="header">
+      <object class="GtkHeaderBar">
         <child type="title">
-          <object class="GtkStackSwitcher" id="tabs">
+          <object class="GtkStackSwitcher">
             <property name="stack">stack</property>
           </object>
         </child>
       </object>
     </child>
     <child>
-      <object class="GtkBox" id="content_box">
+      <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkStack" id="stack"/>

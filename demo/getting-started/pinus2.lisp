@@ -1,4 +1,6 @@
 ;;; pinus2.lisp
+;;;
+;;; Populating the window
 
 (defpackage :pinus2
   (:use :common-lisp)
@@ -29,12 +31,10 @@
   (gtk:widget-init-template instance))
 
 (defun window-new (app)
-  (let* ((window (make-instance 'window
-                                :application app))
+  (let* ((window (g:object-new "Pinus2Window" :application app))
          (stack (gtk:widget-template-child window "Pinus2Window" "stack")))
-    ;; Store stack widget from template
+    ;; Store STACK widget from template
     (setf (window-stack window) stack)
-    ;; Return initialized window
     window))
 
 (defun window-open (win filename)
@@ -51,18 +51,6 @@
    :interfaces ())
   nil)
 
-(gobject:define-vtable ("Pinus2Application" application)
-  ;; Parent class
-  (:skip parent-instance (:struct gobject:object-class))
-  ;; Signals
-  (:skip startup :pointer)
-  (activate (:void (application (g:object application))))
-  (open (:void (application (g:object application))
-               (files :pointer)
-               (nfiles :int)
-               (hint :string)))
-  (:skip command-line :pointer))
-
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'application))) cclass data)
 )
@@ -72,9 +60,23 @@
 )
 
 (defun application-new ()
-  (make-instance 'application
-                 :application-id "com.crategus.pinus2"
-                 :flags :handles-open))
+  (g:object-new "Pinus2Application"
+                :application-id "com.crategus.pinus2"
+                :flags :handles-open))
+
+;; Override virtual functions for the APPLICATION subclass
+
+(gobject:define-vtable ("Pinus2Application" application)
+  ;; Parent class
+  (:skip parent-instance (:struct gobject:object-class))
+  ;; Virtual functions
+  (:skip startup :pointer)
+  (activate (:void (application (g:object application))) :chained :before)
+  (open (:void (application (g:object application))
+               (files :pointer)
+               (nfiles :int)
+               (hint :string)) :chained :before)
+  (:skip command-line :pointer))
 
 (defun application-activate (app)
   (let ((window (window-new app)))

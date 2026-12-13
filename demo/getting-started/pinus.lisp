@@ -1,4 +1,6 @@
 ;;; pinus.lisp
+;;;
+;;; Properties
 
 (defpackage :pinus
   (:use :common-lisp)
@@ -8,14 +10,12 @@
 
 (in-package :pinus)
 
-(defvar *window* nil)
-
 ;;; ----------------------------------------------------------------------------
 
 ;; Implementation of the PREFS subclass
 
 (gobject:define-gobject-subclass "PinusPrefs" prefs
-  (:superclass gtk:dialog
+  (:superclass gtk:window
    :export t
    :interfaces ())
   ((settings
@@ -32,57 +32,50 @@
            ((subclass (eql (find-class 'prefs))) cclass data)
   (let ((path "/com/crategus/pinus/prefs.ui"))
     (gtk:widget-class-set-template-from-resource cclass path)
-    (gtk:widget-class-bind-template-child cclass "font")
-    (gtk:widget-class-bind-template-child cclass "transition")))
+    (gtk:widget-class-bind-template-child cclass "fontbutton")
+    (gtk:widget-class-bind-template-child cclass "dropdown")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'prefs))) instance data)
   (gtk:widget-init-template instance))
 
-(defun string-to-font-desc (value variant)
+(defun string-to-font-desc (gvalue variant)
   (let* ((str (g:variant-string variant))
          (desc (pango:font-description-from-string str)))
-    (g:value-take-boxed value desc)
+    (setf (g:value-boxed gvalue) desc)
     t))
 
-(defun font-desc-to-string (value vtype)
+(defun font-desc-to-string (gvalue vtype)
   (declare (ignore vtype))
-  (let* ((desc (g:value-boxed value))
+  (let* ((desc (g:value-boxed gvalue))
          (str (pango:font-description-to-string desc)))
     (g:variant-new-string str)))
 
-(defun transition-to-pos (value variant)
+(defun transition-to-pos (gvalue variant)
   (let ((str (string-downcase (g:variant-string variant))))
-    (cond ((string= "none" str)
-           (g:value-set value 0 "guint"))
-          ((string= "crossfade" str)
-           (g:value-set value 1 "guint"))
+    (cond ((string= "crossfade" str)
+           (g:value-set gvalue 1 "guint"))
           ((string= "slide-left-right" str)
-           (g:value-set value 2 "guint"))
+           (g:value-set gvalue 2 "guint"))
           (t
-           (error "TRANSITION-TO-POS: Unknown transition.")))
+           (g:value-set gvalue 0 "guint")))
     t))
 
 (defun pos-to-transition (gvalue vtype)
   (declare (ignore vtype))
   (let ((value (g:value-get gvalue "guint")))
-    (cond ((= 0 value)
-           (g:variant-new-string "none"))
-          ((= 1 value)
+    (cond ((= 1 value)
            (g:variant-new-string "crossfade"))
           ((= 2 value)
            (g:variant-new-string "slide-left-right"))
           (t
-           (error "POS-TO-TRANSITION: Unknown position.")))))
+           (g:variant-new-string "none")))))
 
 (defun prefs-new (win)
-  (let* ((glib-sys:*warn-deprecated* nil)    ; GtkDialog is deprecated
-         (prefs (make-instance 'prefs
-                               :transient-for win
-                               :use-header-bar 1))
+  (let* ((prefs (g:object-new "PinusPrefs" :transient-for win))
          (settings (g:settings-new "com.crategus.pinus"))
-         (font (gtk:widget-template-child prefs "PinusPrefs" "font"))
-         (transition (gtk:widget-template-child prefs "PinusPrefs" "transition")))
+         (font (gtk:widget-template-child prefs "PinusPrefs" "fontbutton"))
+         (transition (gtk:widget-template-child prefs "PinusPrefs" "dropdown")))
     ;; Store settings
     (setf (prefs-settings prefs) settings)
     ;; Store widgets from template
@@ -112,14 +105,14 @@
   ((stack
     window-stack
     "stack" "GObject" t t)
-   (gears
-    window-gears
-    "gears" "GObject" t t)
+   (gearmenu
+    window-gearmenu
+    "gearmenu" "GObject" t t)
    (settings
     window-settings
     "settings" "GObject" t t)
-   (search
-    window-search
+   (searchbutton
+    window-searchbutton
     "search" "GObject" t t)
    (searchbar
     window-searchbar
@@ -136,8 +129,8 @@
    (lines
     window-lines
     "lines" "GObject" t t)
-   (lines-label
-    window-lines-label
+   (lineslabel
+    window-lineslabel
     "lines-label" "GObject" t t)))
 
 (defmethod gobject:object-class-init :after
@@ -146,51 +139,49 @@
     (gtk:widget-class-set-template-from-resource cclass path)
     ;; Set builder scope
     (gtk:widget-class-set-template-scope cclass
-                                         (make-instance 'gtk:builder-cl-scope))
+                                         (g:object-new "GtkBuilderClScope"))
     ;; Bind objects from the template
     (gtk:widget-class-bind-template-child cclass "stack")
-    (gtk:widget-class-bind-template-child cclass "gears")
-    (gtk:widget-class-bind-template-child cclass "search")
+    (gtk:widget-class-bind-template-child cclass "gearmenu")
+    (gtk:widget-class-bind-template-child cclass "searchbutton")
     (gtk:widget-class-bind-template-child cclass "searchbar")
     (gtk:widget-class-bind-template-child cclass "searchentry")
     (gtk:widget-class-bind-template-child cclass "sidebar")
-    (gtk:widget-class-bind-template-child cclass "words")
-    (gtk:widget-class-bind-template-child cclass "lines")
-    (gtk:widget-class-bind-template-child cclass "lines_label")))
+    (gtk:widget-class-bind-template-child cclass "listbox")
+    (gtk:widget-class-bind-template-child cclass "lineslabel")
+    (gtk:widget-class-bind-template-child cclass "lines")))
 
 (defmethod gobject:object-instance-init :after
            ((subclass (eql (find-class 'window))) instance data)
   (gtk:widget-init-template instance))
 
 (defun window-new (app)
-  (let* ((path "/com/crategus/pinus/gears-menu.ui")
+  (let* ((path "/com/crategus/pinus/gearmenu.ui")
          (builder (gtk:builder-new-from-resource path))
          (menu (gtk:builder-object builder "menu"))
          (window (g:object-new "PinusWindow" :application app))
          (stack (gtk:widget-template-child window "PinusWindow" "stack"))
-         (gears (gtk:widget-template-child window "PinusWindow" "gears"))
-         (search (gtk:widget-template-child window "PinusWindow" "search"))
+         (gearmenu (gtk:widget-template-child window "PinusWindow" "gearmenu"))
+         (searchbutton (gtk:widget-template-child window "PinusWindow" "searchbutton"))
          (searchbar (gtk:widget-template-child window "PinusWindow" "searchbar"))
          (searchentry (gtk:widget-template-child window "PinusWindow" "searchentry"))
          (sidebar (gtk:widget-template-child window "PinusWindow" "sidebar"))
-         (words (gtk:widget-template-child window "PinusWindow" "words"))
+         (words (gtk:widget-template-child window "PinusWindow" "listbox"))
+         (lineslabel (gtk:widget-template-child window "PinusWindow" "lineslabel"))
          (lines (gtk:widget-template-child window "PinusWindow" "lines"))
-         (lines-label (gtk:widget-template-child window "PinusWindow" "lines_label"))
          (settings (g:settings-new "com.crategus.pinus")))
-    ;; Store window in global
-    (setf *window* window)
     ;; Store widgets from template
     (setf (window-stack window) stack)
-    (setf (window-gears window) gears)
-    (setf (window-search window) search)
+    (setf (window-gearmenu window) gearmenu)
+    (setf (window-searchbutton window) searchbutton)
     (setf (window-searchbar window) searchbar)
     (setf (window-searchentry window) searchentry)
     (setf (window-sidebar window) sidebar)
     (setf (window-words window) words)
     (setf (window-lines window) lines)
-    (setf (window-lines-label window) lines-label)
-    ;; Set gears menu
-    (setf (gtk:menu-button-menu-model gears) menu)
+    (setf (window-lineslabel window) lineslabel)
+    ;; Set gear menu model
+    (setf (gtk:menu-button-menu-model gearmenu) menu)
     ;; Store settings
     (setf (window-settings window) settings)
     ;; Set bindings
@@ -200,11 +191,11 @@
     (g:settings-bind settings "show-words"
                      sidebar "reveal-child"
                      :default)
-    (g:object-bind-property search "active"
+    (g:object-bind-property searchbutton "active"
                             searchbar "search-mode-enabled"
                             :bidirectional)
     (g:object-bind-property lines "visible"
-                            lines-label "visible"
+                            lineslabel "visible"
                             :default)
     (g:signal-connect sidebar "notify::reveal-child"
                       (lambda (sidebar pspec)
@@ -221,26 +212,29 @@
 (defun search-text-changed (entry)
   (let ((text (gtk:editable-text entry)))
     (unless (> 0 (length text))
-      (let* ((tab (gtk:stack-visible-child (window-stack *window*)))
+      (let* ((window (gtk:widget-ancestor entry "PinusWindow"))
+             (tab (gtk:stack-visible-child (window-stack window)))
              (view (gtk:scrolled-window-child tab))
              (buffer (gtk:text-view-buffer view))
-             (start (gtk:text-buffer-start-iter buffer)))
-        (multiple-value-bind (match-start match-end)
-            (gtk:text-iter-search start text :flags :case-insensitive)
-          (when (and match-start match-end)
-            (gtk:text-buffer-select-range buffer match-start match-end)
-            (gtk:text-view-scroll-to-iter view match-start)))))))
+             (start1 (gtk:text-buffer-start-iter buffer)))
+        (multiple-value-bind (start end)
+            (gtk:text-iter-search start1 text :flags :case-insensitive)
+          (when (and start end)
+            (gtk:text-buffer-select-range buffer start end)
+            (gtk:text-view-scroll-to-iter view start)))))))
 
 (defun visible-child-changed (stack pspec)
   (declare (ignore pspec))
   (unless (gtk:widget-in-destruction stack)
-    (setf (gtk:search-bar-search-mode-enabled (window-searchbar *window*)) nil)
-    (update-words *window*)
-    (update-lines *window*)))
+    (let ((window (gtk:widget-ancestor stack "PinusWindow")))
+      (setf (gtk:search-bar-search-mode-enabled (window-searchbar window)) nil)
+      (update-words window)
+      (update-lines window))))
 
 (defun find-word (button)
-  (let ((word (gtk:button-label button)))
-    (setf (gtk:editable-text (window-searchentry *window*)) word)))
+  (let ((window (gtk:widget-ancestor button "PinusWindow"))
+        (word (gtk:button-label button)))
+    (setf (gtk:editable-text (window-searchentry window)) word)))
 
 (defun update-words (win)
   (let ((tab (gtk:stack-visible-child (window-stack win))))
@@ -250,6 +244,8 @@
         (dolist (word words)
           (let* ((label (format nil "~a" (string-downcase word)))
                  (row (gtk:button-new-with-label label)))
+            (gtk:widget-add-css-class row "flat")
+            (gtk:widget-add-css-class row "monospace")
             (g:signal-connect row "clicked" #'find-word)
             (gtk:list-box-append (window-words win) row)))))))
 
@@ -258,22 +254,22 @@
     (when tab
       (let* ((view (gtk:scrolled-window-child tab))
              (buffer (gtk:text-view-buffer view))
-             (count (gtk:text-buffer-line-count buffer)))
-        (setf (gtk:label-text (window-lines win)) (format nil "~a" count))))))
+             (cnt (gtk:text-buffer-line-count buffer)))
+        (setf (gtk:label-text (window-lines win)) (format nil "~a" cnt))))))
 
 (defun window-open (win filename)
-  (let* ((view (make-instance 'gtk:text-view
-                              :editable nil
-                              :margin-top 6
-                              :margin-bottom 6
-                              :margin-start 6
-                              :margin-end 6
-                              :cursor-visible nil))
+  (let* ((view (g:object-new "GtkTextView"
+                             :editable nil
+                             :margin-top 6
+                             :margin-bottom 6
+                             :margin-start 6
+                             :margin-end 6
+                             :cursor-visible nil))
          (buffer (gtk:text-view-buffer view))
-         (scrolled (make-instance 'gtk:scrolled-window
-                                  :child view
-                                  :hexpand t
-                                  :vexpand t))
+         (scrolled (g:object-new "GtkScrolledWindow"
+                                 :child view
+                                 :hexpand t
+                                 :vexpand t))
          (file (file-namestring filename)))
     (gtk:stack-add-titled (window-stack win) scrolled file file)
     ;; Load the file into the buffer
@@ -287,7 +283,7 @@
                        :default)
       (gtk:text-buffer-apply-tag buffer tag start end))
     ;; Make search button sensitive
-    (setf (gtk:widget-sensitive (window-search win)) t)
+    (setf (gtk:widget-sensitive (window-searchbutton win)) t)
     (update-words win)
     (update-lines win)))
 
@@ -301,18 +297,6 @@
    :interfaces ())
   nil)
 
-(gobject:define-vtable ("PinusApplication" application)
-  ;; Parent class
-  (:skip parent-instance (:struct gobject:object-class))
-  ;; Signals
-  (startup (:void (application (g:object application))) :chained :before)
-  (activate (:void (application (g:object application))))
-  (open (:void (app (g:object application))
-               (files :pointer)
-               (nfiles :int)
-               (hint :string)))
-  (:skip command-line :pointer))
-
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'application))) cclass data)
 )
@@ -322,12 +306,28 @@
 )
 
 (defun application-new ()
-  (make-instance 'application
-                 :application-id "com.crategus.pinus"
-                 :flags :handles-open))
+  (g:object-new "PinusApplication"
+                :application-id "com.crategus.pinus"
+                :flags :handles-open))
+
+;; Override virtual functions for the APPLICATION subclass
+
+(gobject:define-vtable ("PinusApplication" application)
+  ;; Parent class
+  (:skip parent-instance (:struct gobject:object-class))
+  ;; Signals
+  (startup (:void (application (g:object application))) :chained :after)
+  (activate (:void (application (g:object application))) :chained :before)
+  (open (:void (app (g:object application))
+               (files :pointer)
+               (nfiles :int)
+               (hint :string)) :chained :before)
+  (:skip command-line :pointer))
 
 (defun application-activate (app)
-  (let ((window (window-new app)))
+  (let ((filename (glib-sys:sys-path "pinus.lisp"))
+        (window (window-new app)))
+    (window-open window filename)
     (gtk:window-present window)))
 
 (defmethod application-activate-impl ((app application))

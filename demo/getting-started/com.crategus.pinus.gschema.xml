@@ -29,8 +29,8 @@
                 'UPDATE-LINES', 'FIND-WORD', 'TRANSITION-TO-POS',
                 'STRING-TO-FONT-DESC', 'SEARCH-TEXT-CHANGED',
                 'VISIBLE-CHILD-CHANGED', 'WINDOW-NEW', 'WINDOW-OPEN',
-                'WINDOW-SETTINGS', 'WINDOW-STACK', 'WINDOW-SEARCH',
-                'WINDOW-LINES', 'WINDOW-GEARS', 'WINDOW-SIDEBAR',
+                'WINDOW-SETTINGS', 'WINDOW-STACK', 'WINDOW-SEARCHBUTTON',
+                'WINDOW-LINES', 'WINDOW-GEARMENU', 'WINDOW-SIDEBAR',
                 'WINDOW-LINES-LABEL', 'WINDOW-SEARCHBAR', 'WINDOW-SEARCHENTRY',
                 'WINDOW-WORDS']</default>
       <summary>List of words</summary>

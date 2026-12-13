@@ -1,4 +1,4 @@
-;;; gtk4.getting-started.asd
+;;; pinus.asd
 
 (asdf:defsystem :pinus
   :author "Dieter Kaiser"
@@ -12,8 +12,7 @@
                (:file "pinus4")
                (:file "pinus5")
                (:file "pinus6")
-               (:file "pinus7")
-               (:file "pinus8")))
+               (:file "pinus7")))
 
 (asdf:defsystem :pinus/binary
   :author "Dieter Kaiser"
@@ -25,4 +24,4 @@
   :serial t
   :depends-on (:pinus))
 
-;;; 2016-12-01
+;;; 2016-12-05

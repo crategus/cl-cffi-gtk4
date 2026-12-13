@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
   <gresource prefix="/com/crategus/pinus">
-    <file preprocess="xml-stripblanks">window.ui</file>
-    <file preprocess="xml-stripblanks">window2.ui</file>
-    <file preprocess="xml-stripblanks">window3.ui</file>
-    <file preprocess="xml-stripblanks">window4.ui</file>
-    <file preprocess="xml-stripblanks">window5.ui</file>
-    <file preprocess="xml-stripblanks">window6.ui</file>
-    <file preprocess="xml-stripblanks">window7.ui</file>
-    <file preprocess="xml-stripblanks">window8.ui</file>
-    <file preprocess="xml-stripblanks">prefs.ui</file>
-    <file preprocess="xml-stripblanks">prefs6.ui</file>
-    <file preprocess="xml-stripblanks">prefs7.ui</file>
-    <file preprocess="xml-stripblanks">prefs8.ui</file>
-    <file preprocess="xml-stripblanks">gears-menu.ui</file>
+    <file>window.ui</file>
+    <file>window2.ui</file>
+    <file>window3.ui</file>
+    <file>window4.ui</file>
+    <file>window5.ui</file>
+    <file>window6.ui</file>
+    <file>window7.ui</file>
+    <file>prefs.ui</file>
+    <file>prefs5.ui</file>
+    <file>prefs6.ui</file>
+    <file>prefs7.ui</file>
+    <file>gearmenu.ui</file>
   </gresource>
 </gresources>

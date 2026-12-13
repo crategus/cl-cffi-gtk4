@@ -2,10 +2,10 @@
 <interface>
   <template class="Pinus2Window" parent="GtkApplicationWindow">
     <property name="title">Pinus 2</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">300</property>
+    <property name="default-height">240</property>
     <child>
-      <object class="GtkBox" id="content_box">
+      <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkStack" id="stack"/>

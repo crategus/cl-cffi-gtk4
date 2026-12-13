@@ -1,4 +1,6 @@
 ;;; pinus1.lisp
+;;;
+;;; A trivial application
 
 (defpackage :pinus1
   (:use :common-lisp)
@@ -25,9 +27,7 @@
 )
 
 (defun window-new (app)
-  (let ((window (make-instance 'window
-                               :application app)))
-    ;; Return initialized window
+  (let ((window (g:object-new "Pinus1Window" :application app)))
     window))
 
 (defun window-open (win file)
@@ -44,18 +44,6 @@
    :interfaces ())
   nil)
 
-(gobject:define-vtable ("Pinus1Application" application)
-  ;; Parent class
-  (:skip parent-instance (:struct gobject:object-class))
-  ;; Signals
-  (:skip startup :pointer)
-  (activate (:void (app (g:object application))))
-  (open (:void (app (g:object application))
-               (files :pointer)
-               (nfiles :int)
-               (hint :string)))
-  (:skip command-line :pointer))
-
 (defmethod gobject:object-class-init :after
            ((subclass (eql (find-class 'application))) cclass data)
 )
@@ -65,9 +53,23 @@
 )
 
 (defun application-new ()
-  (make-instance 'application
-                 :application-id "com.crategus.pinus1"
-                 :flags :handles-open))
+  (g:object-new "Pinus1Application"
+                :application-id "com.crategus.pinus1"
+                :flags :handles-open))
+
+;; Override virtual functions for the APPLICATION subclass
+
+(gobject:define-vtable ("Pinus1Application" application)
+  ;; Parent class
+  (:skip parent-instance (:struct gobject:object-class))
+  ;; Virtual functions
+  (:skip startup :pointer)
+  (activate (:void (app (g:object application))) :chained :before)
+  (open (:void (app (g:object application))
+               (files :pointer)
+               (nfiles :int)
+               (hint :string)) :chained :before)
+  (:skip command-line :pointer))
 
 (defun application-activate (app)
   (let ((window (window-new app)))

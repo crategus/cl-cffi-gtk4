@@ -2,27 +2,48 @@
 <interface>
   <template class="Pinus6Window" parent="GtkApplicationWindow">
     <property name="title">Pinus 6</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">720</property>
+    <property name="default-height">420</property>
     <child type="titlebar">
-      <object class="GtkHeaderBar" id="header">
+      <object class="GtkHeaderBar">
         <child type="title">
-          <object class="GtkStackSwitcher" id="tabs">
+          <object class="GtkStackSwitcher">
             <property name="stack">stack</property>
           </object>
         </child>
         <child type="end">
-          <object class="GtkMenuButton" id="gears">
+          <object class="GtkMenuButton" id="gearmenu">
             <property name="direction">none</property>
+          </object>
+        </child>
+        <child type="end">
+          <object class="GtkToggleButton" id="searchbutton">
+            <property name="sensitive">0</property>
+            <property name="icon-name">edit-find-symbolic</property>
           </object>
         </child>
       </object>
     </child>
     <child>
-      <object class="GtkBox" id="content_box">
+      <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkStack" id="stack"/>
+          <object class="GtkSearchBar" id="searchbar">
+            <child>
+              <object class="GtkSearchEntry" id="searchentry">
+                <signal name="search-changed"
+                        object="searchentry"
+                        handler="pinus6:search-text-changed"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkStack" id="stack">
+            <signal name="notify::visible-child"
+                    object="stack"
+                    handler="pinus6:visible-child-changed"/>
+          </object>
         </child>
       </object>
     </child>

@@ -2,14 +2,14 @@
 <interface>
   <template class="PinusWindow" parent="GtkApplicationWindow">
     <property name="title">Pinus</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">720</property>
+    <property name="default-height">420</property>
     <child type="titlebar">
-      <object class="GtkHeaderBar" id="header">
+      <object class="GtkHeaderBar">
         <child>
-          <object class="GtkLabel" id="lines_label">
+          <object class="GtkLabel" id="lineslabel">
             <property name="visible">0</property>
-            <property name="label" translatable="yes">Lines:</property>
+            <property name="label">Lines</property>
           </object>
         </child>
         <child>
@@ -18,17 +18,17 @@
           </object>
         </child>
         <child type="title">
-          <object class="GtkStackSwitcher" id="tabs">
+          <object class="GtkStackSwitcher">
             <property name="stack">stack</property>
           </object>
         </child>
         <child type="end">
-          <object class="GtkMenuButton" id="gears">
+          <object class="GtkMenuButton" id="gearmenu">
             <property name="direction">none</property>
           </object>
         </child>
         <child type="end">
-          <object class="GtkToggleButton" id="search">
+          <object class="GtkToggleButton" id="searchbutton">
             <property name="sensitive">0</property>
             <property name="icon-name">edit-find-symbolic</property>
           </object>
@@ -36,7 +36,7 @@
       </object>
     </child>
     <child>
-      <object class="GtkBox" id="content_box">
+      <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkSearchBar" id="searchbar">
@@ -50,15 +50,15 @@
           </object>
         </child>
         <child>
-          <object class="GtkBox" id="hbox">
+          <object class="GtkBox">
             <child>
               <object class="GtkRevealer" id="sidebar">
                 <property name="transition-type">slide-right</property>
                 <child>
-                  <object class="GtkScrolledWindow" id="sidebar-sw">
+                  <object class="GtkScrolledWindow">
                     <property name="hscrollbar-policy">never</property>
                     <child>
-                      <object class="GtkListBox" id="words">
+                      <object class="GtkListBox" id="listbox">
                         <property name="selection-mode">none</property>
                       </object>
                     </child>
