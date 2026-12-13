@@ -5616,10 +5616,11 @@ lambda (widget)    :run-last
   (cclass (:pointer (:struct gobject:type-class)))
   (filename :string))
 
-(defun widget-class-set-template-from-resource (gtype path)
+(defun widget-class-set-template-from-resource (gtype-or-class path)
  #+liber-documentation
- "@version{2025-12-07}
-  @argument[gtype]{a @class{g:type-t} type ID for the widget class}
+ "@version{2026-12-01}
+  @argument[gtype-or-class]{a @class{g:type-t} type ID or a foreign pointer for
+    the widget class}
   @argument[path]{a string for the resource path to load the template from}
   @begin{short}
     A convenience function to call the @fun{gtk:widget-class-set-template}
@@ -5632,10 +5633,12 @@ lambda (widget)    :run-last
   @see-class{g:type-t}
   @see-function{gtk:widget-class-set-template}
   @see-function{gtk:widget-init-template}"
-  (let ((cclass (gobject:type-class-ref gtype)))
-    (unwind-protect
-      (%widget-class-set-template-from-resource cclass path)
-      (gobject:type-class-unref cclass))))
+  (if (cffi:pointerp gtype-or-class)
+      (%widget-class-set-template-from-resource gtype-or-class path)
+      (let ((cclass (gobject:type-class-ref gtype-or-class)))
+        (unwind-protect
+          (%widget-class-set-template-from-resource cclass path)
+          (gobject:type-class-unref cclass)))))
 
 (export 'widget-class-set-template-from-resource)
 
@@ -5648,10 +5651,11 @@ lambda (widget)    :run-last
   (cclass :pointer)
   (scope (g:object builder-scope)))
 
-(defun widget-class-set-template-scope (gtype scope)
+(defun widget-class-set-template-scope (gtype-or-class scope)
  #+liber-documentation
- "@version{2025-12-07}
-  @argument[gtype]{a @class{g:type-t} type ID for the widget class}
+ "@version{2026-12-01}
+  @argument[gtype-or-class]{a @class{g:type-t} type ID or a foreign pointer for
+    the widget class}
   @argument[scope]{a @class{gtk:builder-cl-scope} instance to use when loading
     the class template}
   @begin{short}
@@ -5668,10 +5672,12 @@ lambda (widget)    :run-last
   @see-class{gtk:builder-cl-scope}
   @see-function{gtk:widget-class-set-template}
   @see-function{gtk:widget-init-template}"
-  (let ((cclass (gobject:type-class-ref gtype)))
-    (unwind-protect
-      (%widget-class-set-template-scope cclass scope)
-      (gobject:type-class-unref cclass))))
+  (if (cffi:pointerp gtype-or-class)
+      (%widget-class-set-template-scope gtype-or-class scope)
+      (let ((cclass (gobject:type-class-ref gtype-or-class)))
+        (unwind-protect
+          (%widget-class-set-template-scope cclass scope)
+          (gobject:type-class-unref cclass)))))
 
 (export 'widget-class-set-template-scope)
 
@@ -5687,14 +5693,15 @@ lambda (widget)    :run-last
   (internal :boolean)
   (offset :size))
 
-(defun widget-class-bind-template-child (gtype name)
+(defun widget-class-bind-template-child (gtype-or-class name)
  #+liber-documentation
- "@version{2025-12-28}
-  @argument[gtype]{a @class{g:type-t} type ID for the widget class}
+ "@version{2026-12-01}
+  @argument[gtype-or-class]{a @class{g:type-t} type ID or the foreign pointer
+    for the widget class}
   @argument[name]{a string for the ID of the child defined in the template XML}
   @begin{short}
     Binds a child widget defined in a template to the widget class of type
-    @arg{gtype}.
+    @arg{gtype-or-class}.
   @end{short}
   Automatically assigns an object declared in the class template XML to be set
   accessible via the @fun{gtk:widget-template-child} function.
@@ -5707,10 +5714,12 @@ lambda (widget)    :run-last
   @see-function{gtk:widget-template-child}
   @see-function{gtk:widget-class-set-template}
   @see-function{gtk:widget-init-template}"
-  (let ((cclass (gobject:type-class-ref gtype)))
-    (unwind-protect
-      (%widget-class-bind-template-child-full cclass name nil 0)
-      (gobject:type-class-unref cclass))))
+  (if (cffi:pointerp gtype-or-class)
+      (%widget-class-bind-template-child-full gtype-or-class name nil 0)
+      (let ((cclass (gobject:type-class-ref gtype-or-class)))
+        (unwind-protect
+          (%widget-class-bind-template-child-full cclass name nil 0)
+          (gobject:type-class-unref cclass)))))
 
 (export 'widget-class-bind-template-child)
 
