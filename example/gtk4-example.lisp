@@ -61,6 +61,17 @@
            #:do-statusbar
            #:do-calendar
 
+           ;; Button and Toggle Widgets
+           #:do-button-various
+           #:do-toggle-button
+           #:do-toggle-button-action
+           #:do-check-button
+           #:do-menu-button
+           #:do-menu-button-model
+           #:do-link-button
+           #:do-scale-button
+           #:do-switch
+
            ;; List-based widgets
            #:do-list-view-applauncher
            #:do-list-view-recent-manager
@@ -77,16 +88,6 @@
            #:do-video-player
            #:do-svg-paintable
            #:do-svg-widget
-
-           ;; Button and Toggle Widgets
-           #:do-button-various
-           #:do-toggle-button
-           #:do-toggle-button-action
-           #:do-check-button
-           #:do-menu-button
-           #:do-link-button
-           #:do-scale-button
-           #:do-switch
 
            ;; Numeric/Text Data Entry
            #:do-entry
@@ -327,4 +328,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
       ;; Run the application
       (g:application-run app nil))))
 
-;;; 2026-09-01
+;;; 2026-12-20

@@ -1,6 +1,18 @@
-;;;; Menu Buttons
+;;;; Menu Button
 ;;;;
-;;;; 2024-4-6
+;;;; The <b>gtk:menu-button</b> widget is used to display a popup when clicked
+;;;; on. This popup can be provided either as a <b>gtk:popover</b> widget or as
+;;;; an abstract <b>g:menu-model</b> object.
+;;;;
+;;;; The <b>gtk:menu-button</b> widget can show either an icon, set with the
+;;;; <b>icon-name</b> property, or a label, set with the <b>label</b> property.
+;;;; If neither is explicitly set, a <b>gtk:image</b> widget is automatically
+;;;; created, using an arrow image oriented according to the <b>direction</b>
+;;;; property or the generic "open-menu-symbolic" icon if the direction is not
+;;;; set. The positioning of the popup is determined by the <b>direction</b>
+;;;; property of the menu button.
+;;;;
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -12,13 +24,13 @@
                              :margin-start 12
                              :margin-end 12))
          (window (make-instance 'gtk:window
-                                 :title "Menu Buttons"
+                                 :title "Menu Button"
                                  :application application
                                  :child box
                                  :resizable nil
                                  :default-width 240
                                  :default-height 210))
-         (button nil))
+         button)
     ;; Default Menu Button
     (gtk:box-append box (make-instance 'gtk:label
                                        :use-markup t

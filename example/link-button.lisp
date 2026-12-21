@@ -1,21 +1,21 @@
 ;;;; Link button
 ;;;;
-;;;; The <tt>gtk:link-button</tt> widget is a <tt>gtk:button</tt> widget with
+;;;; The <b>gtk:link-button</b> widget is a <b>gtk:button</b> widget with
 ;;;; a hyperlink, similar to the one used by web browsers, which triggers an
 ;;;; action when clicked. It is useful to show quick links to resources. A link
-;;;; button is created by calling either the <tt>gtk:link-button-new</tt> or
-;;;; <tt>gtk:link-button-new-with-label</tt> function. If using the former, the
+;;;; button is created by calling either the <b>gtk:link-button-new</b> or
+;;;; <b>gtk:link-button-new-with-label</b> function. If using the former, the
 ;;;; URI you pass to the constructor is used as a label for the widget.
 ;;;;
-;;;; The URI bound to a <tt>gtk:link-button</tt> widget can be set specifically
-;;;; or retrieved using the <tt>gtk:link-button-uri</tt> function.
+;;;; The URI bound to a <b>gtk:link-button</b> widget can be set specifically
+;;;; or retrieved using the <b>gtk:link-button-uri</b> function.
 ;;;;
-;;;; By default, the <tt>gtk:link-button</tt> widget calls the
-;;;; <tt>gtk:file-launcher-launch</tt> function when the button is clicked.
-;;;; This behaviour can be overridden by connecting to the "activate-link"
-;;;; signal and returning true from the signal handler.
+;;;; By default, the <b>gtk:link-button</b> widget calls the
+;;;; <b>gtk:file-launcher-launch</b> function when the button is clicked.
+;;;; This behaviour can be overridden by connecting to the
+;;;; <b>"activate-link"</b> signal and returning true from the signal handler.
 ;;;;
-;;;; 2025-2-22
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -34,7 +34,7 @@
          (frame (make-instance 'gtk:frame
                                :child vbox))
          (window (make-instance 'gtk:window
-                                :title "Link Buttons"
+                                :title "Link Button"
                                 :child frame
                                 :application application))
          (provider (gtk:css-provider-new))

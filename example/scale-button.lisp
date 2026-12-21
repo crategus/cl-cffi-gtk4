@@ -1,6 +1,10 @@
 ;;;; Scale Button
 ;;;;
-;;;; 2024-4-19
+;;;; The <b>gtk:scale-button</b> widget provides a button which pops up a scale
+;;;; widget. This kind of widget is commonly used for volume controls in
+;;;; multimedia applications.
+;;;;
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 

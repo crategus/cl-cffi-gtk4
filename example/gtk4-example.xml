@@ -74,4 +74,7 @@
     <file>gtk-logo-interactive.svg</file>
     <file>org.gtk.gtk4.NodeEditor.Devel.svg</file>
   </gresource>
+  <gresource prefix="/menu-button">
+    <file>menu-button-model.ui</file>
+  </gresource>
 </gresources>

@@ -21,7 +21,7 @@
                (:file "alert-dialog")
                (:file "assistant")
 
-               ;; Layout Containers
+               ;; Layout Widgets
                (:file "box-append")
                (:file "box-center")
                (:file "box-baseline")
@@ -66,6 +66,17 @@
                (:file "statusbar")
                (:file "calendar")
 
+               ;; Buttons and Toggle Widgets
+               (:file "button-various")
+               (:file "toggle-button")
+               (:file "toggle-button-action")
+               (:file "check-button")
+               (:file "menu-button")
+               (:file "menu-button-model")
+               (:file "link-button")
+               (:file "scale-button")
+               (:file "switch")
+
                ;; List-based widgets
                (:file "list-view-applauncher")
                (:file "list-view-recent-manager")
@@ -82,16 +93,6 @@
                (:file "video-player")
                (:file "svg-paintable")
                (:file "svg-widget")
-
-               ;; Buttons and Toggle Widgets
-               (:file "button-various")
-               (:file "toggle-button")
-               (:file "toggle-button-action")
-               (:file "check-button")
-               (:file "menu-button")
-               (:file "link-button")
-               (:file "scale-button")
-               (:file "switch")
 
                ;; Numeric/Text Data Entry
                (:file "entry")

@@ -1,19 +1,19 @@
-;;;; Check Buttons
+;;;; Check Button
 ;;;;
-;;;; The <tt>gtk:check-button</tt> widget places a label next to an indicator.
-;;;; The <tt>gtk:check-button</tt> widget is created by calling either the
-;;;; <tt>gtk:check-button-new</tt> or <tt>gtk:check-button-new-with-label</tt>
+;;;; The <b>gtk:check-button</b> widget places a label next to an indicator.
+;;;; The <b>gtk:check-button</b> widget is created by calling either the
+;;;; <b>gtk:check-button-new</b> or <b>gtk:check-button-new-with-label</b>
 ;;;; functions. The state of a check button can be set specifically using the
-;;;; <tt>gtk:check-button-active</tt> function.
+;;;; <b>gtk:check-button-active</b> function.
 ;;;;
 ;;;; Check buttons can be grouped together, to form mutually exclusive groups.
 ;;;; Only one of the buttons can be toggled at a time, and toggling another one
 ;;;; will switch the currently toggled one off. Grouped check buttons use a
 ;;;; different indicator, and are commonly referred to as radio buttons. To add
-;;;; a <tt>gtk:check-button</tt> widget to a group, use the
-;;;; <tt>gtk:check-button-group</tt> function.
+;;;; a <b>gtk:check-button</b> widget to a group, use the
+;;;; <b>gtk:check-button-group</b> function.
 ;;;;
-;;;; 2024-5-4
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -27,11 +27,11 @@
                               :margin-start 12
                               :margin-end 12))
          (window (make-instance 'gtk:window
-                                :title "Check Buttons"
+                                :title "Check Button"
                                 :child grid
                                 :application application
                                 :resizable nil))
-         (group nil) (button nil))
+         group button)
     ;; Create three radio buttons and put the buttons into the grid
     (setf button (gtk:check-button-new-with-label "Radio 1"))
     (setf group button)

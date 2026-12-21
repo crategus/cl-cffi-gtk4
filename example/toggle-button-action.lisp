@@ -1,11 +1,11 @@
-;;;; Toggle Buttons with Action
+;;;; Toggle Button with Action
 ;;;;
 ;;;; In this example three toggle buttons are grouped together via the
-;;;; <tt>gtk:actionable}</tt> API, by using the same action with parameter type
+;;;; <b>gtk:actionable</b> API, by using the same action with parameter type
 ;;;; and "s" state type for all buttons in the group, and giving each button
 ;;;; its own target value.
 ;;;;
-;;;; 2024-5-4
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -18,7 +18,7 @@
                               :margin-start 48
                               :margin-end 48))
          (window (make-instance 'gtk:window
-                                :title "Toggle Buttons with Action"
+                                :title "Toggle Button with Action"
                                 :child vbox
                                 :application application
                                 :resizable nil))
@@ -31,7 +31,7 @@
          (action (g:simple-action-new-stateful "toggled"
                                                (g:variant-type-new "s")
                                                (g:variant-new-string "top")))
-         (button nil))
+         button)
     ;; Configure the "toggled" action
     (g:action-map-add-action application action)
     (g:signal-connect action "activate"

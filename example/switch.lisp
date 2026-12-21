@@ -1,12 +1,12 @@
 ;;;; Switch
 ;;;;
-;;;; The <tt>gtk:switch widget</tt> is a widget that has two states: on or off.
+;;;; The <b>gtk:switch widget</b> is a widget that has two states: on or off.
 ;;;; The user can control which state should be active by clicking the switch,
-;;;; or by dragging the handle. The <tt>gtk:switch</tt> widget can also handle
+;;;; or by dragging the handle. The <b>gtk:switch</b> widget can also handle
 ;;;; situations where the underlying state changes with a delay. See the
-;;;; <tt>"state-set"</tt> signal for details.
+;;;; <b>"state-set"</b> signal for details.
 ;;;;
-;;;; 2025-2-22
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 

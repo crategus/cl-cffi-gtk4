@@ -1,16 +1,16 @@
 ;;;; Various Buttons
 ;;;;
-;;;; The <tt>gtk:button</tt> widget is generally used to trigger a callback
+;;;; The <b>gtk:button</b> widget is generally used to trigger a callback
 ;;;; function that is called when the button is pressed.
 ;;;;
-;;;; The <tt>gtk:button</tt> widget can hold any valid child widget. That is,
-;;;; it can hold almost any other standard <tt>gtk:widget</tt> widget. The most
-;;;; commonly used child is the <tt>gtk:label</tt> widget.
+;;;; The <b>gtk:button</b> widget can hold any valid child widget. That is,
+;;;; it can hold almost any other standard <b>gtk:widget</b> widget. The most
+;;;; commonly used child is the <b>gtk:label</b> widget.
 ;;;;
-;;;; This example uses a <tt>gtk:size-group</tt> object for grouping the
+;;;; This example uses a <b>gtk:size-group</b> object for grouping the
 ;;;; buttons together so they all request the same amount of space.
 ;;;;
-;;;; 2024-11-22
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -36,8 +36,8 @@
   (let* ((grid (make-instance 'gtk:grid
                               :column-spacing 18
                               :row-spacing 9
-                              :margin-top 12
-                              :margin-bottom 12
+                              :margin-top 18
+                              :margin-bottom 18
                               :margin-start 12
                               :margin-end 12
                               :halign :center))
@@ -48,8 +48,7 @@
                                 :resizable nil))
          (group (make-instance 'gtk:size-group
                                :mode :horizontal))
-         (button nil)
-         (box nil))
+         button box)
     ;; These are the standard functions to create a button
     (gtk:grid-attach grid
                      (setf button (gtk:button-new-with-label "Label"))

@@ -1,6 +1,6 @@
-;;;; Toggle Buttons
+;;;; Toggle Button
 ;;;;
-;;;; The <tt>gtk:toggle-button</tt> widget is a <tt>gtk:button</tt> widget which
+;;;; The <b>gtk:toggle-button</b> widget is a <b>gtk:button</b> widget which
 ;;;; will remain "pressed-in" when clicked. Clicking again will cause the toggle
 ;;;; button to return to its normal state.
 ;;;;
@@ -8,7 +8,7 @@
 ;;;; Only one of the buttons can be toggled at a time, and toggling another one
 ;;;; will switch the currently toggled one off.
 ;;;;
-;;;; 2024-5-4
+;;;; 2026-12-20
 
 (in-package :gtk4-example)
 
@@ -26,7 +26,7 @@
                               :margin-start 48
                               :margin-end 48))
          (window (make-instance 'gtk:window
-                                :title "Toggle Buttons"
+                                :title "Toggle Button"
                                 :child vbox
                                 :application application
                                 :resizable nil))
@@ -36,7 +36,7 @@
                                :label "<b>Toogle Button ? is active</b>"
                                :use-markup t
                                :use-underline t))
-         (group nil) (button nil))
+         group button)
     ;; Create three grouped toggle buttons
     (setf button (gtk:toggle-button-new-with-mnemonic "Toggle Button _1"))
     (g:signal-connect button "toggled"

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <menu id="colors">
+    <section>
+      <item>
+        <attribute name="label">red</attribute>
+        <attribute name="action">win.color</attribute>
+        <attribute name="target">'red'</attribute>
+      </item>
+      <item>
+        <attribute name="label">green</attribute>
+        <attribute name="action">win.color</attribute>
+        <attribute name="target">'green'</attribute>
+      </item>
+      <item>
+        <attribute name="label">blue</attribute>
+        <attribute name="action">win.color</attribute>
+        <attribute name="target">'blue'</attribute>
+      </item>
+    </section>
+  </menu>
+  <menu id="flavors">
+    <section>
+      <item>
+        <attribute name="label">Chocolate</attribute>
+        <attribute name="action">win.chocolate</attribute>
+      </item>
+      <item>
+        <attribute name="label">Vanilla</attribute>
+        <attribute name="action">win.vanilla</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label">Add Sprinkles</attribute>
+        <attribute name="action">win.sprinkles</attribute>
+      </item>
+    </section>
+  </menu>
+  <object class="GtkWindow" id="window1">
+    <property name="title">Menu Button with Model</property>
+    <child>
+      <object class="GtkBox">
+        <property name="visible">1</property>
+        <property name="orientation">vertical</property>
+        <property name="spacing">16</property>
+        <property name="margin-start">48</property>
+        <property name="margin-end">48</property>
+        <property name="margin-top">24</property>
+        <property name="margin-bottom">24</property>
+        <child>
+          <object class="GtkLabel">
+            <property name="label">Radio buttons</property>
+            <property name="xalign">0.0</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton">
+            <property name="label">Colors</property>
+            <property name="visible">1</property>
+            <property name="menu-model">colors</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="label">Check buttons and callback action</property>
+            <property name="xalign">0.0</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton">
+            <property name="label">Flavors</property>
+            <property name="visible">1</property>
+            <property name="menu-model">flavors</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
