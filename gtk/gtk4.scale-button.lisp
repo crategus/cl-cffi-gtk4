@@ -2,7 +2,7 @@
 ;;; gtk4.scale-button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -119,7 +119,7 @@
 
 #+liber-documentation
 (setf (documentation 'scale-button 'type)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @begin{short}
     The @class{gtk:scale-button} widget provides a button which pops up a scale
     widget.
@@ -178,7 +178,8 @@ lambda (button value)    :run-last
   @see-slot{gtk:scale-button-adjustment}
   @see-slot{gtk:scale-button-has-frame}
   @see-slot{gtk:scale-button-icons}
-  @see-slot{gtk:scale-button-value}")
+  @see-slot{gtk:scale-button-value}
+  @see-class{gtk:button}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -196,8 +197,9 @@ lambda (button value)    :run-last
 (setf (liber:alias-for-function 'scale-button-active)
       "Accessor"
       (documentation 'scale-button-active 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:scale-button-active object object) => active}
+  @syntax{(setf (gtk:scale-button-active object object) active)}
   @argument[object]{a @class{gtk:scale-button} widget}
   @argument[active]{a boolean whether the scale button should be pressed in}
   @begin{short}
@@ -222,7 +224,7 @@ lambda (button value)    :run-last
 (setf (liber:alias-for-function 'scale-button-adjustment)
       "Accessor"
       (documentation 'scale-button-adjustment 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:scale-button-adjustment object object) => adjustment}
   @syntax{(setf (gtk:scale-button-adjustment object) adjustment)}
   @argument[object]{a @class{gtk:scale-button} widget}
@@ -246,7 +248,7 @@ lambda (button value)    :run-last
 (setf (liber:alias-for-function 'scale-button-has-frame)
       "Accessor"
       (documentation 'scale-button-has-frame 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:scale-button-has-frame object object) => setting}
   @syntax{(setf (gtk:scale-button-has-frame object) setting)}
   @argument[object]{a @class{gtk:scale-button} widget}
@@ -270,15 +272,15 @@ lambda (button value)    :run-last
   be used for all the other values, spread evenly over the range of values.
   If there is only one icon name in the icons list, it will be used for all
   the values. If only two icon names are in the icons array, the first one
-  will be used for the bottom 50% of the scale, and the second one for the
-  top 50%. It is recommended to use at least 3 icons so that the scale button
+  will be used for the bottom 50 % of the scale, and the second one for the
+  top 50 %. It is recommended to use at least 3 icons so that the scale button
   reflects the current value of the scale better for the users.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'scale-button-icons)
       "Accessor"
       (documentation 'scale-button-icons 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:scale-button-icons object object) => icons}
   @syntax{(setf (gtk:scale-button-icons object) icons)}
   @argument[object]{a @class{gtk:scale-button} widget}
@@ -287,15 +289,14 @@ lambda (button value)    :run-last
     The accessor for the @slot[gtk:scale-button]{icons} slot gets or sets sets
     the icons to be used by the scale button.
   @end{short}
-
   The names of the icons to be used by the scale button. The first item in
   the list will be used in the button when the current value is the lowest
   value, the second item for the highest value. All the subsequent icons will
   be used for all the other values, spread evenly over the range of values.
   If there is only one icon name in the icons list, it will be used for all
   the values. If only two icon names are in the icons array, the first one
-  will be used for the bottom 50% of the scale, and the second one for the
-  top 50%. It is recommended to use at least 3 icons so that the scale button
+  will be used for the bottom 50 % of the scale, and the second one for the
+  top 50 %. It is recommended to use at least 3 icons so that the scale button
   reflects the current value of the scale better for the users.
   @see-class{gtk:scale-button}")
 
@@ -311,7 +312,7 @@ lambda (button value)    :run-last
 (setf (liber:alias-for-function 'scale-button-value)
       "Accessor"
       (documentation 'scale-button-value 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:scale-button-value object) => value}
   @syntax{(setf (gtk:scale-button-value object) value)}
   @argument[object]{a @class{gtk:scale-button} widget}
@@ -334,7 +335,7 @@ lambda (button value)    :run-last
 
 (defun scale-button-new (min max step icons)
  #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-20}
   @argument[min]{a number coerced to a double float for the minimum value of
     the scale}
   @argument[max]{a number coerced to a double float for the maximum value of
@@ -372,7 +373,7 @@ lambda (button value)    :run-last
 (cffi:defcfun ("gtk_scale_button_get_popup" scale-button-popup)
     (g:object widget)
  #+liber-documentation
- "@version{2024-11-03}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:scale-button} widget}
   @return{The @class{gtk:widget} widget for the popup of the scale button.}
   @short{Retrieves the popup of the scale button.}
@@ -389,7 +390,7 @@ lambda (button value)    :run-last
 (cffi:defcfun ("gtk_scale_button_get_plus_button" scale-button-plus-button)
     (g:object widget)
  #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:scale-button} widget}
   @begin{return}
     The @class{gtk:widget} widget for the plus button of the scale button.
@@ -409,7 +410,7 @@ lambda (button value)    :run-last
 (cffi:defcfun ("gtk_scale_button_get_minus_button" scale-button-minus-button)
     (g:object widget)
  #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:scale-button} widget}
   @begin{return}
     The @class{gtk:widget} widget for the minus button of the scale button.

@@ -2,7 +2,7 @@
 ;;; gtk4.menu-button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.20 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -122,7 +122,7 @@
 (setf (liber:alias-for-symbol 'arrow-type)
       "GEnum"
       (liber:symbol-documentation 'arrow-type)
- "@version{2025-06-29}
+ "@version{2026-12-20}
   @begin{declaration}
 (gobject:define-genum \"GtkArrowType\" arrow-type
   (:export t
@@ -203,7 +203,7 @@
 
 #+liber-documentation
 (setf (documentation 'menu-button 'type)
- "@version{2025-07-12}
+ "@version{2026-12-20}
   @begin{short}
     The @class{gtk:menu-button} widget is used to display a popup when clicked
     on.
@@ -219,7 +219,6 @@
   @class{gtk:image} widget is automatically created, using an arrow image
   oriented according to the @slot[gtk:menu-button]{direction} property or the
   generic @code{\"open-menu-symbolic\"} icon if the direction is not set.
-
   The positioning of the popup is determined by the
   @slot[gtk:menu-button]{direction} property of the menu button.
 
@@ -240,12 +239,11 @@
     @end{pre}
     The @class{gtk:menu-button} implementation has a single CSS node with name
     @code{menubutton} which contains a button node with a @code{.toggle} style
-    class.
-
-    If the menu button contains an icon, it will have the @code{.image-button}
-    style class, if it contains text, it will have the @code{.text-button} style
-    class. If an arrow is visible in addition to an icon, text or a custom
-    child widget, it will also have the @code{.arrow-button} style class.
+    class. If the menu button contains an icon, it will have the
+    @code{.image-button} style class, if it contains text, it will have the
+    @code{.text-button} style class. If an arrow is visible in addition to an
+    icon, text or a custom child widget, it will also have the
+    @code{.arrow-button} style class.
 
     Inside the toggle button content, there is an arrow node for the indicator,
     which will carry one of the @code{.none}, @code{.up}, @code{.down},
@@ -258,8 +256,7 @@
   @end{dictionary}
   @begin[Accessibility]{dictionary}
     The @class{gtk:menu-button} implementation uses the
-    @val[gtk:accessible-role]{:button} role of the @sym{gtk:accessible-role}
-    enumeration.
+    @val[gtk:accessible-role]{:button} role.
   @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[menu-button::activate]{signal}
@@ -305,7 +302,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-active)
       "Accessor"
       (documentation 'menu-button-active 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-active object) => active}
   @syntax{(setf (gtk:menu-button-active object) active)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -333,7 +330,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-always-show-arrow)
       "Accessor"
       (documentation 'menu-button-always-show-arrow 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-always-show-arrow object) => setting}
   @syntax{(setf (gtk:menu-button-always-show-arrow object) setting)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -361,7 +358,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-can-shrink)
       "Accessor"
       (documentation 'menu-button-can-shrink 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-can-shrink object) => setting}
   @syntax{(setf (gtk:menu-button-can-shrink object) setting)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -390,7 +387,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-child)
       "Accessor"
       (documentation 'menu-button-child 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-child object) => child}
   @syntax{(setf (gtk:menu-button-child object) child)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -429,7 +426,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-direction)
       "Accessor"
       (documentation 'menu-button-direction 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-direction object) => direction}
   @syntax{(setf (gtk:menu-button-direction object) direction)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -441,11 +438,10 @@ lambda (button)    :action
   The child widget will not be changed to an arrow if it was customized.
 
   If the popup does not fit in the available space in the given direction, GTK
-  will its best to keep it inside the screen and fully visible.
-
-  If you pass the @val[gtk:arrow-type]{:none} value for a direction, the popup
-  will behave as if you passed the @val[gtk:arrow-type]{:down} value, although
-  you will not see any arrows.
+  will its best to keep it inside the screen and fully visible. If you pass the
+  @val[gtk:arrow-type]{:none} value for a direction, the popup will behave as
+  if you passed the @val[gtk:arrow-type]{:down} value, although you will not
+  see any arrows.
   @see-class{gtk:menu-button}
   @see-symbol{gtk:arrow-type}")
 
@@ -461,7 +457,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-has-frame)
       "Accessor"
       (documentation 'menu-button-has-frame 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-has-frame object) => setting}
   @syntax{(setf (gtk:menu-button-has-frame object) setting)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -484,7 +480,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-icon-name)
       "Accessor"
       (documentation 'menu-button-icon-name 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-icon-name object) => name}
   @syntax{(setf (gtk:menu-button-icon-name object) name)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -508,7 +504,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-label)
       "Accessor"
       (documentation 'menu-button-label 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-label object) => label}
   @syntax{(setf (gtk:menu-button-label object) label)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -534,7 +530,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-menu-model)
       "Accessor"
       (documentation 'menu-button-menu-model 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-menu-model object) => model}
   @syntax{(setf (gtk:menu-button-menu-model object) model)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -548,10 +544,9 @@ lambda (button)    :action
 
   A @class{gtk:popover} widget will be created from the menu model with the
   @fun{gtk:popover-menu-new-from-model} function. Actions will be connected as
-  documented for this function.
-
-  If the @slot[gtk:menu-button]{popover} property is already set, it will be
-  dissociated from the menu button, and the property is set to @code{nil}.
+  documented for this function. If the @slot[gtk:menu-button]{popover} property
+  is already set, it will be dissociated from the menu button, and the property
+  is set to @code{nil}.
   @see-class{gtk:menu-button}
   @see-class{g:menu-model}
   @see-class{gtk:popover}
@@ -568,7 +563,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-popover)
       "Accessor"
       (documentation 'menu-button-popover 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-popover object) => popover}
   @syntax{(setf (gtk:menu-button-popover object) popover)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -600,7 +595,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-primary)
       "Accessor"
       (documentation 'menu-button-primary 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-primary object) => setting}
   @syntax{(setf (gtk:menu-button-primary object) setting)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -627,7 +622,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'menu-button-use-underline)
       "Accessor"
       (documentation 'menu-button-use-underline 'function)
- "@version{2026-07-27}
+ "@version{2026-12-20}
   @syntax{(gtk:menu-button-use-underline object) => setting}
   @syntax{(setf (gtk:menu-button-use-underline object) setting)}
   @argument[object]{a @class{gtk:menu-button} widget}
@@ -647,7 +642,7 @@ lambda (button)    :action
 
 (defun menu-button-new ()
  #+liber-documentation
- "@version{2024-04-20}
+ "@version{2026-12-20}
   @return{The new @class{gtk:menu-button} widget.}
   @begin{short}
     Creates a new menu button with downwards pointing arrow as the only child.
@@ -664,7 +659,7 @@ lambda (button)    :action
 
 (cffi:defcfun ("gtk_menu_button_popup" menu-button-popup) :void
  #+liber-documentation
- "@version{2024-05-04}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:menu-button} widget}
   @short{Pop up the menu.}
   @see-class{gtk:menu-button}"
@@ -678,7 +673,7 @@ lambda (button)    :action
 
 (cffi:defcfun ("gtk_menu_button_popdown" menu-button-popdown) :void
  #+liber-documentation
- "@version{2024-05-04}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:menu-button} widget}
   @short{Dismiss the menu.}
   @see-class{gtk:menu-button}"
@@ -701,7 +696,7 @@ lambda (button)    :action
 (setf (liber:alias-for-symbol 'menu-button-create-popup-func)
       "Callback"
       (liber:symbol-documentation 'menu-button-create-popup-func)
- "@version{2026-07-12}
+ "@version{2026-12-20}
   @syntax{lambda (button)}
   @argument[button]{a @class{gtk:menu-button} widget}
   @begin{short}
@@ -730,7 +725,7 @@ lambda (button)    :action
 
 (defun menu-button-set-create-popup-func (button func)
  #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-20}
   @argument[button]{a @class{gtk:menu-button} widget}
   @argument[func]{a @sym{gtk:menu-button-create-popup-func} callback function
     to call when a popup is about to be shown, but none has been provided by

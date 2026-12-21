@@ -119,8 +119,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-menu-button-properties
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (make-instance 'gtk:menu-button)) 'gtk:menu-button))
+  (glib-test:with-check-memory ((button (g:object-new "GtkMenuButton")))
     (is-false (gtk:menu-button-active button))
     (is-false (gtk:menu-button-always-show-arrow button))
     (is-false (gtk:menu-button-can-shrink button))
@@ -139,8 +138,7 @@
 ;;;     gtk_menu_button_new
 
 (test gtk-menu-button-new
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (gtk:menu-button-new)) 'gtk:menu-button))
+  (glib-test:with-check-memory ((button (gtk:menu-button-new)))
     (is-false (gtk:menu-button-active button))
     (is-false (gtk:menu-button-always-show-arrow button))
     (is-false (gtk:menu-button-can-shrink button))
@@ -152,8 +150,7 @@
     (is-false (gtk:menu-button-menu-model button))
     (is-false (gtk:menu-button-popover button))
     (is-false (gtk:menu-button-primary button))
-    (is-false (gtk:menu-button-use-underline button))
-    (is (= 1 (g:object-ref-count button)))))
+    (is-false (gtk:menu-button-use-underline button))))
 
 ;;;     gtk_menu_button_popup
 ;;;     gtk_menu_button_popdown
@@ -161,9 +158,8 @@
 ;;;     gtk_menu_button_set_create_popup_func
 
 (test gtk-menu-button-set-create-popup-func
-  (glib-test:with-check-memory (button)
+  (glib-test:with-check-memory ((button (gtk:menu-button-new)))
     (let ((msg ""))
-      (is (typep (setf button (gtk:menu-button-new)) 'gtk:menu-button))
       (is-false (gtk:menu-button-set-create-popup-func button
                         (lambda (button)
                           (is (eq (g:gtype "GtkMenuButton")
@@ -174,4 +170,4 @@
       (is (string= "Create popup function" msg))
       (is-false (gtk:menu-button-popdown button)))))
 
-;;; 2026-07-27
+;;; 2026-12-20

@@ -53,9 +53,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-toggle-button-properties
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button
-                     (make-instance 'gtk:toggle-button)) 'gtk:toggle-button))
+  (glib-test:with-check-memory ((button (g:object-new "GtkToggleButton")))
     (is-false (gtk:toggle-button-active button))
     ;; GROUP is not readable
     (signals (error) (gtk:toggle-button-group button))
@@ -88,7 +86,7 @@
 ;;;     gtk_toggle_button_new_with_mnemonic
 
 (test gtk-toggle-button-new
-  (let (button)
+  (glib-test:with-check-memory (button)
     (is (typep (setf button
                      (gtk:toggle-button-new)) 'gtk:toggle-button))
     (is-false (gtk:button-label button))
@@ -109,17 +107,17 @@
 ;;;     gtk_toggle_button_toggled
 
 (test gtk-toggle-button-toggled
-  (let* ((glib-sys:*warn-deprecated* nil)
-         (button (gtk:toggle-button-new))
-         (msg nil))
-    (g:signal-connect button "toggled"
-                      (lambda (toggle)
-                        (is (eq (g:gtype "GtkToggleButton")
-                                (g:type-from-instance toggle)))
-                        (setf msg "Button TOGGLED")
-                        gdk:+event-stop+))
-    (is-false (gtk:toggle-button-active button))
-    (is-false (gtk:toggle-button-toggled button))
-    (is (string= "Button TOGGLED" msg))))
+  (let ((glib-sys:*warn-deprecated* nil))
+    (glib-test:with-check-memory ((button (gtk:toggle-button-new)))
+      (let (msg)
+        (g:signal-connect button "toggled"
+                          (lambda (toggle)
+                            (is (eq (g:gtype "GtkToggleButton")
+                                    (g:type-from-instance toggle)))
+                            (setf msg "Button TOGGLED")
+                            gdk:+event-stop+))
+        (is-false (gtk:toggle-button-active button))
+        (is-false (gtk:toggle-button-toggled button))
+        (is (string= "Button TOGGLED" msg))))))
 
-;;; 2026-07-24
+;;; 2026-12-19

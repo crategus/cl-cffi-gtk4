@@ -2,7 +2,7 @@
 ;;; gtk4.button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -125,7 +125,7 @@
 
 #+liber-documentation
 (setf (documentation 'button 'type)
- "@version{2025-06-29}
+ "@version{2026-12-19}
   @begin{short}
     The @class{gtk:button} widget is generally used to trigger a callback
     function that is called when the button is pressed.
@@ -136,6 +136,12 @@
   The @class{gtk:button} widget can hold any valid child widget. That is, it can
   hold almost any other standard @class{gtk:widget} object. The most commonly
   used child is the @class{gtk:label} widget.
+  @begin[Shortcut and Gestures]{dictionary}
+    The following signals have default keybindings:
+    @begin{itemize}
+      @item{@sig[gtk:button]{activate}}
+    @end{itemize}
+  @end{dictionary}
   @begin[CSS nodes]{dictionary}
     The @class{gtk:button} implementation has a single CSS node with name
     @code{button}. The node will get the @code{.image-button} or
@@ -150,11 +156,14 @@
     made round by adding the @code{.circular} style class.
 
     Button-like widgets like the @class{gtk:toggle-button},
-    @class{gtk:menu-button}, @class{gtk:volume-button}, @class{gtk:lock-button},
-    @class{gtk:color-button} or @class{gtk:font-button} widgets use style
-    classes such as the @code{.toggle}, @code{.popup}, @code{.scale},
-    @code{.lock}, @code{.color} style classes on the button node to
-    differentiate themselves from a plain @class{gtk:button} widget.
+    @class{gtk:menu-button} or @class{gtk:scale-button} widgets use style
+    classes such as the @code{.toggle}, @code{.popup} or @code{.scale} style
+    classes on the button node to differentiate themselves from a plain
+    @class{gtk:button} widget.
+  @end{dictionary}
+  @begin[Accessibility]{dictionary}
+   The @class{gtk:button} implementation uses the
+   @val[gtk:accessible-role]{:button} role.
   @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[button::activate]{signal}
@@ -175,7 +184,7 @@ lambda (button)    :action
       @begin[code]{simple-table}
         @entry[button]{The @class{gtk:button} widget that received the signal.}
       @end{simple-table}
-      Emitted when the button has been activated (pressed and released).
+      Emitted when the button has been activated, that is, pressed and released.
     @end{signal}
   @end{dictionary}
   @see-constructor{gtk:button-new}
@@ -188,8 +197,8 @@ lambda (button)    :action
   @see-slot{gtk:button-icon-name}
   @see-slot{gtk:button-label}
   @see-slot{gtk:button-use-underline}
-  @see-class{gtk:widget}
-  @see-class{gtk:label}")
+  @see-class{gtk:toggle-button}
+  @see-class{gtk:scale-button}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; Property and Accessor Details
@@ -210,7 +219,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-can-shrink)
       "Accessor"
       (documentation 'button-can-shrink 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-can-shrink object) => setting}
   @syntax{(setf (gtk:button-can-shrink object) setting)}
   @argument[object]{a @class{gtk:button} widget}
@@ -238,7 +247,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-child)
       "Accessor"
       (documentation 'button-child 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-child object) => child}
   @syntax{(setf (gtk:button-child object) child)}
   @argument[object]{a @class{gtk:button} widget}
@@ -247,7 +256,6 @@ lambda (button)    :action
     The accessor for the @slot[gtk:button]{child} slot gets or sets the child
     widget of the button.
   @end{short}
-
   Note that by using this API, you take full responsibility for setting up the
   proper accessibility label and description information for the button. Most
   likely, you will either set the accessibility label or description for the
@@ -288,7 +296,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-has-frame)
       "Accessor"
       (documentation 'button-has-frame 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-has-frame object) => setting}
   @syntax{(setf (gtk:button-has-frame object) setting)}
   @argument[object]{a @class{gtk:button} widget}
@@ -312,7 +320,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-icon-name)
       "Accessor"
       (documentation 'button-icon-name 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-icon-name object) => name}
   @syntax{(setf (gtk:button-icon-name object) name)}
   @argument[object]{a @class{gtk:button} widget}
@@ -343,7 +351,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-label)
       "Accessor"
       (documentation 'button-label 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-label object) => label}
   @syntax{(setf (gtk:button-label object) label)}
   @argument[object]{a @class{gtk:button} widget}
@@ -371,7 +379,7 @@ lambda (button)    :action
 (setf (liber:alias-for-function 'button-use-underline)
       "Accessor"
       (documentation 'button-use-underline 'function)
- "@version{2026-07-21}
+ "@version{2026-12-19}
   @syntax{(gtk:button-use-underline object) => setting}
   @syntax{(setf (gtk:button-use-underline object) setting)}
   @argument[object]{a @class{gtk:button} widget}
@@ -392,7 +400,7 @@ lambda (button)    :action
 
 (defun button-new ()
  #+liber-documentation
- "@version{2025-12-12}
+ "@version{2026-12-19}
   @return{The newly created @class{gtk:button} widget.}
   @begin{short}
     Creates a new empty button.
@@ -412,12 +420,13 @@ lambda (button)    :action
 
 (defun button-new-with-label (label)
  #+liber-documentation
- "@version{2025-12-12}
+ "@version{2026-12-19}
   @argument[label]{a string for the text of the button}
   @return{The newly created @class{gtk:button} widget.}
   @begin{short}
     Creates a button with a @class{gtk:label} widget containing the given text.
   @end{short}
+  Signals an error if @arg{label} is not a string.
   @see-class{gtk:button}
   @see-class{gtk:label}"
   (make-instance 'button
@@ -433,7 +442,7 @@ lambda (button)    :action
 
 (defun button-new-with-mnemonic (label)
  #+liber-documentation
- "@version{2025-12-12}
+ "@version{2026-12-19}
   @argument[label]{a string for the text of the button, with an underscore in
     front of the mnemonic character}
   @return{The new @class{gtk:button} widget.}
@@ -445,7 +454,7 @@ lambda (button)    :action
   underlined. If you need a literal underscore character in a label, use
   '__' (two underscores). The first underlined character represents a keyboard
   accelerator called a mnemonic. Pressing @kbd{Alt} and that key activates the
-  button.
+  button. Signals an error if @arg{label} is not a string.
   @see-class{gtk:button}
   @see-class{gtk:label}"
   (make-instance 'button
@@ -462,16 +471,18 @@ lambda (button)    :action
 
 (defun button-new-from-icon-name (name)
  #+liber-documentation
- "@version{2025-05-30}
+ "@version{2026-12-19}
   @argument[name]{a string for the icon name}
   @return{The new @class{gtk:button} widget displaying the themed icon.}
   @begin{short}
-    Creates a new button containing an icon from the current icon theme.
+    Creates a new button containing a @class{gtk:image} widget displaying an
+    icon from the current icon theme.
   @end{short}
   If the icon name is not known, a \"broken image\" icon will be displayed
   instead. If the current icon theme is changed, the icon will be updated
-  appropriately.
-  @see-class{gtk:button}"
+  appropriately. Signals an error if @arg{name} is not a string.
+  @see-class{gtk:button}
+  @see-class{gtk:image}"
   (make-instance 'button
                  :icon-name name))
 

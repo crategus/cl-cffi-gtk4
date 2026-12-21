@@ -2,7 +2,7 @@
 ;;; gtk4.link-button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -100,7 +100,7 @@
 
 #+liber-documentation
 (setf (documentation 'link-button 'type)
- "@version{2025-02-22}
+ "@version{2026-12-20}
   @begin{short}
     The @class{gtk:link-button} widget is a @class{gtk:button} widget with a
     hyperlink, similar to the one used by web browsers, which triggers an
@@ -113,13 +113,11 @@
   @image[gtk-link-button]{Figure: GtkLinkButton}
 
   The URI bound to a @class{gtk:link-button} widget can be set specifically or
-  retrieved using the @fun{gtk:link-button-uri} function.
-
-  By default, the @class{gtk:link-button} widget calls the
-  @fun{gtk:file-launcher-launch} function when the button is clicked. This
-  behaviour can be overridden by connecting to the
-  @sig[gtk:link-button]{activate-link} signal and returning @em{true} from the
-  signal handler.
+  retrieved using the @fun{gtk:link-button-uri} function. By default, the
+  @class{gtk:link-button} widget calls the @fun{gtk:file-launcher-launch}
+  function when the button is clicked. This behaviour can be overridden by
+  connecting to the @sig[gtk:link-button]{activate-link} signal and returning
+  @em{true} from the signal handler.
   @begin[Shortcuts and Gestures]{dictionary}
     The @class{gtk:link-button} implementation supports the following keyboard
     shortcuts:
@@ -142,8 +140,7 @@
   @end{dictionary}
   @begin[Accessibility]{dictionary}
     The @class{gtk:link-button} implementation uses the
-    @val[gtk:accessible-role]{:link} role of the @sym{gtk:accessible-role}
-    enumeration.
+    @val[gtk:accessible-role]{:link} role.
   @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[link-button::activate-link]{signal}
@@ -184,7 +181,7 @@ lambda (button)    :run-last
 (setf (liber:alias-for-function 'link-button-uri)
       "Accessor"
       (documentation 'link-button-uri 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:link-button-uri object) => uri}
   @syntax{(setf (gtk:link-button-uri object) uri)}
   @argument[object]{a @class{gtk:link-button} widget}
@@ -209,7 +206,7 @@ lambda (button)    :run-last
 (setf (liber:alias-for-function 'link-button-visited)
       "Accessor"
       (documentation 'link-button-visited 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:link-button-visited object) => visited}
   @syntax{(setf (gtk:link-button-visited object) visited)}
   @argument[object]{a @class{gtk:link-button} widget}
@@ -230,7 +227,7 @@ lambda (button)    :run-last
 
 (defun link-button-new (uri)
  #+liber-documentation
- "@version{2025-02-22}
+ "@version{2026-12-20}
   @argument[uri]{a string for a valid URI}
   @return{The new @class{gtk:link-button} widget.}
   @short{Creates a new link button with the URI as its text.}
@@ -250,7 +247,7 @@ lambda (button)    :run-last
 
 (defun link-button-new-with-label (uri label)
  #+liber-documentation
- "@version{2025-02-22}
+ "@version{2026-12-20}
   @argument[uri]{a string for a valid URI}
   @argument[label]{a string for the text of the button}
   @return{The new @class{gtk:link-button} widget.}

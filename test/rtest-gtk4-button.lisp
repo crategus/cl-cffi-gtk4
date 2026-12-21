@@ -96,8 +96,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-button-properties
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (make-instance 'gtk:button)) 'gtk:button))
+  (glib-test:with-check-memory ((button (g:object-new "GtkButton")))
     (is-false (gtk:button-child button))
     (is-true  (gtk:button-has-frame button))
     (is-false (gtk:button-icon-name button))
@@ -109,8 +108,7 @@
 ;;;     gtk_button_new
 
 (test gtk-button-new
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (gtk:button-new)) 'gtk:button))
+  (glib-test:with-check-memory ((button (gtk:button-new)))
     (is-false (gtk:button-child button))
     (is-true  (gtk:button-has-frame button))
     (is-false (gtk:button-icon-name button))
@@ -161,4 +159,4 @@
     ;; Remove references
     (is-false (setf (gtk:button-child button) nil))))
 
-;;; 2026-07-24
+;;; 2026-12-19

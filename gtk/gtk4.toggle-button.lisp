@@ -2,7 +2,7 @@
 ;;; gtk4.toggle-button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -96,7 +96,7 @@
 
 #+liber-documentation
 (setf (documentation 'toggle-button 'type)
- "@version{2025-07-31}
+ "@version{2026-12-19}
   @begin{short}
     The @class{gtk:toggle-button} widget is a @class{gtk:button} widget that
     will remain \"pressed-in\" when clicked.
@@ -119,6 +119,15 @@
   Only one of the buttons can be toggled at a time, and toggling another one
   will switch the currently toggled one off. To add a toggle button to a group,
   use the @fun{gtk:toggle-button-group} function.
+  @begin[CSS nodes]{dictionary}
+    The @class{gtk:toggle-button} implementation has a single CSS node with name
+    @code{button}. To differentiate it from a plain button, it gets the
+    @code{.toggle} style class.
+  @end{dictionary}
+  @begin[Accessibility]{dictionary}
+    The @class{gtk:toggle-button} implementation uses the
+    @val[gtk:accessible-role]{:toggle-button} role.
+  @end{dictionary}
   @begin[Examples]{dictionary}
     In this example three toggle buttons are grouped together using the
     @class{gtk:actionable} API, by using the same action with parameter type
@@ -187,11 +196,6 @@
     (gtk:window-present window)))
     @end{pre}
   @end{dictionary}
-  @begin[CSS nodes]{dictionary}
-    The @class{gtk:toggle-button} implementation has a single CSS node with name
-    @code{button}. To differentiate it from a plain button, it gets the
-    @code{.toggle} style class.
-  @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[toggle-button::toggled]{signal}
       @begin{pre}
@@ -228,7 +232,7 @@ lambda (toggle)    :run-first
 (setf (liber:alias-for-function 'toggle-button-active)
       "Accessor"
       (documentation 'toggle-button-active 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:toggle-button-active object) => active}
   @syntax{(setf (gtk:toggle-button-active object) active)}
   @argument[object]{a @class{gtk:toggle-button} widget}
@@ -238,9 +242,7 @@ lambda (toggle)    :run-first
     status of the toggle button.
   @end{short}
   Returns @em{true} if the toggle button is pressed in and @em{false} if it is
-  raised.
-
-  If the status of the toggle button changes, this action causes the
+  raised. If the status of the toggle button changes, this action causes the
   @sig[gtk:toggle-button]{toggled} signal to be emitted.
   @see-class{gtk:toggle-button}")
 
@@ -255,7 +257,7 @@ lambda (toggle)    :run-first
 (setf (liber:alias-for-function 'toggle-button-group)
       "Accessor"
       (documentation 'toggle-button-group 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(setf (gtk:toggle-button-group object) group)}
   @argument[object]{a @class{gtk:toggle-button} widget}
   @argument[group]{another @class{gtk:toggle-button} widget to form a group
@@ -281,7 +283,7 @@ lambda (toggle)    :run-first
 
 (defun toggle-button-new ()
  #+liber-documentation
- "@version{2024-11-03}
+ "@version{2026-12-19}
   @return{The new @class{gtk:toggle-button} widget.}
   @begin{short}
     Creates a new empty toggle button.
@@ -304,14 +306,16 @@ lambda (toggle)    :run-first
 
 (defun toggle-button-new-with-label (label)
  #+liber-documentation
- "@version{2024-05-04}
+ "@version{2026-12-19}
   @argument[label]{a string containing the message to be placed in the toggle
     button}
   @return{The new @class{gtk:toggle-button} widget.}
-  @short{Creates a new toggle button with a text label.}
+  @begin{short}
+    Creates a new toggle button with a text label.
+  @end{short}
+  Signals an error if @arg{label} is not a string.
   @see-class{gtk:toggle-button}
-  @see-function{gtk:toggle-button-new}
-  @see-function{gtk:toggle-button-new-with-mnemonic}"
+  @see-function{gtk:toggle-button-new}"
   (make-instance 'toggle-button
                  :label label))
 
@@ -325,7 +329,7 @@ lambda (toggle)    :run-first
 
 (defun toggle-button-new-with-mnemonic (label)
  #+liber-documentation
- "@version{2024-07-13}
+ "@version{2026-12-19}
   @argument[label]{a string for the text of the button, with an underscore in
     front of the mnemonic character}
   @return{The new @class{gtk:toggle-button} widget.}
@@ -334,9 +338,9 @@ lambda (toggle)    :run-first
   @end{short}
   The label will be created using the @fun{gtk:label-new-with-mnemonic}
   function, so underscores in label indicate the mnemonic for the button.
+  Signals an error if @arg{label} is not a string.
   @see-class{gtk:toggle-button}
   @see-function{gtk:toggle-button-new}
-  @see-function{gtk:toggle-button-new-with-label}
   @see-function{gtk:label-new-with-mnemonic}"
   (make-instance 'toggle-button
                  :label label
@@ -355,7 +359,7 @@ lambda (toggle)    :run-first
 
 (defun toggle-button-toggled (button)
  #+liber-documentation
- "@version{2026-08-28}
+ "@version{2026-12-19}
   @argument[button]{a @class{gtk:toggle-button} widget}
   @begin{short}
     Emits the @sig[gtk:toggle-button]{toggled} signal on the toggle button.

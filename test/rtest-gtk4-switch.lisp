@@ -47,15 +47,6 @@
                        (STATE SWITCH-STATE "state" "gboolean" T T)))
              (gobject:get-gtype-definition "GtkSwitch"))))
 
-;;; --- Properties -------------------------------------------------------------
-
-(test gtk-switch-properties
-  (let ((switch (make-instance 'gtk:switch)))
-    (is-true (setf (gtk:switch-active switch) t))
-    (is-true (gtk:switch-active switch))
-    (is-true (setf (gtk:switch-state switch) t))
-    (is-true (gtk:switch-active switch))))
-
 ;;; --- Signals ----------------------------------------------------------------
 
 ;;;     activate
@@ -94,11 +85,21 @@
     (is (equal '("gboolean")
                (mapcar #'g:type-name (g:signal-query-param-types query))))))
 
+;;; --- Properties -------------------------------------------------------------
+
+(test gtk-switch-properties
+  (glib-test:with-check-memory ((switch (g:object-new "GtkSwitch")))
+    (is-true (setf (gtk:switch-active switch) t))
+    (is-true (gtk:switch-active switch))
+    (is-true (setf (gtk:switch-state switch) t))
+    (is-true (gtk:switch-active switch))))
+
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_switch_new
 
-(test gtk-switch-new
-  (is (typep (gtk:switch-new) 'gtk:switch)))
+(test gtk-switch-new#
+  (glib-test:with-check-memory (switch)
+    (is (typep (setf switch (gtk:switch-new)) 'gtk:switch))))
 
-;;; 2025-2-22
+;;; 2026-12-20

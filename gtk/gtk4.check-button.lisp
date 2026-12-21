@@ -2,7 +2,7 @@
 ;;; gtk4.check-button.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -120,7 +120,7 @@
 
 #+liber-documentation
 (setf (documentation 'check-button 'type)
- "@version{2025-07-12}
+ "@version{2026-12-19}
   @begin{short}
     The @class{gtk:check-button} widget places a label next to an indicator.
   @end{short}
@@ -147,6 +147,29 @@
   different indicator, and are commonly referred to as radio buttons. To add a
   @class{gtk:check-button} widget to a group, use the
   @fun{gtk:check-button-group} function.
+  @begin[Shortcuts and Gestures]{dictionary}
+    The @class{gtk:check-button} implementation supports the following keyboard
+    shortcuts:
+    @begin{itemize}
+      @item{@kbd{␣} or @kbd{Enter} activates the button.}
+    @end{itemize}
+  @end{dictionary}
+  @begin[CSS nodes]{dictionary}
+    @begin{pre}
+checkbutton[.text-button]
+├── check
+╰── [label]
+    @end{pre}
+    The @class{gtk:check-button} implementation has a main node with name
+    @code{checkbutton}. If the @code{label} property is set, it contains a
+    label child. The indicator node is named @code{check} when no group is set,
+    and @code{radio} if the check button is grouped together with other check
+    buttons.
+  @end{dictionary}
+  @begin[Accessibility]{dictionary}
+    The @class{gtk:check-button} implementation uses the
+    @val[gtk:accessible-role]{:checkbox} role.
+  @end{dictionary}
   @begin[Examples]{dictionary}
     This example shows check and radio buttons.
     @begin{pre}
@@ -194,23 +217,6 @@
     ;; Present window
     (gtk:window-present window)))
     @end{pre}
-  @end{dictionary}
-  @begin[CSS nodes]{dictionary}
-    @begin{pre}
-checkbutton[.text-button]
-├── check
-╰── [label]
-    @end{pre}
-    The @class{gtk:check-button} implementation has a main node with name
-    @code{checkbutton}. If the @code{label} property is set, it contains a
-    label child. The indicator node is named @code{check} when no group is set,
-    and @code{radio} if the check button is grouped together with other check
-    buttons.
-  @end{dictionary}
-  @begin[Accessibility]{dictionary}
-    The @class{gtk:check-button} implementation uses the
-    @val[gtk:accessible-role]{:checkbox} role of the @sym{gtk:accessible-role}
-    enumeration.
   @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[check-button::activated]{signal}
@@ -266,7 +272,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-active)
       "Accessor"
       (documentation 'check-button-active 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:check-button-active object) => active}
   @syntax{(setf (gtk:check-button-active object) active)}
   @argument[object]{a @class{gtk:check-button} widget}
@@ -291,7 +297,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-child)
       "Accessor"
       (documentation 'check-button-child 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:check-button-child object) => child}
   @syntax{(setf (gtk:check-button-child object) child)}
   @argument[object]{a @class{gtk:check-button} widget}
@@ -323,7 +329,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-group)
       "Accessor"
       (documentation 'check-button-group 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(setf (gtk:check-button-group object) group)}
   @argument[object]{a @class{gtk:check-button} widget}
   @argument[group]{a @class{gtk:check-button} widget}
@@ -332,7 +338,6 @@ lambda (checkbutton)    :run-first
     button to the group of @arg{group}.
   @end{short}
   In a group of multiple check buttons, only one button can be active at a time.
-
   Setting the group of a check button also changes the CSS name of the indicator
   widget's CSS node to @code{radio}. The behavior of a check button in a group
   is also commonly known as a \"radio button\".
@@ -355,7 +360,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-inconsistent)
       "Accessor"
       (documentation 'check-button-inconsistent 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:check-button-inconsistent object) => inconsistent}
   @syntax{(setf (gtk:check-button-inconsistent object) inconsistent)}
   @argument[object]{a @class{gtk:check-button} widget}
@@ -365,7 +370,6 @@ lambda (checkbutton)    :run-first
     The accessor for the @slot[gtk:check-button]{inconsistent} slot gets or
     sets whether the check button is in an \"in between\" state.
   @end{short}
-
   If the user has selected a range of elements, such as some text or
   spreadsheet cells, that are affected by a check button, and the current
   values in that range are inconsistent, you may want to display the toggle in
@@ -388,7 +392,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-label)
       "Accessor"
       (documentation 'check-button-label 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:check-button-label object) => label}
   @syntax{(setf (gtk:check-button-label object) label)}
   @argument[object]{a @class{gtk:check-button} widget}
@@ -398,7 +402,6 @@ lambda (checkbutton)    :run-first
     text of the label widget inside the button.
   @end{short}
   Returns @code{nil} if the @slot[gtk:check-button]{child} property is set.
-
   If the @slot[gtk:check-button]{use-underline} property is @em{true}, an
   underscore in @arg{label} is interpreted as mnemonic indicator, see the
   @fun{gtk:check-button-use-underline} function for details on this behavior.
@@ -418,7 +421,7 @@ lambda (checkbutton)    :run-first
 (setf (liber:alias-for-function 'check-button-use-underline)
       "Accessor"
       (documentation 'check-button-use-underline 'function)
- "@version{2026-07-24}
+ "@version{2026-12-19}
   @syntax{(gtk:check-button-use-underline object) => setting}
   @syntax{(setf (gtk:check-button-use-underline object) setting)}
   @argument[object]{a @class{gtk:check-button} widget}
@@ -428,7 +431,6 @@ lambda (checkbutton)    :run-first
     The accessor for the @slot[gtk:check-button]{use-underline} slot gets or
     sets whether underlines in the label indicate mnemonics.
   @end{short}
-
   If the setting is @em{true}, an underscore character indicates a mnemonic
   accelerator key. This behavior is similar to the
   @slot[gtk:label]{use-underline} property of the @class{gtk:label} widget.
@@ -443,7 +445,7 @@ lambda (checkbutton)    :run-first
 
 (defun check-button-new ()
  #+liber-documentation
- "@version{2024-11-03}
+ "@version{2026-12-19}
   @return{The new @class{gtk:check-button} widget.}
   @short{Creates a new check button.}
   @see-class{gtk:check-button}
@@ -461,13 +463,14 @@ lambda (checkbutton)    :run-first
 
 (defun check-button-new-with-label (label)
  #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-19}
   @argument[label]{a string for the text for the check button}
   @return{The new @class{gtk:check-button} widget.}
   @begin{short}
     Creates a new check button with a @class{gtk:label} widget to the right
     of it.
   @end{short}
+  Signals an error if @arg{label} is not a string.
   @see-class{gtk:check-button}
   @see-class{gtk:label}
   @see-function{gtk:check-button-new}
@@ -485,7 +488,7 @@ lambda (checkbutton)    :run-first
 
 (defun check-button-new-with-mnemonic (label)
 #+liber-documentation
- "@version{2025-07-13}
+ "@version{2026-12-19}
   @argument[label]{a string for the text of the button, with an underscore in
     front of the mnemonic character}
   @return{The new @class{gtk:check-button} widget.}
@@ -495,6 +498,7 @@ lambda (checkbutton)    :run-first
   @end{short}
   The label will be created using the @fun{gtk:label-new-with-mnemonic}
   function, so underscores in label indicate the mnemonic for the check button.
+  Signals an error if @arg{label} is not a string.
   @see-class{gtk:check-button}
   @see-function{gtk:check-button-new}
   @see-function{gtk:check-button-new-with-label}

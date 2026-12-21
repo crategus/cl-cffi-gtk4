@@ -2,7 +2,7 @@
 ;;; gtk4.switch.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -94,7 +94,7 @@
 
 #+liber-documentation
 (setf (documentation 'switch 'type)
- "@version{2025-07-01}
+ "@version{2026-12-20}
   @begin{short}
     The @class{gtk:switch} widget is a widget that has two states: on or off.
   @end{short}
@@ -107,7 +107,7 @@
   The @class{gtk:switch} widget can also handle situations where the underlying
   state changes with a delay. See the @sig[gtk:switch]{state-set} signal for
   details.
-  @begin[Shortcuts and Gestures}{dictionary}
+  @begin[Shortcuts and Gestures]{dictionary}
     The @class{gtk:switch} implementation supports pan and drag gestures to
     move the slider.
   @end{dictionary}
@@ -124,8 +124,7 @@
   @end{dictionary}
   @begin[Accessibility]{dictionary}
     The @class{gtk:switch} implementation uses the
-    @val[gtk:accessible-role]{:switch} role of the @sym{gtk:accessible-role}
-    enumeration.
+    @val[gtk:accessible-role]{:switch} role.
   @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[switch::activate]{signal}
@@ -184,7 +183,7 @@ lambda (switch state)    :run-last
 (setf (liber:alias-for-function 'switch-active)
       "Accessor"
       (documentation 'switch-active 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:switch-active object) => active)}
   @syntax{(setf (gtk:switch-active object) active)}
   @argument[object]{a @class{gtk:switch} widget}
@@ -209,7 +208,7 @@ lambda (switch state)    :run-last
 (setf (liber:alias-for-function 'switch-state)
       "Accessor"
       (documentation 'switch-state 'function)
- "@version{2026-07-28}
+ "@version{2026-12-20}
   @syntax{(gtk:switch-state object) => state)}
   @syntax{(setf (gtk:switch-state object) state)}
   @argument[object]{a @class{gtk:switch} widget}
@@ -232,7 +231,7 @@ lambda (switch state)    :run-last
 
 (defun switch-new ()
  #+liber-documentation
- "@version{2025-02-22}
+ "@version{2026-12-20}
   @return{The newly created @class{gtk:switch} widget.}
   @short{Creates a new switch.}
   @see-class{gtk:switch}"

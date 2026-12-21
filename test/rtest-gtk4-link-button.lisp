@@ -49,14 +49,6 @@
                        (VISITED LINK-BUTTON-VISITED "visited" "gboolean" T T)))
              (gobject:get-gtype-definition "GtkLinkButton"))))
 
-;;; --- Properties -------------------------------------------------------------
-
-(test gtk-link-button-properties
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (make-instance 'gtk:link-button)) 'gtk:link-button))
-    (is-false (gtk:link-button-uri button))
-    (is-false (gtk:link-button-visited button))))
-
 ;;; --- Signals ----------------------------------------------------------------
 
 (test gtk-link-button-activate-link-signal
@@ -74,6 +66,13 @@
     ;; Check parameter types
     (is (equal '()
                (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
+;;; --- Properties -------------------------------------------------------------
+
+(test gtk-link-button-properties
+  (glib-test:with-check-memory ((button (g:object-new "GtkLinkButton")))
+    (is-false (gtk:link-button-uri button))
+    (is-false (gtk:link-button-visited button))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -96,4 +95,4 @@
     (is (string= "http://crategus.com" (gtk:link-button-uri button)))
     (is (string= "Label" (gtk:button-label button)))))
 
-;;; 2026-07-28
+;;; 2026-12-20

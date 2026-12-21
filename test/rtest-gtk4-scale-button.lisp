@@ -113,8 +113,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-scale-button-properties
-  (glib-test:with-check-memory (button)
-    (is (typep (setf button (make-instance 'gtk:scale-button)) 'gtk:scale-button))
+  (glib-test:with-check-memory ((button (g:object-new "GtkScaleButton")))
     (is-false (gtk:scale-button-active button))
     (is (typep (gtk:scale-button-adjustment button) 'gtk:adjustment))
     (is-false (gtk:scale-button-has-frame button))
@@ -155,4 +154,4 @@
       ;; Remove references
       (is-false (setf (gtk:scale-button-adjustment button) nil)))))
 
-;;; 2026-10-07
+;;; 2026-12-20

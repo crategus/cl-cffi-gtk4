@@ -96,8 +96,8 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-check-button-properties
-  (let ((group (make-instance 'gtk:check-button))
-        (button (make-instance 'gtk:check-button)))
+  (glib-test:with-check-memory ((group (g:object-new "GtkCheckButton"))
+                                (button (g:object-new "GtkCheckButton")))
     ;; active
     (is-true (setf (gtk:check-button-active button) t))
     (is-true (gtk:check-button-active button))
@@ -125,7 +125,7 @@
 ;;;     gtk_check_button_new_with_mnemonic
 
 (test gtk-check-button-new
-  (let (button)
+  (glib-test:with-check-memory (button)
     (is (typep (setf button (gtk:check-button-new)) 'gtk:check-button))
     (is-false (gtk:check-button-label button))
     (is (typep (setf button (gtk:check-button-new-with-label "label"))
@@ -136,4 +136,4 @@
     (is (string= "_label" (gtk:check-button-label button)))
     (is-true (gtk:check-button-use-underline button))))
 
-;;; 2026-07-24
+;;; 2026-12-19
