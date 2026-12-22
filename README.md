@@ -6,6 +6,9 @@ The `cl-cffi-gtk4` library is a Lisp binding to GTK 4 which is a library for
 creating graphical user interfaces. The `cl-cffi-gtk4` library replaces the
 deprecated `cl-cffi-gtk3` library.
 
+The library is maintained on [Codeberg](https://codeberg.org/crategus). A mirror
+of this repository is available on [GitHub](https://github.com/crategus).
+
 The `cl-cffi-gtk4` library is developped using SBCL on UBUNTU. The library runs
 successfully on WINDOWS.
 
