@@ -209,6 +209,12 @@
 
 ;;; --- Functions --------------------------------------------------------------
 
+;;; GtkWidget is an abstract class
+
+(test gtk-widget-construct
+  (signals (error) (make-instance 'gtk:widget))
+  (signals (error) (g:object-new "GtkWidget")))
+
 ;;;     gtk_widget_in_destruction
 
 ;;;     gtk_widget_show
@@ -952,4 +958,4 @@
 ;;;     gtk_widget_class_query_action
 ;;;     gtk_widget_action_set_enabled
 
-;;; 2026-10-13
+;;; 2026-12-22

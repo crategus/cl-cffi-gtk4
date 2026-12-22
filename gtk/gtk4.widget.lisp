@@ -863,14 +863,17 @@
     widget-width-request
     "width-request" "gint" t t)))
 
+(defmethod make-instance ((class (eql (find-class 'widget))) &key)
+  (error "GTK:WIDGET is an abstract class. It is not possible to create an instance."))
+
 ;; TODO: Extend the documentation for widget templates.
 
 #+liber-documentation
 (setf (documentation 'widget 'type)
- "@version{2026-01-24}
+ "@version{2026-12-22}
   @begin{short}
-    The @class{gtk:widget} class is the base class all widgets in GTK derive
-    from. It manages the widget life cycle, layout, states and style.
+    The @class{gtk:widget} class is the abstract base class all widgets in GTK
+    derive from. It manages the widget life cycle, layout, states and style.
   @end{short}
 
   @subheading{Height-for-width Geometry Management}
@@ -999,6 +1002,10 @@
   </template>
 </interface>
     @end{pre}
+  @begin[Notes]{dictionary}
+    It is not possible to create an instance of this abstract class. For
+    instantiable widget implementations, refer to the documented subclasses.
+  @end{dictionary}
   @begin[Signal Details]{dictionary}
     @begin[widget::destroy]{signal}
       @begin{pre}

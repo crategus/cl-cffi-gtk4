@@ -129,6 +129,12 @@
 
 ;;; --- Functions --------------------------------------------------------------
 
+;;; GtkEventController is an abstact class
+
+(test gtk-event-controller-construct
+  (signals (error) (make-instance 'gtk:event-controller))
+  (signals (error) (g:object-new "GtkEventController")))
+
 ;;;     gtk_event_controller_reset
 
 (test gtk-event-controller-reset
@@ -160,4 +166,4 @@
     (is (= gdk:+current-time+
            (gtk:event-controller-current-event-time controller)))))
 
-;;; 2026-09-11
+;;; 2026-12-22

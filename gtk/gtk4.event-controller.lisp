@@ -2,7 +2,7 @@
 ;;; gtk4.event-controller.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -187,14 +187,17 @@
     event-controller-widget
     "widget" "GtkWidget" t nil)))
 
+(defmethod make-instance ((class (eql (find-class 'event-controller))) &key)
+  (error "GTK:EVENT-CONTROLLER is an abstract class. It is not possible to create an instance."))
+
 #+liber-documentation
 (setf (documentation 'event-controller 'type)
- "@version{2026-09-12}
+ "@version{2026-12-22}
   @begin{short}
-    The @class{gtk:event-controller} class is the base class for event
+    The @class{gtk:event-controller} class is the abstract base class for event
     controllers.
   @end{short}
-  These are ancillary objects associated to widgets, which react to
+  These are ancillary objects associated to widgets, that react to
   @class{gdk:event} instances, and possibly trigger actions as a consequence.
 
   Event controllers are added to a widget with the
@@ -206,6 +209,11 @@
   @url[https://docs.gtk.org/gtk4/input-handling.html]{input handling} for an
   overview of the basic concepts, such as the capture and bubble phases of even
   propagation.
+  @begin[Notes]{dictionary}
+    It is not possible to create an instance of this abstract class. For
+    instantiable event controller implementations, refer to the documented
+    subclasses.
+  @end{dictionary}
   @see-slot{gtk:event-controller-name}
   @see-slot{gtk:event-controller-propagation-limit}
   @see-slot{gtk:event-controller-propagation-phase}
