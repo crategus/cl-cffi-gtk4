@@ -7,7 +7,7 @@
 ;;;; <b>gdk:display-monitor-at-surface</b> function to find a particular
 ;;;; monitor.
 ;;;;
-;;;; 2026-04-13
+;;;; 2026-12-17
 
 (in-package :gtk4-example)
 
@@ -27,7 +27,7 @@
                                 :child box)))
     (setf (gtk:window-application window) application)
     (dolist (monitor monitors)
-      (let ((connector (gdk:monitor-connector monitor))
+      (let ((connector (or (gdk:monitor-connector monitor) "unknown"))
             (page (make-instance 'gtk:grid
                                  :margin-top 12
                                  :margin-bottom 12
@@ -41,7 +41,6 @@
                 (lambda (monitor)
                   (let ((connector (gdk:monitor-connector monitor)))
                     (format t "~&Monitor ~a invalidate.~%" connector))))
-
         ;; Description
         (let* ((label (gdk:monitor-description monitor))
                (entry (make-instance 'gtk:entry
@@ -129,8 +128,8 @@
           (gtk:grid-attach page entry 1 10 2)
           (gtk:size-group-add-widget group entry))
         (gtk:stack-add-titled stack page connector connector)))
-    (setf (gtk:stack-visible-child-name stack)
-          (gdk:monitor-connector (first monitors)))
+    (let ((connector (or (gdk:monitor-connector (first monitors)) "unknown")))
+      (setf (gtk:stack-visible-child-name stack) connector))
     ;; Button On monitor
     (let ((button (gtk:button-new-with-label "On monitor")))
       (g:signal-connect button "clicked"
@@ -140,7 +139,7 @@
                    (monitor (gdk:display-monitor-at-surface display surface)))
               (when monitor
                 (setf (gtk:stack-visible-child-name stack)
-                      (gdk:monitor-connector monitor))))))
+                      (or (gdk:monitor-connector monitor) "unknown"))))))
       (gtk:action-bar-pack-start actionbar button))
     ;; Button Fullscreen On Monitor
     (let ((button (gtk:toggle-button-new-with-label "Fullscreen on monitor")))
@@ -150,7 +149,8 @@
                 (let ((connector (gtk:stack-visible-child-name stack)))
                   (dolist (monitor monitors)
                     (when (and (string= connector
-                                        (gdk:monitor-connector monitor))
+                                        (or (gdk:monitor-connector monitor)
+                                            "unknown"))
                                (gdk:monitor-is-valid monitor))
                       (setf (gtk:button-label button) "Unfullscreen")
                       (gtk:window-fullscreen-on-monitor window monitor))))
