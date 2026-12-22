@@ -47,18 +47,18 @@
   (:skip show :pointer)
   (:skip hide :pointer)
   ;; Install virtual map and unmap methods
-  (map (:void (widget (g:object drawing-area))) :chained :after)
-  (unmap (:void (widget (g:object drawing-area))) :chained :before)
+  (map (:void (widget (g:object drawing-area))) :chained :before)
+  (unmap (:void (widget (g:object drawing-area))) :chained :after)
   (:skip realize :pointer)
   (:skip unrealize :pointer)
   ;; Install virtual root and unroot methods
-  (root (:void (widget (g:object drawing-area))) :chained :after)
-  (unroot (:void (widget (g:object drawing-area))) :chained :before)
+  (root (:void (widget (g:object drawing-area))) :chained :before)
+  (unroot (:void (widget (g:object drawing-area))) :chained :after)
   ;; Install virtual size-allocate method
   (size-allocate (:void (widget (g:object drawing-area))
                         (width :int)
                         (height :int)
-                        (baseline :int)) :chained :before)
+                        (baseline :int)) :chained :after)
   (:skip state-flags-changed :pointer)
   (:skip direction-changed :pointer)
   (:skip get-request-mode :pointer)
