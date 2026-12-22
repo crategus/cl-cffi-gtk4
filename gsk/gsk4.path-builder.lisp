@@ -518,12 +518,12 @@ construct_path (void)
 
 (defun path-builder-line-to (builder x y)
  #+liber-documentation
- "@version{#2025-08-03}
+ "@version{#2026-12-22}
   @argument[builder]{a @class{gsk:path-builder} instance}
   @argument[x]{a number coerced to a single float for the X coordinate}
   @argument[y]{a number coerced to a single float for the Y coordinate}
   @begin{short}
-    Draws a line from the current point to @arg{x, y} and makes it the new
+    Draws a line from the current point to (@arg{x,y}) and makes it the new
     current point.
   @end{short}
 
@@ -532,8 +532,8 @@ construct_path (void)
   Since 4.14
   @see-class{gsk:path-builder}
   @see-function{gsk:path-builder-move-to}"
-  (%path-builder-rel-move-to builder (coerce x 'single-float)
-                                     (coerce y 'single-float)))
+  (%path-builder-line-to builder (coerce x 'single-float)
+                                 (coerce y 'single-float)))
 
 (export 'path-builder-line-to)
 
