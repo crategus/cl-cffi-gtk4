@@ -252,7 +252,7 @@
 ;;;     gtk_stack_add_named
 ;;;     gtk_stack_get_child_by_name
 
-(test gtk-stack-add-named
+(test gtk-stack-add-named.1
   (glib-test:with-check-memory (stack child page)
     (is (typep (setf stack (gtk:stack-new)) 'gtk:stack))
     (is (typep (setf child (gtk:label-new "Label")) 'gtk:label))
@@ -264,18 +264,62 @@
     ;; Remove references
     (is-false (gtk:stack-remove stack child))))
 
-;;;     gtk_stack_add_titled
-
-(test gtk-stack-add-titled
+(test gtk-stack-add-named.2
   (glib-test:with-check-memory (stack child page)
     (is (typep (setf stack (gtk:stack-new)) 'gtk:stack))
     (is (typep (setf child (gtk:label-new "Label")) 'gtk:label))
+    ;; Add child to stack
+    (is (typep (setf page
+                     (gtk:stack-add-named stack child nil)) 'gtk:stack-page))
+    (is (eq page (gtk:stack-page stack child)))
+    (is-false (gtk:stack-child-by-name stack "PAGE"))
+    ;; Remove references
+    (is-false (gtk:stack-remove stack child))))
+
+;;;     gtk_stack_add_titled
+
+(test gtk-stack-add-titled.1
+  (glib-test:with-check-memory ((stack (gtk:stack-new))
+                                (child (gtk:label-new "Label"))
+                                page)
     ;; Add child to stack
     (is (typep (setf page
                      (gtk:stack-add-titled stack child "PAGE" "TITLE"))
                'gtk:stack-page))
     (is (eq page (gtk:stack-page stack child)))
     (is (eq child (gtk:stack-child-by-name stack "PAGE")))
+    (is (string= "PAGE" (gtk:stack-page-name (gtk:stack-page stack child))))
+    (is (string= "TITLE" (gtk:stack-page-title (gtk:stack-page stack child))))
+    ;; Remove references
+    (is-false (gtk:stack-remove stack child))))
+
+(test gtk-stack-add-titled.2
+  (glib-test:with-check-memory ((stack (gtk:stack-new))
+                                (child (gtk:label-new "Label"))
+                                page)
+    ;; Add child to stack
+    (is (typep (setf page
+                     (gtk:stack-add-titled stack child "PAGE" nil))
+               'gtk:stack-page))
+    (is (eq page (gtk:stack-page stack child)))
+    (is (eq child (gtk:stack-child-by-name stack "PAGE")))
+    (is (string= "PAGE" (gtk:stack-page-name (gtk:stack-page stack child))))
+    (is-false (gtk:stack-page-title (gtk:stack-page stack child)))
+    ;; Remove references
+    (is-false (gtk:stack-remove stack child))))
+
+(test gtk-stack-add-titled.3
+  (glib-test:with-check-memory ((stack (gtk:stack-new))
+                                (child (gtk:label-new "Label"))
+                                page)
+    ;; Add child to stack
+    (is (typep (setf page
+                     (gtk:stack-add-titled stack child nil nil))
+               'gtk:stack-page))
+    (is (eq page (gtk:stack-page stack child)))
+    (is-false (gtk:stack-child-by-name stack "PAGE"))
+    (is-false (gtk:stack-page-name (gtk:stack-page stack child)))
+    (is-false (gtk:stack-page-title (gtk:stack-page stack child)))
     ;; Remove references
     (is-false (gtk:stack-remove stack child))))
 

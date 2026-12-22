@@ -2,7 +2,7 @@
 ;;; gtk4.stack.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -866,12 +866,17 @@
 ;;; gtk_stack_add_named
 ;;; ----------------------------------------------------------------------------
 
-(cffi:defcfun ("gtk_stack_add_named" stack-add-named) (g:object stack-page)
+(cffi:defcfun ("gtk_stack_add_named" %stack-add-named) (g:object stack-page)
+  (stack (g:object stack))
+  (child (g:object widget))
+  (name :string))
+
+(defun stack-add-named (stack child name)
  #+liber-documentation
- "@version{2025-04-23}
+ "@version{2026-12-15}
   @argument[stack]{a @class{gtk:stack} widget}
   @argument[child]{a @class{gtk:widget} child widget to add}
-  @argument[name]{a string for the name of the child page}
+  @argument[name]{a string for the name of the child page, or @code{nil}}
   @return{The @class{gtk:stack-page} object for @arg{child}.}
   @begin{short}
     Adds a child page to the stack.
@@ -879,9 +884,7 @@
   The child page is identified by @arg{name}.
   @see-class{gtk:stack}
   @see-class{gtk:widget}"
-  (stack (g:object stack))
-  (child (g:object widget))
-  (name :string))
+  (%stack-add-named stack child (or name (cffi:null-pointer))))
 
 (export 'stack-add-named)
 
@@ -889,13 +892,20 @@
 ;;; gtk_stack_add_titled
 ;;; ----------------------------------------------------------------------------
 
-(cffi:defcfun ("gtk_stack_add_titled" stack-add-titled) (g:object stack-page)
+(cffi:defcfun ("gtk_stack_add_titled" %stack-add-titled) (g:object stack-page)
+  (stack (g:object stack))
+  (child (g:object widget))
+  (name :string)
+  (title :string))
+
+(defun stack-add-titled (stack child name title)
  #+liber-documentation
- "@version{2025-04-23}
+ "@version{2026-12-15}
   @argument[stack]{a @class{gtk:stack} widget}
   @argument[child]{a @class{gtk:widget} child widget to add}
-  @argument[name]{a string for the name of the child page}
-  @argument[title]{a string for a human readable title for the child page}
+  @argument[name]{a string for the name of the child page, or @code{nil}}
+  @argument[title]{a string for a human readable title of the child page, or
+    @code{nil}}
   @return{The @class{gtk:stack-page} object for @arg{child}.}
   @begin{short}
     Adds a child page to the stack.
@@ -906,10 +916,10 @@
   @see-class{gtk:stack}
   @see-class{gtk:stack-switcher}
   @see-class{gtk:widget}"
-  (stack (g:object stack))
-  (child (g:object widget))
-  (name :string)
-  (title :string))
+  (%stack-add-titled stack
+                     child
+                     (or name (cffi:null-pointer))
+                     (or title (cffi:null-pointer))))
 
 (export 'stack-add-titled)
 
