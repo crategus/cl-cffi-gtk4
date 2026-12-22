@@ -37,13 +37,13 @@
   (is (eq :widget (gtk:widget-class-accessible-role "GtkMediaControls")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkMediaControls" GTK:MEDIA-CONTROLS
-                       (:SUPERCLASS GTK:WIDGET
-                        :EXPORT T
-                        :INTERFACES
-                        ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                        :TYPE-INITIALIZER "gtk_media_controls_get_type")
-                       ((MEDIA-STREAM MEDIA-CONTROLS-MEDIA-STREAM
-                         "media-stream" "GtkMediaStream" T T)))
+                      (:SUPERCLASS GTK:WIDGET
+                       :EXPORT T
+                       :INTERFACES
+                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
+                       :TYPE-INITIALIZER "gtk_media_controls_get_type")
+                      ((MEDIA-STREAM MEDIA-CONTROLS-MEDIA-STREAM
+                        "media-stream" "GtkMediaStream" T T)))
              (gobject:get-gtype-definition "GtkMediaControls"))))
 
 ;;; --- Properties -------------------------------------------------------------
@@ -66,4 +66,4 @@
                      (gtk:media-controls-new stream)) 'gtk:media-controls))
     (is-false (setf (gtk:media-controls-media-stream controls) nil))))
 
-;;; 2026-10-11
+;;; 2026-12-21

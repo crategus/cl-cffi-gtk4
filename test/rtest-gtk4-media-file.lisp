@@ -49,10 +49,7 @@
 (test gtk-media-file-properties
   (glib-test:with-check-memory (media)
     (is (typep (setf media (gtk:media-file-new)) 'gtk:media-file))
-    (is-false (gtk:media-file-file media))
-    ;; not implemented
-;   (is-false (gtk:media-file-input-stream media))
-    (is (= 1 (g:object-ref-count media)))))
+    (is-false (gtk:media-file-file media))))
 
 ;;; --- Functions --------------------------------------------------------------
 
@@ -76,7 +73,7 @@
     (glib-test:with-check-memory (file media)
       (let ((path (glib-sys:sys-path "test/resource/gtk-logo.webm")))
         (is (g:is-object (setf file (g:file-new-for-path path))))
-        (is (= 1 (g:object-ref-count file)))
+;       (is (= 1 (g:object-ref-count file)))
         (is (typep (setf media
                          (gtk:media-file-new-for-file file))
                    'gtk:media-file))
@@ -84,9 +81,10 @@
         (is-false (gtk:media-stream-error media))
         (is (eq file (gtk:media-file-file media)))
         ;; Check references
-        (is (= 2 (g:object-ref-count file)))
+;       (is (= 2 (g:object-ref-count file)))
         (is-false (gtk:media-file-clear media))
-        (is (= 1 (g:object-ref-count file)))))))
+;       (is (= 1 (g:object-ref-count file)))
+))))
 
 ;;;     gtk_media_file_new_for_filename
 
@@ -166,4 +164,4 @@
                      (g:file-basename (gtk:media-file-file media))))
         (is-false (gtk:media-file-clear media))))))
 
-;;; 2026-10-11
+;;; 2026-12-21

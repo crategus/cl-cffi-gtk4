@@ -2,7 +2,7 @@
 ;;; gtk4.media-controls.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -81,7 +81,7 @@
 
 #+liber-documentation
 (setf (documentation 'media-controls 'type)
- "@version{2024-10-31}
+ "@version{2026-12-21}
   @begin{short}
     The @class{gtk:media-controls} widget is a widget to show controls for a
     @class{gtk:media-stream} object and giving users a way to use it.
@@ -91,6 +91,8 @@
 
   Usually, the @class{gtk:media-controls} widget is used as part of the
   @class{gtk:video} widget.
+  @see-constructor{gtk:media-controls-new}
+  @see-slot{gtk:media-stream-new}
   @see-class{gtk:media-stream}
   @see-class{gtk:video}")
 
@@ -109,7 +111,7 @@
 (setf (liber:alias-for-function 'media-controls-media-stream)
       "Accessor"
       (documentation 'media-controls-media-stream 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-controls-media-stream object) => stream}
   @syntax{(setf (gtk:media-controls-media-stream object) stream)}
   @argument[object]{a @class{gtk:media-controls} widget}
@@ -130,7 +132,7 @@
 
 (defun media-controls-new (stream)
  #+liber-documentation
- "@version{2024-10-31}
+ "@version{2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @return{The new @class{gtk:media-controls} widget.}
   @short{Creates the new media controls managing the media stream passed to it.}

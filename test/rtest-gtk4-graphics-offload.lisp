@@ -29,11 +29,11 @@
   ;; Check enum definition
   (is (equal '(GOBJECT:DEFINE-GENUM "GtkGraphicsOffloadEnabled"
                                     GTK:GRAPHICS-OFFLOAD-ENABLED
-                       (:EXPORT T
-                        :TYPE-INITIALIZER
-                        "gtk_graphics_offload_enabled_get_type")
-                       (:ENABLED 0)
-                       (:DISABLED 1))
+                                    (:EXPORT T
+                                     :TYPE-INITIALIZER
+                                     "gtk_graphics_offload_enabled_get_type")
+                                    (:ENABLED 0)
+                                    (:DISABLED 1))
              (gobject:get-gtype-definition "GtkGraphicsOffloadEnabled"))))
 
 ;;;     GtkGraphicsOffload
@@ -69,48 +69,39 @@
   (is (eq :widget (gtk:widget-class-accessible-role "GtkGraphicsOffload")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkGraphicsOffload" GTK:GRAPHICS-OFFLOAD
-                       (:SUPERCLASS GTK:WIDGET
-                        :EXPORT T
-                        :INTERFACES
-                        ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                        :TYPE-INITIALIZER "gtk_graphics_offload_get_type")
-                       ((BLACK-BACKGROUND GRAPHICS-OFFLOAD-BLACK-BACKGROUND
-                         "black-background" "gboolean" T T)
-                        (CHILD GRAPHICS-OFFLOAD-CHILD "child" "GtkWidget" T T)
-                        (ENABLED GRAPHICS-OFFLOAD-ENABLED "enabled"
-                         "GtkGraphicsOffloadEnabled" T T)))
+                      (:SUPERCLASS GTK:WIDGET
+                       :EXPORT T
+                       :INTERFACES
+                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
+                       :TYPE-INITIALIZER "gtk_graphics_offload_get_type")
+                      ((BLACK-BACKGROUND GRAPHICS-OFFLOAD-BLACK-BACKGROUND
+                        "black-background" "gboolean" T T)
+                       (CHILD GRAPHICS-OFFLOAD-CHILD "child" "GtkWidget" T T)
+                       (ENABLED GRAPHICS-OFFLOAD-ENABLED "enabled"
+                        "GtkGraphicsOffloadEnabled" T T)))
              (gobject:get-gtype-definition "GtkGraphicsOffload"))))
 
 ;;; --- Properties -------------------------------------------------------------
 
-;;;     black-background
-;;;     child
-;;;     enabled
-
 (test gtk-graphics-offload-properties
-  (let ((offload (make-instance 'gtk:graphics-offload)))
+  (glib-test:with-check-memory ((offload (g:object-new "GtkGraphicsOffload")))
     (is-false (gtk:graphics-offload-black-background offload))
     (is-false (gtk:graphics-offload-child offload))
-    (is (eq :enabled (gtk:graphics-offload-enabled offload)))
-    (is (= 1 (g:object-ref-count offload)))))
+    (is (eq :enabled (gtk:graphics-offload-enabled offload)))))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_graphics_offload_new
 
 (test gtk-graphics-offload-new.1
-  (let (offload)
-    (is (typep (setf offload (gtk:graphics-offload-new)) 'gtk:graphics-offload))
-    (is (= 1 (g:object-ref-count offload)))))
+  (glib-test:with-check-memory (offload)
+    (is (typep (setf offload (gtk:graphics-offload-new)) 'gtk:graphics-offload))))
 
 (test gtk-graphics-offload-new.2
-  (let ((video(gtk:video-new))
-        offload)
+  (glib-test:with-check-memory ((video (gtk:video-new)) offload)
     (is (typep (setf offload
                      (gtk:graphics-offload-new video)) 'gtk:graphics-offload))
-    ;; Check memory management
-    (is-false (setf (gtk:graphics-offload-child offload) nil))
-    (is (= 1 (g:object-ref-count video)))
-    (is (= 1 (g:object-ref-count offload)))))
+    ;; Remove references
+    (is-false (setf (gtk:graphics-offload-child offload) nil))))
 
-;;; 2024-11-2
+;;; 2026-12-21

@@ -98,16 +98,18 @@
 ;; GStreamer-Play-WARNING : GstPlay: scaletempo element not available. Audio
 ;; pitch will not be preserved during trick modes
 
-#-windows
 (test gtk-video-new-for-media-stream
   (when *first-run-testsuite*
     (glib-test:with-check-memory (stream video)
       (let ((filename (glib-sys:sys-path "test/resource/gtk-logo.webm")))
-        (setf stream (gtk:media-file-new-for-filename filename))
-        (setf video (gtk:video-new-for-media-stream stream))
-        (is (typep video 'gtk:video))
+        (is (typep (setf stream
+                         (gtk:media-file-new-for-filename filename))
+                   'gtk:media-file))
+        (is (typep (setf video
+                         (gtk:video-new-for-media-stream stream)) 'gtk:video))
         (is-false (gtk:video-file video))
-        (is (typep (gtk:video-media-stream video) 'gtk:media-file))
+        (is (eq stream (gtk:video-media-stream video)))
+;       (is-false (gtk:media-stream-stream-unprepared stream))
         (is-false (setf (gtk:video-media-stream video) nil))))))
 
 ;;;     gtk_video_new_for_resource
@@ -143,4 +145,4 @@
         (is (string= "gtk-logo.webm" (g:file-basename (gtk:video-file video))))
          (is-false (setf (gtk:video-file video) nil))))))
 
-;;; 2026-10-11
+;;; 2026-12-21

@@ -58,24 +58,9 @@
                        (TIMESTAMP MEDIA-STREAM-TIMESTAMP "timestamp" "gint64"
                         T NIL)
                        (VOLUME MEDIA-STREAM-VOLUME "volume" "gdouble" T T)))
-
              (gobject:get-gtype-definition "GtkMediaStream"))))
 
 ;;; --- Properties -------------------------------------------------------------
-
-;;;     duration
-;;;     ended
-;;;     error
-;;;     has-audio
-;;;     has-video
-;;;     loop
-;;;     muted
-;;;     playing
-;;;     prepared
-;;;     seekable
-;;;     seeking
-;;;     timestamp
-;;;     volume
 
 (test gtk-media-stream-properties
   (glib-test:with-check-memory (video mediastream)
@@ -115,8 +100,13 @@
 ;;;     gtk_media_stream_ended
 ;;;     gtk_media_stream_seek_success
 ;;;     gtk_media_stream_seek_failed
+;;;
 ;;;     gtk_media_stream_gerror
 ;;;     gtk_media_stream_error
 ;;;     gtk_media_stream_error_valist
 
-;;; 2025-08-05
+;;;     gtk_media_stream_stream_ended                      Since 4.4
+;;;     gtk_media_stream_stream_prepared                   Since 4.4
+;;;     gtk_media_stream_stream_unprepared                 Since 4.4
+
+;;; 2026-12-21

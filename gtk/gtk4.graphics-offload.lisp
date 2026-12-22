@@ -2,7 +2,7 @@
 ;;; gtk4.graphics-offload.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -81,7 +81,7 @@
 (setf (liber:alias-for-symbol 'graphics-offload-enabled)
       "GEnum"
       (liber:symbol-documentation 'graphics-offload-enabled)
- "@version{2025-07-22}
+ "@version{2026-12-21}
   @begin{declaration}
 (gobject:define-genum \"GtkGraphicsOffloadEnabled\" graphics-offload-enabled
   (:export t
@@ -100,7 +100,8 @@
   @end{short}
 
   Since 4.14
-  @see-class{gtk:video}")
+  @see-class{gtk:video}
+  @see-class{gtk:graphics-offload}")
 
 ;;; ----------------------------------------------------------------------------
 ;;; GtkGraphicsOffload
@@ -138,9 +139,9 @@
   Graphics offload is most efficient if there are no controls drawn on top of
   the video content. You should consider using graphics offload for your main
   widget if it shows frequently changing content, such as a video, or a VM
-  display, and you provide the content in the form of dma-buf textures, see the
-  @class{gdk:dmabuf-texture-builder} documentation, in particular if it may be
-  fullscreen.
+  display, and you provide the content in the form of DMA buffer textures, see
+  the @class{gdk:dmabuf-texture-builder} documentation, in particular if it may
+  be fullscreen.
 
   Numerous factors can prohibit graphics offload:
   @begin{itemize}
@@ -148,8 +149,8 @@
       with Wayland.}
     @item{Clipping, such as rounded corners that cause the video content to not
       be rectangular.}
-    @item{Unsupported dma-buf formats, see the @fun{gdk:display-dmabuf-formats}
-      function.}
+    @item{Unsupported DMA buffer formats, see the
+      @fun{gdk:display-dmabuf-formats} function.}
     @item{Translucent video content, content with an alpha channel, even if it
     is not used.}
     @item{Transforms that are more complex than translations and scales.}
@@ -182,7 +183,7 @@
 (setf (liber:alias-for-function 'graphics-offload-black-background)
       "Accessor"
       (documentation 'graphics-offload-black-background 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:graphics-offload-black-background object) => setting}
   @syntax{(setf (gtk:graphics-offload-black-background object) setting)}
   @argument[object]{a @class{gtk:graphics-offload} widget}
@@ -192,7 +193,6 @@
     The accessor for the @slot[gtk:graphics-offload]{black-background} slot
     gets or sets whether the widget draws a black background.
   @end{short}
-
   A main use case for this is letterboxing where black bars are visible next to
   the content if the aspect ratio of the content does not match the dimensions
   of the monitor. Using this property for letterboxing instead of CSS allows
@@ -215,7 +215,7 @@
 (setf (liber:alias-for-function 'graphics-offload-child)
       "Accessor"
       (documentation 'graphics-offload-child 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:graphics-offload-child object) => child}
   @syntax{(setf (gtk:graphics-offload-child object) child)}
   @argument[object]{a @class{gtk:graphics-offload} widget}
@@ -242,7 +242,7 @@
 (setf (liber:alias-for-function 'graphics-offload-enabled)
       "Accessor"
       (documentation 'graphics-offload-enabled 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:graphics-offload-enabled object) => setting}
   @syntax{(setf (gtk:graphics-offload-enabled object) setting)}
   @argument[object]{a @class{gtk:graphics-offload} widget}
@@ -261,9 +261,11 @@
 ;;; gtk_graphics_offload_new
 ;;; ----------------------------------------------------------------------------
 
+(declaim (inline graphics-offload-new))
+
 (defun graphics-offload-new (&optional child)
  #+liber-documentation
- "@version{2024-11-09}
+ "@version{2026-12-21}
   @argument[child]{an optional @class{gtk:widget} child widget}
   @return{The new @class{gtk:graphics-offload} widget.}
   @begin{short}

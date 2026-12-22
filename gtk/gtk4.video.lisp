@@ -2,7 +2,7 @@
 ;;; gtk4.video.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -112,7 +112,7 @@
 
 #+liber-documentation
 (setf (documentation 'video 'type)
- "@version{2025-07-25}
+ "@version{2026-12-21}
   @begin{short}
     The @class{gtk:video} widget is a widget to show a @class{gtk:media-stream}
     object with media controls.
@@ -159,7 +159,7 @@
 (setf (liber:alias-for-function 'video-autoplay)
       "Accessor"
       (documentation 'video-autoplay 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:video-autoplay object) => autoplay}
   @syntax{(setf (gtk:video-autoplay object) autoplay)}
   @argument[object]{a @class{gtk:video} widget}
@@ -176,22 +176,22 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "file" 'video) t)
  "The @code{file} property of type @class{g:file} (Read / Write) @br{}
-  The file played back by the video if the video is playing a file.")
+  The file played by the video if the video is playing a file.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'video-file)
       "Accessor"
       (documentation 'video-file 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:video-file object) => file}
   @syntax{(setf (gtk:video-file object) file)}
   @argument[object]{a @class{gtk:video} widget}
   @argument[file]{a @class{g:file} object to play}
   @begin{short}
     The accessor for the @slot[gtk:video]{file} slot gets or sets the file
-    played back by the video if the video is playing a file.
+    played by the video if the video is playing a file.
   @end{short}
-  Returns @code{nil} if not playing back a file.
+  Returns @code{nil} if not playing a file.
   @see-class{gtk:video}
   @see-class{g:file}")
 
@@ -208,7 +208,7 @@
 (setf (liber:alias-for-function 'video-graphics-offload)
       "Accessor"
       (documentation 'video-graphics-offload 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:video-graphics-offload object) => setting}
   @syntax{(setf (gtk:video-graphics-offload object) setting)}
   @argument[object]{a @class{gtk:video} widget}
@@ -236,7 +236,7 @@
 (setf (liber:alias-for-function 'video-loop)
       "Accessor"
       (documentation 'video-loop 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:video-loop object) => loop}
   @syntax{(setf (gtk:video-loop object) loop)}
   @argument[object]{a @class{gtk:video} widget}
@@ -253,13 +253,13 @@
 (setf (documentation (liber:slot-documentation "media-stream" 'video) t)
  "The @code{media-stream} property of type @class{gtk:media-stream}
   (Read / Write) @br{}
-  The media stream played back.")
+  The media stream to play.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'video-media-stream)
       "Accessor"
       (documentation 'video-media-stream 'function)
- "@version{2026-08-30}
+ "@version{2026-12-21}
   @syntax{(gtk:video-media-stream object) => stream}
   @syntax{(setf (gtk:video-media-stream object) stream)}
   @argument[object]{a @class{gtk:video} widget}
@@ -277,6 +277,7 @@
   function instead.
   @see-class{gtk:video}
   @see-class{gtk:media-stream}
+  @see-class{gtk:picture}
   @see-function{gtk:video-file}")
 
 ;;; ----------------------------------------------------------------------------
@@ -287,7 +288,7 @@
 
 (defun video-new ()
  #+liber-documentation
- "@version{2024-10-31}
+ "@version{2026-12-21}
   @return{The new @class{gtk:video} widget.}
   @short{Creates a new empty @class{gtk:video} widget.}
   @see-class{gtk:video}"
@@ -303,10 +304,10 @@
 
 (defun video-new-for-media-stream (stream)
  #+liber-documentation
- "@version{2024-10-31}
+ "@version{2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @return{The new @class{gtk:video} widget.}
-  @short{Creates a new @class{gtk:video} widget to playback the given media
+  @short{Creates a new @class{gtk:video} widget to play back the given media
     stream.}
   @see-class{gtk:video}
   @see-class{gtk:media-stream}"
@@ -323,10 +324,10 @@
 
 (defun video-new-for-file (file)
  #+liber-documentation
- "@version{2024-10-31}
+ "@version{2026-12-21}
   @argument[file]{a @class{g:file} object}
   @return{The new @class{gtk:video} widget.}
-  @short{Creates a new @class{gtk:video} widget to playback the given file.}
+  @short{Creates a new @class{gtk:video} widget to play back the given file.}
   @see-class{gtk:video}
   @see-class{g:file}"
   (make-instance 'video
@@ -344,10 +345,10 @@
 
 (defun video-new-for-filename (path)
  #+liber-documentation
- "@version{2025-07-27}
-  @argument[path]{a pathname or namestring for the file to playback}
+ "@version{2026-12-21}
+  @argument[path]{a pathname or namestring for the file to play back}
   @return{The new @class{gtk:video} widget.}
-  @short{Creates a new @class{gtk:video} widget to playback the given file.}
+  @short{Creates a new @class{gtk:video} widget to play back the given file.}
   This is a utility function that calls the @fun{gtk:video-new-for-file}
   function.
   @see-class{gtk:video}
@@ -363,10 +364,10 @@
 (cffi:defcfun ("gtk_video_new_for_resource" video-new-for-resource)
     (g:object video)
  #+liber-documentation
- "@version{2025-07-27}
-  @argument[path]{a string for the resource path to playback}
+ "@version{2026-12-21}
+  @argument[path]{a string for the resource path to play back}
   @return{The new @class{gtk:video} widget.}
-  @short{Creates a new @class{gtk:video} widget to playback the given resource.}
+  @short{Creates a new @class{gtk:video} widget to play back the given resource.}
   This is a utility function that calls the @fun{gtk:video-new-for-file}
   function.
   @see-class{gtk:video}
@@ -385,11 +386,11 @@
 
 (defun video-set-filename (video path)
  #+liber-documentation
- "@version{2025-07-27}
+ "@version{2026-12-21}
   @argument[video]{a @class{gtk:video} widget}
-  @argument[path]{a pathname or namestring for the file to playback}
+  @argument[path]{a pathname or namestring for the file to play back}
   @begin{short}
-    Makes @arg{object} playback the given file.
+    Makes @arg{object} play back the given file.
   @end{short}
   This is a utility function that calls the @fun{gtk:video-file} function.
   @see-class{gtk:video}
@@ -404,11 +405,11 @@
 
 (cffi:defcfun ("gtk_video_set_resource" video-set-resource) :void
  #+liber-documentation
- "@version{2025-07-27}
+ "@version{2026-12-21}
   @argument[video]{a @class{gtk:video} widget}
-  @argument[path]{a string for the resource to playback}
+  @argument[path]{a string for the resource to play back}
   @begin{short}
-    Makes @arg{object} playback the given resource.
+    Makes @arg{object} play back the given resource.
   @end{short}
   This is a utility function that calls the @fun{gtk:video-file} function.
   @see-class{gtk:video}

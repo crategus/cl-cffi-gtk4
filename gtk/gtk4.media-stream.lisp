@@ -2,7 +2,7 @@
 ;;; gtk4.media-stream.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -156,15 +156,15 @@
 
 #+liber-documentation
 (setf (documentation 'media-stream 'type)
- "@version{2025-05-30}
+ "@version{2026-12-21}
   @begin{short}
     The @class{gtk:media-stream} object is the integration point for media
-    playback inside GTK.
+    play back inside GTK.
   @end{short}
   GTK provides an implementation of the @class{gtk:media-stream} interface that
   is called the @class{gtk:media-file} object.
 
-  Apart from application-facing API for stream playback, the
+  Apart from application-facing API for stream play back, the
   @class{gtk:media-stream} object has a number of APIs that are only useful for
   implementations and should not be used in applications.
   @see-slot{gtk:media-stream-duration}
@@ -192,7 +192,7 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "duration" 'media-stream) t)
  "The @code{duration} property of type @code{:int64} (Read) @br{}
-  The stream's duration in microseconds or 0 if unknown. @br{}
+  The duration of the stream in microseconds or 0 if unknown. @br{}
   Allowed values: >= 0 @br{}
   Default value: 0")
 
@@ -200,7 +200,7 @@
 (setf (liber:alias-for-function 'media-stream-duration)
       "Accessor"
       (documentation 'media-stream-duration 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-duration object) => duration}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[duration]{an integer for the duration of the stream}
@@ -216,20 +216,20 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "ended" 'media-stream) t)
  "The @code{ended} property of type @code{:boolean} (Read) @br{}
-  Set when playback has finished. @br{}
+  Set when play back has finished. @br{}
   Default value: @em{false}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'media-stream-ended)
       "Accessor"
       (documentation 'media-stream-ended 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-ended object) => ended}
   @argument[object]{a @class{gtk:media-stream} object}
-  @argument[ended]{a boolean whether the playback is finished}
+  @argument[ended]{a boolean whether the play back is finished}
   @begin{short}
     The accessor for the @slot[gtk:media-stream]{ended} slot returns whether
-    the streams playback is finished.
+    the streams play back is finished.
   @end{short}
   @see-class{gtk:media-stream}")
 
@@ -237,7 +237,7 @@
 
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "error" 'media-stream) t)
- "The @code{error} property of type @code{GError} (Read) @br{}
+ "The @code{error} property of type @class{glib:error} (Read) @br{}
   @code{Nil} for a properly working stream or the GError that the stream is
   in.")
 
@@ -245,7 +245,7 @@
 (setf (liber:alias-for-function 'media-stream-error)
       "Accessor"
       (documentation 'media-stream-error 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-error object) => error}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[error]{@code{nil} if not in an error state or the @class{glib:error}
@@ -256,16 +256,13 @@
     stream is in.
   @end{short}
   Any type of error can be reported here depending on the implementation of the
-  media stream.
-
-  A media stream in an error cannot be operated on, calls like the
+  media stream. A media stream in an error cannot be operated on, calls like the
   @fun{gtk:media-stream-play} or @fun{gtk:media-stream-seek} functions will not
   have any effect.
 
   The @class{gtk:media-stream} object itself does not provide a way to unset an
   error, but implementations may provide options. For example, a
-  @class{gtk:media-file} object will unset errors when a new source is set,
-  for example, with the @setf{gtk:media-file-file} function.
+  @class{gtk:media-file} object will unset errors when a new source is set.
   @see-class{gtk:media-stream}
   @see-class{glib:error}
   @see-class{gtk:media-file}
@@ -285,7 +282,7 @@
 (setf (liber:alias-for-function 'media-stream-has-audio)
       "Accessor"
       (documentation 'media-stream-has-audio 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-has-audio object) => setting}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[setting]{@em{true} if the stream has audio}
@@ -307,7 +304,7 @@
 (setf (liber:alias-for-function 'media-stream-has-video)
       "Accessor"
       (documentation 'media-stream-has-video 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-has-video object) => setting}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[setting]{@em{true} if the stream has video}
@@ -329,7 +326,7 @@
 (setf (liber:alias-for-function 'media-stream-loop)
       "Accessor"
       (documentation 'media-stream-loop 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-loop object) => setting}
   @syntax{(setf (gtk:media-stream-loop object) setting)}
   @argument[object]{a @class{gtk:media-stream} object}
@@ -338,7 +335,7 @@
     The accessor for the @slot[gtk:media-stream]{loop} slot gets or sets
     whether the stream is set to loop.
   @end{short}
-  That is, restart playback from the beginning instead of stopping at the end.
+  That is, restart play back from the beginning instead of stopping at the end.
 
   Not all streams may support looping, in particular non-seekable streams.
   Those streams will ignore the loop setting and just end.
@@ -356,7 +353,7 @@
 (setf (liber:alias-for-function 'media-stream-muted)
       "Accessor"
       (documentation 'media-stream-muted 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-muted object) => setting}
   @syntax{(setf (gtk:media-stream-muted object) setting)}
   @argument[object]{a @class{gtk:media-stream} object}
@@ -378,18 +375,18 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "playing" 'media-stream) t)
  "The @code{playing} property of type @code{:boolean} (Read / Write) @br{}
-  Whether the audio stream should be muted. @br{}
+  Whether the stream is currently playing. @br{}
   Default value: @em{false}")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'media-stream-playing)
       "Accessor"
       (documentation 'media-stream-playing 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-playing object) => setting}
   @syntax{(setf (gtk:media-stream-playing object) setting)}
   @argument[object]{a @class{gtk:media-stream} object}
-  @argument[setting]{a boolean whether to start or pause playback}
+  @argument[setting]{a boolean whether to start or pause play back}
   @begin{short}
     The accessor for the @slot[gtk:media-stream]{playing} slot gets or sets
     whether the stream is playing.
@@ -409,16 +406,15 @@
 (setf (liber:alias-for-function 'media-stream-prepared)
       "Accessor"
       (documentation 'media-stream-prepared 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-prepared object) => setting}
-  @syntax{(setf (gtk:media-stream-prepared object) setting)}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[setting]{a boolean whether the stream has finished initializing
     and existence of audio and video is known}
   @begin{short}
-    The accessor for the @slot[gtk:media-stream]{prepared} slot gets or sets
-    whether the stream has finished initializing and existence of audio and
-    video is known.
+    The accessor for the @slot[gtk:media-stream]{prepared} slot returns whether
+    the stream has finished initializing and existence of audio and video is
+    known.
   @end{short}
   @see-class{gtk:media-stream}")
 
@@ -434,7 +430,7 @@
 (setf (liber:alias-for-function 'media-stream-seekable)
       "Accessor"
       (documentation 'media-stream-seekable 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-seekable object) => setting}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[setting]{a boolean whether the stream is known to support seeking}
@@ -456,7 +452,7 @@
 (setf (liber:alias-for-function 'media-stream-seeking)
       "Accessor"
       (documentation 'media-stream-seeking 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-seeking object) => setting}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[setting]{a boolean whether a seek is in progress}
@@ -479,7 +475,7 @@
 (setf (liber:alias-for-function 'media-stream-timestamp)
       "Accessor"
       (documentation 'media-stream-timestamp 'function)
- "@version{2025-08-20}
+ "@version{2025-12-21}
   @syntax{(gtk:media-stream-timestamp object) => timestamp}
   @argument[object]{a @class{gtk:media-stream} object}
   @argument[timestamp]{an integer for the timestamp in microseconds}
@@ -502,7 +498,7 @@
 (setf (liber:alias-for-function 'media-stream-volume)
       "Accessor"
       (documentation 'media-stream-volume 'function)
- "@version{2026-08-20}
+ "@version{2026-12-21}
   @syntax{(gtk:media-stream-volume object) => volume}
   @syntax{(setf (gtk:media-stream-playing object) volume)}
   @argument[object]{a @class{gtk:media-stream} object}
@@ -512,10 +508,9 @@
     The accessor for the @slot[gtk:media-stream]{volume} slot gets or sets the
     volume of the audio for the stream.
   @end{short}
-  This function call will work even if the stream is muted.
-
-  The given volume should range from 0.0 for silence to 1.0 for as loud as
-  possible. Values outside of this range will be clamped to the nearest value.
+  This function call will work even if the stream is muted. The given volume
+  should range from 0.0 for silence to 1.0 for as loud as possible. Values
+  outside of this range will be clamped to the nearest value.
 
   If the stream has no audio or is muted, calling this function will still work
   but it will not have an immediate audible effect. When the stream is unmuted,
@@ -528,7 +523,7 @@
 
 (cffi:defcfun ("gtk_media_stream_is_prepared" media-stream-is-prepared) :boolean
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @return{@em{True} if the stream is prepared.}
   @begin{short}
@@ -546,7 +541,7 @@
 
 (cffi:defcfun ("gtk_media_stream_play" media-stream-play) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @begin{short}
     Starts playing the stream.
@@ -563,10 +558,10 @@
 
 (cffi:defcfun ("gtk_media_stream_pause" media-stream-pause) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @begin{short}
-    Pauses playback of the stream.
+    Pauses play back of the stream.
   @end{short}
   If the stream is not playing, do nothing.
   @see-class{gtk:media-stream}"
@@ -580,14 +575,14 @@
 
 (cffi:defcfun ("gtk_media_stream_is_seekable" media-stream-is-seekable) :boolean
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @return{@em{True} if the stream may support seeking.}
   @begin{short}
     Checks if a stream may be seekable.
   @end{short}
   This is meant to be a hint. Streams may not allow seeking even if this
-  function returns @em{true} . However, if this function returns @em{false},
+  function returns @em{true}. However, if this function returns @em{false},
   streams are guaranteed to not be seekable and user interfaces may hide
   controls that allow seeking.
 
@@ -605,7 +600,7 @@
 
 (cffi:defcfun ("gtk_media_stream_is_seeking" media-stream-is-seeking) :boolean
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @return{@em{True} if a seek is ongoing.}
   @begin{short}
@@ -622,18 +617,17 @@
 
 (cffi:defcfun ("gtk_media_stream_seek" media-stream-seek) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @argument[timestamp]{an integer for the timestamp to seek to}
   @begin{short}
     Start a seek operation on @arg{stream} to @arg{timestamp}.
   @end{short}
-  If @arg{timestamp} is out of range, it will be clamped.
+  If @arg{timestamp} is out of range, it will be clamped. Seek operations may
+  not finish instantly. While a seek operation is in process, the
+  @slot[gtk:media-stream]{seeking} property will be set.
 
-  Seek operations may not finish instantly. While a seek operation is in
-  process, the @slot[gtk:media-stream]{seeking} property will be set.
-
-  When calling @fun{gtk:media-stream-seek} function during an ongoing seek
+  When calling the @fun{gtk:media-stream-seek} function during an ongoing seek
   operation, the new seek will override any pending seek.
   @see-class{gtk:media-stream}
   @see-function{gtk:media-stream-seeking}"
@@ -648,7 +642,7 @@
 
 (cffi:defcfun ("gtk_media_stream_realize" media-stream-realize) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @argument[surface]{a @class{gdk:surface} object}
   @begin{short}
@@ -664,7 +658,7 @@
   get destroyed.
 
   Multiple calls to this function may happen from different users of the video,
-  even with the same surface . Each of these calls must be followed by its own
+  even with the same surface. Each of these calls must be followed by its own
   call to the @fun{gtk:media-stream-unrealize} function.
 
   It is not required to call this function to make a media stream work.
@@ -684,7 +678,7 @@
 
 (cffi:defcfun ("gtk_media_stream_unrealize" media-stream-unrealize) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object previously realized}
   @argument[surface]{a @class{gdk:surface} object the stream was realized with}
   @begin{short}
@@ -714,7 +708,7 @@
 
 (cffi:defcfun ("gtk_media_stream_update" media-stream-update) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @argument[timestamp]{an integer for the new timestamp}
   @begin{short}
@@ -739,7 +733,7 @@
 
 (cffi:defcfun ("gtk_media_stream_seek_success" media-stream-seek-success) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @begin{short}
     Ends a seek operation started via the @fun{gtk:media-stream-seek} function
@@ -764,13 +758,13 @@
 
 (cffi:defcfun ("gtk_media_stream_seek_failed" media-stream-seek-failed) :void
  #+liber-documentation
- "@version{#2025-05-30}
+ "@version{#2026-12-21}
   @argument[stream]{a @class{gtk:media-stream} object}
   @begin{short}
     Ends a seek operation started via the @fun{gtk:media-stream-seek} function
     as a failure.
   @end{short}
-  This will not cause an error on the stream and will assume that playback
+  This will not cause an error on the stream and will assume that play back
   continues as if no seek had happened.
 
   See the @fun{gtk:media-stream-seek-success} function for the other way of
@@ -870,28 +864,85 @@
 ;;; ----------------------------------------------------------------------------
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_media_stream_stream_ended
-;;;
-;;; Pauses the media stream and marks it as ended.
-;;;
-;;; Since 4.4
+;;; gtk_media_stream_stream_ended                           Since 4.4
 ;;; ----------------------------------------------------------------------------
 
-;;; ----------------------------------------------------------------------------
-;;; gtk_media_stream_stream_prepared
-;;;
-;;; Called by GtkMediaStream implementations to advertise the stream being ready
-;;; to play and providing details about the stream.
-;;;
-;;; Since 4.4
-;;; ----------------------------------------------------------------------------
+(cffi:defcfun ("gtk_media_stream_stream_ended" media-stream-stream-ended)
+    :void
+ #+liber-documentation
+ "@version{#2026-12-21}
+  @argument[stream]{a @class{gtk:media-stream} object}
+  @begin{short}
+    Pauses the media stream and marks it as ended.
+  @end{short}
+  This is a hint only, calls to the @fun{gtk:media-stream-play} function may
+  still happen. The media stream must be prepared when this function is called.
+
+  Since 4.4
+  @see-class{gtk:media-stream}
+  @see-function{gtk:media-stream-play}"
+  (stream (g:object media-stream)))
+
+(export 'media-stream-stream-ended)
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_media_stream_stream_unprepared
-;;;
-;;; Resets a given media stream implementation.
-;;;
-;;; Since: 4.4
+;;; gtk_media_stream_stream_prepared                        Since 4.4
 ;;; ----------------------------------------------------------------------------
+
+(cffi:defcfun ("gtk_media_stream_stream_prepared" media-stream-stream-prepared)
+    :void
+ #+liber-documentation
+ "@version{#2026-12-21}
+  @argument[stream]{a @class{gtk:media-stream} object}
+  @argument[has-audio]{a boolean whether the stream should advertise audio
+    support}
+  @argument[has-video]{a boolean whether the stream should advertise video
+    support}
+  @argument[seekable]{a boolean whether the stream should advertise seekability}
+  @argument[duration]{an integer for the duration of the stream or 0 if unknown}
+  @begin{short}
+    Called by the @class{gtk:media-stream} implementations to advertise the
+    stream being ready to play and providing details about the stream.
+  @end{short}
+  Note that the arguments are hints. If the stream implementation cannot
+  determine the correct values, it is better to err on the side of caution and
+  return @em{true}. User interfaces will use those values to determine what
+  controls to show.
+
+  This function may not be called again until the stream has been reset via
+  the @fun{gtk:media-stream-stream-unprepared} function.
+
+  Since 4.4
+  @see-class{gtk:media-stream}
+  @see-function{gtk:media-stream-stream-unprepared}"
+  (stream (g:object media-stream))
+  (has-audio :boolean)
+  (has-video :boolean)
+  (seekable :boolean)
+  (duration :int64))
+
+(export 'media-stream-stream-prepared)
+
+;;; ----------------------------------------------------------------------------
+;;; gtk_media_stream_stream_unprepared                      Since 4.4
+;;; ----------------------------------------------------------------------------
+
+(cffi:defcfun ("gtk_media_stream_stream_unprepared"
+               media-stream-stream-unprepared) :void
+ #+liber-documentation
+ "@version{#2026-12-21}
+  @argument[stream]{a @class{gtk:media-stream} object}
+  @begin{short}
+    Resets a given media stream implementation.
+  @end{short}
+  The @fun{gtk:media-stream-stream-prepared} function can then be called again.
+  This function will also reset any error state the stream was in.
+
+  Since 4.4
+  @see-class{gtk:media-stream}
+  @see-function{gtk:media-stream-stream-prepared}"
+  (stream (g:object media-stream)))
+
+(export 'media-stream-stream-unprepared)
 
 ;;; --- End of file gtk4.media-stream.lisp -------------------------------------
