@@ -104,7 +104,7 @@
 
 #+liber-documentation
 (setf (documentation 'alert-dialog 'type)
- "@version{2026-11-27}
+ "@version{2026-12-21}
   @begin{short}
     The @class{gtk:alert-dialog} object collects the arguments that are needed
     to present a message to the user.
@@ -145,6 +145,13 @@
             (format t \"Alert dialog result is ~a~%\" result))))))
     @end{pre}
   @end{dictionary}
+  @see-constructor{gtk:alert-dialog-new}
+  @see-slot{gtk:alert-dialog-buttons}
+  @see-slot{gtk:alert-dialog-cancel-button}
+  @see-slot{gtk:alert-dialog-default-button}
+  @see-slot{gtk:alert-dialog-detail}
+  @see-slot{gtk:alert-dialog-message}
+  @see-slot{gtk:alert-dialog-modal}
   @see-class{g:async-result}")
 
 ;;; ----------------------------------------------------------------------------
