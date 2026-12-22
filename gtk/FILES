@@ -35,7 +35,7 @@ Layout Widgets
   gtk4.revealer.lisp                    GtkRevealer                  GTK 4.22
   gtk4.list-box.lisp                    GtkListBox                   GTK 4.22
   gtk4.flow-box.lisp                    GtkFlowBox                   GTK 4.22
-  gtk4.stack.lisp                       GtkStack                     GTK 4.22
+  gtk4.stack.lisp                       GtkStack                     GTK 4.24
   gtk4.stack-switcher.lisp              GtkStackSwitcher             GTK 4.22
   gtk4.stack-sidebar.lisp               GtkStackSidebar              GTK 4.22
   gtk4.action-bar.lisp                  GtkActionBar                 GTK 4.24 .
@@ -76,13 +76,13 @@ Display Widgets
 
 Buttons and Toggles
 
-  gtk4.button.lisp                      GtkButton                    GTK 4.22 .
-  gtk4.toggle-button.lisp               GtkToggleButton              GTK 4.22 .
-  gtk4.check-button.lisp                GtkCheckButton               GTK 4.22 .
-  gtk4.menu-button.lisp                 GtkMenuButton                GTK 4.22 .
-  gtk4.link-button.lisp                 GtkLinkButton                GTK 4.22 .
-  gtk4.scale-button.lisp                GtkScaleButton               GTK 4.22 .
-  gtk4.switch.lisp                      GtkSwitch                    GTK 4.22 .
+  gtk4.button.lisp                      GtkButton                    GTK 4.24
+  gtk4.toggle-button.lisp               GtkToggleButton              GTK 4.24
+  gtk4.check-button.lisp                GtkCheckButton               GTK 4.24
+  gtk4.menu-button.lisp                 GtkMenuButton                GTK 4.24
+  gtk4.link-button.lisp                 GtkLinkButton                GTK 4.24
+  gtk4.scale-button.lisp                GtkScaleButton               GTK 4.24
+  gtk4.switch.lisp                      GtkSwitch                    GTK 4.24
 
 Numeric and Text Data Entry
 
@@ -185,11 +185,11 @@ Accessibility & Input Methods
 
 Media Support
 
-  gtk4.graphics-offload.lisp            GtkGraphicsOffload           GTK 4.22 .
-  gtk4.video.lisp                       GtkVideo                     GTK 4.22 .
-  gtk4.media-controls.lisp              GtkMediaControls             GTK 4.22 .
-  gtk4.media-stream.lisp                GtkMediaStream               GTK 4.22 .
-  gtk4.media-file.lisp                  GtkMediaFile                 GTK 4.22 .
+  gtk4.graphics-offload.lisp            GtkGraphicsOffload           GTK 4.24
+  gtk4.video.lisp                       GtkVideo                     GTK 4.24
+  gtk4.media-controls.lisp              GtkMediaControls             GTK 4.24
+  gtk4.media-stream.lisp                GtkMediaStream               GTK 4.24
+  gtk4.media-file.lisp                  GtkMediaFile                 GTK 4.24
 
 SVG Support
 

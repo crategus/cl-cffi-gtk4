@@ -2527,6 +2527,9 @@ GtkCellRenderer         GtkWidget
       @about-function{media-stream-gerror}
       @about-function{media-stream-error}
       @about-function{media-stream-error-valist}
+      @about-function{media-stream-stream-ended}
+      @about-function{media-stream-stream-prepared}
+      @about-function{media-stream-stream-unprepared}
     @end{subsection}
     @begin[GtkMediaFile]{subsection}
       @about-class{media-file}
