@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gtk-svg-widget :in gtk-media-support)
+(def-suite gtk-svg-widget :in gtk-svg-support)
 (in-suite gtk-svg-widget)
 
 ;;; --- Types and Values -------------------------------------------------------

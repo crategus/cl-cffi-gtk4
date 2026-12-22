@@ -1,6 +1,6 @@
 (in-package :gtk-test)
 
-(def-suite gtk-svg :in gtk-media-support)
+(def-suite gtk-svg :in gtk-svg-support)
 (in-suite gtk-svg)
 
 ;;; --- Types and Values -------------------------------------------------------
@@ -28,13 +28,13 @@
              (glib-test:list-flags-item-values "GtkSvgFeatures")))
   ;; Check nick names
   (is (equal '("animations" "system-resources" "external-resources"
-	       "extensions" "traditional-symbolic")
+           "extensions" "traditional-symbolic")
              (glib-test:list-flags-item-nicks "GtkSvgFeatures")))
   ;; Check flags definition
   (is (equal '(GOBJECT:DEFINE-GFLAGS "GtkSvgFeatures" GTK:SVG-FEATURES
                                      (:EXPORT T
                                       :TYPE-INITIALIZER
-				      "gtk_svg_features_get_type")
+                      "gtk_svg_features_get_type")
                                      (:ANIMATIONS 1)
                                      (:SYSTEM-RESOURCES 2)
                                      (:EXTERNAL-RESOURCES 4)
@@ -112,10 +112,10 @@
     (is (typep (setf svg (make-instance 'gtk:svg)) 'gtk:svg))
     ;; Property FEATURES
     (is (equal '(:ANIMATIONS
-		 :SYSTEM-RESOURCES
+         :SYSTEM-RESOURCES
                  :EXTERNAL-RESOURCES
-		 :EXTENSIONS)
-	       (gtk:svg-features svg)))
+         :EXTENSIONS)
+           (gtk:svg-features svg)))
     ;; Property OVERFLOW
     (is (eq :hidden (gtk:svg-overflow svg)))
     ;; Property PLAYING
@@ -142,7 +142,7 @@
 (test gtk-svg-new-from-bytes
   (glib-test:with-check-memory (svg)
     (let* ((path (glib-sys:sys-path "test/resource/gtk-logo-interactive.svg"))
-	   (bytes (g:file-load-bytes (g:file-new-for-path path))))
+       (bytes (g:file-load-bytes (g:file-new-for-path path))))
       (is (= 3422 (g:bytes-size bytes)))
       (is (typep (setf svg (gtk:svg-new-from-bytes bytes)) 'gtk:svg)))))
 
@@ -161,7 +161,7 @@
   (glib-test:with-check-memory (svg)
     (is (typep (setf svg (gtk:svg-new)) 'gtk:svg))
     (let* ((path (glib-sys:sys-path "test/resource/gtk-logo-interactive.svg"))
-	   (bytes (g:file-load-bytes (g:file-new-for-path path))))
+       (bytes (g:file-load-bytes (g:file-new-for-path path))))
       (is (= 3422 (g:bytes-size bytes)))
       (is-false (gtk:svg-load-from-bytes svg bytes)))))
 

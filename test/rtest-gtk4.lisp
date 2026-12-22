@@ -63,6 +63,7 @@
 (def-suite gtk-layout-managers :in gtk-suite)
 (def-suite gtk-display-widgets :in gtk-suite)
 (def-suite gtk-media-support :in gtk-suite)
+(def-suite gtk-svg-support :in gtk-suite)
 (def-suite gtk-buttons-and-toggles :in gtk-suite)
 (def-suite gtk-data-entry :in gtk-suite)
 (def-suite gtk-multiline-editor :in gtk-suite)
