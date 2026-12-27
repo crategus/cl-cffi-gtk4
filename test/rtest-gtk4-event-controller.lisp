@@ -129,12 +129,6 @@
 
 ;;; --- Functions --------------------------------------------------------------
 
-;;; GtkEventController is an abstact class
-
-(test gtk-event-controller-construct
-  (signals (error) (make-instance 'gtk:event-controller))
-  (signals (error) (g:object-new "GtkEventController")))
-
 ;;;     gtk_event_controller_reset
 
 (test gtk-event-controller-reset

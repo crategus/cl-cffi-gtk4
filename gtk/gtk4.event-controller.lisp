@@ -187,6 +187,11 @@
     event-controller-widget
     "widget" "GtkWidget" t nil)))
 
+;; TODO: The following implementation is wrong. This means that it is no longer
+;; possible to create objects from the C side if the GType is not known on the
+;; Lisp side.
+
+#+nil
 (defmethod make-instance ((class (eql (find-class 'event-controller))) &key)
   (error "GTK:EVENT-CONTROLLER is an abstract class. It is not possible to create an instance."))
 
