@@ -2,7 +2,7 @@
 ;;; gtk4.popover-menu-bar.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -83,7 +83,7 @@
 
 #+liber-documentation
 (setf (documentation 'popover-menu-bar 'type)
- "@version{2025-07-26}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:popover-menu-bar} widget presents a horizontal bar of items
     that pop up popover menus when clicked.
@@ -128,21 +128,21 @@ menubar
                                                'popover-menu-bar) t)
  "The @code{menu-model} property of type @class{g:menu-model} (Read / Write)
   @br{}
-  The model from which the menu bar is created. The model should only contain
-  submenus as toplevel elements.")
+  The menu model from which the menu bar is created. The menu model should only
+  contain submenus as toplevel elements.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'popover-menu-bar-menu-model)
       "Accessor"
       (documentation 'popover-menu-bar-menu-model 'function)
- "@version{2026-08-20}
+ "@version{2026-12-26}
   @syntax{(gtk:popover-menu-bar-menu-model object) => model}
   @syntax{(setf (gtk:popover-menu-bar-menu-model object) model)}
   @argument[object]{a @class{gtk:popover-menu} widget}
   @argument[model]{a @class{g:menu-model} object}
   @begin{short}
     The accessor for the @slot[gtk:popover-menu-bar]{menu-model} slot gets or
-    sets the model from which the contents of the menu bar are taken.
+    sets the menu model from which the contents of the menu bar are taken.
   @end{short}
   @see-class{gtk:popover-menu-bar}
   @see-class{g:menu-model}")
@@ -153,7 +153,7 @@ menubar
 
 (defun popover-menu-bar-new-from-model (model)
  #+liber-documentation
- "@version{#2024-10-26}
+ "@version{#2026-12-26}
   @argument[model]{a @class{g:menu-model} object, or @code{nil}}
   @return{The new @class{gtk:popover-menu-bar} widget.}
   @begin{short}
@@ -176,7 +176,7 @@ menubar
 (cffi:defcfun ("gtk_popover_menu_bar_add_child" popover-menu-bar-add-child)
     :boolean
  #+liber-documentation
- "@version{#2025-07-27}
+ "@version{#2026-12-26}
   @argument[menubar]{a @class{gtk:popover-menu-bar} widget}
   @argument[child]{a @class{gtk:widget} object to add}
   @argument[id]{a string for the ID to insert @arg{child} at}
@@ -202,7 +202,7 @@ menubar
 (cffi:defcfun ("gtk_popover_menu_bar_remove_child"
                popover-menu-bar-remove-child) :boolean
  #+liber-documentation
- "@version{#2024-10-26}
+ "@version{#2026-12-26}
   @argument[menubar]{a @class{gtk:popover-menu-bar} widget}
   @argument[child]{a @class{gtk:widget} object to remove}
   @return{@em{True} if the widget was removed.}

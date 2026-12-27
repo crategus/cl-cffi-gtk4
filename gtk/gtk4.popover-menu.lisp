@@ -2,7 +2,7 @@
 ;;; gtk4.popover-menu.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -92,7 +92,7 @@
 (setf (liber:alias-for-symbol 'popover-menu-flags)
       "GFlags"
       (liber:symbol-documentation 'popover-menu-flags)
- "@version{2025-07-22}
+ "@version{2026-12-26}
   @begin{declaration}
 (gobject:define-gflags \"GtkPopoverMenuFlags\" popover-menu-flags
   (:export t
@@ -141,7 +141,7 @@
 
 #+liber-documentation
 (setf (documentation 'popover-menu 'type)
- "@version{2026-09-12}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:popover-menu} class is a subclass of the @class{gtk:popover}
     class that treats its children like menus and allows switching between them.
@@ -154,7 +154,7 @@
   The @class{gtk:popover-menu} widget is meant to be used primarily with menu
   models, using the @fun{gtk:popover-menu-new-from-model} function. If you need
   to put other widgets such as @class{gtk:spin-button} or @class{gtk:switch}
-  widgets into a popover, use a plain @class{gtk:popover} widget.
+  widgets into a popover menu, use a plain @class{gtk:popover} widget.
 
   @subheading{Menu models}
   The XML format understood by the @class{gtk:builder} object for the
@@ -169,15 +169,15 @@
 <menu id='app-menu'>
   <section>
     <item>
-      <attribute name='label' translatable='yes'>_New Window</attribute>
+      <attribute name='label'>_New Window</attribute>
       <attribute name='action'>app.new</attribute>
     </item>
     <item>
-      <attribute name='label' translatable='yes'>_About Sunny</attribute>
+      <attribute name='label'>_About Sunny</attribute>
       <attribute name='action'>app.about</attribute>
     </item>
     <item>
-      <attribute name='label' translatable='yes'>_Quit</attribute>
+      <attribute name='label'>_Quit</attribute>
       <attribute name='action'>app.quit</attribute>
     </item>
   </section>
@@ -192,47 +192,62 @@
 
   The following attributes are used when constructing menu items:
   @begin[code]{table}
-    @entry[\"label\"]{a user-visible string to display}
-    @entry[\"action\"]{the prefixed name of the action to trigger}
-    @entry[\"target\"]{the parameter to use when activating the action}
-    @entry[\"icon\", \"verb-icon\"]{names of icons that may be displayed}
-    @entry[\"submenu-action\"]{name of an action that may be used to determine
-      if a submenu can be opened}
-    @entry[\"hidden-when\"]{a string used to determine when the item will be
+    @entry[\"label\"]{A user-visible string to display.}
+    @entry[\"action\"]{The prefixed name of the action to trigger.}
+    @entry[\"target\"]{The parameter to use when activating the action.}
+    @entry[\"icon\", \"verb-icon\"]{Names of icons that may be displayed.}
+    @entry[\"submenu-action\"]{Name of an action that may be used to determine
+      if a submenu can be opened.}
+    @entry[\"hidden-when\"]{A string used to determine when the item will be
       hidden. Possible values include @code{\"action-disabled\"},
       @code{\"action-missing\"}, @code{\"macos-menubar\"}. This is mainly useful
       for exported menus, see the @fun{gtk:application-menubar} function.}
-    @entry[\"custom\"]{a string used to match against the ID of a custom child
+    @entry[\"custom\"]{A string used to match against the ID of a custom child
       added with the @fun{gtk:popover-menu-add-child},
       @fun{gtk:popover-menu-bar-add-child} functions, or in the UI file with
       @code{<child type=\"ID\">}.}
   @end{table}
   The following attributes are used when constructing sections:
   @begin[code]{table}
-    @entry[\"label\"]{a user-visible string to use as section heading}
-    @entry[\"display-hint\"]{a string used to determine special formatting for
+    @entry[\"label\"]{A user-visible string to use as section heading.}
+    @entry[\"display-hint\"]{A string used to determine special formatting for
       the section. Possible values include @code{\"horizontal-buttons\"},
       @code{\"circular-buttons\"} and @code{\"inline-buttons\"}. They all
       indicate that section should be displayed as a horizontal row of buttons.}
-    @entry[\"text-direction\"]{a string used to determine the GtkTextDirection
+    @entry[\"text-direction\"]{A string used to determine the GtkTextDirection
       to use when @code{\"display-hint\"} is set to
       @code{\"horizontal-buttons\"}. Possible values include @code{\"rtl\"},
       @code{\"ltr\"}, and @code{\"none\"}.}
   @end{table}
   The following attributes are used when constructing submenus:
   @begin[code]{table}
-    @entry[\"label\"]{a user-visible string to display}
-    @entry[\"icon\"]{icon name to display}
+    @entry[\"label\"]{A user-visible string to display.}
+    @entry[\"icon\"]{Icon name to display.}
   @end{table}
   Menu items will also show accelerators, which are usually associated with
   actions via the @fun{gtk:application-accels-for-action},
   @code{gtk_widget_class_add_binding-action()} or
   @fun{gtk:shortcut-controller-add-shortcut} functions.
+  @begin[Shortcuts and Gestures]{dictionary}
+    The @class{gtk:popover-menu} implementation supports the following keyboard
+    shortcuts:
+    @begin{itemize}
+      @item{@kbd{Space} activates the default widget.}
+    @end{itemize}
+  @end{dictionary}
   @begin[CSS nodes]{dictionary}
     The @class{gtk:popover-menu} implementation is just a subclass of the
     @class{gtk:popover} class that adds custom content to it, therefore it has
     the same CSS nodes. It is one of the cases that add a @code{.menu} style
-    class to the popover's main node.
+    class to the main popover node.
+
+    Menu items have nodes with name @code{button} and class @code{.model}. If a
+    section display-hint is set, the section gets a node @code{box} with class
+    @code{horizontal} plus a class with the same text as the display hint. Note
+    that said box may not be the direct ancestor of the item buttons. Thus, for
+    example, to style items in an inline-buttons section, select
+    @code{.inline-buttons button.model}. Other things that may be of interest
+    to style in menus include @code{label} nodes.
   @end{dictionary}
   @begin[Accessibility]{dictionary}
     The @class{gtk:popover-menu} implementation uses the
@@ -259,28 +274,29 @@
 (setf (documentation (liber:slot-documentation "flags" 'popover-menu) t)
  "The @code{flags} property of type @sym{gtk:popover-menu-flags} (Read / Write)
   @br{}
-  The flags that popover uses to create/display a menu from its model. If a
-  model is set and the flags change, contents are rebuilt, so if setting
-  properties individually, set flags before model to avoid a redundant rebuild.
-  Since 4.14 @br{}
+  The flags that the popover menu uses to create/display a menu from its menu
+  model. If a menu model is set and the flags change, contents are rebuilt, so
+  if setting properties individually, set flags before the menu model to avoid
+  a redundant rebuild. Since 4.14 @br{}
   Default value: @val[gtk:popover-menu-flags]{:sliding}")
 
 #+(and gtk-4-14 liber-documentation)
 (setf (liber:alias-for-function 'popover-menu-flags)
       "Accessor"
       (documentation 'popover-menu-flags 'function)
- "@version{2026-08-20}
+ "@version{2026-12-26}
   @syntax{(gtk:popover-menu-flags object) => flags}
   @syntax{(setf (gtk:popover-menu-flags object) flags)}
   @argument[object]{a @class{gtk:popover-menu} widget}
   @argument[flags]{a @sym{gtk:popover-menu-flags} value}
   @begin{short}
     The accessor for the @slot[gtk:popover-menu]{flags} slot gets or sets the
-    flags that popover uses to create/display a menu from its model.
+    flags that the popover menu uses to create/display a menu from its menu
+    model.
   @end{short}
-
-  If a model is set and the flags change, contents are rebuilt, so if setting
-  properties individually, set flags before model to avoid a redundant rebuild.
+  If a menu model is set and the flags change, contents are rebuilt, so if
+  setting properties individually, set flags before the menu model to avoid a
+  redundant rebuild.
 
   Since 4.14
   @see-class{gtk:popover-menu}
@@ -298,17 +314,17 @@
 (setf (liber:alias-for-function 'popover-menu-menu-model)
       "Accessor"
       (documentation 'popover-menu-menu-model 'function)
- "@version{2026-08-20}
+ "@version{2026-12-26}
   @syntax{(gtk:popover-menu-menu-model object) => model}
   @syntax{(setf (gtk:popover-menu-menu-model object) model)}
   @argument[object]{a @class{gtk:popover-menu} widget}
   @argument[model]{a @class{g:menu-model} object}
   @begin{short}
     The accessor for the @slot[gtk:popover-menu]{menu-model} slot gets or sets
-    the menu model used to populate the popover.
+    the menu model used to populate the popover menu.
   @end{short}
-  The existing contents of the popover are removed, and the popover is populated
-  with new contents according to the menu model.
+  The existing contents of the popover menu are removed, and the popover menu
+  is populated with new contents according to the menu model.
   @see-class{gtk:popover-menu}
   @see-class{g:menu-model}")
 
@@ -325,7 +341,7 @@
 (setf (liber:alias-for-function 'popover-menu-visible-submenu)
       "Accessor"
       (documentation 'popover-menu-visible-submenu 'function)
- "@version{2026-08-20}
+ "@version{2026-12-26}
   @syntax{(gtk:popover-menu-visible-submenu object) => submenu}
   @syntax{(setf (gtk:popover-menu-visible-submenu object) submenu)}
   @argument[object]{a @class{gtk:popover-menu} widget}
@@ -342,18 +358,18 @@
 
 (defun popover-menu-new-from-model (model)
  #+liber-documentation
- "@version{#2024-10-26}
+ "@version{#2026-12-26}
   @argument[model]{a @class{g:menu-model} object, or @code{nil}}
   @return{The new @class{gtk:popover-menu} widget.}
   @begin{short}
     Creates a popover menu and populates it according to the menu model.
   @end{short}
   The created buttons are connected to actions found in the
-  @class{gtk:application-window} widget to which the popover belongs - typically
-  by means of being attached to a widget that is contained within the widget
-  hierarchy of the application window. Actions can also be added using the
-  @fun{gtk:widget-insert-action-group} function on the menus attach widget or
-  on any of its parent widgets.
+  @class{gtk:application-window} widget to which the popover menu belongs -
+  typically by means of being attached to a widget that is contained within the
+  widget hierarchy of the application window. Actions can also be added using
+  the @fun{gtk:widget-insert-action-group} function on the menus attach widget
+  or on any of its parent widgets.
 
   This function creates menus with sliding submenus. See the
   @fun{gtk:popover-menu-new-from-model-full} function for a way to control this.
@@ -377,9 +393,9 @@
                popover-menu-new-from-model-full)
     (g:object popover-menu :return)
  #+liber-documentation
- "@version{#2025-07-26}
+ "@version{#2026-12-26}
   @argument[model]{a @class{g:menu-model} object, or @code{nil}}
-  @argument[flags]{a @sym{gtk:popover-menu-flags} value that affects hwo the
+  @argument[flags]{a @sym{gtk:popover-menu-flags} value that affects how the
     menu is created}
   @return{The new @class{gtk:popover-menu} widget.}
   @begin{short}
@@ -387,9 +403,9 @@
   @end{short}
   The created buttons are connected to actions found in the action groups that
   are accessible from the parent widget. This includes the
-  @class{gtk:application-window} widget to which the popover belongs. Actions
-  can also be added using the @fun{gtk:widget-insert-action-group} function on
-  the parent widget or on any of its parent widgets.
+  @class{gtk:application-window} widget to which the popover menu belongs.
+  Actions can also be added using the @fun{gtk:widget-insert-action-group}
+  function on the parent widget or on any of its parent widgets.
   @see-class{gtk:popover-menu}
   @see-class{g:menu-model}
   @see-class{gtk:application-window}
@@ -406,7 +422,7 @@
 
 (cffi:defcfun ("gtk_popover_menu_add_child" popover-menu-add-child) :boolean
  #+liber-documentation
- "@version{#2025-07-27}
+ "@version{#2026-12-26}
   @argument[popover]{a @class{gtk:popover-menu} widget}
   @argument[child]{a @class{gtk:widget} child widget to add}
   @argument[id]{a string for the ID to insert the child widget at}
@@ -414,7 +430,7 @@
   @begin{short}
     Adds a custom widget to a generated menu.
   @end{short}
-  For this to work, the menu model of the popover must have an item with a
+  For this to work, the menu model of the popover menu must have an item with a
   custom attribute that matches the ID.
   @see-class{gtk:popover-menu}
   @see-class{gtk:widget}
@@ -432,7 +448,7 @@
 (cffi:defcfun ("gtk_popover_menu_remove_child" popover-menu-remove-child)
     :boolean
  #+liber-documentation
- "@version{#2024-10-26}
+ "@version{#2026-12-26}
   @argument[popover]{a @class{gtk:popover-menu} widget}
   @argument[child]{a @class{gtk:widget} child widget}
   @return{@em{True} if the child widget was removed.}

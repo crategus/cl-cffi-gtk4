@@ -2,7 +2,7 @@
 ;;; gtk4.popover-bin.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -48,8 +48,10 @@
 ;;;
 ;;; Functions
 ;;;
+;;;     gtk_popover_bin_new
 ;;;     gtk_popover_bin_popup
 ;;;     gtk_popover_bin_popdown
+;;;
 ;;;
 ;;; Properties
 ;;;
@@ -100,12 +102,12 @@
 
 #+liber-documentation
 (setf (documentation 'popover-bin 'type)
- "@version{2026-09-04}
+ "@version{2026-12-25}
   @begin{short}
     The @class{gtk:popover-bin} widget is single child container with a popover.
   @end{short}
   You should use the @class{gtk:popover-bin} widget whenever you need to present
-  a @class{gtk:popover} widget to the user.
+  a popover to the user.
 
   Since 4.22
   @begin[Actions]{dictionary}
@@ -116,6 +118,11 @@
     The @class{gtk:popover-bin} implementation has a single CSS node with the
     name @code{popoverbin}.
   @end{dictionary}
+  @see-constructor{gtk:popover-bin-new}
+  @see-slot{gtk:popover-bin-child}
+  @see-slot{gtk:popover-bin-handle-input}
+  @see-slot{gtk:popover-bin-menu-model}
+  @see-slot{gtk:popover-bin-popover}
   @see-class{gtk:popover}")
 
 ;;; ----------------------------------------------------------------------------
@@ -133,7 +140,7 @@
 (setf (liber:alias-for-function 'popover-bin-child)
       "Accessor"
       (documentation 'popover-bin-child 'function)
- "@version{2026-09-04}
+ "@version{2026-12-25}
   @syntax{(gtk:popover-bin-child object) => child}
   @syntax{(setf (gtk:popover-bin-child object) child)}
   @argument[object]{a @class{gtk:popover-bin} widget}
@@ -158,7 +165,7 @@
 (setf (liber:alias-for-function 'popover-bin-handle-input)
       "Accessor"
       (documentation 'popover-bin-handle-input 'function)
- "@version{2026-09-04}
+ "@version{2026-12-25}
   @syntax{(gtk:popover-bin-handle-input object) => setting}
   @syntax{(setf (gtk:popover-bin-handle-input object) setting)}
   @argument[object]{a @class{gtk:popover-bin} widget}
@@ -179,31 +186,28 @@
 (setf (documentation (liber:slot-documentation "menu-model" 'popover-bin) t)
  "The @code{menu-model} property of type @class{g:menu-model} (Read / Write)
   @br{}
-  The @class{g:menu-model} object from which the popup will be created. See
-  the @fun{gtk:popover-bin-menu-model} function for the interaction with the
+  The menu model from which the popup will be created. See the
+  @fun{gtk:popover-bin-menu-model} function for the interaction with the
   @slot[gtk:popover-bin]{popover} property.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'popover-bin-menu-model)
       "Accessor"
       (documentation 'popover-bin-menu-model 'function)
- "@version{2026-09-04}
+ "@version{2026-12-25}
   @syntax{(gtk:popover-bin-menu-model object) => model}
   @syntax{(setf (gtk:popover-bin-menu-model object) model)}
   @argument[object]{a @class{gtk:popover-bin} widget}
-  @argument[model]{a @class{g:list-model} object for the menu model}
+  @argument[model]{a @class{g:menu-model} object for the menu model}
   @begin{short}
     The accessor for the @slot[gtk:popover-bin]{menu-model} slot gets or sets
     the menu model used to create the popover that will be presented when
     calling the @fun{gtk:popover-bin-popup} function.
   @end{short}
-  If @arg{model} is @code{nil}, the popover will be unset.
-
-  A @class{gtk:popover} widget will be created from the menu model with
-  the @fun{gtk:popover-menu-new-from-model} function. Actions will be connected
-  as documented for this function.
-
-  If the @slot[gtk:popover-bin]{popover} property is already set, it will be
+  If @arg{model} is @code{nil}, the popover will be unset. The popover will be
+  created from the menu model with the @fun{gtk:popover-menu-new-from-model}
+  function. Actions will be connected as documented for this function. If the
+  @slot[gtk:popover-bin]{popover} property is already set, it will be
   dissociated from the popover bin, and the property is set to @code{nil}.
 
   Since 4.22
@@ -219,14 +223,14 @@
 #+liber-documentation
 (setf (documentation (liber:slot-documentation "popover" 'popover-bin) t)
  "The @code{popover} property of type @class{gtk:popover} (Read / Write) @br{}
-  The @class{gtk:popover} widget that will be popped up when calling the
+  The popover that will be popped up when calling the
   @fun{gtk:popover-bin-popup} function.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'popover-bin-popover)
       "Accessor"
       (documentation 'popover-bin-popover 'function)
- "@version{2026-09-04}
+ "@version{2026-12-25}
   @syntax{(gtk:popover-bin-popover object) => popover}
   @syntax{(setf (gtk:popover-bin-popover object) popover)}
   @argument[object]{a @class{gtk:popover-bin} widget}
@@ -235,9 +239,8 @@
     Gets or sets the @class{gtk:popover} widget that will be presented when
     calling the @fun{gtk:popover-bin-popup} function.
   @end{short}
-  If @arg{popover} is @code{nil}, the popover will be unset.
-
-  If the @slot[gtk:popover-bin]{menu-model} property is set before calling this
+  If @arg{popover} is @code{nil}, the popover will be unset. If the
+  @slot[gtk:popover-bin]{menu-model} property is set before calling this
   function, then the menu model property will be unset.
 
   Since 4.22
@@ -247,12 +250,30 @@
   @see-function{gtk:popover-bin-menu-model}")
 
 ;;; ----------------------------------------------------------------------------
+;;; gtk_popover_bin_new
+;;; ----------------------------------------------------------------------------
+
+(declaim (inline popover-bin-new))
+
+(defun popover-bin-new ()
+ #+liber-documentation
+ "@version{2026-12-25}
+  @return{The newly created @class{gtk:popover-bin} widget.}
+  @short{Creates a new popover bin widget.}
+
+  Since 4.22
+  @see-class{gtk:popover-bin}"
+  (make-instance 'popover-bin))
+
+(export 'popover-bin-new)
+
+;;; ----------------------------------------------------------------------------
 ;;; gtk_popover_bin_popup
 ;;; ----------------------------------------------------------------------------
 
 (cffi:defcfun ("gtk_popover_bin_popup" popover-bin-popup) :void
  #+liber-documentation
- "@version{#2026-0-04}
+ "@version{#2026-12-25}
   @argument[popover]{a @class{gtk:popover-bin} widget}
   @begin{short}
     Presents the popover to the user.
@@ -272,7 +293,7 @@
 
 (cffi:defcfun ("gtk_popover_bin_popdown" popover-bin-popdown) :void
  #+liber-documentation
- "@version{#2026-09-04}
+ "@version{#2026-12-25}
   @argument[popover]{a @class{gtk:popover-bin} widget}
   @begin{short}
     Hides the popover from the user.

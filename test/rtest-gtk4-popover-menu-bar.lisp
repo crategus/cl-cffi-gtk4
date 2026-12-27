@@ -38,19 +38,19 @@
   (is (eq :menu-bar (gtk:widget-class-accessible-role "GtkPopoverMenuBar")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkPopoverMenuBar" GTK:POPOVER-MENU-BAR
-                       (:SUPERCLASS GTK:WIDGET
-                        :EXPORT T
-                        :INTERFACES
-                        ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
-                        :TYPE-INITIALIZER "gtk_popover_menu_bar_get_type")
-                       ((MENU-MODEL POPOVER-MENU-BAR-MENU-MODEL
-                         "menu-model" "GMenuModel" T T)))
+                      (:SUPERCLASS GTK:WIDGET
+                       :EXPORT T
+                       :INTERFACES
+                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget")
+                       :TYPE-INITIALIZER "gtk_popover_menu_bar_get_type")
+                      ((MENU-MODEL POPOVER-MENU-BAR-MENU-MODEL
+                        "menu-model" "GMenuModel" T T)))
              (gobject:get-gtype-definition "GtkPopoverMenuBar"))))
 
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-popover-menu-bar-properties
-  (let ((popover (make-instance 'gtk:popover-menu-bar)))
+  (glib-test:with-check-memory ((popover (g:object-new "GtkPopoverMenuBar")))
     (is-false (gtk:popover-menu-bar-menu-model popover))))
 
 ;;; --- Functions --------------------------------------------------------------

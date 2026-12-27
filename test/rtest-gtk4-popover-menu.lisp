@@ -29,10 +29,11 @@
   ;; Check flags definition
   (is (equal '(GOBJECT:DEFINE-GFLAGS "GtkPopoverMenuFlags"
                                      GTK:POPOVER-MENU-FLAGS
-                       (:EXPORT T
-                        :TYPE-INITIALIZER "gtk_popover_menu_flags_get_type")
-                       (:SLIDING 0)
-                       (:NESTED 1))
+                                     (:EXPORT T
+                                      :TYPE-INITIALIZER
+                                      "gtk_popover_menu_flags_get_type")
+                                     (:SLIDING 0)
+                                     (:NESTED 1))
              (gobject:get-gtype-definition "GtkPopoverMenuFlags"))))
 
 ;;;     GtkPopoverMenu
@@ -86,7 +87,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-popover-menu-properties
-  (let ((popover (make-instance 'gtk:popover-menu)))
+  (glib-test:with-check-memory ((popover (g:object-new "GtkPopoverMenu")))
     (is-false (gtk:popover-menu-flags popover))
     (is-false (gtk:popover-menu-menu-model popover))
     (is-false (gtk:popover-menu-visible-submenu popover))))
@@ -98,4 +99,4 @@
 ;;;     gtk_popover_menu_add_child
 ;;;     gtk_popover_menu_remove_child
 
-;;; 2024-10-26
+;;; 2026-12-26

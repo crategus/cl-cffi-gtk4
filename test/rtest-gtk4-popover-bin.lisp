@@ -54,14 +54,8 @@
 
 ;;; --- Properties -------------------------------------------------------------
 
-;;;     child
-;;;     handle-input
-;;;     menu-model
-;;;     popover
-
 (test gtk-popover-bin-properties
-  (glib-test:with-check-memory (popover)
-    (is (typep (setf popover (make-instance 'gtk:popover-bin)) 'gtk:popover-bin))
+  (glib-test:with-check-memory ((popover (g:object-new "GtkPopoverBin")))
     (is-false (gtk:popover-bin-child popover))
     (is-false (gtk:popover-bin-handle-input popover))
     (is-false (gtk:popover-bin-menu-model popover))
@@ -69,7 +63,13 @@
 
 ;;; --- Functions --------------------------------------------------------------
 
+;;;     gtk_popover_bin_new
+
+(test gtk-popover-bin-new
+  (glib-test:with-check-memory (popover)
+    (is (typep (setf popover (gtk:popover-bin-new)) 'gtk:popover-bin))))
+
 ;;;     gtk_popover_bin_popup
 ;;;     gtk_popover_bin_popdown
 
-;;; 2026-09-04
+;;; 2026-12-25
