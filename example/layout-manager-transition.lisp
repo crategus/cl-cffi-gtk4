@@ -49,6 +49,7 @@
                    (width :int)
                    (height :int)
                    (baseline :int)))
+  (:skip layout-child-type :pointer)
   (:skip create-layout-child :pointer)
   (:skip root :pointer)
   (:skip unroot :pointer))
