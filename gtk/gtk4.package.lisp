@@ -51,14 +51,16 @@
 
 #+liber-documentation
 (setf (documentation (find-package :gtk) t)
- "This is the API documentation of a Lisp binding to GTK.
-  GTK is a library for creating graphical user interfaces. It works on many
+ "GTK is a library for creating graphical user interfaces. It works on many
   UNIX-like platforms, Windows, and OS X. GTK is released under the GNU Library
   General Public License (GNU LGPL), which allows for flexible licensing of
   client applications. GTK has a C-based object-oriented architecture that
   allows for maximum flexibility. Bindings for many other languages have been
   written, including C++, Objective-C, Guile/Scheme, Perl, Python, TOM, Ada95,
   Free Pascal, and Eiffel.
+
+  This is the API documentation for the Lisp binding to GTK. The library is
+  maintained on @url[https://codeberg.org/Crategus/cl-cffi-gtk4]{Codeberg}.
   @begin[Application support]{section}
     @begin[GtkApplication]{subsection}
       @about-symbol{application-inhibit-flags}
@@ -557,6 +559,7 @@
   @end{section}
   @begin[Layout Managers]{section}
     @begin[GtkLayoutManager]{subsection}
+      @about-symbol{layout-manager-class}
       @about-class{layout-manager}
       @about-function{layout-manager-measure}
       @about-function{layout-manager-allocate}
@@ -619,13 +622,6 @@
       @about-generic{overlay-layout-child-measure}
       @about-class{overlay-layout}
       @about-function{overlay-layout-new}
-    @end{subsection}
-    @begin[GtkCustomLayout]{subsection}
-      @about-class{custom-layout}
-      @about-symbol{custom-request-mode-func}
-      @about-symbol{custom-measure-func}
-      @about-symbol{custom-allocate-func}
-      @about-function{custom-layout-new}
     @end{subsection}
     @begin[GtkConstraint]{subsection}
       @about-class{constraint-target}
