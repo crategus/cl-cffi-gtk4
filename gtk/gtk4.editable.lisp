@@ -412,8 +412,8 @@ lambda (editable text length position)    :run-last
 
 #+(and gtk-4-24 liber-documentation)
 (setf (documentation (liber:slot-documentation "input-interceptor" 'editable) t)
- "The @code{input-interceptor} property of type @code{:string} (Read / Write)
-  @br{}
+ "The @code{input-interceptor} property of type @class{gtk:widget}
+  (Read / Write) @br{}
   The widget used to intercept input for this editable. Since 4.24")
 
 #+(and gtk-4-24 liber-documentation)
