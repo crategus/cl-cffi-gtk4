@@ -2,7 +2,7 @@
 ;;; gtk4.constraint-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -82,7 +82,7 @@
 
 #+liber-documentation
 (setf (documentation 'constraint-layout-child 'type)
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:constraint-layout-child} subclass for children in a
     @class{gtk:constraint-layout} object.
@@ -103,7 +103,7 @@
 
 #+liber-documentation
 (setf (documentation 'constraint-layout 'type)
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:constraint-layout} object is a layout manager that uses
     relations between widget attributes, expressed via @class{gtk:constraint}
@@ -211,7 +211,7 @@
 
 (defun constraint-layout-new ()
  #+liber-documentation
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @return{The newly created @class{gtk:constraint-layout} object.}
   @short{Creates a new @class{gtk:constraint-layout} layout manager.}
   @see-class{gtk:constraint-layout}"
@@ -230,7 +230,7 @@
 
 (defun constraint-layout-add-constraint (layout constraint)
  #+liber-documentation
- "@version{2026-08-31}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[constraint]{a @class{gtk:constraint} object}
   @begin{short}
@@ -264,7 +264,7 @@
 (cffi:defcfun ("gtk_constraint_layout_remove_constraint"
                constraint-layout-remove-constraint) :void
  #+liber-documentation
- "@version{2024-04-29}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[constraint]{a @class{gtk:constraint} object}
   @begin{short}
@@ -285,7 +285,7 @@
 (cffi:defcfun ("gtk_constraint_layout_remove_all_constraints"
                constraint-layout-remove-all-constraints) :void
  #+liber-documentation
- "@version{#2024-04-23}
+ "@version{#2026-12-26}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @short{Removes all constraints from the layout manager.}
   @see-class{gtk:constraint-layout}"
@@ -307,7 +307,7 @@
 
 (defun constraint-layout-add-guide (layout guide)
  #+liber-documentation
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[guide]{a @class{gtk:constraint-guide} object}
   @begin{short}
@@ -328,7 +328,7 @@
 (cffi:defcfun ("gtk_constraint_layout_remove_guide"
                constraint-layout-remove-guide) :void
  #+liber-documentation
- "@version{#2024-04-23}
+ "@version{#2026-12-26}
   @argument[layout]{a @class{gtk:constraint-layout} object}
   @argument[guide]{a @class{gtk:constraint-guide} object}
   @begin{short}

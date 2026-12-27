@@ -2,7 +2,7 @@
 ;;; gtk4.layout-child.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -75,7 +75,7 @@
 
 #+liber-documentation
 (setf (documentation 'layout-child 'type)
- "@version{2026-09-01}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:layout-child} class is the base class for objects that are
     meant to hold layout properties.
@@ -99,19 +99,19 @@
 (setf (documentation (liber:slot-documentation "child-widget" 'layout-child) t)
  "The @code{child-widget} property of type @class{gtk:widget}
  (Read / Write / Construct only) @br{}
- The widget that is associated to the @class{gtk:layout-child} object.")
+ The widget that is associated to the layout child.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'layout-child-child-widget)
       "Accessor"
       (documentation 'layout-child-child-widget 'function)
- "@version{2026-09-01}
+ "@version{2026-12-26}
   @syntax{(gtk:layout-child-child-widget object) => child}
   @argument[object]{a @class{gtk:layout-child} object}
   @argument[child]{a @class{gtk:widget} object}
   @begin{short}
     The accessor of the @slot[gtk:layout-child]{child-widget} slot retrieves
-    the @class{gtk:widget} child widget associated to the given @arg{object}.
+    the child widget associated to the given @arg{object}.
   @end{short}
   @see-class{gtk:layout-child}
   @see-class{gtk:widget}")
@@ -123,19 +123,19 @@
                                                'layout-child) t)
  "The @code{layout-manager} property of type @class{gtk:layout-manager}
  (Read / Write / Construct only) @br{}
- The layout manager that created the @class{gtk:layout-child} object.")
+ The layout manager that created the layout child.")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'layout-child-layout-manager)
       "Accessor"
       (documentation 'layout-child-layout-manager 'function)
- "@version{2026-09-01}
+ "@version{2026-12-26}
   @syntax{(gtk:layout-child-layout-manager object) => manager}
   @argument[object]{a @class{gtk:layout-child} object}
   @argument[manager]{a @class{gtk:layout-manager} object}
   @begin{short}
     The accessor for the @slot[gtk:layout-child]{layout-manager} slot retrieves
-    the @class{gtk:layout-manager} object that created the given @arg{object}.
+    the layout manager that created the given @arg{object}.
   @end{short}
   @see-class{gtk:layout-child}
   @see-class{gtk:layout-manager}")

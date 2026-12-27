@@ -2,7 +2,7 @@
 ;;; gtk4.custom-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -33,7 +33,7 @@
 ;;;
 ;;; Types and Values
 ;;;
-;;;     GtkCustomLayout
+;;;     GtkCustomLayout                                     not exported
 ;;;
 ;;; Functions
 ;;;
@@ -53,19 +53,19 @@
 (in-package :gtk)
 
 ;;; ----------------------------------------------------------------------------
-;;; GtkCustomLayout
+;;; GtkCustomLayout                                         not exported
 ;;; ----------------------------------------------------------------------------
 
 (gobject:define-gobject "GtkCustomLayout" custom-layout
   (:superclass layout-manager
-   :export t
+   :export nil
    :interfaces ()
    :type-initializer "gtk_custom_layout_get_type")
   nil)
 
 #+liber-documentation
 (setf (documentation 'custom-layout 'type)
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:custom-layout} class is a convenience type meant to be used
     as a transition mechanism between @class{gtk:widget} objects implementing a

@@ -2,7 +2,7 @@
 ;;; gtk4.grid-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -112,7 +112,7 @@
 
 #+liber-documentation
 (setf (documentation 'grid-layout-child 'type)
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:layout-child} subclass for children in a
     @class{gtk:grid-layout} object.
@@ -140,7 +140,7 @@
 (setf (liber:alias-for-function 'grid-layout-child-column)
       "Accessor"
       (documentation 'grid-layout-child-column 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-child-column object) => column}
   @syntax{(setf (gtk:grid-layout-child-column object) column)}
   @argument[object]{a @class{gtk:grid-layout-child} object}
@@ -165,7 +165,7 @@
 (setf (liber:alias-for-function 'grid-layout-child-column-span)
       "Accessor"
       (documentation 'grid-layout-child-column-span 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-child-column-span object) => span}
   @syntax{(setf (gtk:grid-layout-child-column-span object) span)}
   @argument[object]{a @class{gtk:grid-layout-child} object}
@@ -188,7 +188,7 @@
 (setf (liber:alias-for-function 'grid-layout-child-row)
       "Accessor"
       (documentation 'grid-layout-child-row 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-child-row object) => row}
   @syntax{(setf (gtk:grid-layout-child-column object) row)}
   @argument[object]{a @class{gtk:grid-layout-child} object}
@@ -212,7 +212,7 @@
 (setf (liber:alias-for-function 'grid-layout-child-row-span)
       "Accessor"
       (documentation 'grid-layout-child-row-span 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-child-row-span object) => span}
   @syntax{(setf (gtk:grid-layout-child-row-span object) span)}
   @argument[object]{a @class{gtk:grid-layout-child} object}
@@ -250,7 +250,7 @@
 
 #+liber-documentation
 (setf (documentation 'grid-layout 'type)
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @begin{short}
     Layout manager for grid like widgets.
   @end{short}
@@ -298,7 +298,7 @@
 (setf (liber:alias-for-function 'grid-layout-baseline-row)
       "Accessor"
       (documentation 'grid-layout-baseline-row 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-baseline-row object) => row}
   @syntax{(setf (gtk:grid-layout-baseline-row object) row)}
   @argument[object]{a @class{gtk:grid-layout} object}
@@ -325,7 +325,7 @@
 (setf (liber:alias-for-function 'grid-layout-column-homogeneous)
       "Accessor"
       (documentation 'grid-layout-column-homogeneous 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-column-homogeneous object) => homogeneous}
   @syntax{(setf (gtk:grid-layout-column-homogeneous object) homogeneous)}
   @argument[object]{a @class{gtk:grid-layout} object}
@@ -350,7 +350,7 @@
 (setf (liber:alias-for-function 'grid-layout-column-spacing)
       "Accessor"
       (documentation 'grid-layout-column-spacing 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-column-spacing object) => spacing}
   @syntax{(setf (gtk:grid-layout-column-spacing object) spacing)}
   @argument[object]{a @class{gtk:grid-layout} object}
@@ -376,7 +376,7 @@
 (setf (liber:alias-for-function 'grid-layout-row-homogeneous)
       "Accessor"
       (documentation 'grid-layout-row-homogeneous 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-row-homogeneous object) => homogeneous}
   @syntax{(setf (gtk:grid-layout-row-homogeneous object) homogeneous)}
   @argument[object]{a @class{gtk:grid-layout} object}
@@ -401,7 +401,7 @@
 (setf (liber:alias-for-function 'grid-layout-row-spacing)
       "Accessor"
       (documentation 'grid-layout-row-spacing 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-row-spacing object) => spacing}
   @syntax{(setf (gtk:grid-layout-row-spacing object) spacing)}
   @argument[object]{a @class{gtk:grid-layout} object}
@@ -421,7 +421,7 @@
 
 (defun grid-layout-new ()
  #+liber-documentation
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @return{The newly created @class{gtk:grid-layout} object.}
   @short{Creates a new grid layout.}
   @see-class{gtk:grid-layout}"
@@ -445,7 +445,7 @@
 (cffi:defcfun ("gtk_grid_layout_get_row_baseline_position"
                grid-layout-row-baseline-position) baseline-position
  #+liber-documentation
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:grid-layout-row-baseline-position layout) => position}
   @syntax{(setf (gtk:grid-layout-row-baseline-position layout) position)}
   @argument[layout]{a @class{gtk:grid-layout} object}

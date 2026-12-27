@@ -2,7 +2,7 @@
 ;;; gtk4.box-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -95,7 +95,7 @@
 
 #+liber-documentation
 (setf (documentation 'box-layout 'type)
- "@version{2025-08-12}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:box-layout} class is a layout manager that arranges the
     children of any widget using it into a single row or column.
@@ -136,7 +136,7 @@
 (setf (liber:alias-for-function 'box-layout-baseline-child)
       "Accessor"
       (documentation 'box-layout-baseline-child 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:box-layout-baseline-child object) => index}
   @syntax{(setf (gtk:box-layout-baseline-child object) index)}
   @argument[object]{a @class{gtk:box-layout} object}
@@ -164,7 +164,7 @@
 (setf (liber:alias-for-function 'box-layout-baseline-position)
       "Accessor"
       (documentation 'box-layout-baseline-position 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:box-layout-baseline-position object) => position}
   @syntax{(setf (gtk:box-layout-baseline-position object) position)}
   @argument[object]{a @class{gtk:box-layout} object}
@@ -193,7 +193,7 @@
 (setf (liber:alias-for-function 'box-layout-homogeneous)
       "Accessor"
       (documentation 'box-layout-homogeneous 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:box-layout-homogeneous object) => homogeneous}
   @syntax{(setf (gtk:box-layout-homogeneous object) homogeneous)}
   @argument[object]{a @class{gtk:box-layout} object}
@@ -218,7 +218,7 @@
 (setf (liber:alias-for-function 'box-layout-spacing)
       "Accessor"
       (documentation 'box-layout-spacing 'function)
- "@version{2026-07-20}
+ "@version{2026-12-26}
   @syntax{(gtk:box-layout-spacing object) => spacing}
   @syntax{(setf (gtk:box-layout-spacing object) spacing)}
   @argument[object]{a @class{gtk:box-layout} object}
@@ -237,7 +237,7 @@
 
 (defun box-layout-new (orientation)
  #+liber-documentation
- "@version{2025-06-30}
+ "@version{2026-12-26}
   @argument[orientation]{a @sym{gtk:orientation} value}
   @return{The new @class{gtk:box-layout} object.}
   @short{Creates a new box layout.}

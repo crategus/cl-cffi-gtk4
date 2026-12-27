@@ -2,7 +2,7 @@
 ;;; gtk4.layout-manager.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -34,6 +34,7 @@
 ;;; Types and Values
 ;;;
 ;;;     GtkLayoutManager
+;;;     GtkLayoutManagerClass
 ;;;
 ;;; Functions
 ;;;
@@ -60,6 +61,89 @@
 (in-package :gtk)
 
 ;;; ----------------------------------------------------------------------------
+;;; GtkLayoutManagerClass
+;;; ----------------------------------------------------------------------------
+
+(cffi:defcstruct layout-manager-class
+  ;; Parent class
+  (:parent-class (:struct gobject:object-class))
+  ;; Virtual methods
+  (get-request-mode :pointer)
+  (measure :pointer)
+  (allocate :pointer)
+  (layout-child-type :pointer)
+  (create-layout-child :pointer)
+  (root :pointer)
+  (unroot :pointer))
+
+#+liber-documentation
+(setf (liber:alias-for-symbol 'layout-manager-class)
+      "CStruct"
+      (liber:symbol-documentation 'layout-manager-class)
+ "@version{2026-12-26}
+  @begin{declaration}
+(cffi:defcstruct layout-manager-class
+  ;; Parent class
+  (:parent-class (:struct gobject:object-class))
+  ;; Virtual methods
+  (get-request-mode    (gtk:size-request-mode
+                        (manager (g:object gtk:layout-manager))
+                        (widget (g:object gtk:widget))))
+  (measure             (:void
+                        (manager (g:object gtk:layout-manager))
+                        (widget (g:object gtk:widget))
+                        (orientation gtk:orientation)
+                        (for-size (:pointer :int))
+                        (minimum (:pointer :int))
+                        (natural (:pointer :int))
+                        (minimum-baseline (:pointer :int))
+                        (natural-baseline (:pointer :int))))
+  (allocate            (:void
+                        (manager (gtk:layout-manager))
+                        (widget (g:object gtk:widget))
+                        (width :int)
+                        (height :int)
+                        (baseline :int)))
+  (layout-child-type   (g:type-t))
+  (create-layout-child ((g:object gtk:layout-child)
+                        (manager (g:object gtk:layout-manager))
+                        (widget (g:object gtk:widget))
+                        (for-child (g:object gtk:widget))))
+  (root                 (:void (manager (g:object gtk:layout-manager))))
+  (unroot               (:void (manager (g:object gtk:layout-manager))))
+  @end{declaration}
+  @begin{values}
+    @begin[code]{simple-table}
+      @entry[get-request-mode]{Used to return the preferred request mode for
+        the layout manager, for instance, the
+        @val[gtk:size-request-mode]{:width for height} value.}
+      @entry[measue]{Used to measure the minimum and preferred sizes of the
+        widget using the layout manager for a given orientation.}
+      @entry[allocate]{Used to allocate the size of the widget using the layout
+        manager.}
+      @entry[layout-child-type]{The @class{gtk:layout-child} type used by this
+        layout manager.}
+      @entry[create-layout-child]{Used to create a @class{gtk:layout-child}
+        object for the layout properties.}
+      @entry[root]{Called when the widget using the layout manager is attached
+        to a @class{gtk:root} widget.}
+      @entry[unroot]{Called when the widget using the layout manager is detached
+        from a @class{gtk:root} widget.}
+    @end{simple-table}
+  @end{values}
+  @begin{short}
+    The class structure for the @class{gtk:layout-manager} class.
+  @end{short}
+  The main purpose for the Lisp API user is to use the size of the
+  @symbol{gtk:layout-manager-class} structure and the documentation to implement
+  virtual function tables for subclasses of the @class{gtk:layout-manager}
+  class.
+  @see-class{gtk:layout-manager}
+  @see-class{gtk:layout-child}")
+
+(export 'layout-manager-class)
+
+;;; ----------------------------------------------------------------------------
 ;;; GtkLayoutManager
 ;;; ----------------------------------------------------------------------------
 
@@ -72,7 +156,7 @@
 
 #+liber-documentation
 (setf (documentation 'layout-manager 'type)
- "@version{2024-10-14}
+ "@version{2026-12-26}
   @begin{short}
     Layout managers are delegate classes that handle the preferred size and the
     allocation of a container widget.
@@ -96,19 +180,13 @@
   specific child widget is created through the
   @fun{gtk:layout-manager-layout-child} function. A layout manager controls the
   creation of its @class{gtk:layout-child} objects by overriding the
-  @code{GtkLayoutManagerClass.create_layout_child()} virtual function. The
-  typical implementation should look like:
+  @code{create-layout-child} virtual method. The typical implementation should
+  look like:
   @begin{pre}
-static GtkLayoutChild *
-create_layout_child (GtkLayoutManager *manager,
-                     GtkWidget        *container,
-                     GtkWidget        *child)
-{
-  return g_object_new (your_layout_child_get_type (),
-                       \"layout-manager\", manager,
-                       \"child-widget\", child,
-                       NULL);
-@}
+(defun my-layout-manager-create-layout-child-impl (manager container child)
+  (g:object-new \"MyLayoutChild\"
+                :layout-manager manager
+                :child-widget child))
   @end{pre}
   The @slot[gtk:layout-child]{layout-manager} and
   @slot[gtk:layout-child]{child-widget} properties on the newly created
@@ -140,7 +218,7 @@ create_layout_child (GtkLayoutManager *manager,
 
 (defun layout-manager-measure (layout widget orientation size)
  #+liber-documentation
- "@version{2025-08-07}
+ "@version{2026-12-26}
   @syntax{(gtk:layout-manager-measure layout widget orientation size) =>
     min, nat, min-baseline, nat-baseline}
   @argument[layout]{a @class{gtk:layout-manager} object}
@@ -193,7 +271,7 @@ create_layout_child (GtkLayoutManager *manager,
 
 (cffi:defcfun ("gtk_layout_manager_allocate" layout-manager-allocate) :void
  #+liber-documentation
- "@version{2025-06-30}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @argument[widget]{a @class{gtk:widget} object using @arg{layout}}
   @argument[width]{an integer for the new width of the widget}
@@ -222,7 +300,7 @@ create_layout_child (GtkLayoutManager *manager,
 (cffi:defcfun ("gtk_layout_manager_get_request_mode"
                layout-manager-request-mode) size-request-mode
  #+liber-documentation
- "@version{2025-08-07}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @return{The @sym{gtk:size-request-mode} value for @arg{layout}.}
   @begin{short}
@@ -241,7 +319,7 @@ create_layout_child (GtkLayoutManager *manager,
 (cffi:defcfun ("gtk_layout_manager_get_widget" layout-manager-widget)
     (g:object widget)
  #+liber-documentation
- "@version{2024-10-14}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @return{The @class{gtk:widget} object for @arg{layout}.}
   @begin{short}
@@ -260,7 +338,7 @@ create_layout_child (GtkLayoutManager *manager,
 (cffi:defcfun ("gtk_layout_manager_get_layout_child"
                layout-manager-layout-child) (g:object layout-child)
  #+liber-documentation
- "@version{2024-10-14}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @argument[child]{a @class{gtk:widget} child widget}
   @return{The @class{gtk:layout-child} object for @arg{layout}.}
@@ -268,9 +346,8 @@ create_layout_child (GtkLayoutManager *manager,
     Retrieves a @class{gtk:layout-child} object for the
     @class{gtk:layout-manager} object, creating one if necessary.
   @end{short}
-  The child widget must be a child of the widget using the layout manager.
-
-  The @class{gtk:layout-child} object is owned by the @class{gtk:layout-manager}
+  The child widget must be a child of the widget using the layout manager. The
+  @class{gtk:layout-child} object is owned by the @class{gtk:layout-manager}
   object, and is guaranteed to exist as long @arg{child} is a child of the
   @class{gtk:widget} object using the given layout manager.
   @see-class{gtk:layout-manager}
@@ -288,7 +365,7 @@ create_layout_child (GtkLayoutManager *manager,
 (cffi:defcfun ("gtk_layout_manager_layout_changed"
                layout-manager-layout-changed) :void
  #+liber-documentation
- "@version{2026-09-01}
+ "@version{2026-12-26}
   @argument[layout]{a @class{gtk:layout-manager} object}
   @begin{short}
     Queues a resize on the @class{gtk:widget} object using @arg{layout}, if

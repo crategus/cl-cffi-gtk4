@@ -2,7 +2,7 @@
 ;;; gtk4.constraint.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -93,7 +93,7 @@
 (setf (liber:alias-for-class 'constraint-target)
       "Interface"
       (documentation 'constraint-target 'type)
- "@version{2025-03-25}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:constraint-target} interface is implemented by objects that
     can be used as source or target in @class{gtk:constraint} objects.
@@ -139,7 +139,7 @@
 
 #+liber-documentation
 (setf (documentation 'constraint 'type)
- "@version{2025-07-01}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:constraint} class describes a constraint between an attribute
     on a widget and another attribute on another widget, expressed as a linear
@@ -187,7 +187,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-constant)
       "Accessor"
       (documentation 'constraint-constant 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-constant object) => constant}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[constant]{a number coerced to a double float for the constant value
@@ -213,7 +213,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-multiplier)
       "Accessor"
       (documentation 'constraint-multiplier 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-multiplier object) => multiplier}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[multiplier]{a number coerced to a double float for the
@@ -239,7 +239,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-relation)
       "Accessor"
       (documentation 'constraint-relation 'function)
- "@version{2025-08-03}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-relation object) => relation}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[relation]{a @sym{gtk:constraint-relation} value for the order
@@ -265,7 +265,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-source)
       "Accessor"
       (documentation 'constraint-source 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-source object) => source}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[source]{a @class{gtk:constraint-target} object}
@@ -273,7 +273,6 @@ target.target_attr = source.source_attr × multiplier + constant
     The accessor for the @slot[gtk:constraint]{source} slot retrieves the
     @sym{gtk:constraint-target} value used as the source for the constraint.
   @end{short}
-
   If the @slot[gtk:constraint]{source} property is set to @code{nil}, the
   constraint will use the @class{gtk:constraint-layout} object of the widget.
   @see-class{gtk:constraint}
@@ -295,7 +294,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-source-attribute)
       "Accessor"
       (documentation 'constraint-source-attribute 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-source-attribute object) => attribute}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[attribute]{a @sym{gtk:constraint-attribute} value for the
@@ -325,7 +324,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-strength)
       "Accessor"
       (documentation 'constraint-strength 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-strength object) => strength}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[strength]{an integer for the strength of the constraint}
@@ -352,7 +351,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-target)
       "Accessor"
       (documentation 'constraint-target 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-target object) => target}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[source]{a @class{gtk:constraint-target} object}
@@ -381,7 +380,7 @@ target.target_attr = source.source_attr × multiplier + constant
 (setf (liber:alias-for-function 'constraint-target-attribute)
       "Accessor"
       (documentation 'constraint-target-attribute 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-target-attribute object) => attribute}
   @argument[object]{a @class{gtk:constraint} object}
   @argument[attribute]{a @sym{gtk:constraint-attribute} value for the attribute
@@ -407,7 +406,7 @@ target.target_attr = source.source_attr × multiplier + constant
                        constant
                        strength)
  #+liber-documentation
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @argument[target]{a @class{gtk:constraint-target} object}
   @argument[target-attr]{a @sym{gtk:constraint-attribute} value for the
     attribute of @arg{target} to be set}
@@ -451,7 +450,7 @@ target.target_attr = source.source_attr × multiplier + constant
 
 (defun constraint-new-constant (target attribute relation constant strength)
  #+liber-documentation
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @argument[target]{a @class{gtk:constraint-target} object}
   @argument[attribute]{a @sym{gtk:constraint-attribute} value for the attribute
     of @arg{target} to be set}
@@ -487,7 +486,7 @@ target.target_attr = source.source_attr × multiplier + constant
 
 (cffi:defcfun ("gtk_constraint_is_required" constraint-is-required) :boolean
  #+liber-documentation
- "@version{2025-03-25}
+ "@version{2026-12-26}
   @argument[constraint]{a @class{gtk:constraint} object}
   @return{@em{True} if the constraint is required.}
   @begin{short}
@@ -505,7 +504,7 @@ target.target_attr = source.source_attr × multiplier + constant
 
 (cffi:defcfun ("gtk_constraint_is_attached" constraint-is-attached) :boolean
  #+liber-documentation
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @argument[constraint]{a @class{gtk:constraint} object}
   @return{@em{True} if the constraint is attached.}
   @begin{short}
@@ -524,7 +523,7 @@ target.target_attr = source.source_attr × multiplier + constant
 
 (cffi:defcfun ("gtk_constraint_is_constant" constraint-is-constant) :boolean
  #+liber-documentation
- "@version{2025-03-25}
+ "@version{2026-12-26}
   @argument[constraint]{a @class{gtk:constraint} object}
   @return{@em{True} if the constraint is as constant relation.}
   @begin{short}

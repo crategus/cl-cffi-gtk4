@@ -2,7 +2,7 @@
 ;;; gtk4.fixed-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -69,7 +69,7 @@
 
 #+liber-documentation
 (setf (documentation 'fixed-layout-child 'type)
- "@version{2026-09-01}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:layout-child} subclass for children in a
     @class{gtk:fixed-layout} object.
@@ -92,7 +92,7 @@
 (setf (liber:alias-for-function 'fixed-layout-child-transform)
       "Accessor"
       (documentation 'fixed-layout-child-transform 'function)
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @syntax{(gtk:fixed-layout-child-transform object) => transform}
   @syntax{(setf (gtk:fixed-layout-child-transform object) transform)}
   @argument[object]{a @class{gtk:fixed-layout-child} object}
@@ -124,7 +124,7 @@
 
 #+liber-documentation
 (setf (documentation 'fixed-layout 'type)
- "@version{2026-09-02}
+ "@version{2026-12-26}
   @begin{short}
     The @class{gtk:fixed-layout} object is a layout manager which can place
     child widgets at fixed positions, and with fixed sizes.
@@ -151,11 +151,12 @@
     @end{item}
   @end{itemize}
   In addition, the @class{gtk:fixed-layout} object does not pay attention to
-  text direction and thus may produce unwanted results if your app is run under
-  right-to-left languages such as Hebrew or Arabic. That is, normally GTK will
-  order containers appropriately depending on the text direction, for example,
-  to put labels to the right of the thing they label when using an RTL language.
-  The @class{gtk:fixed-layout} object will not be able to do that for you.
+  text direction and thus may produce unwanted results if your application is
+  run under right-to-left languages such as Hebrew or Arabic. That is, normally
+  GTK will order containers appropriately depending on the text direction, for
+  example, to put labels to the right of the thing they label when using an RTL
+  language. The @class{gtk:fixed-layout} object will not be able to do that for
+  you.
 
   Finally, fixed positioning makes it kind of annoying to add or remove GUI
   elements, since you have to reposition all the other elements. This is a
@@ -171,7 +172,7 @@
 
 (defun fixed-layout-new ()
  #+liber-documentation
- "@version{2024-04-24}
+ "@version{2026-12-26}
   @return{The newly created @class{gtk:fixed-layout} object.}
   @short{Creates a new @class{gtk:fixed-layout} object.}
   @see-class{gtk:fixed-layout}"

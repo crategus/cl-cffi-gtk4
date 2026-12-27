@@ -2,7 +2,7 @@
 ;;; gtk4.bin-layout.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -61,7 +61,7 @@
 
 #+liber-documentation
 (setf (documentation 'bin-layout 'type)
- "@version{2026-09-01}
+ "@version{2026-12-24}
   @begin{short}
     The @class{gtk:bin-layout} class is a @class{gtk:layout-manager} subclass
     useful for create \"bins\" of widgets.
@@ -80,7 +80,7 @@
 
 (defun bin-layout-new ()
  #+liber-documentation
- "@version{2024-04-19}
+ "@version{2026-12-26}
   @return{The newly created @class{gtk:bin-layout} object.}
   @short{Creates a new @class{gtk:bin-layout} object.}
   @see-class{gtk:bin-layout}"

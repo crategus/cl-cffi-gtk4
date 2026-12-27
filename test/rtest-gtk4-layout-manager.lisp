@@ -5,6 +5,20 @@
 
 ;;; --- Types and Values -------------------------------------------------------
 
+;;;     GtkLayoutManagerClass
+
+(test gtk-layout-manager-class-cstruct
+  (is (= 192 (cffi:foreign-type-size '(:struct gtk:layout-manager-class))))
+  (is (equal '(:PARENT-CLASS
+               GTK::GET-REQUEST-MODE
+               GTK::MEASURE
+               GTK::ALLOCATE
+               GTK::LAYOUT-CHILD-TYPE
+               GTK::CREATE-LAYOUT-CHILD
+               GTK:ROOT
+               GTK::UNROOT)
+             (cffi:foreign-slot-names '(:struct gtk:layout-manager-class)))))
+
 ;;;     GtkLayoutManager
 
 (test gtk-layout-manager-class
@@ -163,4 +177,4 @@
     (is-false (gtk:layout-manager-layout-changed layout))
     (is-false (setf (gtk:widget-layout-manager grid) nil))))
 
-;;; 2026-09-01
+;;; 2026-12-26

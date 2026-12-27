@@ -2,7 +2,7 @@
 ;;; gtk4.constraint-guide.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -111,7 +111,7 @@
 
 #+liber-documentation
 (setf (documentation 'constraint-guide 'type)
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @begin{short}
     An object that can be added to a @class{gtk:constraint-layout} object and
     be used in constraints like a widget, without being drawn.
@@ -149,7 +149,7 @@
 (setf (liber:alias-for-function 'constraint-guide-max-height)
       "Accessor"
       (documentation 'constraint-guide-max-height 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-max-height object) => height}
   @syntax{(setf (gtk:constraint-guide-max-height object) height)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -174,7 +174,7 @@
 (setf (liber:alias-for-function 'constraint-guide-max-width)
       "Accessor"
       (documentation 'constraint-guide-max-width 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-max-width object) => width}
   @syntax{(setf (gtk:constraint-guide-max-width object) width)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -199,7 +199,7 @@
 (setf (liber:alias-for-function 'constraint-guide-min-height)
       "Accessor"
       (documentation 'constraint-guide-min-height 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-min-height object) => height}
   @syntax{(setf (gtk:constraint-guide-min-height object) height)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -224,7 +224,7 @@
 (setf (liber:alias-for-function 'constraint-guide-min-width)
       "Accessor"
       (documentation 'constraint-guide-min-width 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-min-width object) => width}
   @syntax{(setf (gtk:constraint-guide-min-width object) width)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -248,7 +248,7 @@
 (setf (liber:alias-for-function 'constraint-guide-name)
       "Accessor"
       (documentation 'constraint-guide-name 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-name object) => name}
   @syntax{(setf (gtk:constraint-guide-name object) name)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -274,7 +274,7 @@
 (setf (liber:alias-for-function 'constraint-guide-nat-height)
       "Accessor"
       (documentation 'constraint-guide-nat-height 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-nat-height object) => height}
   @syntax{(setf (gtk:constraint-guide-nat-height object) height)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -300,7 +300,7 @@
 (setf (liber:alias-for-function 'constraint-guide-nat-width)
       "Accessor"
       (documentation 'constraint-guide-nat-width 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-nat-width object) => width}
   @syntax{(setf (gtk:constraint-guide-nat-width object) width)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -326,7 +326,7 @@
 (setf (liber:alias-for-function 'constraint-guide-strength)
       "Accessor"
       (documentation 'constraint-guide-strength 'function)
- "@version{2026-07-21}
+ "@version{2026-12-26}
   @syntax{(gtk:constraint-guide-strength object) => strength}
   @syntax{(setf (gtk:constraint-guide-strength object) strength)}
   @argument[object]{a @class{gtk:constraint-guide} object}
@@ -347,7 +347,7 @@
 
 (defun constraint-guide-new ()
  #+liber-documentation
- "@version{2024-04-23}
+ "@version{2026-12-26}
   @return{The newly created @class{gtk:constraint-guide} object.}
   @short{Creates a new constraint guide.}
   @see-class{gtk:constraint-guide}"
