@@ -33,9 +33,9 @@
                "GParam"
                "GObject"
                "GVariant"
+               "GskRenderNode"
                "GtkExpression"
                "GdkEvent"
-               "GskRenderNode"
                "GstIntRange"
                "GstInt64Range"
                "GstDoubleRange"
@@ -59,4 +59,4 @@
          (when *test-dribble*
            (format t "~%Second or more run of the GTK test suite finished.~%")))))
 
-;;; 2026-09-13
+;;; 2026-12-26
