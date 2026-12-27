@@ -893,6 +893,16 @@
        "cairo:paint"
        "cairo:arc"
        "cairo:fill")
+      ("Aspect Frame with Label"
+       ":window"
+       "DO-ASPECT-FRAME-LABEL"
+       "gtk4-example"
+       "aspect-frame-label.lisp"
+       :keywords
+       "gtk:aspect-frame" "GtkAspectFrame"
+       "gtk:scale" "GtkScale"
+       "gtk:picture" "GtkPicture"
+       "g:object-bind-property")
       ("Fixed Container"
        ":window"
        "DO-FIXED"

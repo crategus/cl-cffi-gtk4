@@ -42,6 +42,7 @@
                (:file "paned")
                (:file "expander")
                (:file "aspect-frame")
+               (:file "aspect-frame-label")
                (:file "fixed")
 
                ;; Layout Managers

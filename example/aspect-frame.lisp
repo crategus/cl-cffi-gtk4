@@ -1,30 +1,30 @@
 ;;;; Aspect Frame
 ;;;;
-;;;; The <tt>gtk:aspect-frame</tt> widget preserves the aspect ratio of its
+;;;; The <b>gtk:aspect-frame</b> widget preserves the aspect ratio of its
 ;;;; child. The frame can respect the aspect ratio of the child widget, or use
 ;;;; its own aspect ratio.
 ;;;;
 ;;;; In this example, we place a drawing area in an aspect frame. Enlarge and
 ;;;; shrink the window to see how the ratio of the drawing area is preserved.
 ;;;;
-;;;; 2024-4-21
+;;;; 2026-12-27
 
 (in-package :gtk4-example)
 
 (defun do-aspect-frame (&optional application)
-  (let* ((area (make-instance 'gtk:drawing-area))
-         (frame (make-instance 'gtk:aspect-frame
-                               :child area
-                               :xalign 0.5
-                               :yalign 0.5
-                               :ratio 1.5
-                               :obey-child nil))
-         (window (make-instance 'gtk:window
-                                :application application
-                                :child frame
-                                :title "Aspect Frame"
-                                :default-width 240
-                                :default-height 320)))
+  (let* ((area (g:object-new "GtkDrawingArea"))
+         (frame (g:object-new "GtkAspectFrame"
+                              :child area
+                              :xalign 0.5
+                              :yalign 0.5
+                              :ratio 1.5
+                              :obey-child nil))
+         (window (g:object-new "GtkWindow"
+                               :application application
+                               :child frame
+                               :title "Aspect Frame"
+                               :default-width 300
+                               :default-height 300)))
     ;; Set a drawing function
     (gtk:drawing-area-set-draw-func area
             (lambda (widget cr width height)

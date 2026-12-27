@@ -38,6 +38,7 @@
            #:do-paned
            #:create-expander
            #:do-aspect-frame
+           #:do-aspect-frame-label
            #:do-fixed
 
            ;; Layout Managers
