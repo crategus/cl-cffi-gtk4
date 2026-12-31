@@ -44,7 +44,7 @@ Layout Widgets
   gtk4.paned.lisp                       GtkPaned                     GTK 4.22
   gtk4.notebook.lisp                    GtkNotebook                  GTK 4.22
   gtk4.expander.lisp                    GtkExpander                  GTK 4.22
-  gtk4.aspect-frame.lisp                GtkAspectFrame               GTK 4.22
+  gtk4.aspect-frame.lisp                GtkAspectFrame               GTK 4.24
   gtk4.fixed.lisp                       GtkFixed                     GTK 4.22
 
 Layout Managers
@@ -88,9 +88,9 @@ Numeric and Text Data Entry
 
   gtk4.editable.lisp                    GtkEditable                  GTK 4.24 &.
   gtk4.entry-buffer.lisp                GtkEntryBuffer               GTK 4.22 .
-  gtk4.text.lisp                        GtkText                      GTK 4.24 .
+  gtk4.text.lisp                        GtkText                      GTK 4.24
   gtk4.entry.lisp                       GtkEntry                     GTK 4.24 .
-  gtk4.password-entry.lisp              GtkPasswordEntry             GTK 4.24 .
+  gtk4.password-entry.lisp              GtkPasswordEntry             GTK 4.24
   gtk4.scale.lisp                       GtkScale                     GTK 4.22 .
   gtk4.spin-button.lisp                 GtkSpinButton                GTK 4.24 .
   gtk4.search-entry.lisp                GtkSearchEntry               GTK 4.24 .
@@ -246,7 +246,7 @@ Miscellaneous
   gtk4.adjustment.lisp                  GtkAdjustment                GTK 4.24 .
   gtk4.size-group.lisp                  GtkSizeGroup                 GTK 4.22 .
   gtk4.frame.lisp                       GtkFrame                     GTK 4.22 .
-  gtk4.separator.lisp                   GtkSeparator                 GTK 4.22 .
+  gtk4.separator.lisp                   GtkSeparator                 GTK 4.24
   gtk4.snapshot.lisp                    GtkSnapshot                  GTK 4.22 .
   gtk4.tooltip.lisp                     GtkTooltip                   GTK 4.22 .
   gtk4.widget-paintable.lisp            GtkWidgetPaintable           GTK 4.22 .
