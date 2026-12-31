@@ -1786,7 +1786,7 @@
 (defun widget-factory (&rest argv)
   (g:with-resource (resource (glib-sys:check-and-create-resources
                                      "gtk4-widget-factory.xml"
-                                     :package "gtk4-widget-factory"))
+                                     :system "gtk4-widget-factory"))
     (unless (string= "GTK4 Widget Factory" (g:application-name))
       (setf (g:application-name) "GTK4 Widget Factory"))
     (let* ((glib-sys:*warn-deprecated* nil)

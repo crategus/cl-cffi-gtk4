@@ -207,7 +207,7 @@
 
 (in-package :gtk4-example)
 
-(setf (glib-sys:get-current-package) "gtk4-example")
+(setf (glib-sys:get-current-system) "gtk4-example")
 
 (defvar *some-text*
         (format nil "One of the important things to remember about text in ~
@@ -284,7 +284,7 @@ sem venenatis, vitae ultricies arcu laoreet."))
   ;; Load resources for the examples
   (g:with-resource (resource (glib-sys:check-and-create-resources
                                      "gtk4-example.xml"
-                                     :package "gtk4-example"
+                                     :system "gtk4-example"
                                      :sourcedir "resource/"
                                      :verbose t))
     (let* (;; Create an application
@@ -329,4 +329,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
       ;; Run the application
       (g:application-run app nil))))
 
-;;; 2026-12-20
+;;; 2026-12-31

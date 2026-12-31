@@ -40,7 +40,7 @@
     ;; Register the resources for automatic loading
     (g:with-resource (resource (glib-sys:check-and-create-resources
                                        "gtk4-application.xml"
-                                       :package "gtk4-application"
+                                       :system "gtk4-application"
                                        :sourcedir "resource/"))
       (let (;; Create an application
             (app (make-instance 'gtk:application
