@@ -62,7 +62,7 @@
 (gobject:define-vtable ("Pinus1Application" application)
   ;; Parent class
   (:skip parent-instance (:struct gobject:object-class))
-  ;; Virtual functions
+  ;; Signals
   (:skip startup :pointer)
   (activate (:void (app (g:object application))) :chained :before)
   (open (:void (app (g:object application))

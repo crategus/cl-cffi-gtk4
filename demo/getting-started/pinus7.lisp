@@ -347,7 +347,7 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "pinus"
+                                         :system "pinus"
                                          :verbose t)))
     (let ((argv (cons "Pinus 8" (or argv (uiop:command-line-arguments))))
           (app (application-new)))

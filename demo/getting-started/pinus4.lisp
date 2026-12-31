@@ -91,7 +91,7 @@
 (gobject:define-vtable ("Pinus4Application" application)
   ;; Parent class
   (:skip parent-instance (:struct gobject:object-class))
-  ;; Virtual functions
+  ;; Signals
   (startup (:void (application (g:object application))) :chained :after)
   (activate (:void (application (g:object application))) :chained :before)
   (open (:void (app (g:object application))
@@ -153,7 +153,7 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "pinus"
+                                         :system "pinus"
                                          :verbose t)))
     (let ((argv (cons "Pinus 4" (or argv (uiop:command-line-arguments))))
           (app (application-new)))

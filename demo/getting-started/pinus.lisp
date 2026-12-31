@@ -194,9 +194,6 @@
     (g:object-bind-property searchbutton "active"
                             searchbar "search-mode-enabled"
                             :bidirectional)
-    (g:object-bind-property lines "visible"
-                            lineslabel "visible"
-                            :default)
     (g:signal-connect sidebar "notify::reveal-child"
                       (lambda (sidebar pspec)
                         (declare (ignore sidebar pspec))
@@ -205,7 +202,10 @@
     (let ((action (g:settings-create-action settings "show-words")))
       (g:action-map-add-action window action))
     (let ((action (g:property-action-new "show-lines" lines "visible")))
-      (g:action-map-add-action window action))
+      (g:action-map-add-action window action)
+      (g:object-bind-property lines "visible"
+                              lineslabel "visible"
+                              :default))
     ;; Return initialized window
     window))
 
@@ -379,7 +379,7 @@
   (gio:with-resources ((resource (glib-sys:check-and-create-resources
                                          "pinus.gresource.xml"
                                          :sourcedir "resource/"
-                                         :package "pinus"
+                                         :system "pinus"
                                          :verbose t)))
     (let ((argv (cons "Pinus" (or argv (uiop:command-line-arguments))))
           (app (application-new)))
