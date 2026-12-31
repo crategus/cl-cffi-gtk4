@@ -108,11 +108,28 @@
                         "show-peek-icon" "gboolean" T T)))
              (gobject:get-gtype-definition "GtkPasswordEntry"))))
 
+;;; --- Signals ----------------------------------------------------------------
+
+(test gtk-password-entry-activate-signal
+  (let* ((name "activate")
+         (gtype (g:gtype "GtkPasswordEntry"))
+         (query (g:signal-query (g:signal-lookup name gtype))))
+    ;; Retrieve name and gtype
+    (is (string= name (g:signal-query-signal-name query)))
+    (is (eq gtype (g:signal-query-owner-type query)))
+    ;; Check flags
+    (is (equal '(:ACTION :RUN-LAST)
+               (sort (g:signal-query-signal-flags query) #'string<)))
+    ;; Check return type
+    (is (eq (g:gtype "void") (g:signal-query-return-type query)))
+    ;; Check parameter types
+    (is (equal '()
+               (mapcar #'g:type-name (g:signal-query-param-types query))))))
+
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-password-entry-properties
-  (glib-test:with-check-memory (entry)
-    (setf entry (make-instance 'gtk:password-entry))
+  (glib-test:with-check-memory ((entry (g:object-new "GtkPasswordEntry")))
     (is-false (gtk:password-entry-activates-default entry))
     (is-false (gtk:password-entry-extra-menu entry))
     (is-false (gtk:password-entry-placeholder-text entry))
@@ -134,4 +151,4 @@
     (is (typep (setf entry
                      (gtk:password-entry-new)) 'gtk:password-entry))))
 
-;;; 2026-10-25
+;;; 2026-12-30

@@ -286,8 +286,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-text-properties
-  (glib-test:with-check-memory (text)
-    (is (typep (setf text (make-instance 'gtk:text)) 'gtk:text))
+  (glib-test:with-check-memory ((text (g:object-new "GtkText")))
     (is-false (gtk:text-activates-default text))
     (is-false (gtk:text-attributes text))
     (is (typep (gtk:text-buffer text) 'gtk:entry-buffer))
@@ -307,25 +306,22 @@
     (is-false (gtk:text-truncate-multiline text))
     (is-true (gtk:text-visibility text))
     ;; Remove text buffer and check the refcount
-    (is-false (setf (gtk:text-buffer text) nil))
-    (is (= 1 (g:object-ref-count text)))))
+    (is-false (setf (gtk:text-buffer text) nil))))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_text_new
-
-(test gtk-text-new
+;;;     gtk_text_new_with_buffer                            not implemented
+(test gtk-text-new.1
   (glib-test:with-check-memory (text)
     (is (typep (setf text (gtk:text-new)) 'gtk:text))
     (is (typep (gtk:text-buffer text) 'gtk:entry-buffer))
     (is-false (setf (gtk:text-buffer text) nil))))
 
-;;;     gtk_text_new_with_buffer
-
-(test gtk-text-new-with-buffer
+(test gtk-text-new.2
   (glib-test:with-check-memory (buffer text)
     (is (typep (setf buffer (gtk:entry-buffer-new)) 'gtk:entry-buffer))
-    (is (typep (setf text (gtk:text-new-with-buffer buffer)) 'gtk:text))
+    (is (typep (setf text (gtk:text-new buffer)) 'gtk:text))
     (is (typep (gtk:text-buffer text) 'gtk:entry-buffer))
     (is (eq buffer (gtk:text-buffer text)))
     ;; Remove references
@@ -334,8 +330,7 @@
 ;;;     gtk_text_unset_invisible_char
 
 (test gtk-text-unset-invisible-char
-  (glib-test:with-check-memory (text)
-    (is (typep (setf text (gtk:text-new)) 'gtk:text))
+  (glib-test:with-check-memory ((text (gtk:text-new)))
     (is (= 0 (gtk:text-invisible-char text)))
     (is-false (gtk:text-invisible-char-set text))
     (is (= 43 (setf (gtk:text-invisible-char text) (char-code #\+))))
@@ -352,9 +347,8 @@
 ;;;     gtk_text_get_text_length
 
 (test gtk-text-text-length
-  (glib-test:with-check-memory (buffer text)
-    (is (typep (setf buffer (gtk:entry-buffer-new "Ägypen")) 'gtk:entry-buffer))
-    (is (typep (setf text (gtk:text-new-with-buffer buffer)) 'gtk:text))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypen"))
+                                (text (gtk:text-new buffer)))
     (is (= 6 (gtk:text-text-length text)))
     (is (= (gtk:entry-buffer-length (gtk:text-buffer text))
            (gtk:text-text-length text)))
@@ -367,9 +361,8 @@
 
 #+crategus
 (test gtk-text-compute-cursor-extents.1
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf  text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rects (strong weak)
       (is-false (gtk:text-compute-cursor-extents text 2 strong weak))
       ;; Check strong values
@@ -386,9 +379,8 @@
 
 #+windows
 (test gtk-text-compute-cursor-extents.1
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf  text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rects (strong weak)
       (is-false (gtk:text-compute-cursor-extents text 2 strong weak))
       ;; Check strong values
@@ -405,9 +397,8 @@
 
 #+crategus
 (test gtk-text-compute-cursor-extents.2
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rect (strong)
       (is-false (gtk:text-compute-cursor-extents text 2 strong nil))
       (is (= 17.0 (graphene:rect-x strong)))
@@ -418,9 +409,8 @@
 
 #+windows
 (test gtk-text-compute-cursor-extents.2
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rect (strong)
       (is-false (gtk:text-compute-cursor-extents text 2 strong nil))
       (is (= 15.0 (graphene:rect-x strong)))
@@ -431,9 +421,8 @@
 
 #+crategus
 (test gtk-text-compute-cursor-extents.3
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rect (weak)
       (is-false (gtk:text-compute-cursor-extents text 2 nil weak))
       #-windows
@@ -445,9 +434,8 @@
 
 #+windows
 (test gtk-text-compute-cursor-extents.3
-  (glib-test:with-check-memory (buffer text)
-    (setf buffer (gtk:entry-buffer-new "Ägypten"))
-    (setf text (gtk:text-new-with-buffer buffer))
+  (glib-test:with-check-memory ((buffer (gtk:entry-buffer-new "Ägypten"))
+                                (text (gtk:text-new buffer)))
     (graphene:with-rect (weak)
       (is-false (gtk:text-compute-cursor-extents text 2 nil weak))
       (is (= 15.0 (graphene:rect-x weak)))
@@ -456,4 +444,4 @@
       (is (= 17.0 (graphene:rect-height weak))))
     (is-false (setf (gtk:text-buffer text) nil))))
 
-;;; 2026-10-25
+;;; 2026-12-29

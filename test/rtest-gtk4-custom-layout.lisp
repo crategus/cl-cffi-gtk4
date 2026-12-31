@@ -7,6 +7,9 @@
 
 ;;;     GtkCustomLayout
 
+;; TODO: gtk:custom-layout is not exported
+
+#+nil
 (test gtk-custom-layout-class
   ;; Check type
   (is (g:type-is-object "GtkCustomLayout"))

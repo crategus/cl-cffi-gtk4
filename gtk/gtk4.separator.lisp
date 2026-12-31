@@ -2,7 +2,7 @@
 ;;; gtk4.separator.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -102,10 +102,11 @@
 
 (declaim (inline separator-new))
 
-(defun separator-new (orientation)
+(defun separator-new (&optional (orientation :horizontal))
  #+liber-documentation
- "@version{2025-07-27}
-  @argument[orientation]{a value of the  @sym{gtk:orientation} enumeration}
+ "@version{2026-12-30}
+  @argument[orientation]{an optional value of the  @sym{gtk:orientation}
+    enumeration, the default is @val[gtk:orientation]{:horizontal}}
   @return{The new @class{gtk:separator} widget.}
   @begin{short}
     Creates a new separator widget with the given @arg{orientation}.

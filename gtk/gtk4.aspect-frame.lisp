@@ -2,7 +2,7 @@
 ;;; gtk4.aspect-frame.lisp
 ;;;
 ;;; The documentation in this file is taken from the GTK 4 Reference Manual
-;;; version 4.22 and modified to document the Lisp binding to the GTK library,
+;;; version 4.24 and modified to document the Lisp binding to the GTK library,
 ;;; see <http://www.gtk.org>. The API documentation for the Lisp binding is
 ;;; available at <http://www.crategus.com/books/cl-cffi-gtk4/>.
 ;;;
@@ -221,7 +221,7 @@
 (setf (liber:alias-for-function 'aspect-frame-xalign)
       "Accessor"
       (documentation 'aspect-frame-xalign 'function)
- "@version{2026-07-17}
+ "@version{2026-12-28}
   @syntax{(gtk:aspect-frame-xalign object) => xalign}
   @syntax{(setf (gtk:aspect-frame-xalign object) xalign)}
   @argument[object]{a @class{gtk:aspect-frame} widget}
@@ -229,7 +229,7 @@
     the child widget}
   @begin{short}
     The accessor for the @slot[gtk:aspect-frame]{xalign} slot gets or sets the
-    x alignment of the child widget in the aspect frame container.
+    x alignment of the child widget in the aspect frame.
   @end{short}
   @see-class{gtk:aspect-frame}")
 
@@ -246,7 +246,7 @@
 (setf (liber:alias-for-function 'aspect-frame-yalign)
       "Accessor"
       (documentation 'aspect-frame-yalign 'function)
- "@version{2026-07-17}
+ "@version{2026-12-28}
   @syntax{(gtk:aspect-frame-yalign object) => yalign}
   @syntax{(setf (gtk:aspect-frame-yalign object) yalign)}
   @argument[object]{a @class{gtk:aspect-frame} widget}
@@ -254,7 +254,7 @@
     the child widget}
   @begin{short}
     The accessor for the @slot[gtk:aspect-frame]{yalign} slot gets or sets the
-    y alignment of the child widget in the aspect frame container.
+    y alignment of the child widget in the aspect frame.
   @end{short}
   @see-class{gtk:aspect-frame}")
 

@@ -71,11 +71,11 @@
 ;;; Functions
 ;;;
 ;;;     gtk_text_new
-;;;     gtk_text_new_with_buffer
+;;;     gtk_text_new_with_buffer                            not needed
 ;;;     gtk_text_unset_invisible_char
 ;;;     gtk_text_get_text_length
 ;;;     gtk_text_grab_focus_without_selecting
-;;;     gtk_text_compute_cursor_extents                    Since 4.4
+;;;     gtk_text_compute_cursor_extents                     Since 4.4
 ;;;
 ;;; Properties
 ;;;
@@ -213,7 +213,7 @@
 
 #+liber-documentation
 (setf (documentation 'text 'type)
- "@version{2025-07-17}
+ "@version{2026-12-29}
   @begin{short}
     The @class{gtk:text} widget is a single line text entry.
   @end{short}
@@ -222,11 +222,11 @@
   that the cursor position is visible.
 
   When using a text entry for passwords and other sensitive information, it can
-  be put into \"password mode\" using the @fun{gtk:text-visibility} function.
+  be put into \"password mode\" using the @slot[gtk:text]{visibility} property.
   In this mode, entered text is displayed using an \"invisible\" character. By
   default, GTK picks the best invisible character that is available in the
-  current font, but it can be changed with the @fun{gtk:text-invisible-char}
-  function.
+  current font, but it can be changed with the @slot[gtk:text]{invisible-char}
+  property.
 
   If you are looking to add icons or progress display in a text entry, look at
   the @class{gtk:entry} widget. There other alternatives for more specialized
@@ -234,6 +234,52 @@
 
   If you need multi-line editable text, look at the @class{gtk:text-view}
   widget.
+  @begin[Shortcuts and Gestures]{dictionary}
+    The @class{gtk:text} implementation supports the following keyboard
+    shortcuts:
+    @begin{itemize}
+      @item{@kbds{Shift+F10} or @kbd{Menu} opens the context menu.}
+      @item{@kbd{Ctrl+A} or @kbd{Ctrl+/} selects all the text.}
+      @item{@kbd{Ctrl+Shift+A} or @kbd{Ctrl+\} unselects all.}
+      @item{@kbd{Ctrl+Z} undoes the last modification.}
+      @item{@kbd{Ctrl+Y} or @kbd{Ctrl+Shift+Z} redoes the last undone
+        modification.}
+      @item{@kbd{Ctrl+Shift+T} toggles the text direction.}
+      @item{@kbd{Clear} clears the content.}
+    @end{itemize}
+    Additionally, the following signals have default keybindings:
+    @begin{itemize}
+      @item{@sig[gtk:text]{activate}}
+      @item{@sig[gtk:text]{backspace}}
+      @item{@sig[gtk:text]{copy-clipboard}}
+      @item{@sig[gtk:text]{cut-clipboard}}
+      @item{@sig[gtk:text]{delete-from-cursor}}
+      @item{@sig[gtk:text]{insert-emoji}}
+      @item{@sig[gtk:text]{move-cursor}}
+      @item{@sig[gtk:text]{paste-clipboard}}
+      @item{@sig[gtk:text]{toggle-overwrite}}
+    @end{itemize}
+  @end{dictionary}
+  @begin[Actions]{dictionary}
+    The @class{gtk:text} implementation defines a set of built-in actions:
+    @begin{itemize}
+      @item{@code{clipboard.copy} copies the contents to the clipboard.}
+      @item{@code{clipboard.cut} copies the contents to the clipboard and
+        deletes it from the widget.}
+      @item{@code{clipboard.paste} inserts the contents of the clipboard into
+        the widget.}
+      @item{@code{menu.popup} opens the context menu.}
+      @item{@code{misc.insert-emoji} opens the Emoji chooser.}
+      @item{@code{misc.toggle-visibility} toggles the
+        @slot[gtk:text]{visibility} property.}
+      @item{@code{misc.toggle-direction} toggles the text direction.}
+      @item{@code{selection.delete} deletes the current selection.}
+      @item{@code{selection.select-all} selects all of the widgets content.}
+      @item{@code{text.redo} redoes the last change to the contents.}
+      @item{@code{text.undo} undoes the last change to the contents.}
+      @item{@code{text.clear} removes all content.}
+    @end{itemize}
+  @end{dictionary}
   @begin[CSS nodes]{dictionary}
     @begin{pre}
 text[.read-only]
@@ -242,6 +288,8 @@ text[.read-only]
 ├── undershoot.right
 ├── [selection]
 ├── [block-cursor]
+├── [cursor-handle[.top/.bottom][.insertion-cursor]]
+├── [preedit[.whole][.selection][.prediction][.prefix/.suffix][.spelling-error][.compose-error]]
 ╰── [window.popup]
     @end{pre}
     The @class{gtk:text} implementation has a main node with the name
@@ -260,6 +308,22 @@ text[.read-only]
     style class depending on where they are shown in relation to the selection.
     If there is just a single handle for the text cursor, it gets the
     @code{.insertion-cursor} style class.
+
+    If using an input method with a pre-edit buffer, this string will be styled
+    with the @code{preedit} CSS node, the different style classes express the
+    possible roles of a piece of text in the pre-edit buffer:
+    @begin{itemize}
+      @item{@code{.whole} denotes the parts of the pre-edit buffer without a
+        special role.}
+      @item{@code{.selection}, @code{.prefix} and @code{.suffix} style classes
+        will be used to highlight the specific portions of the pre-edit buffer
+        being edited and its surroundings.}
+      @item{@code{.prediction} will be used for parts of the pre-edit buffer not
+        typed by the user, for example, autocompletion.}
+      @item{@code{.spelling-error} and @code{.compose-error} will be
+        respectively used to indicate errors in spelling or character
+        composition, for example, non-existent transliterations.}
+    @end{itemize}
   @end{dictionary}
   @begin[Accessibility]{dictionary}
     The @class{gtk:text} implementation uses the
@@ -325,11 +389,11 @@ lambda (entry type count)    :action
         @entry[count]{The integer for the number of type units to delete.}
       @end{simple-table}
       The signal is a keybinding signal which gets emitted when the user
-      initiates a text deletion. If the type is @code{:chars}, GTK deletes the
-      selection if there is one, otherwise it deletes the requested number of
-      characters. The default bindings for this signal are the @kbd{Delete} key
-      for deleting a character and the @kbd{Ctrl-Delete} key for deleting a
-      word.
+      initiates a text deletion. If the type is @val[gtk:delete-type]{:chars},
+      GTK deletes the selection if there is one, otherwise it deletes the
+      requested number of characters. The default bindings for this signal are
+      the @kbd{Delete} key for deleting a character and the @kbd{Ctrl-Delete}
+      key for deleting a word.
     @end{signal}
     @begin[text::insert-at-cursor]{signal}
       @begin{pre}
@@ -396,9 +460,9 @@ lambda (entry preedit)    :action
         @entry[entry]{The @class{gtk:text} widget that received the signal.}
         @entry[preedit]{The current preedit string.}
       @end{simple-table}
-      If an input method is used, the typed text will not immediately be
-      committed to the entry buffer. So if you are interested in the text,
-      connect to this signal.
+      The signal is emitted when the preedit text changes. If an input method
+      is used, the typed text will not immediately be committed to the entry
+      buffer. So if you are interested in the text, connect to this signal.
     @end{signal}
     @begin[text::toggle-overwrite]{signal}
       @begin{pre}
@@ -412,24 +476,7 @@ lambda (entry)    :action
       the @kbd{Insert} key.
     @end{signal}
   @end{dictionary}
-  @begin[Action Details]{dictionary}
-    @begin[code]{simple-table}
-      @entry[menu.popup}{Opens the context menu.}
-      @entry[text.redo]{Redoes the last change to the contents.}
-      @entry[text.undo]{Undoes the last change to the contents.}
-      @entry[misc.toggle-visibility]{Toggles the “visibility” property.}
-      @entry[misc.insert-emoji]{Opens the Emoji chooser.}
-      @entry[selection.select-all]{Selects all of the widgets content.}
-      @entry[selection.delete]{Deletes the current selection.}
-      @entry[clipboard.paste]{Inserts the contents of the clipboard into the
-        widget.}
-      @entry[clipboard.copy]{Copies the contents to the clipboard.}
-      @entry[clipboard.cut]{Copies the contents to the clipboard and deletes it
-        from the widget.}
-    @end{simple-table}
-  @end{dictionary}
   @see-constructor{gtk:text-new}
-  @see-constructor{gtk:text-new-with-buffer}
   @see-slot{gtk:text-activates-default}
   @see-slot{gtk:text-attributes}
   @see-slot{gtk:text-buffer}
@@ -469,7 +516,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-activates-default)
       "Accessor"
       (documentation 'text-activates-default 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-activates-default object) => setting}
   @syntax{(setf (gtk:text-activates-default object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -479,11 +526,10 @@ lambda (entry)    :action
     The accessor for the @slot[gtk:text]{activates-default} slot gets or sets
     whether to activate the default widget, when @kbd{Enter} is pressed.
   @end{short}
-  If the @slot[gtk:text]{activates-default} property is @em{true}, pressing
-  @kbd{Enter} in the text entry will activate the default widget for the window
-  containing the text entry. This usually means that the dialog containing the
-  text entry will be closed, since the default widget is usually one of the
-  dialog buttons.
+  If this property is @em{true}, pressing @kbd{Enter} in the text entry will
+  activate the default widget for the window containing the text entry. This
+  usually means that the dialog containing the text entry will be closed, since
+  the default widget is usually one of the dialog buttons.
   @see-class{gtk:text}")
 
 ;;; --- gtk:text-attributes ----------------------------------------------------
@@ -502,7 +548,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-attributes)
       "Accessor"
       (documentation 'text-attributes 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-attributes object) => attributes}
   @syntax{(setf (gtk:text-attributes object) attributes)}
   @argument[object]{a @class{gtk:text} widget}
@@ -527,7 +573,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-buffer)
       "Accessor"
       (documentation 'text-buffer 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-buffer object) => buffer}
   @syntax{(setf (gtk:text-buffer object) buffer)}
   @argument[object]{a @class{gtk:text} widget}
@@ -553,7 +599,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-enable-emoji-completion)
       "Accessor"
       (documentation 'text-enable-emoji-completion 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-enable-emoji-completion object) => setting}
   @syntax{(setf (gtk:text-enable-emoji-completion object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -578,7 +624,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-extra-menu)
       "Accessor"
       (documentation 'text-extra-menu 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-extra-menu object) => menu}
   @syntax{(setf (gtk:text-extra-menu object) menu)}
   @argument[object]{a @class{gtk:text} widget}
@@ -605,7 +651,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-im-module)
       "Accessor"
       (documentation 'text-im-module 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-im-module object) => module}
   @syntax{(setf (gtk:text-im-module object) module)}
   @argument[object]{a @class{gtk:text} widget}
@@ -634,7 +680,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-input-hints)
       "Accessor"
       (documentation 'text-input-hints 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-input-hints object) => hints}
   @syntax{(setf (gtk:text-input-hints object) hints)}
   @argument[object]{a @class{gtk:text} widget}
@@ -663,7 +709,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-input-purpose)
       "Accessor"
       (documentation 'text-input-purpose 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-input-purpose object) => purpose}
   @syntax{(setf (gtk:text-input-purpose object) purpose)}
   @argument[object]{a @class{gtk:text} widget}
@@ -683,13 +729,13 @@ lambda (entry)    :action
  "The @code{invisible-char} property of type @code{:uint} (Read / Write) @br{}
   The character to use when masking the content of the text entry in
   \"password mode\". @br{}
-  Default value: @code{#\\*}")
+  Default value: 0")
 
 #+liber-documentation
 (setf (liber:alias-for-function 'text-invisible-char)
       "Accessor"
       (documentation 'text-invisible-char 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-invisible-char object) => char}
   @syntax{(setf (gtk:text-invisible-char object) char)}
   @argument[object]{a @class{gtk:text} widget}
@@ -701,7 +747,7 @@ lambda (entry)    :action
   @end{short}
   Note that GTK does not compute this value unless it needs it, so the value
   returned by this function is not very useful unless it has been explicitly
-  set. The @setf{gtk:text-invisible-char} function sets the character.
+  set.
 
   By default, GTK picks the best invisible char available in the current font.
   If you set the invisible char to 0, then the user will get no feedback at all.
@@ -721,7 +767,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-invisible-char-set)
       "Accessor"
       (documentation 'text-invisible-char-set 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-invisible-char-set object) => setting}
   @syntax{(setf (gtk:text-invisible-char-set object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -746,7 +792,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-max-length)
       "Accessor"
       (documentation 'text-max-length 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-max-length object) => length}
   @syntax{(setf (gtk:text-max-length object) length)}
   @argument[object]{a @class{gtk:text} widget}
@@ -756,13 +802,8 @@ lambda (entry)    :action
     The accessor for the @slot[gtk:text]{max-length} slot gets or sets the
     maximum allowed length of the text in the text entry.
   @end{short}
-  This is equivalent to getting the @class{gtk:entry-buffer} object for the text
-  entry and calling the @fun{gtk:entry-buffer-max-length} function on it.
-
-  If the current contents are longer than the given length, then they will be
-  truncated to fit. This is equivalent to getting the @class{gtk:entry-buffer}
-  object for the text entry and calling the @setf{gtk:entry-buffer-max-length}
-  function on it.
+  If the current content exceeds the specified length, it will be truncated to
+  fit.
   @see-class{gtk:text}
   @see-class{gtk:entry-buffer}
   @see-function{gtk:entry-buffer-max-length}")
@@ -780,7 +821,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-overwrite-mode)
       "Accessor"
       (documentation 'text-overwrite-mode 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-overwrite-mode object) => setting}
   @syntax{(setf (gtk:text-overwrite-mode object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -805,7 +846,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-placeholder-text)
       "Accessor"
       (documentation 'text-placeholder-text 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-placeholder-text object) => text}
   @syntax{(setf (gtk:text-placeholder-text object) text)}
   @argument[object]{a @class{gtk:text} widget}
@@ -832,7 +873,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-propagate-text-width)
       "Accessor"
       (documentation 'text-propagate-text-width 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-propagate-text-width object) => setting}
   @syntax{(setf (gtk:text-propagate-text-width object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -857,7 +898,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-scroll-offset)
       "Accessor"
       (documentation 'text-scroll-offset 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-scroll-offset object) => offset}
   @syntax{(setf (gtk:text-scroll-offset object) offset)}
   @argument[object]{a @class{gtk:text} widget}
@@ -880,7 +921,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-tabs)
       "Accessor"
       (documentation 'text-tabs 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-tabs object) => tabs}
   @syntax{(setf (gtk:text-tabs object) tabs)}
   @argument[object]{a @class{gtk:text} widget}
@@ -905,7 +946,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-truncate-multiline)
       "Accessor"
       (documentation 'text-truncate-multiline 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-truncate-multiline object) => setting}
   @syntax{(setf (gtk:text-truncate-multiline object) setting)}
   @argument[object]{a @class{gtk:text} widget}
@@ -931,7 +972,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'text-visibility)
       "Accessor"
       (documentation 'text-visibility 'function)
- "@version{2026-07-28}
+ "@version{2026-12-29}
   @syntax{(gtk:text-visibility object) => visible}
   @syntax{(setf (gtk:text-visibility object) visible)}
   @argument[object]{a @class{gtk:text} widget}
@@ -945,7 +986,7 @@ lambda (entry)    :action
   is copied to the clipboard.
 
   By default, GTK picks the best invisible character available in the current
-  font, but it can be changed with the @fun{gtk:text-invisible-char} function.
+  font, but it can be changed with the @slot[gtk:text]{invisible-char} property.
 
   Note that you probably want to set the @slot[gtk:text]{input-purpose} property
   to the @val[gtk:input-purpose]{:password} or @val[gtk:input-purpose]{:pin}
@@ -959,21 +1000,34 @@ lambda (entry)    :action
 ;;; gtk_text_new
 ;;; ----------------------------------------------------------------------------
 
-(defun text-new ()
+(declaim (inline text-new))
+
+(defun text-new (&optional buffer)
  #+liber-documentation
- "@version{2024-05-17}
+ "@version{2026-12-29}
+  @argument[buffer]{an optional @class{gtk:entry-buffer} object to use}
   @return{The new @class{gtk:text} widget.}
-  @short{Creates a new text widget.}
-  @see-class{gtk:text}
-  @see-function{gtk:text-new-with-buffer}"
-  (make-instance 'text))
+  @begin{short}
+    Creates a new text widget.
+  @end{short}
+  If the optional @arg{buffer} argument is not @code{nil} the entry buffer
+  is created with the specified entry buffer.
+  @begin[Notes]{dictionary}
+    The C library has a function called @code{gtk_text_new_with_buffer()}, that
+    is not implemented in the Lisp library. This functionality is provided by
+    the optional argument.
+  @end{dictionary}
+  @see-class{gtk:text}"
+  (make-instance 'text
+                 :buffer buffer))
 
 (export 'text-new)
 
 ;;; ----------------------------------------------------------------------------
-;;; gtk_text_new_with_buffer
+;;; gtk_text_new_with_buffer                                not implemented
 ;;; ----------------------------------------------------------------------------
 
+#+nil
 (defun text-new-with-buffer (buffer)
  #+liber-documentation
  "@version{2024-05-17}
@@ -986,6 +1040,7 @@ lambda (entry)    :action
   (make-instance 'text
                  :buffer buffer))
 
+#+nil
 (export 'text-new-with-buffer)
 
 ;;; ----------------------------------------------------------------------------
@@ -994,7 +1049,7 @@ lambda (entry)    :action
 
 (cffi:defcfun ("gtk_text_unset_invisible_char" text-unset-invisible-char) :void
  #+liber-documentation
- "@version{2024-05-17}
+ "@version{2026-12-29}
   @argument[entry]{a @class{gtk:text} widget}
   @begin{short}
     Unsets the invisible char previously set with the
@@ -1013,7 +1068,7 @@ lambda (entry)    :action
 
 (defun text-text-length (entry)
  #+liber-documentation
- "@version{2025-07-17}
+ "@version{2026-12-29}
   @argument[entry]{a @class{gtk:text} widget}
   @begin{return}
     The unsigned integer for the current number of characters in the
@@ -1022,8 +1077,6 @@ lambda (entry)    :action
   @begin{short}
     Retrieves the current length of the text in @arg{entry}.
   @end{short}
-  This is equivalent to getting the @class{gtk:entry-buffer} object of the
-  text widget and calling the @fun{gtk:entry-buffer-length} function on it.
   @see-class{gtk:text}
   @see-class{gtk:entry-buffer}
   @see-function{gtk:entry-buffer-length}"
@@ -1038,14 +1091,14 @@ lambda (entry)    :action
 (cffi:defcfun ("gtk_text_grab_focus_without_selecting"
                text-grab-focus-without-selecting) :boolean
  #+liber-documentation
- "@version{#2024-11-15}
+ "@version{#2026-12-29}
   @argument[entry]{a @class{gtk:text} widget}
   @return{@em{True} if focus is inside @arg{entry}.}
   @begin{short}
     Causes the text widget to have keyboard focus.
   @end{short}
   It behaves like the @fun{gtk:widget-grab-focus} function, except that it does
-  not select the contents of text entry. You only want to call this on some
+  not select the contents of the text entry. You only want to call this on some
   special entries which the user usually does not want to replace all text in,
   such as search-as-you-type entries.
   @see-class{gtk:text}
@@ -1067,7 +1120,7 @@ lambda (entry)    :action
 
 (defun text-compute-cursor-extents (entry position strong weak)
  #+liber-documentation
- "@version{2025-07-17}
+ "@version{2026-12-29}
   @argument[entry]{a @class{gtk:text} widget}
   @argument[position]{an integer for the character position}
   @argument[strong]{a @sym{graphene:rect-t} instance to store the strong
@@ -1086,8 +1139,8 @@ lambda (entry)    :action
 
   Since 4.4
   @begin[Examples]{dictionary}
-    Use the @fun{graphene:with-rect} or @fun{graphene:with-rects} macro to
-    create the rectangles passed to the function.
+    Use the @fun{graphene:with-rect} or @fun{graphene:with-rects} macros to
+    create the rectangles that are passed to the function.
     @begin{pre}
 (graphene:with-rects (strong weak)
   (gtk:text-compute-cursor-extents text pos strong weak)

@@ -39,24 +39,29 @@
   (is (eq :separator (gtk:widget-class-accessible-role "GtkSeparator")))
   ;; Check class definition
   (is (equal '(GOBJECT:DEFINE-GOBJECT "GtkSeparator" GTK:SEPARATOR
-                       (:SUPERCLASS GTK:WIDGET
-                        :EXPORT T
-                        :INTERFACES
-                        ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
-                         "GtkOrientable")
-                        :TYPE-INITIALIZER "gtk_separator_get_type")
-                       NIL)
+                      (:SUPERCLASS GTK:WIDGET
+                       :EXPORT T
+                       :INTERFACES
+                       ("GtkAccessible" "GtkBuildable" "GtkConstraintTarget"
+                        "GtkOrientable")
+                       :TYPE-INITIALIZER "gtk_separator_get_type")
+                      NIL)
              (gobject:get-gtype-definition "GtkSeparator"))))
 
 ;;; --- Functions --------------------------------------------------------------
 
 ;;;     gtk_separator_new
 
-(test gtk-separator-new
-  (let (separator)
+(test gtk-separator-new.1
+  (glib-test:with-check-memory (separator)
+    (is (typep (setf separator
+                     (gtk:separator-new)) 'gtk:separator))
+    (is (eq :horizontal (gtk:orientable-orientation separator)))))
+
+(test gtk-separator-new.2
+  (glib-test:with-check-memory (separator)
     (is (typep (setf separator
                      (gtk:separator-new :vertical)) 'gtk:separator))
-    (is (eq :vertical (gtk:orientable-orientation separator)))
-    (is (= 1 (g:object-ref-count separator)))))
+    (is (eq :vertical (gtk:orientable-orientation separator)))))
 
-;;; 2024-10-27
+;;; 2026-12-30

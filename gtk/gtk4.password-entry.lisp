@@ -91,13 +91,13 @@
 
 #+(and gtk-4-4 liber-documentation)
 (setf (documentation 'password-entry-buffer 'type)
- "@version{2024-12-05}
+ "@version{2026-12-30}
   @begin{short}
-    The @class{gtk:entry-buffer} object that locks the underlying memory to
-    prevent it from being swapped to disk.
+    The @class{gtk:password-entry-buffer} object is a @class{gtk:entry-buffer}
+    object that locks the underlying memory to prevent it from being swapped to
+    disk.
   @end{short}
-  The @class{gtk:password-entry} widget uses the
-  @class{gtk:password-entry-buffer} object.
+  The @class{gtk:password-entry} widget uses this object.
 
   Since 4.4
   @see-constructor{gtk:password-entry-buffer-new}
@@ -114,7 +114,7 @@
 #+gtk-4-4
 (defun password-entry-buffer-new ()
  #+liber-documentation
- "@version{2024-12-05}
+ "@version{2026-12-30}
   @return{The newly created @class{gtk:password-entry-buffer} object.}
   @begin{short}
     Creates a new @class{gtk:entry-buffer} object using secure memory
@@ -154,9 +154,9 @@
 
 #+liber-documentation
 (setf (documentation 'password-entry 'type)
- "@version{2024-12-05}
+ "@version{2026-12-30}
   @begin{short}
-    The @class{gtk:password-entry} class is a text entry that has been tailored
+    The @class{gtk:password-entry} widget is a text entry that has been tailored
     for entering secrets.
   @end{short}
 
@@ -231,7 +231,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'password-entry-activates-default)
       "Accessor"
       (documentation 'password-entry-activates-default 'function)
- "@version{2026-08-18}
+ "@version{2026-12-30}
   @syntax{(gtk:password-entry-activates-default object) => setting}
   @syntax{(setf (gtk:password-entry-activates-default object) setting)}
   @argument[object]{a @class{gtk:password-entry} widget}
@@ -242,7 +242,6 @@ lambda (entry)    :action
     or sets whether to activate the default widget, when the @kbd{Enter} key is
     pressed.
   @end{short}
-
   If the @arg{setting} argument is @em{true}, pressing the @kbd{Enter} key in
   the password entry will activate the default widget for the window containing
   the password entry. This usually means that the dialog containing the password
@@ -262,7 +261,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'password-entry-extra-menu)
       "Accessor"
       (documentation 'password-entry-extra-menu 'function)
- "@version{2026-08-18}
+ "@version{2026-12-30}
   @syntax{(gtk:password-entry-extra-menu object) => menu}
   @syntax{(setf (gtk:password-entry-extra-menu object) menu)}
   @argument[object]{a @class{gtk:password-entry} widget}
@@ -290,7 +289,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'password-entry-placeholder-text)
       "Accessor"
       (documentation 'password-entry-placeholder-text 'function)
- "@version{2026-08-18}
+ "@version{2026-12-30}
   @syntax{(gtk:password-entry-placeholder-text object) => text}
   @syntax{(setf (gtk:password-entry-placeholder-text object) text)}
   @argument[object]{a @class{gtk:password-entry} widget}
@@ -324,7 +323,7 @@ lambda (entry)    :action
 (setf (liber:alias-for-function 'password-entry-show-peek-icon)
       "Accessor"
       (documentation 'password-entry-show-peek-icon 'function)
- "@version{2026-08-18}
+ "@version{2026-12-30}
   @syntax{(gtk:password-entry-show-peek-icon object) => setting}
   @syntax{(setf (gtk:password-entry-show-peek-icon object) setting)}
   @argument[object]{a @class{gtk:password-entry} widget}
@@ -345,7 +344,7 @@ lambda (entry)    :action
 
 (defun password-entry-new ()
  #+liber-documentation
- "@version{2024-12-05}
+ "@version{2026-12-30}
   @return{The new @class{gtk:password-entry} widget.}
   @short{Creates a password entry.}
   @see-class{gtk:password-entry}"
