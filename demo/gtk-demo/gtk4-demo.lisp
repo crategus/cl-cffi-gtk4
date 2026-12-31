@@ -600,10 +600,10 @@
   ;; Register resources
   (gio:with-resources ((resource1 (glib-sys:check-and-create-resources
                                          "gtk4-demo.xml"
-                                         :package "gtk4-demo"))
+                                         :system "gtk4-demo"))
                        (resource2 (glib-sys:check-and-create-resources
                                          "gtk4-example.xml"
-                                         :package "gtk4-example"
+                                         :system "gtk4-example"
                                          :sourcedir "resource/")))
     (let* (;; Create the application
            (app (make-instance 'gtk:application
