@@ -189,8 +189,8 @@
 (pushnew (intern (string-upcase (machine-instance)) :keyword) *features*)
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
-  ;; Set the current package for the testsuite
-  (setf (glib-sys:get-current-package) "cl-cffi-gtk4")
+  ;; Set the current system for the testsuite
+  (setf (glib-sys:get-current-system) "cl-cffi-gtk4")
   ;; Ensure directory for the output of test results
   (ensure-directories-exist
       (asdf:system-relative-pathname :cl-cffi-gtk4 "test/out/"))
@@ -201,7 +201,7 @@
   (setf (g:prgname) "gtk-test")
   ;; Check and possibly create the resources
   (glib-sys:check-and-create-resources "test/rtest-resource.xml"
-                                       :package "cl-cffi-gtk4"
+                                       :system "cl-cffi-gtk4"
                                        :sourcedir "test/resource/"
                                        :verbose t)
   ;; Load and register resources for testsuite
@@ -341,4 +341,4 @@ sem venenatis, vitae ultricies arcu laoreet."))
           (format t "~&No printer for testsuite available~%")))
     default-printer))
 
-;;; 2026-10-03
+;;; 2026-12-31
